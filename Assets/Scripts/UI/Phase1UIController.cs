@@ -1,0 +1,1449 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace ShiftingWinds
+{
+    /// <summary>
+    /// Controlador de la interfaz UI Toolkit de la Fase 1. El árbol visual vive
+    /// en Assets/UI/Phase1.uxml y los estilos en Phase1.uss; aquí solo se enlazan
+    /// datos, eventos y referencias de arte sustituibles.
+    /// </summary>
+    public class Phase1UIController : MonoBehaviour
+    {
+        [Header("Referencias UI Toolkit")]
+        public UIDocument document;
+        public VisualTreeAsset roomSlotTemplate;
+        public VisualTreeAsset crewCardTemplate;
+        public VisualTreeAsset crewTokenTemplate;
+        public VisualTreeAsset buildRowTemplate;
+
+        private GameController controller;
+        private GameDatabase database;
+        private GameBootstrap bootstrap;
+        private ShipLayout layout;
+        private VisualElement root;
+
+        private Label turnLabel;
+        private Label foodLabel;
+        private Label materialLabel;
+        private Label peopleLabel;
+        private Label moraleLabel;
+        private Label integrityLabel;
+        private Label phaseLabel;
+        private Label logTitle;
+        private Label foodValue;
+        private Label materialValue;
+        private Label peopleValue;
+        private Label moraleValue;
+        private Label integrityValue;
+        private Label logText;
+        private Label helpText;
+
+        private Button advanceButton;
+        private Button restButton;
+        private Button unassignButton;
+        private Button debugButton;
+        private Button carnetButton;
+
+        private VisualElement shipElement;
+        private VisualElement roomLayer;
+        private VisualElement crewDeck;
+        private VisualElement crewCardsContainer;
+        private VisualElement buildRowsContainer;
+
+        private VisualElement buildModal;
+        private Label buildTitle;
+        private Label buildSubtitle;
+        private Button buildClose;
+
+        private VisualElement carnetModal;
+        private Label carnetTitle;
+        private Button carnetClose;
+        private Button carnetCloseBottom;
+        private Button carnetRestButton;
+        private Button carnetUnassignButton;
+        private VisualElement carnetPortraitBox;
+        private Image carnetPortrait;
+        private Label carnetInitials;
+        private Label carnetName;
+        private Label carnetAssignment;
+        private Label carnetStatS;
+        private Label carnetStatH;
+        private Label carnetStatI;
+        private Label carnetStatF;
+        private Label carnetStatT;
+        private Label carnetTraits;
+        private Label carnetHungerLabel;
+        private Label carnetEnergyLabel;
+        private Label carnetMoraleLabel;
+        private Label carnetHealthLabel;
+        private VisualElement carnetHungerFill;
+        private VisualElement carnetEnergyFill;
+        private VisualElement carnetMoraleFill;
+        private VisualElement carnetHealthFill;
+        private Label carnetHungerValue;
+        private Label carnetEnergyValue;
+        private Label carnetMoraleValue;
+        private Label carnetHealthValue;
+
+        private VisualElement debugModal;
+        private Label debugTitle;
+        private Label debugNote;
+        private Button debugClose;
+        private Button debugLanguageButton;
+
+        private VisualElement gameOverModal;
+        private Label gameOverTitle;
+        private Label gameOverReason;
+        private Label gameOverTurns;
+        private Button restartButton;
+
+        private readonly List<RoomSlotUI> roomSlots = new List<RoomSlotUI>();
+        private readonly List<CrewCardUI> crewCards = new List<CrewCardUI>();
+        private readonly List<CrewTokenUI> crewTokens = new List<CrewTokenUI>();
+        private readonly List<BuildRowUI> buildRows = new List<BuildRowUI>();
+
+        private CrewMember inspectedCrew;
+        private int pendingBuildSlot = -1;
+        private bool initialized;
+
+        private const int RoomCount = 8;
+        private const int CrewCardCount = 5;
+        private const int BuildRoomCount = 4;
+        private const float ReferenceWidth = 1920f;
+        private const float ReferenceHeight = 1080f;
+
+        public void Initialize(GameController gameController, GameDatabase gameDatabase, GameBootstrap gameBootstrap)
+        {
+            controller = gameController;
+            database = gameDatabase;
+            bootstrap = gameBootstrap;
+            layout = database.shipLayout;
+
+            root = document != null ? document.rootVisualElement : null;
+            if (root == null)
+            {
+                Debug.LogError("[Phase1UI] UIDocument sin rootVisualElement. Revisa el UIDocument y el PanelSettings.");
+                return;
+            }
+
+            Localization.Initialize(database.localization);
+            CacheStaticElements();
+            BuildDynamicElements();
+            RegisterStaticCallbacks();
+            ApplyBackgroundArt();
+            ApplyLocalization();
+
+            controller.StateChanged += Refresh;
+            Localization.LanguageChanged += OnLanguageChanged;
+            initialized = true;
+            Refresh();
+            root.schedule.Execute(AnimateTokens).Every(50);
+        }
+
+        private void OnDestroy()
+        {
+            if (controller != null)
+                controller.StateChanged -= Refresh;
+
+            Localization.LanguageChanged -= OnLanguageChanged;
+        }
+
+        private void OnLanguageChanged()
+        {
+            ApplyLocalization();
+            Refresh();
+        }
+
+        private void Update()
+        {
+            if (!initialized || Keyboard.current == null)
+                return;
+
+            if (Keyboard.current.f1Key.wasPressedThisFrame)
+            {
+                if (controller.State != null && !controller.State.IsGameOver)
+                    ToggleDebug();
+            }
+
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                if (IsOpen(carnetModal))
+                    HideCarnet();
+                else if (IsOpen(buildModal))
+                    HideBuild();
+                else if (IsOpen(debugModal))
+                    HideDebug();
+            }
+        }
+
+        private void CacheStaticElements()
+        {
+            turnLabel = root.Q<Label>("turn-label");
+            foodLabel = root.Q<Label>("food-label");
+            materialLabel = root.Q<Label>("material-label");
+            peopleLabel = root.Q<Label>("people-label");
+            moraleLabel = root.Q<Label>("morale-label");
+            integrityLabel = root.Q<Label>("integrity-label");
+            phaseLabel = root.Q<Label>("phase-label");
+            logTitle = root.Q<Label>("log-title");
+            foodValue = root.Q<Label>("food-value");
+            materialValue = root.Q<Label>("material-value");
+            peopleValue = root.Q<Label>("people-value");
+            moraleValue = root.Q<Label>("morale-value");
+            integrityValue = root.Q<Label>("integrity-value");
+            logText = root.Q<Label>("log-text");
+            helpText = root.Q<Label>("help-text");
+
+            advanceButton = root.Q<Button>("advance-button");
+            restButton = root.Q<Button>("rest-button");
+            unassignButton = root.Q<Button>("unassign-button");
+            debugButton = root.Q<Button>("debug-button");
+            carnetButton = root.Q<Button>("carnet-button");
+
+            shipElement = root.Q<VisualElement>("ship");
+            roomLayer = root.Q<VisualElement>("room-layer");
+            crewDeck = root.Q<VisualElement>("crew-deck");
+            if (crewDeck != null)
+                crewDeck.pickingMode = PickingMode.Ignore;
+            crewCardsContainer = root.Q<VisualElement>("crew-cards");
+            buildRowsContainer = root.Q<VisualElement>("build-rows");
+
+            buildModal = root.Q<VisualElement>("build-modal");
+            buildTitle = root.Q<Label>("build-title");
+            buildSubtitle = root.Q<Label>("build-subtitle");
+            buildClose = root.Q<Button>("build-close");
+
+            carnetModal = root.Q<VisualElement>("carnet-modal");
+            carnetTitle = root.Q<Label>("carnet-title");
+            carnetClose = root.Q<Button>("carnet-close");
+            carnetCloseBottom = root.Q<Button>("carnet-close-bottom");
+            carnetRestButton = root.Q<Button>("carnet-rest");
+            carnetUnassignButton = root.Q<Button>("carnet-unassign");
+            carnetPortraitBox = root.Q<VisualElement>("carnet-portrait-box");
+            carnetPortrait = root.Q<Image>("carnet-portrait");
+            carnetInitials = root.Q<Label>("carnet-initials");
+            carnetName = root.Q<Label>("carnet-name");
+            carnetAssignment = root.Q<Label>("carnet-assignment");
+            carnetStatS = root.Q<Label>("carnet-stat-s");
+            carnetStatH = root.Q<Label>("carnet-stat-h");
+            carnetStatI = root.Q<Label>("carnet-stat-i");
+            carnetStatF = root.Q<Label>("carnet-stat-f");
+            carnetStatT = root.Q<Label>("carnet-stat-t");
+            carnetTraits = root.Q<Label>("carnet-traits");
+            carnetHungerLabel = root.Q<Label>("carnet-hunger-label");
+            carnetEnergyLabel = root.Q<Label>("carnet-energy-label");
+            carnetMoraleLabel = root.Q<Label>("carnet-morale-label");
+            carnetHealthLabel = root.Q<Label>("carnet-health-label");
+            carnetHungerFill = root.Q<VisualElement>("carnet-hunger-fill");
+            carnetEnergyFill = root.Q<VisualElement>("carnet-energy-fill");
+            carnetMoraleFill = root.Q<VisualElement>("carnet-morale-fill");
+            carnetHealthFill = root.Q<VisualElement>("carnet-health-fill");
+            carnetHungerValue = root.Q<Label>("carnet-hunger-value");
+            carnetEnergyValue = root.Q<Label>("carnet-energy-value");
+            carnetMoraleValue = root.Q<Label>("carnet-morale-value");
+            carnetHealthValue = root.Q<Label>("carnet-health-value");
+
+            debugModal = root.Q<VisualElement>("debug-modal");
+            debugTitle = root.Q<Label>("debug-title");
+            debugNote = root.Q<Label>("debug-note");
+            debugClose = root.Q<Button>("debug-close");
+            debugLanguageButton = root.Q<Button>("debug-language");
+
+            gameOverModal = root.Q<VisualElement>("game-over");
+            gameOverTitle = root.Q<Label>("game-over-title");
+            gameOverReason = root.Q<Label>("game-over-reason");
+            gameOverTurns = root.Q<Label>("game-over-turns");
+            restartButton = root.Q<Button>("restart-button");
+
+            if (carnetPortrait != null)
+                carnetPortrait.scaleMode = ScaleMode.ScaleToFit;
+        }
+
+        private void BuildDynamicElements()
+        {
+            roomLayer.Clear();
+            for (int i = 0; i < RoomCount; i++)
+            {
+                VisualElement element = InstantiateRoot(roomSlotTemplate, "room-slot");
+                element.name = $"room-slot-{i}";
+                element.userData = i;
+                roomLayer.Add(element);
+
+                RoomSlotUI room = new RoomSlotUI(element, i);
+                roomSlots.Add(room);
+                LayoutRoom(room);
+            }
+
+            crewCardsContainer.Clear();
+            for (int i = 0; i < CrewCardCount; i++)
+            {
+                VisualElement element = InstantiateRoot(crewCardTemplate, "crew-card");
+                element.name = $"crew-card-{i}";
+                crewCardsContainer.Add(element);
+                CrewCardUI card = new CrewCardUI(element);
+                crewCards.Add(card);
+            }
+
+            crewDeck.Clear();
+            for (int i = 0; i < CrewCardCount; i++)
+            {
+                VisualElement element = InstantiateRoot(crewTokenTemplate, "crew-token");
+                element.name = $"crew-token-{i}";
+                crewDeck.Add(element);
+                CrewTokenUI token = new CrewTokenUI(element);
+                token.Root.style.width = TokenSize.x;
+                token.Root.style.height = TokenSize.y;
+                crewTokens.Add(token);
+            }
+
+            buildRowsContainer.Clear();
+            for (int i = 0; i < BuildRoomCount; i++)
+            {
+                VisualElement element = InstantiateRoot(buildRowTemplate, "build-row");
+                element.name = $"build-row-{i}";
+                buildRowsContainer.Add(element);
+                BuildRowUI row = new BuildRowUI(element);
+                buildRows.Add(row);
+            }
+
+            RegisterDynamicCallbacks();
+        }
+
+        private void RegisterDynamicCallbacks()
+        {
+            foreach (RoomSlotUI room in roomSlots)
+            {
+                int slotIndex = room.SlotIndex;
+                room.Hit.focusable = false;
+                room.Hit.clicked += () => OnRoomClicked(slotIndex);
+                room.Action.clicked += () => OnRoomAction(slotIndex);
+            }
+
+            foreach (CrewCardUI card in crewCards)
+            {
+                card.Hit.focusable = false;
+                card.Hit.clicked += () =>
+                {
+                    if (card.Crew != null)
+                        controller.SelectCrew(card.Crew);
+                };
+            }
+
+            foreach (CrewTokenUI token in crewTokens)
+            {
+                token.Root.focusable = false;
+                token.Root.RegisterCallback<PointerDownEvent>(evt => OnTokenPointerDown(evt, token));
+                token.Root.RegisterCallback<PointerMoveEvent>(evt => OnTokenPointerMove(evt, token));
+                token.Root.RegisterCallback<PointerUpEvent>(evt => OnTokenPointerUp(evt, token));
+                token.Root.RegisterCallback<PointerCaptureOutEvent>(evt => OnTokenCaptureOut(evt, token));
+            }
+
+            foreach (BuildRowUI row in buildRows)
+            {
+                row.BuildButton.clicked += () => TryBuild(row.Definition);
+            }
+        }
+
+        private void RegisterStaticCallbacks()
+        {
+            advanceButton.clicked += controller.AdvanceTurn;
+            restButton.clicked += () => controller.RestSelectedCrew();
+            unassignButton.clicked += () => controller.UnassignSelectedCrew();
+            debugButton.clicked += ToggleDebug;
+            carnetButton.clicked += () =>
+            {
+                if (controller.SelectedCrew != null)
+                    OpenCarnet(controller.SelectedCrew);
+            };
+
+            buildClose.clicked += HideBuild;
+            carnetClose.clicked += HideCarnet;
+            carnetCloseBottom.clicked += HideCarnet;
+            carnetRestButton.clicked += () => controller.RestSelectedCrew();
+            carnetUnassignButton.clicked += () => controller.UnassignSelectedCrew();
+            debugClose.clicked += HideDebug;
+            restartButton.clicked += () =>
+            {
+                HideBuild();
+                HideCarnet();
+                HideDebug();
+                bootstrap.RestartGame();
+            };
+
+            root.Q<Button>("debug-food").clicked += () => controller.AddFoodDebug(10);
+            root.Q<Button>("debug-material").clicked += () => controller.AddMaterialsDebug(20);
+            root.Q<Button>("debug-recruit").clicked += controller.RecruitDebug;
+            root.Q<Button>("debug-heal").clicked += controller.HealAllDebug;
+            root.Q<Button>("debug-damage").clicked += () => controller.DamageHullDebug(20f);
+            root.Q<Button>("debug-repair").clicked += () => controller.RepairHullDebug(20f);
+            root.Q<Button>("debug-kill").clicked += controller.KillSelectedDebug;
+            root.Q<Button>("debug-defeat").clicked += controller.ForceDefeatDebug;
+            if (debugLanguageButton != null)
+                debugLanguageButton.clicked += ToggleLanguage;
+        }
+
+        private void ApplyLocalization()
+        {
+            if (foodLabel != null) foodLabel.text = Localization.T("ui.food");
+            if (materialLabel != null) materialLabel.text = Localization.T("ui.material");
+            if (peopleLabel != null) peopleLabel.text = Localization.T("ui.people");
+            if (moraleLabel != null) moraleLabel.text = Localization.T("ui.morale");
+            if (integrityLabel != null) integrityLabel.text = Localization.T("ui.integrity");
+            if (phaseLabel != null) phaseLabel.text = Localization.T("ui.phase");
+            if (logTitle != null) logTitle.text = Localization.T("ui.log");
+            if (helpText != null) helpText.text = Localization.T("ui.help");
+
+            if (advanceButton != null) advanceButton.text = Localization.T("ui.advance");
+            if (restButton != null) restButton.text = Localization.T("ui.rest");
+            if (unassignButton != null) unassignButton.text = Localization.T("ui.unassign");
+            if (debugButton != null) debugButton.text = Localization.T("ui.debug");
+            if (carnetButton != null) carnetButton.text = Localization.T("ui.carnet");
+
+            if (buildTitle != null) buildTitle.text = Localization.T("ui.build.title");
+            if (carnetTitle != null) carnetTitle.text = Localization.T("ui.carnet.title");
+            if (carnetRestButton != null) carnetRestButton.text = Localization.T("ui.carnet.rest");
+            if (carnetUnassignButton != null) carnetUnassignButton.text = Localization.T("ui.carnet.unassign");
+            if (carnetCloseBottom != null) carnetCloseBottom.text = Localization.T("ui.carnet.close");
+            if (carnetHungerLabel != null) carnetHungerLabel.text = Localization.T("ui.carnet.hunger");
+            if (carnetEnergyLabel != null) carnetEnergyLabel.text = Localization.T("ui.carnet.energy");
+            if (carnetMoraleLabel != null) carnetMoraleLabel.text = Localization.T("ui.carnet.morale");
+            if (carnetHealthLabel != null) carnetHealthLabel.text = Localization.T("ui.carnet.health");
+
+            if (debugTitle != null) debugTitle.text = Localization.T("ui.debug.title");
+            SetButtonText("debug-food", "ui.debug.food");
+            SetButtonText("debug-material", "ui.debug.material");
+            SetButtonText("debug-recruit", "ui.debug.recruit");
+            SetButtonText("debug-heal", "ui.debug.heal");
+            SetButtonText("debug-damage", "ui.debug.damage");
+            SetButtonText("debug-repair", "ui.debug.repair");
+            SetButtonText("debug-kill", "ui.debug.kill");
+            SetButtonText("debug-defeat", "ui.debug.defeat");
+            if (debugLanguageButton != null)
+                debugLanguageButton.text = Localization.T("ui.debug.language", Localization.LanguageLabel(Localization.CurrentLanguage));
+            if (debugNote != null) debugNote.text = Localization.T("ui.debug.note");
+
+            if (gameOverTitle != null) gameOverTitle.text = Localization.T("ui.gameover.title");
+            if (restartButton != null) restartButton.text = Localization.T("ui.gameover.restart");
+        }
+
+        private void SetButtonText(string elementName, string key)
+        {
+            Button button = root.Q<Button>(elementName);
+            if (button != null)
+                button.text = Localization.T(key);
+        }
+
+        private void ToggleLanguage()
+        {
+            Localization.SetLanguage(Localization.CurrentLanguage == GameLanguage.English
+                ? GameLanguage.Spanish
+                : GameLanguage.English);
+        }
+
+        private void ApplyBackgroundArt()
+        {
+            VisualElement sky = root.Q<VisualElement>("sky");
+            if (sky != null && database.skySprite != null)
+                sky.style.backgroundImage = new StyleBackground(database.skySprite);
+
+            if (shipElement == null)
+                return;
+
+            Vector2 shipSize = ShipSize;
+            shipElement.style.width = shipSize.x;
+            shipElement.style.height = shipSize.y;
+            shipElement.style.left = (ReferenceWidth - shipSize.x) * 0.5f;
+            shipElement.style.top = 80f;
+
+            if (database.shipHullSprite != null)
+                shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
+        }
+
+        private void LayoutRoom(RoomSlotUI room)
+        {
+            Vector2 position = CanvasToShipUi(GetSlotCanvasPosition(room.SlotIndex));
+            Vector2 size = RoomSize;
+            room.Root.style.width = size.x;
+            room.Root.style.height = size.y;
+            room.Root.style.left = position.x - size.x * 0.5f;
+            room.Root.style.top = position.y - size.y * 0.5f;
+        }
+
+        private void Refresh()
+        {
+            if (!initialized || controller == null || controller.State == null)
+                return;
+
+            GameState state = controller.State;
+
+            turnLabel.text = Localization.T("ui.turn", state.Turn);
+            foodValue.text = state.Food.ToString();
+            materialValue.text = state.Materials.ToString();
+            peopleValue.text = $"{state.LivingCrewCount}/{state.CrewCapacity}";
+            moraleValue.text = $"{state.AverageMorale:0}";
+            integrityValue.text = $"{state.Integrity:0}%";
+
+            SetValueState(foodValue, state.Food, 3f, 0f);
+            SetValueState(materialValue, state.Materials, 10f, 0f);
+            SetValueState(moraleValue, state.AverageMorale, 60f, 30f);
+            SetValueState(integrityValue, state.Integrity, 60f, 30f);
+
+            for (int i = 0; i < crewCards.Count; i++)
+            {
+                CrewMember crew = i < state.Crew.Count ? state.Crew[i] : null;
+                crewCards[i].SetCrew(crew, crew != null && crew == controller.SelectedCrew);
+            }
+
+            UpdateCrewTokens(state);
+
+            for (int i = 0; i < roomSlots.Count; i++)
+            {
+                RoomState room = state.Rooms[roomSlots[i].SlotIndex];
+                roomSlots[i].SetRoom(room, state);
+            }
+
+            bool gameOver = state.IsGameOver;
+            bool hasSelection = controller.SelectedCrew != null && !gameOver;
+            advanceButton.SetEnabled(!gameOver);
+            restButton.SetEnabled(hasSelection);
+            unassignButton.SetEnabled(hasSelection && controller.SelectedCrew.AssignedRoom != null);
+            debugButton.SetEnabled(!gameOver);
+            carnetButton.SetEnabled(hasSelection);
+
+            UpdateLog();
+            UpdateGameOver(state);
+
+            if (IsOpen(buildModal))
+                RefreshBuildModal();
+
+            if (IsOpen(carnetModal))
+                RefreshCarnet();
+        }
+
+        private void UpdateCrewTokens(GameState state)
+        {
+            int crewCount = Mathf.Min(state.Crew.Count, crewTokens.Count);
+            Vector2 tokenSize = TokenSize;
+            Vector2[] centers = new Vector2[crewTokens.Count];
+            float centerX = 0f;
+
+            for (int i = 0; i < crewTokens.Count; i++)
+            {
+                centers[i] = CanvasToShipUi(GetDeckCanvasPosition(i));
+                if (i < crewCount)
+                    centerX += centers[i].x;
+            }
+
+            if (crewCount > 0)
+                centerX /= crewCount;
+
+            float shipCenterX = ShipSize.x * 0.5f;
+            for (int i = 0; i < crewTokens.Count; i++)
+            {
+                CrewMember crew = i < state.Crew.Count ? state.Crew[i] : null;
+                CrewTokenUI token = crewTokens[i];
+                float left = centers[i].x - centerX + shipCenterX - tokenSize.x * 0.5f;
+                float top = centers[i].y - tokenSize.y * 0.5f;
+                token.DeckLeft = left;
+                token.DeckTop = top;
+
+                if (!token.MotionInitialized)
+                {
+                    token.MotionInitialized = true;
+                    token.CurrentLeft = left;
+                    token.CurrentTop = top;
+                    token.TargetLeft = left;
+                    token.TargetTop = top;
+                    token.NextWanderTime = Time.time + UnityEngine.Random.Range(0.4f, 2f) + i * 0.25f;
+                    token.Root.style.left = left;
+                    token.Root.style.top = top;
+                }
+
+                token.SetCrew(crew, crew != null && crew == controller.SelectedCrew);
+            }
+        }
+
+        private void AnimateTokens()
+        {
+            if (!initialized || controller == null || controller.State == null || controller.State.IsGameOver)
+                return;
+
+            float now = Time.time;
+            Vector2 tokenSize = TokenSize;
+            float shipCenter = ShipSize.x * 0.5f;
+            float deckY = CanvasToShipUi(GetDeckCanvasPosition(0)).y;
+
+            for (int i = 0; i < crewTokens.Count; i++)
+            {
+                CrewTokenUI token = crewTokens[i];
+                if (token.Crew == null || token.Pressed)
+                    continue;
+
+                Vector2 target;
+                if (token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.IsBuilt)
+                {
+                    RoomState room = token.Crew.AssignedRoom;
+                    int workerIndex = room.Workers.IndexOf(token.Crew);
+                    if (workerIndex < 0)
+                        workerIndex = 0;
+
+                    Vector2 roomCenter = CanvasToShipUi(GetSlotCanvasPosition(room.SlotIndex));
+                    float offsetX = (workerIndex - (room.Workers.Count - 1) * 0.5f) * 24f;
+                    float centerX = roomCenter.x + offsetX;
+                    float centerY = roomCenter.y + RoomSize.y * 0.5f - 14f;
+                    target = new Vector2(centerX - tokenSize.x * 0.5f, centerY - tokenSize.y * 0.5f);
+                }
+                else
+                {
+                    Vector2 current = new Vector2(token.CurrentLeft, token.CurrentTop);
+                    Vector2 wanderTarget = new Vector2(token.TargetLeft, token.TargetTop);
+                    if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 2f)
+                    {
+                        token.TargetLeft = UnityEngine.Random.Range(shipCenter - 320f, shipCenter + 320f) - tokenSize.x * 0.5f;
+                        token.TargetTop = deckY - tokenSize.y * 0.5f + UnityEngine.Random.Range(-6f, 6f);
+                        token.NextWanderTime = now + UnityEngine.Random.Range(2.5f, 5f);
+                    }
+
+                    target = new Vector2(token.TargetLeft, token.TargetTop);
+                }
+
+                Vector2 from = new Vector2(token.CurrentLeft, token.CurrentTop);
+                Vector2 next = Vector2.MoveTowards(from, target, 70f * 0.05f);
+                bool moving = (next - from).sqrMagnitude > 0.0001f;
+                token.CurrentLeft = next.x;
+                token.CurrentTop = next.y;
+
+                float bob = moving ? Mathf.Sin(now * 11f) * 2f : 0f;
+                token.Root.style.left = token.CurrentLeft;
+                token.Root.style.top = token.CurrentTop + bob;
+            }
+        }
+
+        private void UpdateLog()
+        {
+            IReadOnlyList<string> lines = controller.LogLines;
+            int start = Mathf.Max(0, lines.Count - 9);
+            StringBuilder builder = new StringBuilder();
+            for (int i = start; i < lines.Count; i++)
+            {
+                if (builder.Length > 0)
+                    builder.Append('\n');
+                builder.Append(lines[i]);
+            }
+
+            logText.text = builder.Length > 0 ? builder.ToString() : Localization.T("ui.log.empty");
+        }
+
+        private void UpdateGameOver(GameState state)
+        {
+            if (state.IsGameOver)
+            {
+                HideBuild();
+                HideCarnet();
+                HideDebug();
+                Show(gameOverModal);
+                gameOverReason.text = state.GameOverReason;
+                gameOverTurns.text = Localization.T("ui.gameover.turns", Mathf.Max(0, state.Turn - 1));
+            }
+            else
+            {
+                Hide(gameOverModal);
+            }
+        }
+
+        private void SetValueState(Label label, float value, float warnBelow, float dangerBelow)
+        {
+            if (label == null)
+                return;
+
+            label.RemoveFromClassList("value-warn");
+            label.RemoveFromClassList("value-danger");
+
+            if (value <= dangerBelow)
+                label.AddToClassList("value-danger");
+            else if (value < warnBelow)
+                label.AddToClassList("value-warn");
+        }
+
+        private void OnRoomClicked(int slotIndex)
+        {
+            if (controller.State == null || controller.State.IsGameOver)
+                return;
+
+            RoomState room = controller.State.Rooms[slotIndex];
+            if (room == null || !room.IsBuilt)
+            {
+                OpenBuild(slotIndex);
+                return;
+            }
+
+            controller.AssignSelectedCrew(room);
+        }
+
+        private void OnRoomAction(int slotIndex)
+        {
+            if (controller.State == null || controller.State.IsGameOver)
+                return;
+
+            RoomState room = controller.State.Rooms[slotIndex];
+            if (room == null || !room.IsBuilt)
+            {
+                OpenBuild(slotIndex);
+                return;
+            }
+
+            if (room.Definition.type == RoomType.Workshop)
+                controller.RepairHull();
+        }
+
+        private void OpenBuild(int slotIndex)
+        {
+            if (controller.State == null || controller.State.IsGameOver)
+                return;
+
+            pendingBuildSlot = slotIndex;
+            HideCarnet();
+            HideDebug();
+            Show(buildModal);
+            RefreshBuildModal();
+        }
+
+        private void HideBuild()
+        {
+            Hide(buildModal);
+            pendingBuildSlot = -1;
+        }
+
+        private void RefreshBuildModal()
+        {
+            if (controller.State == null || pendingBuildSlot < 0)
+                return;
+
+            buildSubtitle.text = Localization.T("ui.build.subtitle", pendingBuildSlot + 1, controller.State.Materials);
+            for (int i = 0; i < buildRows.Count; i++)
+            {
+                RoomDefinition definition = i < database.buildableRooms.Count ? database.buildableRooms[i] : null;
+                buildRows[i].SetDefinition(definition, controller.State.Materials);
+            }
+        }
+
+        private void TryBuild(RoomDefinition definition)
+        {
+            if (pendingBuildSlot < 0 || definition == null)
+                return;
+
+            if (controller.BuildRoom(pendingBuildSlot, definition))
+                HideBuild();
+            else
+                RefreshBuildModal();
+        }
+
+        public void OpenCarnet(CrewMember crew)
+        {
+            if (crew == null || controller.State == null || !crew.IsAlive || !controller.State.Crew.Contains(crew))
+                return;
+
+            inspectedCrew = crew;
+            controller.SelectCrew(crew);
+            HideBuild();
+            HideDebug();
+            Show(carnetModal);
+            RefreshCarnet();
+        }
+
+        public void HideCarnet()
+        {
+            Hide(carnetModal);
+            inspectedCrew = null;
+        }
+
+        private void RefreshCarnet()
+        {
+            if (inspectedCrew == null || controller.State == null
+                || !controller.State.Crew.Contains(inspectedCrew) || !inspectedCrew.IsAlive)
+            {
+                HideCarnet();
+                return;
+            }
+
+            CrewMember crew = inspectedCrew;
+            bool hasPortrait = crew.Definition != null && crew.Definition.portrait != null;
+
+            if (carnetPortraitBox != null)
+                carnetPortraitBox.style.backgroundColor = crew.Definition != null ? crew.Definition.placeholderColor : Color.clear;
+
+            if (carnetPortrait != null)
+                carnetPortrait.sprite = hasPortrait ? crew.Definition.portrait : null;
+
+            carnetInitials.style.display = hasPortrait ? DisplayStyle.None : DisplayStyle.Flex;
+            carnetInitials.text = crew.Definition != null ? crew.Definition.Initials : "?";
+            carnetInitials.style.color = GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
+
+            carnetName.text = crew.FullName;
+            carnetAssignment.text = Localization.T("ui.carnet.assignment", crew.AssignmentLabel);
+            carnetStatS.text = crew.Strength.ToString();
+            carnetStatH.text = crew.Health.ToString("0");
+            carnetStatI.text = crew.Intelligence.ToString();
+            carnetStatF.text = crew.Faith.ToString();
+            carnetStatT.text = crew.Trauma.ToString("0");
+
+            string traits = BuildTraits(crew);
+            carnetTraits.text = string.IsNullOrEmpty(traits)
+                ? Localization.T("ui.carnet.no_traits")
+                : Localization.T("ui.carnet.traits", traits);
+
+            SetBar(carnetHungerFill, carnetHungerValue, crew.Hunger);
+            SetBar(carnetEnergyFill, carnetEnergyValue, crew.Energy);
+            SetBar(carnetMoraleFill, carnetMoraleValue, crew.Morale);
+            SetBar(carnetHealthFill, carnetHealthValue, crew.Health);
+
+            carnetRestButton.SetEnabled(true);
+            carnetUnassignButton.SetEnabled(crew.AssignedRoom != null);
+        }
+
+        private void ToggleDebug()
+        {
+            if (controller.State == null || controller.State.IsGameOver)
+                return;
+
+            if (IsOpen(debugModal))
+            {
+                HideDebug();
+                return;
+            }
+
+            HideBuild();
+            HideCarnet();
+            Show(debugModal);
+        }
+
+        private void HideDebug()
+        {
+            Hide(debugModal);
+        }
+
+        private void OnTokenPointerDown(PointerDownEvent evt, CrewTokenUI token)
+        {
+            if (evt.button != 0 || token.Crew == null)
+                return;
+
+            token.Pressed = true;
+            token.Moved = false;
+            token.PointerId = evt.pointerId;
+            token.StartPointer = evt.position;
+            token.StartLeft = token.CurrentLeft;
+            token.StartTop = token.CurrentTop;
+            token.Root.CapturePointer(evt.pointerId);
+            token.Root.BringToFront();
+            evt.StopPropagation();
+        }
+
+        private void OnTokenPointerMove(PointerMoveEvent evt, CrewTokenUI token)
+        {
+            if (!token.Pressed || !token.Root.HasPointerCapture(token.PointerId))
+                return;
+
+            Vector2 pointer = evt.position;
+            Vector2 delta = pointer - token.StartPointer;
+            if (!token.Moved && delta.sqrMagnitude < 36f)
+                return;
+
+            token.Moved = true;
+            token.CurrentLeft = token.StartLeft + delta.x;
+            token.CurrentTop = token.StartTop + delta.y;
+            token.Root.pickingMode = PickingMode.Ignore;
+            token.Root.AddToClassList("dragging");
+            token.Root.style.left = token.CurrentLeft;
+            token.Root.style.top = token.CurrentTop;
+            evt.StopPropagation();
+        }
+
+        private void OnTokenPointerUp(PointerUpEvent evt, CrewTokenUI token)
+        {
+            if (!token.Pressed)
+                return;
+
+            token.Pressed = false;
+            token.Root.RemoveFromClassList("dragging");
+            if (token.Root.HasPointerCapture(token.PointerId))
+                token.Root.ReleasePointer(token.PointerId);
+
+            if (token.Moved)
+            {
+                int slotIndex = FindRoomSlotUnder(evt.position);
+                token.Root.pickingMode = PickingMode.Position;
+
+                if (slotIndex >= 0 && controller.State != null && token.Crew != null)
+                {
+                    controller.SelectCrew(token.Crew);
+                    controller.AssignSelectedCrew(controller.State.Rooms[slotIndex]);
+                }
+                else
+                {
+                    token.CurrentLeft = token.DeckLeft;
+                    token.CurrentTop = token.DeckTop;
+                    token.TargetLeft = token.DeckLeft;
+                    token.TargetTop = token.DeckTop;
+                    token.NextWanderTime = Time.time + 1f;
+                    token.Root.style.left = token.CurrentLeft;
+                    token.Root.style.top = token.CurrentTop;
+                }
+            }
+            else
+            {
+                token.Root.pickingMode = PickingMode.Position;
+                if (token.Crew != null)
+                {
+                    controller.SelectCrew(token.Crew);
+                    OpenCarnet(token.Crew);
+                }
+            }
+
+            token.Moved = false;
+            evt.StopPropagation();
+        }
+
+        private void OnTokenCaptureOut(PointerCaptureOutEvent evt, CrewTokenUI token)
+        {
+            token.Pressed = false;
+            token.Moved = false;
+            token.Root.pickingMode = PickingMode.Position;
+            token.Root.RemoveFromClassList("dragging");
+            if (!token.MotionInitialized)
+            {
+                token.CurrentLeft = token.DeckLeft;
+                token.CurrentTop = token.DeckTop;
+            }
+            token.Root.style.left = token.CurrentLeft;
+            token.Root.style.top = token.CurrentTop;
+        }
+
+        private int FindRoomSlotUnder(Vector2 panelPosition)
+        {
+            if (root == null || root.panel == null)
+                return -1;
+
+            VisualElement picked = root.panel.Pick(panelPosition);
+            VisualElement current = picked;
+            while (current != null)
+            {
+                if (current.userData is int slot)
+                    return slot;
+                current = current.parent;
+            }
+
+            return -1;
+        }
+
+        private Vector2 GetSlotCanvasPosition(int index)
+        {
+            if (layout != null)
+                return layout.GetPosition(index, FallbackSlotPosition(index));
+
+            return FallbackSlotPosition(index);
+        }
+
+        private Vector2 GetDeckCanvasPosition(int index)
+        {
+            if (layout != null)
+                return layout.GetCrewDeckPosition(index, FallbackDeckPosition(index));
+
+            return FallbackDeckPosition(index);
+        }
+
+        private static Vector2 FallbackSlotPosition(int index)
+        {
+            switch (index)
+            {
+                case 0: return new Vector2(-707f, -22f);
+                case 1: return new Vector2(-312f, -22f);
+                case 2: return new Vector2(95f, -22f);
+                case 3: return new Vector2(500f, -22f);
+                case 4: return new Vector2(-670f, -245f);
+                case 5: return new Vector2(-257f, -245f);
+                case 6: return new Vector2(112f, -245f);
+                default: return new Vector2(482f, -245f);
+            }
+        }
+
+        private static Vector2 FallbackDeckPosition(int index)
+        {
+            return new Vector2(-200f + index * 100f, 140f);
+        }
+
+        private Vector2 CanvasToShipUi(Vector2 canvasPosition)
+        {
+            Vector2 worldSize = layout != null && layout.hullWorldSize.x > 0.01f && layout.hullWorldSize.y > 0.01f
+                ? layout.hullWorldSize
+                : new Vector2(22f, 11f);
+            Vector2 shipSize = ShipSize;
+            float canvasScale = layout != null && layout.canvasScale > 0.0001f ? layout.canvasScale : 0.01f;
+
+            float worldX = canvasPosition.x * canvasScale;
+            float worldY = canvasPosition.y * canvasScale;
+            float u = (worldX + worldSize.x * 0.5f) / worldSize.x;
+            float v = (worldSize.y * 0.5f - worldY) / worldSize.y;
+            return new Vector2(u * shipSize.x, v * shipSize.y);
+        }
+
+        private Vector2 ShipSize => layout != null && layout.shipUiSize.x > 1f && layout.shipUiSize.y > 1f
+            ? layout.shipUiSize
+            : new Vector2(1500f, 750f);
+
+        private Vector2 RoomSize => layout != null && layout.roomUiSize.x > 1f && layout.roomUiSize.y > 1f
+            ? layout.roomUiSize
+            : new Vector2(260f, 130f);
+
+        private Vector2 TokenSize => layout != null && layout.crewTokenUiSize.x > 1f && layout.crewTokenUiSize.y > 1f
+            ? layout.crewTokenUiSize
+            : new Vector2(64f, 112f);
+
+        private static VisualElement InstantiateRoot(VisualTreeAsset asset, string expectedClass)
+        {
+            if (asset == null)
+            {
+                Debug.LogError("[Phase1UI] Falta una plantilla UXML en Phase1UIController.");
+                return new VisualElement();
+            }
+
+            VisualElement instance = asset.Instantiate();
+            if (instance.ClassListContains(expectedClass))
+                return instance;
+
+            if (instance.childCount > 0 && instance[0].ClassListContains(expectedClass))
+                return instance[0];
+
+            return instance;
+        }
+
+        private static void Show(VisualElement modal)
+        {
+            if (modal != null)
+                modal.RemoveFromClassList("hidden");
+        }
+
+        private static void Hide(VisualElement modal)
+        {
+            if (modal != null)
+                modal.AddToClassList("hidden");
+        }
+
+        private static bool IsOpen(VisualElement modal)
+        {
+            return modal != null && !modal.ClassListContains("hidden");
+        }
+
+        private static void SetBar(VisualElement fill, Label valueLabel, float value)
+        {
+            if (fill != null)
+            {
+                fill.style.width = Length.Percent(Mathf.Clamp(value, 0f, 100f));
+                if (value < 25f)
+                    fill.AddToClassList("low");
+                else
+                    fill.RemoveFromClassList("low");
+            }
+
+            if (valueLabel != null)
+                valueLabel.text = value.ToString("0");
+        }
+
+        private static Color GetContrastColor(Color background)
+        {
+            float luminance = 0.299f * background.r + 0.587f * background.g + 0.114f * background.b;
+            return luminance > 0.55f ? new Color(0.10f, 0.10f, 0.10f, 1f) : Color.white;
+        }
+
+        private static void SetChildrenPickingIgnore(VisualElement element)
+        {
+            foreach (VisualElement child in element.Children())
+            {
+                child.pickingMode = PickingMode.Ignore;
+                SetChildrenPickingIgnore(child);
+            }
+        }
+
+        private class RoomSlotUI
+        {
+            public readonly VisualElement Root;
+            public readonly int SlotIndex;
+            public readonly VisualElement IconBox;
+            public readonly Image Icon;
+            public readonly Label IconLabel;
+            public readonly Label Title;
+            public readonly Label Status;
+            public readonly Label Workers;
+            public readonly Button Hit;
+            public readonly Button Action;
+
+            public RoomSlotUI(VisualElement root, int slotIndex)
+            {
+                Root = root;
+                SlotIndex = slotIndex;
+                IconBox = root.Q<VisualElement>("room-icon-box");
+                Icon = root.Q<Image>("room-icon");
+                IconLabel = root.Q<Label>("room-icon-label");
+                Title = root.Q<Label>("room-title");
+                Status = root.Q<Label>("room-status");
+                Workers = root.Q<Label>("room-workers");
+                Hit = root.Q<Button>("room-hit");
+                Action = root.Q<Button>("room-action");
+            }
+
+            public void SetRoom(RoomState room, GameState state)
+            {
+                if (room == null || !room.IsBuilt)
+                {
+                    Root.AddToClassList("empty");
+                    Root.style.backgroundImage = StyleKeyword.None;
+                    Root.style.backgroundColor = new Color(0.075f, 0.102f, 0.12f, 1f);
+                    Title.text = Localization.T("ui.room.empty_title");
+                    Title.AddToClassList("is-empty");
+                    Status.text = Localization.T("ui.room.empty_hint");
+                    Status.AddToClassList("is-muted");
+                    Workers.text = Localization.T("ui.room.available", state.Database.buildableRooms.Count);
+                    Workers.AddToClassList("is-muted");
+                    Icon.sprite = null;
+                    IconLabel.style.display = DisplayStyle.Flex;
+                    IconLabel.text = "+";
+                    IconLabel.style.color = new Color(0.62f, 0.66f, 0.70f, 1f);
+                    IconBox.style.backgroundColor = new Color(0.10f, 0.13f, 0.15f, 1f);
+                    Action.style.display = DisplayStyle.Flex;
+                    Action.SetEnabled(true);
+                    Action.text = Localization.T("ui.room.build");
+                    Action.RemoveFromClassList("secondary");
+                    Action.AddToClassList("primary");
+                    return;
+                }
+
+                RoomDefinition definition = room.Definition;
+                Root.RemoveFromClassList("empty");
+                Root.style.backgroundColor = definition.placeholderColor;
+                if (definition.backgroundSprite != null)
+                    Root.style.backgroundImage = new StyleBackground(definition.backgroundSprite);
+                else
+                    Root.style.backgroundImage = StyleKeyword.None;
+
+                Title.text = room.DisplayName;
+                Title.RemoveFromClassList("is-empty");
+
+                if (definition.iconSprite != null)
+                {
+                    Icon.sprite = definition.iconSprite;
+                    Icon.scaleMode = ScaleMode.ScaleToFit;
+                    IconLabel.style.display = DisplayStyle.None;
+                }
+                else
+                {
+                    Icon.sprite = null;
+                    IconLabel.style.display = DisplayStyle.Flex;
+                    IconLabel.text = Localization.RoomShortLabel(definition.type);
+                    IconLabel.style.color = GetContrastColor(definition.placeholderColor);
+                }
+
+                IconBox.style.backgroundColor = definition.placeholderColor;
+                Status.text = BuildStatus(room, state);
+                Status.RemoveFromClassList("is-muted");
+
+                if (room.Workers.Count == 0)
+                {
+                    Workers.text = definition.type == RoomType.Beds
+                        ? Localization.T("ui.room.beds_free")
+                        : Localization.T("ui.room.unassigned");
+                    Workers.AddToClassList("is-muted");
+                }
+                else
+                {
+                    StringBuilder names = new StringBuilder();
+                    for (int i = 0; i < room.Workers.Count; i++)
+                    {
+                        if (room.Workers[i] == null)
+                            continue;
+                        if (names.Length > 0)
+                            names.Append(" · ");
+                        names.Append(room.Workers[i].FirstName);
+                    }
+
+                    string prefixKey = definition.type == RoomType.Beds ? "ui.room.resting" : "ui.room.assigned";
+                    Workers.text = Localization.T(prefixKey, names.ToString());
+                    Workers.RemoveFromClassList("is-muted");
+                }
+
+                if (definition.type == RoomType.Workshop)
+                {
+                    Action.style.display = DisplayStyle.Flex;
+                    bool canRepair = state.Materials >= state.Config.repairMaterialCost
+                                     && state.Integrity < state.Config.maxIntegrity;
+                    Action.SetEnabled(canRepair);
+                    Action.text = Localization.T("ui.room.repair_button", state.Config.repairMaterialCost);
+                    Action.RemoveFromClassList("primary");
+                    Action.AddToClassList("secondary");
+                }
+                else
+                {
+                    Action.style.display = DisplayStyle.None;
+                }
+            }
+
+            private static string BuildStatus(RoomState room, GameState state)
+            {
+                switch (room.Definition.type)
+                {
+                    case RoomType.Kitchen:
+                    {
+                        float food = RoomSystem.EstimateFoodProduction(room, state.Config);
+                        return food > 0.01f
+                            ? Localization.T("ui.room.food_status", food.ToString("0.#"))
+                            : Localization.T("ui.room.no_cook");
+                    }
+                    case RoomType.Workshop:
+                    {
+                        float repair = IntegritySystem.EstimateWorkshopRepair(room, state.Config);
+                        return repair > 0.01f
+                            ? Localization.T("ui.room.repair_status", repair.ToString("0.#"))
+                            : Localization.T("ui.room.no_mechanic");
+                    }
+                    case RoomType.Beds:
+                        return Localization.T("ui.room.beds_status", room.Workers.Count, room.Definition.bedCapacity, state.Config.energyRestGain.ToString("0"));
+                    case RoomType.Recreation:
+                        return room.Workers.Count > 0
+                            ? Localization.T("ui.room.recreation_status", state.Config.recreationMoraleGain.ToString("0"))
+                            : Localization.T("ui.room.no_staff");
+                    case RoomType.Helm:
+                        return room.Workers.Count > 0
+                            ? Localization.T("ui.room.helm_pilot", ((1f - state.Config.pilotWearMultiplier) * 100f).ToString("0"))
+                            : Localization.T("ui.room.no_pilot");
+                    default:
+                        return Localization.RoomDescription(room.Definition.type);
+                }
+            }
+        }
+
+        private class CrewCardUI
+        {
+            public readonly VisualElement Root;
+            public readonly VisualElement PortraitBox;
+            public readonly Image Portrait;
+            public readonly Label Initials;
+            public readonly Label Name;
+            public readonly Label Assignment;
+            public readonly Label StatS;
+            public readonly Label StatH;
+            public readonly Label StatI;
+            public readonly Label StatF;
+            public readonly Label StatT;
+            public readonly Label HungerLabel;
+            public readonly Label EnergyLabel;
+            public readonly Label MoraleLabel;
+            public readonly Label HealthLabel;
+            public readonly VisualElement HungerFill;
+            public readonly VisualElement EnergyFill;
+            public readonly VisualElement MoraleFill;
+            public readonly VisualElement HealthFill;
+            public readonly Label HungerValue;
+            public readonly Label EnergyValue;
+            public readonly Label MoraleValue;
+            public readonly Label HealthValue;
+            public readonly Button Hit;
+            public CrewMember Crew { get; private set; }
+
+            public CrewCardUI(VisualElement root)
+            {
+                Root = root;
+                PortraitBox = root.Q<VisualElement>("card-portrait-box");
+                Portrait = root.Q<Image>("card-portrait");
+                Initials = root.Q<Label>("card-initials");
+                Name = root.Q<Label>("card-name");
+                Assignment = root.Q<Label>("card-assignment");
+                StatS = root.Q<Label>("card-stat-s");
+                StatH = root.Q<Label>("card-stat-h");
+                StatI = root.Q<Label>("card-stat-i");
+                StatF = root.Q<Label>("card-stat-f");
+                StatT = root.Q<Label>("card-stat-t");
+                HungerLabel = root.Q<Label>("card-hunger-label");
+                EnergyLabel = root.Q<Label>("card-energy-label");
+                MoraleLabel = root.Q<Label>("card-morale-label");
+                HealthLabel = root.Q<Label>("card-health-label");
+                HungerFill = root.Q<VisualElement>("card-hunger-fill");
+                EnergyFill = root.Q<VisualElement>("card-energy-fill");
+                MoraleFill = root.Q<VisualElement>("card-morale-fill");
+                HealthFill = root.Q<VisualElement>("card-health-fill");
+                HungerValue = root.Q<Label>("card-hunger-value");
+                EnergyValue = root.Q<Label>("card-energy-value");
+                MoraleValue = root.Q<Label>("card-morale-value");
+                HealthValue = root.Q<Label>("card-health-value");
+                Hit = root.Q<Button>("card-hit");
+                Portrait.scaleMode = ScaleMode.ScaleAndCrop;
+            }
+
+            public void SetCrew(CrewMember crew, bool selected)
+            {
+                Crew = crew;
+                if (crew == null)
+                {
+                    Root.style.display = DisplayStyle.None;
+                    Hit.SetEnabled(false);
+                    return;
+                }
+
+                Root.style.display = DisplayStyle.Flex;
+                Hit.SetEnabled(true);
+                if (selected)
+                    Root.AddToClassList("selected");
+                else
+                    Root.RemoveFromClassList("selected");
+
+                bool hasPortrait = crew.Definition != null && crew.Definition.portrait != null;
+                PortraitBox.style.backgroundColor = crew.Definition != null ? crew.Definition.placeholderColor : Color.clear;
+                Portrait.sprite = hasPortrait ? crew.Definition.portrait : null;
+                Initials.style.display = hasPortrait ? DisplayStyle.None : DisplayStyle.Flex;
+                Initials.text = crew.Definition != null ? crew.Definition.Initials : "?";
+                Initials.style.color = GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
+
+                Name.text = crew.FullName;
+                Assignment.text = crew.AssignmentLabel;
+                if (crew.AssignedRoom != null)
+                    Assignment.AddToClassList("is-active");
+                else
+                    Assignment.RemoveFromClassList("is-active");
+
+                StatS.text = crew.Strength.ToString();
+                StatH.text = crew.Health.ToString("0");
+                StatI.text = crew.Intelligence.ToString();
+                StatF.text = crew.Faith.ToString();
+                StatT.text = crew.Trauma.ToString("0");
+
+                HungerLabel.text = Localization.T("ui.carnet.hunger");
+                EnergyLabel.text = Localization.T("ui.carnet.energy");
+                MoraleLabel.text = Localization.T("ui.carnet.morale");
+                HealthLabel.text = Localization.T("ui.carnet.health");
+
+                SetBar(HungerFill, HungerValue, crew.Hunger);
+                SetBar(EnergyFill, EnergyValue, crew.Energy);
+                SetBar(MoraleFill, MoraleValue, crew.Morale);
+                SetBar(HealthFill, HealthValue, crew.Health);
+            }
+        }
+
+        private class CrewTokenUI
+        {
+            public readonly VisualElement Root;
+            public readonly Image Character;
+            public readonly Label Name;
+            public CrewMember Crew { get; private set; }
+
+            public float DeckLeft;
+            public float DeckTop;
+            public float CurrentLeft;
+            public float CurrentTop;
+            public float TargetLeft;
+            public float TargetTop;
+            public float NextWanderTime;
+            public bool MotionInitialized;
+            public bool Pressed;
+            public bool Moved;
+            public int PointerId;
+            public Vector2 StartPointer;
+            public float StartLeft;
+            public float StartTop;
+
+            public CrewTokenUI(VisualElement root)
+            {
+                Root = root;
+                Character = root.Q<Image>("token-character");
+                Name = root.Q<Label>("token-name");
+                Character.scaleMode = ScaleMode.ScaleToFit;
+                SetChildrenPickingIgnore(root);
+                root.pickingMode = PickingMode.Position;
+            }
+
+            public void SetCrew(CrewMember crew, bool selected)
+            {
+                Crew = crew;
+                if (crew == null)
+                {
+                    Root.style.display = DisplayStyle.None;
+                    return;
+                }
+
+                Root.style.display = DisplayStyle.Flex;
+                if (selected)
+                    Root.AddToClassList("selected");
+                else
+                    Root.RemoveFromClassList("selected");
+
+                Sprite character = crew.Definition != null ? crew.Definition.characterSprite : null;
+                if (character == null && crew.Definition != null)
+                    character = Resources.Load<Sprite>($"Crew/{crew.Definition.name}");
+                if (character == null && crew.Definition != null)
+                    character = crew.Definition.portrait;
+
+                Character.sprite = character;
+                Character.style.backgroundColor = character == null && crew.Definition != null
+                    ? crew.Definition.placeholderColor
+                    : Color.clear;
+                Name.text = crew.FirstName;
+            }
+        }
+
+        private class BuildRowUI
+        {
+            public readonly VisualElement Root;
+            public readonly Label Name;
+            public readonly Label Description;
+            public readonly Label Cost;
+            public readonly Button BuildButton;
+            public RoomDefinition Definition { get; private set; }
+
+            public BuildRowUI(VisualElement root)
+            {
+                Root = root;
+                Name = root.Q<Label>("build-name");
+                Description = root.Q<Label>("build-desc");
+                Cost = root.Q<Label>("build-cost");
+                BuildButton = root.Q<Button>("build-button");
+            }
+
+            public void SetDefinition(RoomDefinition definition, int materials)
+            {
+                Definition = definition;
+                if (definition == null)
+                {
+                    Root.style.display = DisplayStyle.None;
+                    return;
+                }
+
+                Root.style.display = DisplayStyle.Flex;
+                Name.text = Localization.RoomName(definition.type);
+                Description.text = Localization.RoomDescription(definition.type);
+                Cost.text = Localization.T("ui.cost", definition.buildCost);
+
+                bool canBuild = materials >= definition.buildCost;
+                BuildButton.SetEnabled(canBuild);
+                BuildButton.text = canBuild
+                    ? Localization.T("ui.build.button")
+                    : Localization.T("ui.build.no_materials");
+            }
+        }
+
+        private static string BuildTraits(CrewMember crew)
+        {
+            StringBuilder traits = new StringBuilder();
+            for (int i = 0; i < crew.Traits.Count; i++)
+            {
+                if (crew.Traits[i] == null)
+                    continue;
+                if (traits.Length > 0)
+                    traits.Append(" · ");
+                traits.Append(Localization.TraitName(crew.Traits[i]));
+            }
+
+            return traits.ToString();
+        }
+    }
+}

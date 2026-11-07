@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 198b32820fd931b468669e23d2f534a6, type: 3}
+  m_Name: ShipLayout
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.ShipLayout
+  canvasSize: {x: 1920, y: 1080}
+  canvasScale: 0.01
+  panelScale: 1
+  slotPositions:
+  - {x: -707, y: -22}
+  - {x: -312, y: -22}
+  - {x: 95, y: -22}
+  - {x: 500, y: -22}
+  - {x: -670, y: -245}
+  - {x: -257, y: -245}
+  - {x: 112, y: -245}
+  - {x: 482, y: -245}

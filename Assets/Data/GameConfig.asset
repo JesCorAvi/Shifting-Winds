@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce28bfe037a59c4fa92e8a0f7f49b78, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.GameConfig
+  startingFood: 10
+  startingMaterials: 30
+  startingCrew: 3
+  maxCrew: 5
+  startingIntegrity: 100
+  maxIntegrity: 100
+  startingHunger: 80
+  startingEnergy: 80
+  startingMorale: 70
+  startingHealth: 100
+  startingTrauma: 0
+  foodPerCrewPerTurn: 1
+  hungerRecoverPerMeal: 20
+  hungerDecayPerTurn: 5
+  energyWorkCost: 15
+  energyRestGain: 30
+  energyIdleGain: 5
+  moraleBaseDecay: 3
+  moraleLowNeedPenalty: 5
+  lowNeedThreshold: 30
+  restingMoraleGain: 2
+  recreationMoraleGain: 12
+  healthLossNoFood: 5
+  healthLossNoEnergy: 3
+  healthRecovery: 2
+  healthRecoveryThreshold: 50
+  foodBasePerWorker: 2
+  foodPerStrength: 0.25
+  repairBasePerWorker: 1.2
+  repairPerStrength: 0.15
+  manitasRepairMultiplier: 1.5
+  gymratWorkMultiplier: 1.2
+  optimistMoraleBonus: 3
+  pessimistMoralePenalty: 3
+  integrityWearPerTurn: 1
+  pilotWearMultiplier: 0.5
+  repairMaterialCost: 5
+  repairAmount: 10
+  efficiencyBase: 0.2
+  efficiencyFromMorale: 0.4
+  efficiencyFromEnergy: 0.4
+  lowMoraleEfficiencyMultiplier: 0.6
+  lowEnergyEfficiencyMultiplier: 0.5
+  lowMoraleThreshold: 20
+  lowEnergyThreshold: 20

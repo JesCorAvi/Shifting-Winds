@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Phase1.uss" />
+    <ui:VisualElement name="app" class="app">
+        <ui:VisualElement name="sky" class="sky" />
+
+        <ui:VisualElement name="top-bar" class="top-bar">
+            <ui:Label name="turn-label" text="Turn 1" class="turn" />
+            <ui:VisualElement name="resource-row" class="resource-row">
+                <ui:VisualElement name="food-chip" class="chip food">
+                    <ui:Label name="food-label" text="FOOD" class="chip-label" />
+                    <ui:Label name="food-value" text="10" class="chip-value" />
+                </ui:VisualElement>
+                <ui:VisualElement name="material-chip" class="chip material">
+                    <ui:Label name="material-label" text="MATERIAL" class="chip-label" />
+                    <ui:Label name="material-value" text="30" class="chip-value" />
+                </ui:VisualElement>
+                <ui:VisualElement name="people-chip" class="chip people">
+                    <ui:Label name="people-label" text="PEOPLE" class="chip-label" />
+                    <ui:Label name="people-value" text="3/3" class="chip-value" />
+                </ui:VisualElement>
+                <ui:VisualElement name="morale-chip" class="chip morale">
+                    <ui:Label name="morale-label" text="MORALE" class="chip-label" />
+                    <ui:Label name="morale-value" text="70" class="chip-value" />
+                </ui:VisualElement>
+                <ui:VisualElement name="integrity-chip" class="chip integrity">
+                    <ui:Label name="integrity-label" text="INTEGRITY" class="chip-label" />
+                    <ui:Label name="integrity-value" text="100%" class="chip-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="phase-label" text="PHASE 1 · THE SHIP" class="phase-label" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="ship" class="ship">
+            <ui:VisualElement name="room-layer" class="layer" />
+            <ui:VisualElement name="crew-deck" class="layer" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="log-panel" class="log-panel">
+            <ui:Label name="log-title" text="LOG" class="panel-title" />
+            <ui:Label name="log-text" text="" class="log-text" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="bottom-bar" class="bottom-bar">
+            <ui:VisualElement name="crew-cards" class="crew-cards" />
+            <ui:VisualElement name="actions" class="actions">
+                <ui:Button name="advance-button" text="ADVANCE TURN" class="btn primary advance-button" />
+                <ui:Button name="rest-button" text="REST" class="btn secondary action-small" />
+                <ui:Button name="unassign-button" text="UNASSIGN" class="btn secondary action-small" />
+                <ui:Button name="debug-button" text="DEBUG (F1)" class="btn secondary action-small" />
+                <ui:Button name="carnet-button" text="VIEW ID CARD" class="btn secondary action-small" />
+                <ui:Label name="help-text" text="Click or drag a crew token to a room.&#10;Advance the turn to produce and consume.&#10;The Workshop repairs the hull; the Kitchen makes food.&#10;Click a token to open its ID card." class="help-text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="build-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel build-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="build-title" text="BUILD ROOM" class="modal-title" />
+                    <ui:Button name="build-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:Label name="build-subtitle" text="" class="build-subtitle" />
+                <ui:VisualElement name="build-rows" class="build-rows" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="carnet-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel carnet-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="carnet-title" text="CREW ID CARD" class="modal-title" />
+                    <ui:Button name="carnet-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="carnet-top">
+                    <ui:VisualElement name="carnet-portrait-box" class="carnet-portrait-box">
+                        <ui:Image name="carnet-portrait" class="carnet-portrait" />
+                        <ui:Label name="carnet-initials" text="??" class="carnet-initials" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="carnet-info">
+                        <ui:Label name="carnet-name" text="Name" class="carnet-name" />
+                        <ui:Label name="carnet-assignment" text="Assignment" class="carnet-assignment" />
+                        <ui:VisualElement name="carnet-shift" class="carnet-shift">
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="S" class="carnet-shift-letter" />
+                                <ui:Label text="trength" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-s" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="H" class="carnet-shift-letter" />
+                                <ui:Label text="ealth" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-h" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="I" class="carnet-shift-letter" />
+                                <ui:Label text="ntelligence" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-i" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="F" class="carnet-shift-letter" />
+                                <ui:Label text="aith" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-f" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="T" class="carnet-shift-letter" />
+                                <ui:Label text="rauma" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-t" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Label name="carnet-traits" text="" class="carnet-traits" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="carnet-bars">
+                    <ui:VisualElement class="bar-row">
+                        <ui:Label name="carnet-hunger-label" text="HUNGER" class="bar-label" />
+                        <ui:VisualElement class="bar"><ui:VisualElement name="carnet-hunger-fill" class="bar-fill hunger" /></ui:VisualElement>
+                        <ui:Label name="carnet-hunger-value" text="0" class="bar-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bar-row">
+                        <ui:Label name="carnet-energy-label" text="ENERGY" class="bar-label" />
+                        <ui:VisualElement class="bar"><ui:VisualElement name="carnet-energy-fill" class="bar-fill energy" /></ui:VisualElement>
+                        <ui:Label name="carnet-energy-value" text="0" class="bar-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bar-row">
+                        <ui:Label name="carnet-morale-label" text="MORALE" class="bar-label" />
+                        <ui:VisualElement class="bar"><ui:VisualElement name="carnet-morale-fill" class="bar-fill morale" /></ui:VisualElement>
+                        <ui:Label name="carnet-morale-value" text="0" class="bar-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bar-row">
+                        <ui:Label name="carnet-health-label" text="HEALTH" class="bar-label" />
+                        <ui:VisualElement class="bar"><ui:VisualElement name="carnet-health-fill" class="bar-fill health" /></ui:VisualElement>
+                        <ui:Label name="carnet-health-value" text="0" class="bar-value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="carnet-actions">
+                    <ui:Button name="carnet-rest" text="REST" class="btn secondary" />
+                    <ui:Button name="carnet-unassign" text="UNASSIGN" class="btn secondary" />
+                    <ui:Button name="carnet-close-bottom" text="CLOSE" class="btn primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="debug-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel debug-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="debug-title" text="DEBUG · PHASE 1" class="modal-title" />
+                    <ui:Button name="debug-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="debug-grid">
+                    <ui:Button name="debug-food" text="+10 FOOD" class="btn secondary debug-button" />
+                    <ui:Button name="debug-material" text="+20 MATERIAL" class="btn secondary debug-button" />
+                    <ui:Button name="debug-recruit" text="RECRUIT" class="btn secondary debug-button" />
+                    <ui:Button name="debug-heal" text="HEAL ALL" class="btn secondary debug-button" />
+                    <ui:Button name="debug-damage" text="DAMAGE HULL -20" class="btn secondary debug-button" />
+                    <ui:Button name="debug-repair" text="REPAIR HULL +20" class="btn secondary debug-button" />
+                    <ui:Button name="debug-kill" text="KILL SELECTED" class="btn secondary debug-button" />
+                    <ui:Button name="debug-defeat" text="FORCE DEFEAT" class="btn secondary debug-button" />
+                    <ui:Button name="debug-language" text="LANGUAGE: ENGLISH" class="btn secondary debug-button" />
+                </ui:VisualElement>
+                <ui:Label name="debug-note" text="Test shortcuts. F1 or ESC to close." class="debug-note" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="game-over" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel game-over-panel">
+                <ui:Label name="game-over-title" text="RUN OVER" class="game-over-title" />
+                <ui:Label name="game-over-reason" text="" class="game-over-reason" />
+                <ui:Label name="game-over-turns" text="" class="game-over-turns" />
+                <ui:Button name="restart-button" text="RESTART" class="btn primary restart-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,349 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace ShiftingWinds
+{
+    /// <summary>
+    /// Estado completo de la partida del prototipo. Es una clase plana para que
+    /// la simulación sea fácil de testear y de guardar en el futuro.
+    /// </summary>
+    public class GameState
+    {
+        public const int RoomSlotCount = 8;
+        private static readonly int[] StartingSlots = { 0, 1, 2, 4 };
+
+        public GameConfig Config;
+        public GameDatabase Database;
+
+        public int Turn = 1;
+        public int Food;
+        public int Materials;
+        public float Integrity;
+
+        public readonly List<CrewMember> Crew = new List<CrewMember>();
+        public readonly List<RoomState> Rooms = new List<RoomState>();
+        private readonly HashSet<CrewDefinition> usedCrewDefinitions = new HashSet<CrewDefinition>();
+
+        public bool IsGameOver;
+        public string GameOverReason = string.Empty;
+
+        public static GameState Create(GameDatabase database)
+        {
+            GameState state = new GameState
+            {
+                Database = database,
+                Config = database.config,
+                Food = database.config.startingFood,
+                Materials = database.config.startingMaterials,
+                Integrity = database.config.startingIntegrity,
+                Turn = 1
+            };
+
+            for (int i = 0; i < RoomSlotCount; i++)
+                state.Rooms.Add(new RoomState(i));
+
+            for (int i = 0; i < StartingSlots.Length; i++)
+            {
+                RoomDefinition definition = database.GetStartingRoomAt(i);
+                if (definition == null)
+                    continue;
+
+                RoomState room = state.Rooms[StartingSlots[i]];
+                room.InstanceNumber = state.NextInstanceNumber(definition.type);
+                room.Definition = definition;
+            }
+
+            int crewToCreate = Mathf.Min(database.config.startingCrew, database.crew.Count);
+            for (int i = 0; i < crewToCreate; i++)
+                state.AddCrew(database.crew[i]);
+
+            return state;
+        }
+
+        public int BedCapacity => BuiltRooms(RoomType.Beds).Sum(r => r.Definition.bedCapacity);
+        public int CrewCapacity => Mathf.Min(BedCapacity, Config.maxCrew);
+        public int LivingCrewCount => Crew.Count(c => c.IsAlive);
+
+        public float AverageMorale
+        {
+            get
+            {
+                List<CrewMember> living = Crew.Where(c => c.IsAlive).ToList();
+                return living.Count == 0 ? 0f : living.Average(c => c.Morale);
+            }
+        }
+
+        public IEnumerable<RoomState> BuiltRooms(RoomType type)
+        {
+            return Rooms.Where(r => r.IsBuilt && r.Definition.type == type);
+        }
+
+        public RoomState GetFirstBuiltRoom(RoomType type)
+        {
+            return Rooms.FirstOrDefault(r => r.IsBuilt && r.Definition.type == type);
+        }
+
+        public RoomState GetFirstBedsWithSpace()
+        {
+            return Rooms.FirstOrDefault(r => r.IsBuilt && r.Definition.type == RoomType.Beds && !r.IsFull);
+        }
+
+        public RoomState GetFirstRoomWithSpace(RoomType type)
+        {
+            return Rooms.FirstOrDefault(r => r.IsBuilt && r.Definition.type == type && !r.IsFull);
+        }
+
+        public bool HasBuiltRoom(RoomType type)
+        {
+            return Rooms.Any(r => r.IsBuilt && r.Definition.type == type);
+        }
+
+        public int CountBuiltRooms(RoomType type)
+        {
+            return Rooms.Count(r => r.IsBuilt && r.Definition.type == type);
+        }
+
+        public bool IsRoomFull(RoomState room)
+        {
+            return room == null || !room.IsBuilt || room.Workers.Count >= room.Capacity;
+        }
+
+        public bool TryAssign(CrewMember crew, RoomState room, out string message)
+        {
+            message = string.Empty;
+
+            if (crew == null || !crew.IsAlive)
+            {
+                message = Localization.T("log.select_alive");
+                return false;
+            }
+
+            if (room == null || !room.IsBuilt)
+            {
+                message = Localization.T("log.empty_slot_to_build");
+                return false;
+            }
+
+            if (room.Workers.Contains(crew))
+            {
+                message = Localization.T("log.already_in", crew.FirstName, room.DisplayName);
+                return false;
+            }
+
+            if (room.Workers.Count >= room.Capacity)
+            {
+                message = Localization.T("log.room_full", room.DisplayName);
+                return false;
+            }
+
+            if (crew.AssignedRoom != null)
+            {
+                RoomState previous = crew.AssignedRoom;
+                previous.Unassign(crew);
+                message = Localization.T("log.move", crew.FirstName, previous.DisplayName, room.DisplayName);
+            }
+            else
+            {
+                message = Localization.T("log.assign", crew.FirstName, room.DisplayName);
+            }
+
+            room.Assign(crew);
+            return true;
+        }
+
+        public bool TryUnassign(CrewMember crew, out string message)
+        {
+            message = string.Empty;
+            if (crew == null)
+            {
+                message = Localization.T("log.no_selection");
+                return false;
+            }
+
+            if (crew.AssignedRoom == null)
+            {
+                message = Localization.T("log.already_deck", crew.FirstName);
+                return false;
+            }
+
+            RoomState room = crew.AssignedRoom;
+            room.Unassign(crew);
+            message = Localization.T("log.unassign", crew.FirstName);
+            return true;
+        }
+
+        public bool TryBuildRoom(int slotIndex, RoomDefinition definition, out string message)
+        {
+            message = string.Empty;
+
+            if (definition == null)
+            {
+                message = Localization.T("log.build_invalid");
+                return false;
+            }
+
+            if (slotIndex < 0 || slotIndex >= Rooms.Count)
+            {
+                message = Localization.T("log.build_invalid");
+                return false;
+            }
+
+            RoomState room = Rooms[slotIndex];
+            if (room.IsBuilt)
+            {
+                message = Localization.T("log.build_occupied");
+                return false;
+            }
+
+            if (!definition.buildable)
+            {
+                message = Localization.T("log.build_not_buildable");
+                return false;
+            }
+
+            if (definition.unique && HasBuiltRoom(definition.type))
+            {
+                message = Localization.T("log.build_unique");
+                return false;
+            }
+
+            if (Materials < definition.buildCost)
+            {
+                message = Localization.T("log.build_no_material", definition.buildCost, Materials);
+                return false;
+            }
+
+            Materials -= definition.buildCost;
+            room.InstanceNumber = NextInstanceNumber(definition.type);
+            room.Definition = definition;
+            message = Localization.T("log.build", room.DisplayName, definition.buildCost);
+            return true;
+        }
+
+        public bool TryRepairHull(int materialCost, float amount, out string message)
+        {
+            message = string.Empty;
+
+            if (Integrity >= Config.maxIntegrity)
+            {
+                message = Localization.T("log.repair_max");
+                return false;
+            }
+
+            if (Materials < materialCost)
+            {
+                message = Localization.T("log.no_material", materialCost, Materials);
+                return false;
+            }
+
+            Materials -= materialCost;
+            Integrity = Mathf.Clamp(Integrity + amount, 0f, Config.maxIntegrity);
+            message = Localization.T("log.repair", amount.ToString("0"), materialCost);
+            return true;
+        }
+
+        public bool TryRecruitNext(out string message)
+        {
+            message = string.Empty;
+
+            if (LivingCrewCount >= CrewCapacity)
+            {
+                message = Localization.T("log.recruit_full", LivingCrewCount, CrewCapacity);
+                return false;
+            }
+
+            CrewDefinition next = Database.crew.FirstOrDefault(d => d != null && !usedCrewDefinitions.Contains(d));
+            if (next == null)
+            {
+                message = Localization.T("log.recruit_none");
+                return false;
+            }
+
+            AddCrew(next);
+            message = Localization.T("log.recruit", next.FullName);
+            return true;
+        }
+
+        public void AddCrew(CrewDefinition definition)
+        {
+            if (definition == null)
+                return;
+
+            usedCrewDefinitions.Add(definition);
+            Crew.Add(new CrewMember(definition, Config));
+        }
+
+        public void CleanupDeadCrew(List<string> log)
+        {
+            for (int i = Crew.Count - 1; i >= 0; i--)
+            {
+                CrewMember crew = Crew[i];
+                if (crew.IsAlive)
+                    continue;
+
+                if (crew.AssignedRoom != null)
+                    crew.AssignedRoom.Unassign(crew);
+
+                log?.Add(Localization.T("log.dead", crew.FullName));
+                Crew.RemoveAt(i);
+            }
+        }
+
+        public bool CheckGameOver()
+        {
+            if (IsGameOver)
+                return true;
+
+            if (Crew.Count == 0)
+            {
+                IsGameOver = true;
+                GameOverReason = Localization.T("ui.gameover.crew_dead");
+                return true;
+            }
+
+            if (Integrity <= 0.01f)
+            {
+                Integrity = 0f;
+                IsGameOver = true;
+                GameOverReason = Localization.T("ui.gameover.hull_broken");
+                return true;
+            }
+
+            return false;
+        }
+
+        public void DamageIntegrity(float amount)
+        {
+            Integrity = Mathf.Clamp(Integrity - Mathf.Abs(amount), 0f, Config.maxIntegrity);
+        }
+
+        public void HealAll()
+        {
+            foreach (CrewMember crew in Crew)
+            {
+                crew.Health = crew.MaxHealth;
+                crew.Hunger = 100f;
+                crew.Energy = 100f;
+                crew.Morale = 100f;
+                crew.Trauma = 0f;
+                crew.ClampValues();
+            }
+        }
+
+        public void KillCrew(CrewMember crew)
+        {
+            if (crew == null)
+                return;
+
+            crew.Health = 0f;
+            if (crew.AssignedRoom != null)
+                crew.AssignedRoom.Unassign(crew);
+        }
+
+        private int NextInstanceNumber(RoomType type)
+        {
+            return CountBuiltRooms(type) + 1;
+        }
+    }
+}

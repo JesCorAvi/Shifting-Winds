@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e88c87fa879d084d941d0ea2a074f2c, type: 3}
+  m_Name: Workshop
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.RoomDefinition
+  type: 3
+  displayName: Taller
+  description: "A\xF1ade puestos de reparaci\xF3n del casco."
+  shortLabel: W
+  backgroundSprite: {fileID: 0}
+  iconSprite: {fileID: 0}
+  placeholderColor: {r: 0.21, g: 0.31, b: 0.29, a: 1}
+  workSlots: 2
+  bedCapacity: 0
+  buildCost: 20
+  buildable: 1
+  unique: 0

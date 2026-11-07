@@ -32,8 +32,12 @@ public class CameraController : MonoBehaviour
     public float zoomSmoothSpeed = 10f;
 
     [Header("Opciones de Control")]
-    [Tooltip("Si está activo, previene el arrastre de la cámara si el cursor está sobre la interfaz de usuario (UI).")]
+    [Tooltip("Si está activo, previene el arrastre de la cámara si el cursor está sobre la interfaz de usuario (UI). Solo se aplica cuando se arrastra con el botón izquierdo.")]
     public bool ignoreUI = true;
+
+    [Tooltip("Botón de ratón para arrastrar la cámara: 0 = izquierdo, 1 = derecho, 2 = central. El izquierdo se reserva para interactuar con la UI del juego.")]
+    [Range(0, 2)]
+    public int panButton = 1;
 
     // Referencias internas y estado
     private Camera cam;
@@ -130,11 +134,11 @@ public class CameraController : MonoBehaviour
     /// </summary>
     private void HandlePanning()
     {
-        // Al pulsar el botón izquierdo del ratón
-        if (WasDragButtonPressedThisFrame())
+        // Al pulsar el botón de arrastre configurado
+        if (WasPanButtonPressedThisFrame())
         {
-            // Ignorar clic si está sobre un botón u objeto de UI
-            if (ignoreUI && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            // El botón izquierdo respeta la UI; los botones derecho/central pueden arrastrar sobre ella.
+            if (ignoreUI && panButton == 0 && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             {
                 return;
             }
@@ -143,7 +147,7 @@ public class CameraController : MonoBehaviour
             isDragging = true;
         }
         // Mientras se mantenga pulsado y se arrastre
-        else if (IsDragButtonPressed() && isDragging)
+        else if (IsPanButtonPressed() && isDragging)
         {
             Vector3 currentMouseWorld = GetMouseWorldPosition();
             Vector3 difference = dragOriginWorld - currentMouseWorld;
@@ -152,7 +156,7 @@ public class CameraController : MonoBehaviour
             transform.position += difference;
         }
         // Al soltar el botón
-        else if (isDragging && !IsDragButtonPressed())
+        else if (isDragging && !IsPanButtonPressed())
         {
             isDragging = false;
         }
@@ -241,23 +245,37 @@ public class CameraController : MonoBehaviour
 #endif
     }
 
-    private bool WasDragButtonPressedThisFrame()
+    private bool WasPanButtonPressedThisFrame()
     {
 #if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        if (Mouse.current == null) return false;
+        switch (panButton)
+        {
+            case 0: return Mouse.current.leftButton.wasPressedThisFrame;
+            case 1: return Mouse.current.rightButton.wasPressedThisFrame;
+            case 2: return Mouse.current.middleButton.wasPressedThisFrame;
+            default: return false;
+        }
 #elif ENABLE_LEGACY_INPUT_MANAGER
-        return Input.GetMouseButtonDown(0);
+        return Input.GetMouseButtonDown(Mathf.Clamp(panButton, 0, 2));
 #else
         return false;
 #endif
     }
 
-    private bool IsDragButtonPressed()
+    private bool IsPanButtonPressed()
     {
 #if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null && Mouse.current.leftButton.isPressed;
+        if (Mouse.current == null) return false;
+        switch (panButton)
+        {
+            case 0: return Mouse.current.leftButton.isPressed;
+            case 1: return Mouse.current.rightButton.isPressed;
+            case 2: return Mouse.current.middleButton.isPressed;
+            default: return false;
+        }
 #elif ENABLE_LEGACY_INPUT_MANAGER
-        return Input.GetMouseButton(0);
+        return Input.GetMouseButton(Mathf.Clamp(panButton, 0, 2));
 #else
         return false;
 #endif

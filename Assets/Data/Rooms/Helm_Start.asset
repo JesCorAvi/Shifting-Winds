@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e88c87fa879d084d941d0ea2a074f2c, type: 3}
+  m_Name: Helm_Start
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.RoomDefinition
+  type: 0
+  displayName: "Tim\xF3n"
+  description: "Navegaci\xF3n. Un piloto reduce el desgaste del casco."
+  shortLabel: T
+  backgroundSprite: {fileID: 0}
+  iconSprite: {fileID: 0}
+  placeholderColor: {r: 0.17, g: 0.25, b: 0.35, a: 1}
+  workSlots: 2
+  bedCapacity: 0
+  buildCost: 0
+  buildable: 0
+  unique: 1

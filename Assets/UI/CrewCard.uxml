@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="crew-card" class="crew-card">
+        <ui:VisualElement class="card-top">
+            <ui:VisualElement name="card-portrait-box" class="portrait-box">
+                <ui:Image name="card-portrait" class="card-portrait" />
+                <ui:Label name="card-initials" text="??" class="card-initials" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card-id">
+                <ui:Label name="card-name" text="Name" class="card-name" />
+                <ui:Label name="card-assignment" text="On deck" class="card-assignment" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="card-shift" class="card-shift">
+            <ui:VisualElement class="card-shift-row">
+                <ui:Label text="S" class="card-shift-letter" />
+                <ui:Label name="card-stat-s" text="0" class="card-shift-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card-shift-row">
+                <ui:Label text="H" class="card-shift-letter" />
+                <ui:Label name="card-stat-h" text="0" class="card-shift-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card-shift-row">
+                <ui:Label text="I" class="card-shift-letter" />
+                <ui:Label name="card-stat-i" text="0" class="card-shift-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card-shift-row">
+                <ui:Label text="F" class="card-shift-letter" />
+                <ui:Label name="card-stat-f" text="0" class="card-shift-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card-shift-row">
+                <ui:Label text="T" class="card-shift-letter" />
+                <ui:Label name="card-stat-t" text="0" class="card-shift-value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="card-bars">
+            <ui:VisualElement class="mini-bar-row">
+                <ui:Label name="card-hunger-label" text="HUNGER" class="mini-bar-label" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="card-hunger-fill" class="bar-fill hunger" /></ui:VisualElement>
+                <ui:Label name="card-hunger-value" text="0" class="mini-bar-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="mini-bar-row">
+                <ui:Label name="card-energy-label" text="ENERGY" class="mini-bar-label" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="card-energy-fill" class="bar-fill energy" /></ui:VisualElement>
+                <ui:Label name="card-energy-value" text="0" class="mini-bar-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="mini-bar-row">
+                <ui:Label name="card-morale-label" text="MORALE" class="mini-bar-label" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="card-morale-fill" class="bar-fill morale" /></ui:VisualElement>
+                <ui:Label name="card-morale-value" text="0" class="mini-bar-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="mini-bar-row">
+                <ui:Label name="card-health-label" text="HEALTH" class="mini-bar-label" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="card-health-fill" class="bar-fill health" /></ui:VisualElement>
+                <ui:Label name="card-health-value" text="0" class="mini-bar-value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="card-hit" text="" class="hit-area" />
+    </ui:VisualElement>
+</ui:UXML>

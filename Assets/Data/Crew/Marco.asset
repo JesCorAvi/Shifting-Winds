@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d3c2e882b285dd4db25c72fcc8e874e, type: 3}
+  m_Name: Marco
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.CrewDefinition
+  crewName: Marco
+  surname: Ruiz
+  portrait: {fileID: 0}
+  placeholderColor: {r: 0.7, g: 0.52, b: 0.38, a: 1}
+  strength: 7
+  intelligence: 3
+  faith: 4
+  maxHealth: 100
+  startingTrauma: 0
+  traits:
+  - {fileID: 11400000, guid: 88df18daabc95ec4b8e9ef52e6462ea6, type: 2}
+  - {fileID: 11400000, guid: 5096643585ca12546b171c0a1bccd21f, type: 2}

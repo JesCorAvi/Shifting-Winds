@@ -1,2 +1,10 @@
 # Shifting Winds
 
+Prototipo 2D de gestión de tripulación a bordo de un dirigible en un mundo post-apocalíptico.
+
+- **Unity 6.3 LTS** (`6000.3.8f1`), URP 2D, Input System nuevo.
+- Interfaz completa en **UI Toolkit (UXML + USS)**.
+- Juego en **inglés por defecto**, con localización inglés/español preparada.
+- Escena principal: `Assets/Scenes/Prototype.unity`.
+- Abrir el proyecto, poner el Game View en **16:9 / Scale 1x** y pulsar Play.
+

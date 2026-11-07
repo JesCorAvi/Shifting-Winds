@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66682c7d1eeb23448bf4c2e801d6d40d, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.GameDatabase
+  config: {fileID: 11400000, guid: a8b6afc9bcb56b2418ebd637b1cd2c87, type: 2}
+  theme: {fileID: 11400000, guid: f0d2c748928ac0046a57c06cf2fb3cd3, type: 2}
+  startingRooms:
+  - {fileID: 11400000, guid: 1a1bf275db8046544a0daef6a8b71965, type: 2}
+  - {fileID: 11400000, guid: b8814423b043cdf4c8d5a3bb0e9e9f59, type: 2}
+  - {fileID: 11400000, guid: 879babe4eddb1f04ba3e34001dab985b, type: 2}
+  - {fileID: 11400000, guid: 443762458a2f3ce4daa2612d6b347594, type: 2}
+  buildableRooms:
+  - {fileID: 11400000, guid: 13afe7176be6ebb46a7f46e6834c2387, type: 2}
+  - {fileID: 11400000, guid: f75eda8f59588a344842039785e74488, type: 2}
+  - {fileID: 11400000, guid: fdd6c3d27144f014b86d7cc747b0c571, type: 2}
+  - {fileID: 11400000, guid: cde9b6458d311b345a219b8365cea87d, type: 2}
+  crew:
+  - {fileID: 11400000, guid: 89226c37326c99f49b73d5276fddf672, type: 2}
+  - {fileID: 11400000, guid: 81184fc42ff74a240b7928fb9162406c, type: 2}
+  - {fileID: 11400000, guid: c805bd7d64e4e364aabd6a1a6ea69276, type: 2}
+  - {fileID: 11400000, guid: 4c5fca72ea659ad4d9f58f74166b394e, type: 2}
+  - {fileID: 11400000, guid: ee1e84ef4095d6941925a33574ee1c31, type: 2}
+  traits:
+  - {fileID: 11400000, guid: 8104d712bfc31cb488050549030dac5b, type: 2}
+  - {fileID: 11400000, guid: 88df18daabc95ec4b8e9ef52e6462ea6, type: 2}
+  - {fileID: 11400000, guid: a87303a2189b4f94191495744f66f4dd, type: 2}
+  - {fileID: 11400000, guid: 56d02684c73648848a09a178b7a69dbd, type: 2}
+  - {fileID: 11400000, guid: 5096643585ca12546b171c0a1bccd21f, type: 2}
+  - {fileID: 11400000, guid: 0f4c506d0471ff245b64e4367693d95f, type: 2}
+  - {fileID: 11400000, guid: 699cd1111058db44b889077e95f70dfb, type: 2}
+  - {fileID: 11400000, guid: 3f4198304ca1f924897efd14f76f7d6c, type: 2}
+  shipLayout: {fileID: 11400000, guid: 38cbdd7a58609d646a88806b03f4c93d, type: 2}
+  shipHullSprite: {fileID: 21300000, guid: e247621dcf5e938469c1e8bd90459f01, type: 3}
+  skySprite: {fileID: 21300000, guid: dc06169ef31dc5b4286e8e0778186fbe, type: 3}

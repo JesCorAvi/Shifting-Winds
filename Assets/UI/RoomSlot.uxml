@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="room-slot" class="room-slot">
+        <ui:VisualElement class="room-header">
+            <ui:VisualElement name="room-icon-box" class="room-icon-box">
+                <ui:Image name="room-icon" class="room-icon" />
+                <ui:Label name="room-icon-label" text="?" class="room-icon-label" />
+            </ui:VisualElement>
+            <ui:Label name="room-title" text="ROOM" class="room-title" />
+        </ui:VisualElement>
+        <ui:Label name="room-status" text="" class="room-status" />
+        <ui:Label name="room-workers" text="" class="room-workers" />
+        <ui:Button name="room-hit" text="" class="hit-area" />
+        <ui:Button name="room-action" text="BUILD" class="btn small room-action" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,459 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+namespace ShiftingWinds.Editor
+{
+    /// <summary>
+    /// Crea los assets de datos de la Fase 1 y prepara la escena Prototype.unity
+    /// conservando la escena SampleScene. Es idempotente: se puede volver a ejecutar.
+    /// </summary>
+    public static class Phase1Setup
+    {
+        private const string ScenePath = "Assets/Scenes/Prototype.unity";
+        private const string SampleScenePath = "Assets/Scenes/SampleScene.unity";
+        private const string DataRoot = "Assets/Data";
+
+        [MenuItem("Shifting Winds/Setup Fase 1")]
+        public static void SetupPhase1()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogWarning("[ShiftingWinds] Sal de Play Mode antes de ejecutar el setup.");
+                return;
+            }
+
+            EnsureFolders();
+            GameConfig config = CreateOrLoad<GameConfig>($"{DataRoot}/GameConfig.asset");
+            ShipLayout shipLayout = CreateOrLoad<ShipLayout>($"{DataRoot}/ShipLayout.asset");
+            LocalizationDatabase localization = CreateOrLoad<LocalizationDatabase>($"{DataRoot}/Localization.asset");
+            if (localization.entries == null || localization.entries.Count == 0)
+            {
+                localization.entries = Localization.GetDefaultEntries();
+                EditorUtility.SetDirty(localization);
+            }
+            if (shipLayout.canvasSize == Vector2.zero)
+                shipLayout.canvasSize = new Vector2(1920f, 1080f);
+            if (shipLayout.canvasScale <= 0.0001f)
+                shipLayout.canvasScale = 0.01f;
+            if (shipLayout.hullWorldSize.x <= 0.01f || shipLayout.hullWorldSize.y <= 0.01f)
+                shipLayout.hullWorldSize = new Vector2(22f, 11f);
+            if (shipLayout.shipUiSize.x <= 1f || shipLayout.shipUiSize.y <= 1f)
+                shipLayout.shipUiSize = new Vector2(1500f, 750f);
+            if (shipLayout.roomUiSize.x <= 1f || shipLayout.roomUiSize.y <= 1f)
+                shipLayout.roomUiSize = new Vector2(260f, 130f);
+            if (shipLayout.crewTokenUiSize.x <= 1f || shipLayout.crewTokenUiSize.y <= 1f)
+                shipLayout.crewTokenUiSize = new Vector2(64f, 112f);
+            if (shipLayout.crewDeckPositions == null || shipLayout.crewDeckPositions.Count < 5)
+            {
+                shipLayout.crewDeckPositions = new List<Vector2>
+                {
+                    new Vector2(-196f, 145f),
+                    new Vector2(-98f, 145f),
+                    new Vector2(0f, 145f),
+                    new Vector2(98f, 145f),
+                    new Vector2(196f, 145f)
+                };
+            }
+            if (shipLayout.panelScale <= 0f)
+                shipLayout.panelScale = 1f;
+            if (shipLayout.crewTokenScale <= 0f)
+                shipLayout.crewTokenScale = 1f;
+            EditorUtility.SetDirty(shipLayout);
+
+            TraitDefinition manitas = CreateTrait("Manitas", TraitId.Manitas, "Manitas", "Repara el casco un 50% más rápido en el Taller.", new Color(0.86f, 0.65f, 0.32f));
+            TraitDefinition gymrat = CreateTrait("Gymrat", TraitId.Gymrat, "Gymrat", "Trabaja un 20% más rápido en Cocina y Taller.", new Color(0.55f, 0.76f, 0.42f));
+            TraitDefinition optimista = CreateTrait("Optimista", TraitId.Optimista, "Optimista", "+3 de ánimo cada turno.", new Color(0.95f, 0.80f, 0.35f));
+            TraitDefinition pesimista = CreateTrait("Pesimista", TraitId.Pesimista, "Pesimista", "-3 de ánimo cada turno.", new Color(0.46f, 0.48f, 0.55f));
+            TraitDefinition impulsivo = CreateTrait("Impulsivo", TraitId.Impulsivo, "Impulsivo", "Afectará a eventos y decisiones (Fase 2).", new Color(0.87f, 0.43f, 0.30f));
+            TraitDefinition naturalista = CreateTrait("Naturalista", TraitId.Naturalista, "Naturalista", "Afectará al saqueo en bosques y granjas (Fase 3).", new Color(0.40f, 0.68f, 0.38f));
+            TraitDefinition introvertido = CreateTrait("Introvertido", TraitId.Introvertido, "Introvertido", "Afectará a las relaciones al compartir sala (Fase 2).", new Color(0.48f, 0.55f, 0.70f));
+            TraitDefinition extrovertido = CreateTrait("Extrovertido", TraitId.Extrovertido, "Extrovertido", "Afectará a las relaciones al compartir sala (Fase 2).", new Color(0.82f, 0.56f, 0.72f));
+
+            List<TraitDefinition> allTraits = new List<TraitDefinition>
+            {
+                manitas, gymrat, optimista, pesimista, impulsivo, naturalista, introvertido, extrovertido
+            };
+
+            RoomDefinition helmStart = CreateRoom(
+                "Helm_Start", RoomType.Helm, "Timón", "T",
+                "Navegación. Un piloto reduce el desgaste del casco.",
+                new Color(0.17f, 0.25f, 0.35f), 2, 0, 0, false, true);
+
+            RoomDefinition bedsStart = CreateRoom(
+                "Beds_Start", RoomType.Beds, "Camarotes", "C",
+                "Camas y descanso. Marca el tope de tripulación.",
+                new Color(0.31f, 0.26f, 0.40f), 2, 3, 0, false, false);
+
+            RoomDefinition kitchenStart = CreateRoom(
+                "Kitchen_Start", RoomType.Kitchen, "Cocina", "K",
+                "Produce Comida según la Fuerza y la eficiencia de los asignados.",
+                new Color(0.37f, 0.29f, 0.21f), 2, 0, 0, false, false);
+
+            RoomDefinition workshopStart = CreateRoom(
+                "Workshop_Start", RoomType.Workshop, "Taller", "W",
+                "Repara el casco. Manitas mejora la reparación.",
+                new Color(0.21f, 0.31f, 0.29f), 2, 0, 0, false, false);
+
+            RoomDefinition bedsExtra = CreateRoom(
+                "Beds_Extra", RoomType.Beds, "Camarotes", "C",
+                "Añade 2 camas al barco. Sube el tope de tripulación.",
+                new Color(0.31f, 0.26f, 0.40f), 2, 2, 20, true, false);
+
+            RoomDefinition kitchen = CreateRoom(
+                "Kitchen", RoomType.Kitchen, "Cocina", "K",
+                "Añade puestos de cocina y producción de Comida.",
+                new Color(0.37f, 0.29f, 0.21f), 2, 0, 20, true, false);
+
+            RoomDefinition workshop = CreateRoom(
+                "Workshop", RoomType.Workshop, "Taller", "W",
+                "Añade puestos de reparación del casco.",
+                new Color(0.21f, 0.31f, 0.29f), 2, 0, 20, true, false);
+
+            RoomDefinition recreation = CreateRoom(
+                "Recreation", RoomType.Recreation, "Recreación", "R",
+                "Recupera Ánimo de los asignados y un poco del grupo.",
+                new Color(0.33f, 0.24f, 0.34f), 2, 0, 15, true, false);
+
+            CrewDefinition elena = CreateCrew("Elena", "Elena", "Vargas", 4, 6, 5, new Color(0.82f, 0.65f, 0.50f), manitas, optimista);
+            CrewDefinition marco = CreateCrew("Marco", "Marco", "Ruiz", 7, 3, 4, new Color(0.70f, 0.52f, 0.38f), gymrat, impulsivo);
+            CrewDefinition nadia = CreateCrew("Nadia", "Nadia", "Soto", 3, 7, 6, new Color(0.55f, 0.42f, 0.32f), naturalista, introvertido);
+            CrewDefinition tomas = CreateCrew("Tomas", "Tomás", "Lira", 5, 5, 4, new Color(0.78f, 0.60f, 0.45f), manitas, pesimista);
+            CrewDefinition lucia = CreateCrew("Lucia", "Lucía", "Ferrer", 4, 4, 8, new Color(0.85f, 0.70f, 0.58f), extrovertido, optimista);
+
+            GameDatabase database = CreateOrLoad<GameDatabase>($"{DataRoot}/GameDatabase.asset");
+            database.config = config;
+            database.shipLayout = shipLayout;
+            database.localization = localization;
+            database.startingRooms = new List<RoomDefinition> { helmStart, bedsStart, kitchenStart, workshopStart };
+            database.buildableRooms = new List<RoomDefinition> { bedsExtra, kitchen, workshop, recreation };
+            database.crew = new List<CrewDefinition> { elena, marco, nadia, tomas, lucia };
+            database.traits = allTraits;
+            database.shipHullSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/FlyingShip.png");
+            database.skySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/SkyBackground.png");
+            EditorUtility.SetDirty(database);
+
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+
+            AssetDatabase.ImportAsset("Assets/UI/Phase1Theme.tss", ImportAssetOptions.ForceUpdate);
+            AssetDatabase.ImportAsset("Assets/UI/Phase1.uxml", ImportAssetOptions.ForceUpdate);
+            AssetDatabase.ImportAsset("Assets/UI/RoomSlot.uxml", ImportAssetOptions.ForceUpdate);
+            AssetDatabase.ImportAsset("Assets/UI/CrewCard.uxml", ImportAssetOptions.ForceUpdate);
+            AssetDatabase.ImportAsset("Assets/UI/CrewToken.uxml", ImportAssetOptions.ForceUpdate);
+            AssetDatabase.ImportAsset("Assets/UI/BuildRow.uxml", ImportAssetOptions.ForceUpdate);
+
+            VisualTreeAsset mainUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/Phase1.uxml");
+            VisualTreeAsset roomTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/RoomSlot.uxml");
+            VisualTreeAsset cardTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/CrewCard.uxml");
+            VisualTreeAsset tokenTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/CrewToken.uxml");
+            VisualTreeAsset buildRowTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/BuildRow.uxml");
+
+            if (mainUxml == null || roomTemplate == null || cardTemplate == null || tokenTemplate == null || buildRowTemplate == null)
+            {
+                Debug.LogError("[ShiftingWinds] No se pudieron cargar los UXML de Assets/UI. Revisa la consola de importación.");
+                return;
+            }
+
+            PanelSettings panelSettings = GetOrCreatePanelSettings();
+
+            PrepareScene(database, mainUxml, panelSettings, roomTemplate, cardTemplate, tokenTemplate, buildRowTemplate);
+            Selection.activeObject = database;
+            EditorGUIUtility.PingObject(database);
+            Debug.Log("[ShiftingWinds] Fase 1 preparada con UI Toolkit. Abre Assets/Scenes/Prototype.unity y pulsa Play.");
+        }
+
+        private static PanelSettings GetOrCreatePanelSettings()
+        {
+            const string panelPath = "Assets/UI/Phase1PanelSettings.asset";
+            PanelSettings panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(panelPath);
+            if (panel == null)
+            {
+                panel = ScriptableObject.CreateInstance<PanelSettings>();
+                AssetDatabase.CreateAsset(panel, panelPath);
+            }
+
+            ThemeStyleSheet theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>("Assets/UI/Phase1Theme.tss");
+            if (theme != null)
+                panel.themeStyleSheet = theme;
+            else
+                Debug.LogWarning("[ShiftingWinds] No se encontró Phase1Theme.tss; la UI usará estilos propios, pero los controles pueden carecer del tema por defecto.");
+
+            panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            panel.referenceResolution = new Vector2Int(1920, 1080);
+            panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+            panel.match = 0.5f;
+            EditorUtility.SetDirty(panel);
+            return panel;
+        }
+
+        private static void PrepareScene(
+            GameDatabase database,
+            VisualTreeAsset mainUxml,
+            PanelSettings panelSettings,
+            VisualTreeAsset roomTemplate,
+            VisualTreeAsset cardTemplate,
+            VisualTreeAsset tokenTemplate,
+            VisualTreeAsset buildRowTemplate)
+        {
+            if (!System.IO.File.Exists(ScenePath))
+            {
+                if (AssetDatabase.LoadAssetAtPath<SceneAsset>(SampleScenePath) == null)
+                {
+                    Debug.LogError("[ShiftingWinds] No se encuentra SampleScene.unity.");
+                    return;
+                }
+
+                EditorSceneManager.SaveOpenScenes();
+                AssetDatabase.CopyAsset(SampleScenePath, ScenePath);
+                AssetDatabase.Refresh();
+            }
+
+            Scene active = EditorSceneManager.GetActiveScene();
+            if (active.path != ScenePath)
+            {
+                EditorSceneManager.SaveOpenScenes();
+                active = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            }
+
+            GameObject cameraObject = GameObject.Find("Main Camera");
+            CameraController cameraController = cameraObject != null ? cameraObject.GetComponent<CameraController>() : null;
+            Camera camera = cameraObject != null ? cameraObject.GetComponent<Camera>() : null;
+
+            GameObject shipObject = GameObject.Find("FlyingShip");
+            SpriteRenderer shipRenderer = shipObject != null ? shipObject.GetComponent<SpriteRenderer>() : null;
+
+            GameObject skyObject = GameObject.Find("SkyBackground");
+            SpriteRenderer skyRenderer = skyObject != null ? skyObject.GetComponent<SpriteRenderer>() : null;
+
+            if (cameraController != null)
+            {
+                cameraController.panButton = 1;
+                cameraController.minZoom = 3.5f;
+                cameraController.maxZoom = 6.5f;
+                if (cameraController.backgroundRenderer == null)
+                    cameraController.backgroundRenderer = skyRenderer;
+                EditorUtility.SetDirty(cameraController);
+            }
+
+            if (camera != null)
+            {
+                camera.orthographic = true;
+                camera.orthographicSize = 6f;
+                cameraObject.transform.position = new Vector3(0f, 0f, -10f);
+                EditorUtility.SetDirty(camera);
+            }
+
+            if (shipRenderer != null)
+            {
+                shipRenderer.sortingOrder = 0;
+                EditorUtility.SetDirty(shipRenderer);
+            }
+
+            if (skyRenderer != null)
+            {
+                skyRenderer.sortingOrder = -10;
+                EditorUtility.SetDirty(skyRenderer);
+            }
+
+            GameObject root = GameObject.Find("GameRoot");
+            if (root == null)
+                root = new GameObject("GameRoot");
+
+            GameBootstrap bootstrap = root.GetComponent<GameBootstrap>();
+            if (bootstrap == null)
+                bootstrap = root.AddComponent<GameBootstrap>();
+
+            bootstrap.database = database;
+            bootstrap.cameraController = cameraController;
+            bootstrap.shipHullRenderer = shipRenderer;
+            bootstrap.skyRenderer = skyRenderer;
+
+            GameObject uiRoot = GameObject.Find("UIRoot");
+            if (uiRoot == null)
+                uiRoot = new GameObject("UIRoot");
+            uiRoot.transform.SetParent(root.transform, false);
+
+            UIDocument document = uiRoot.GetComponent<UIDocument>();
+            if (document == null)
+                document = uiRoot.AddComponent<UIDocument>();
+            document.panelSettings = panelSettings;
+            document.visualTreeAsset = mainUxml;
+            document.sortingOrder = 0;
+
+            Phase1UIController uiController = uiRoot.GetComponent<Phase1UIController>();
+            if (uiController == null)
+                uiController = uiRoot.AddComponent<Phase1UIController>();
+            uiController.document = document;
+            uiController.roomSlotTemplate = roomTemplate;
+            uiController.crewCardTemplate = cardTemplate;
+            uiController.crewTokenTemplate = tokenTemplate;
+            uiController.buildRowTemplate = buildRowTemplate;
+
+            bootstrap.uiController = uiController;
+            EditorUtility.SetDirty(bootstrap);
+            EditorUtility.SetDirty(document);
+            EditorUtility.SetDirty(uiController);
+
+            EditorSceneManager.MarkSceneDirty(active);
+            EditorSceneManager.SaveScene(active);
+
+            List<EditorBuildSettingsScene> scenes = EditorBuildSettings.scenes.ToList();
+            if (!scenes.Any(s => s.path == ScenePath))
+            {
+                scenes.Add(new EditorBuildSettingsScene(ScenePath, true));
+                EditorBuildSettings.scenes = scenes.ToArray();
+            }
+        }
+
+        private static TraitDefinition CreateTrait(string fileName, TraitId id, string displayName, string description, Color color)
+        {
+            string path = $"{DataRoot}/Traits/{fileName}.asset";
+            bool created = !System.IO.File.Exists(path);
+            TraitDefinition trait = CreateOrLoad<TraitDefinition>(path);
+
+            if (created)
+            {
+                trait.id = id;
+                trait.displayName = displayName;
+                trait.description = description;
+                trait.color = color;
+                EditorUtility.SetDirty(trait);
+            }
+
+            return trait;
+        }
+
+        private static RoomDefinition CreateRoom(
+            string fileName,
+            RoomType type,
+            string displayName,
+            string shortLabel,
+            string description,
+            Color color,
+            int workSlots,
+            int bedCapacity,
+            int buildCost,
+            bool buildable,
+            bool unique)
+        {
+            string path = $"{DataRoot}/Rooms/{fileName}.asset";
+            bool created = !System.IO.File.Exists(path);
+            RoomDefinition room = CreateOrLoad<RoomDefinition>(path);
+
+            if (created)
+            {
+                room.type = type;
+                room.displayName = displayName;
+                room.shortLabel = shortLabel;
+                room.description = description;
+                room.placeholderColor = color;
+                room.workSlots = workSlots;
+                room.bedCapacity = bedCapacity;
+                room.buildCost = buildCost;
+                room.buildable = buildable;
+                room.unique = unique;
+                EditorUtility.SetDirty(room);
+            }
+
+            return room;
+        }
+
+        private static CrewDefinition CreateCrew(
+            string fileName,
+            string crewName,
+            string surname,
+            int strength,
+            int intelligence,
+            int faith,
+            Color color,
+            params TraitDefinition[] traits)
+        {
+            string path = $"{DataRoot}/Crew/{fileName}.asset";
+            bool created = !System.IO.File.Exists(path);
+            CrewDefinition crew = CreateOrLoad<CrewDefinition>(path);
+
+            if (created)
+            {
+                crew.crewName = crewName;
+                crew.surname = surname;
+                crew.strength = strength;
+                crew.intelligence = intelligence;
+                crew.faith = faith;
+                crew.maxHealth = 100;
+                crew.startingTrauma = 0;
+                crew.placeholderColor = color;
+                crew.traits = traits.Where(t => t != null).ToList();
+                EditorUtility.SetDirty(crew);
+            }
+
+            if (crew.characterSprite == null)
+            {
+                Sprite characterSprite = LoadCrewCharacterSprite(fileName);
+                if (characterSprite != null)
+                {
+                    crew.characterSprite = characterSprite;
+                    EditorUtility.SetDirty(crew);
+                }
+            }
+
+            return crew;
+        }
+
+        private static Sprite LoadCrewCharacterSprite(string fileName)
+        {
+            string path = $"Assets/Resources/Crew/{fileName}.png";
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer != null)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = 100f;
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false;
+                importer.filterMode = FilterMode.Point;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+            }
+
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        private static T CreateOrLoad<T>(string path) where T : ScriptableObject
+        {
+            T asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset != null)
+                return asset;
+
+            asset = ScriptableObject.CreateInstance<T>();
+            AssetDatabase.CreateAsset(asset, path);
+            return asset;
+        }
+
+        private static void EnsureFolders()
+        {
+            EnsureFolder(DataRoot);
+            EnsureFolder($"{DataRoot}/Traits");
+            EnsureFolder($"{DataRoot}/Rooms");
+            EnsureFolder($"{DataRoot}/Crew");
+        }
+
+        private static void EnsureFolder(string path)
+        {
+            string[] parts = path.Split('/');
+            string current = parts[0];
+
+            for (int i = 1; i < parts.Length; i++)
+            {
+                string next = current + "/" + parts[i];
+                if (!AssetDatabase.IsValidFolder(next))
+                    AssetDatabase.CreateFolder(current, parts[i]);
+                current = next;
+            }
+        }
+    }
+}

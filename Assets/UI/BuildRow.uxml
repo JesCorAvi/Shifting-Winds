@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="build-row" class="build-row">
+        <ui:VisualElement class="build-info">
+            <ui:Label name="build-name" text="ROOM" class="build-name" />
+            <ui:Label name="build-desc" text="" class="build-desc" />
+        </ui:VisualElement>
+        <ui:Label name="build-cost" text="" class="build-cost" />
+        <ui:Button name="build-button" text="BUILD" class="btn secondary small build-button" />
+    </ui:VisualElement>
+</ui:UXML>
