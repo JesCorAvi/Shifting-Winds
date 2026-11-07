@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: GameDatabase
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.GameDatabase
   config: {fileID: 11400000, guid: a8b6afc9bcb56b2418ebd637b1cd2c87, type: 2}
-  theme: {fileID: 11400000, guid: f0d2c748928ac0046a57c06cf2fb3cd3, type: 2}
   startingRooms:
   - {fileID: 11400000, guid: 1a1bf275db8046544a0daef6a8b71965, type: 2}
   - {fileID: 11400000, guid: b8814423b043cdf4c8d5a3bb0e9e9f59, type: 2}
@@ -39,6 +38,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0f4c506d0471ff245b64e4367693d95f, type: 2}
   - {fileID: 11400000, guid: 699cd1111058db44b889077e95f70dfb, type: 2}
   - {fileID: 11400000, guid: 3f4198304ca1f924897efd14f76f7d6c, type: 2}
+  events:
+  - {fileID: 11400000, guid: be273720603418343bb3a989a44c2fd4, type: 2}
+  - {fileID: 11400000, guid: 218833b9712f9404cb2eb4b9c343ee62, type: 2}
+  - {fileID: 11400000, guid: 7c3d6635a0b2dfd4ba5ef140081da49e, type: 2}
+  - {fileID: 11400000, guid: 3e473470ea70cfe4e80ad4c1b929c055, type: 2}
+  - {fileID: 11400000, guid: 3811f2f4c23ef514f8b4672bc06a71ca, type: 2}
+  - {fileID: 11400000, guid: 29339f7ae26167d468eb14c202581c1e, type: 2}
+  - {fileID: 11400000, guid: 6b8a6705a4854b04bbef6825d0fea64c, type: 2}
+  - {fileID: 11400000, guid: 75436e7f374b24344ad7ad20057a2788, type: 2}
   shipLayout: {fileID: 11400000, guid: 38cbdd7a58609d646a88806b03f4c93d, type: 2}
+  localization: {fileID: 11400000, guid: 0bcad8b503d4cfd47a52e4061f2806a0, type: 2}
   shipHullSprite: {fileID: 21300000, guid: e247621dcf5e938469c1e8bd90459f01, type: 3}
   skySprite: {fileID: 21300000, guid: dc06169ef31dc5b4286e8e0778186fbe, type: 3}

@@ -15,6 +15,7 @@ MonoBehaviour:
   crewName: Marco
   surname: Ruiz
   portrait: {fileID: 0}
+  characterSprite: {fileID: 21300000, guid: b1456ee4bb98de2478c96199f36d4bed, type: 3}
   placeholderColor: {r: 0.7, g: 0.52, b: 0.38, a: 1}
   strength: 7
   intelligence: 3

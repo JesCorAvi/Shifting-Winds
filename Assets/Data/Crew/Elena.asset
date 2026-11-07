@@ -15,6 +15,7 @@ MonoBehaviour:
   crewName: Elena
   surname: Vargas
   portrait: {fileID: 0}
+  characterSprite: {fileID: 21300000, guid: bcc15cd385e12f9419cb596daf3f1710, type: 3}
   placeholderColor: {r: 0.82, g: 0.65, b: 0.5, a: 1}
   strength: 4
   intelligence: 6

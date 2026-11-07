@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.ShipLayout
   canvasSize: {x: 1920, y: 1080}
   canvasScale: 0.01
+  hullWorldSize: {x: 22, y: 11}
+  shipUiSize: {x: 1500, y: 750}
+  roomUiSize: {x: 260, y: 130}
+  crewTokenUiSize: {x: 84, y: 100}
   panelScale: 1
   slotPositions:
   - {x: -707, y: -22}
@@ -24,3 +28,10 @@ MonoBehaviour:
   - {x: -257, y: -245}
   - {x: 112, y: -245}
   - {x: 482, y: -245}
+  crewDeckPositions:
+  - {x: -196, y: 145}
+  - {x: -98, y: 145}
+  - {x: 0, y: 145}
+  - {x: 98, y: 145}
+  - {x: 196, y: 145}
+  crewTokenScale: 1

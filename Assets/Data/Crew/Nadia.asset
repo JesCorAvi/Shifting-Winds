@@ -15,6 +15,7 @@ MonoBehaviour:
   crewName: Nadia
   surname: Soto
   portrait: {fileID: 0}
+  characterSprite: {fileID: 21300000, guid: 0221f5807ea46cb4b9c8b11518693bf1, type: 3}
   placeholderColor: {r: 0.55, g: 0.42, b: 0.32, a: 1}
   strength: 3
   intelligence: 7
