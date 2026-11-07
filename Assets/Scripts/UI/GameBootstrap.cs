@@ -3,8 +3,9 @@ using UnityEngine;
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Arranca la Fase 1. La interfaz completa vive en UI Toolkit (UIDocument +
-    /// UXML/USS); el mundo 3D/2D queda solo como referencia de arte y se oculta.
+    /// Arranca el prototipo. La interfaz completa vive en UI Toolkit
+    /// (UIDocument + UXML/USS); el mundo 3D/2D queda solo como referencia de
+    /// arte y se oculta.
     /// </summary>
     public class GameBootstrap : MonoBehaviour
     {
@@ -30,7 +31,7 @@ namespace ShiftingWinds
         {
             if (database == null)
             {
-                Debug.LogError("[ShiftingWinds] GameBootstrap sin GameDatabase. Ejecuta 'Shifting Winds/Setup Fase 1' o asigna el asset en el Inspector.");
+                Debug.LogError("[ShiftingWinds] GameBootstrap sin GameDatabase. Ejecuta 'Shifting Winds/Setup del prototipo' o asigna el asset en el Inspector.");
                 return;
             }
 
@@ -58,7 +59,7 @@ namespace ShiftingWinds
 
             if (uiController == null)
             {
-                Debug.LogError("[ShiftingWinds] No hay Phase1UIController en la escena. Ejecuta 'Shifting Winds/Setup Fase 1'.");
+                Debug.LogError("[ShiftingWinds] No hay Phase1UIController en la escena. Ejecuta 'Shifting Winds/Setup del prototipo'.");
                 return;
             }
 

@@ -23,8 +23,11 @@ namespace ShiftingWinds
 
         public readonly List<CrewMember> Crew = new List<CrewMember>();
         public readonly List<RoomState> Rooms = new List<RoomState>();
+        public readonly List<CrewRelationship> Relationships = new List<CrewRelationship>();
         private readonly HashSet<CrewDefinition> usedCrewDefinitions = new HashSet<CrewDefinition>();
+        private readonly Dictionary<string, int> lastEventTurnByEventId = new Dictionary<string, int>();
 
+        public int LastEventTurn = -999;
         public bool IsGameOver;
         public string GameOverReason = string.Empty;
 
@@ -64,6 +67,9 @@ namespace ShiftingWinds
         public int BedCapacity => BuiltRooms(RoomType.Beds).Sum(r => r.Definition.bedCapacity);
         public int CrewCapacity => Mathf.Min(BedCapacity, Config.maxCrew);
         public int LivingCrewCount => Crew.Count(c => c.IsAlive);
+        public bool HasRecruitAvailable => Database != null
+                                          && Database.crew != null
+                                          && Database.crew.Any(definition => definition != null && !usedCrewDefinitions.Contains(definition));
 
         public float AverageMorale
         {
@@ -285,9 +291,28 @@ namespace ShiftingWinds
                 if (crew.AssignedRoom != null)
                     crew.AssignedRoom.Unassign(crew);
 
+                Relationships.RemoveAll(relationship => relationship == null || relationship.Involves(crew));
                 log?.Add(Localization.T("log.dead", crew.FullName));
                 Crew.RemoveAt(i);
             }
+
+            RelationshipSystem.Prune(this);
+        }
+
+        public int GetLastEventTurn(string eventId)
+        {
+            if (string.IsNullOrEmpty(eventId))
+                return -999;
+
+            return lastEventTurnByEventId.TryGetValue(eventId, out int turn) ? turn : -999;
+        }
+
+        public void MarkEventTriggered(string eventId, int turn)
+        {
+            if (string.IsNullOrEmpty(eventId))
+                return;
+
+            lastEventTurnByEventId[eventId] = turn;
         }
 
         public bool CheckGameOver()

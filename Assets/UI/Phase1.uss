@@ -578,7 +578,8 @@
     justify-content: center;
 }
 
-.modal-overlay.hidden {
+.modal-overlay.hidden,
+.hidden {
     display: none;
 }
 
@@ -760,6 +761,13 @@
     margin-top: 10px;
 }
 
+.carnet-relations {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: normal;
+    margin-top: 6px;
+}
+
 .carnet-bars {
     margin-top: 10px;
 }
@@ -797,6 +805,199 @@
     height: 50px;
     margin-right: 12px;
     font-size: 14px;
+}
+
+.event-panel {
+    width: 900px;
+}
+
+.event-description {
+    font-size: 16px;
+    color: var(--text);
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.event-hint {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: normal;
+    margin-bottom: 14px;
+}
+
+.event-options {
+    flex-direction: column;
+}
+
+.event-option {
+    position: relative;
+    height: 66px;
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    background-color: var(--panel-alt);
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: var(--border);
+    flex-direction: column;
+    justify-content: center;
+}
+
+.event-option:hover {
+    border-color: var(--selection);
+}
+
+.event-option.is-disabled {
+    opacity: 0.45;
+}
+
+.event-option-label {
+    font-size: 15px;
+    color: var(--text);
+    -unity-font-style: bold;
+}
+
+.event-option-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.event-option-hit {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+    opacity: 0;
+}
+
+.event-outcome {
+    flex-direction: column;
+}
+
+.event-section-title {
+    font-size: 12px;
+    color: var(--accent);
+    -unity-font-style: bold;
+    margin-top: 12px;
+}
+
+.event-outcome-text {
+    font-size: 17px;
+    color: var(--text);
+    white-space: normal;
+    margin-top: 6px;
+}
+
+.event-outcome-effects {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: normal;
+    margin-top: 6px;
+}
+
+.event-continue {
+    width: 100%;
+    height: 52px;
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+.relations-panel {
+    width: 760px;
+    height: 680px;
+}
+
+.relations-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: normal;
+    margin-bottom: 12px;
+}
+
+.relations-rows {
+    flex-grow: 1;
+}
+
+.relation-row {
+    height: 56px;
+    margin-bottom: 6px;
+    padding: 6px 10px;
+    background-color: var(--panel-alt);
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: var(--border);
+    flex-direction: column;
+    justify-content: center;
+}
+
+.relation-head {
+    flex-direction: row;
+    align-items: center;
+}
+
+.relation-names {
+    flex-grow: 1;
+    font-size: 14px;
+    color: var(--text);
+    -unity-font-style: bold;
+}
+
+.relation-value {
+    width: 54px;
+    font-size: 14px;
+    color: var(--text);
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+}
+
+.relation-status {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.relation-status.is-friends {
+    color: var(--success);
+}
+
+.relation-status.is-rivals {
+    color: var(--danger);
+}
+
+.relation-status.is-neutral {
+    color: var(--muted);
+}
+
+.relation-bar {
+    height: 8px;
+    margin-top: 4px;
+    background-color: rgba(0, 0, 0, 0.45);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.relation-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.relation-fill.positive {
+    background-color: var(--success);
+}
+
+.relation-fill.negative {
+    background-color: var(--danger);
+}
+
+.relations-close-button {
+    width: 220px;
+    height: 48px;
+    font-size: 14px;
+    margin-top: 10px;
 }
 
 .debug-panel {

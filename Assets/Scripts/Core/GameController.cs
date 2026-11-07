@@ -13,11 +13,16 @@ namespace ShiftingWinds
         public GameDatabase Database { get; private set; }
         public GameState State { get; private set; }
         public CrewMember SelectedCrew { get; private set; }
+        public EventDefinition PendingEvent { get; private set; }
+        public EventSystem.EventResolution LastEventResolution { get; private set; }
+        public bool HasPendingEvent => PendingEvent != null;
 
         public event Action StateChanged;
 
         private readonly List<string> logEntries = new List<string>();
+        private readonly List<EventDefinition> eventPool = new List<EventDefinition>();
         private const int MaxLogEntries = 80;
+        private int debugEventCursor;
 
         public IReadOnlyList<string> LogLines => logEntries;
 
@@ -26,6 +31,10 @@ namespace ShiftingWinds
             Database = database;
             State = GameState.Create(database);
             SelectedCrew = null;
+            PendingEvent = null;
+            LastEventResolution = null;
+            debugEventCursor = 0;
+            BuildEventPool(database);
             logEntries.Clear();
             AddLog(Localization.T("log.welcome"));
             AddLog(Localization.T("log.hint"));
@@ -124,14 +133,88 @@ namespace ShiftingWinds
                 return;
             }
 
+            if (PendingEvent != null)
+            {
+                AddLog(Localization.T("log.event_pending"));
+                NotifyStateChanged();
+                return;
+            }
+
             List<string> turnLog = TurnResolver.Resolve(State);
             logEntries.AddRange(turnLog);
             TrimLog();
 
             if (State.IsGameOver)
+            {
                 AddLog(Localization.T("ui.gameover.ended"));
+            }
+            else
+            {
+                TryTriggerEvent();
+            }
 
             NotifyStateChanged();
+        }
+
+        public bool ChooseEventOption(int optionIndex)
+        {
+            if (PendingEvent == null || LastEventResolution != null)
+                return false;
+
+            if (PendingEvent.options == null
+                || optionIndex < 0
+                || optionIndex >= PendingEvent.options.Count)
+            {
+                return false;
+            }
+
+            EventOption option = PendingEvent.options[optionIndex];
+            if (!EventSystem.CanChooseOption(State, option))
+            {
+                AddLog(Localization.T("log.event_no_bed"));
+                NotifyStateChanged();
+                return false;
+            }
+
+            List<string> eventLog = new List<string>();
+            EventSystem.EventResolution resolution = EventSystem.Resolve(State, PendingEvent, optionIndex, eventLog);
+            if (resolution == null)
+                return false;
+
+            LastEventResolution = resolution;
+            logEntries.AddRange(eventLog);
+            TrimLog();
+            NotifyStateChanged();
+            return true;
+        }
+
+        public void DismissEvent()
+        {
+            if (PendingEvent == null)
+                return;
+
+            PendingEvent = null;
+            LastEventResolution = null;
+            NotifyStateChanged();
+        }
+
+        public void TriggerEventDebug()
+        {
+            if (State == null || State.IsGameOver || PendingEvent != null || eventPool.Count == 0)
+                return;
+
+            for (int i = 0; i < eventPool.Count; i++)
+            {
+                EventDefinition candidate = eventPool[debugEventCursor % eventPool.Count];
+                debugEventCursor++;
+
+                if (candidate == null || candidate.options == null || candidate.options.Count == 0)
+                    continue;
+
+                BeginEvent(candidate);
+                NotifyStateChanged();
+                return;
+            }
         }
 
         public void RecruitDebug()
@@ -212,10 +295,48 @@ namespace ShiftingWinds
         {
             State = GameState.Create(Database);
             SelectedCrew = null;
+            PendingEvent = null;
+            LastEventResolution = null;
+            debugEventCursor = 0;
             logEntries.Clear();
             AddLog(Localization.T("log.new_run"));
             AddLog(Localization.T("log.new_run_hint"));
             NotifyStateChanged();
+        }
+
+        private void BuildEventPool(GameDatabase database)
+        {
+            eventPool.Clear();
+
+            if (database != null && database.events != null)
+            {
+                foreach (EventDefinition evt in database.events)
+                {
+                    if (evt != null)
+                        eventPool.Add(evt);
+                }
+            }
+
+            // El prototipo funciona aunque el setup todavía no haya creado los
+            // assets de eventos: usa las definiciones integradas en memoria.
+            if (eventPool.Count == 0)
+                eventPool.AddRange(EventLibrary.CreateDefaults());
+        }
+
+        private void TryTriggerEvent()
+        {
+            if (EventSystem.TryTrigger(State, eventPool, out EventDefinition evt))
+                BeginEvent(evt);
+        }
+
+        private void BeginEvent(EventDefinition evt)
+        {
+            if (evt == null)
+                return;
+
+            PendingEvent = evt;
+            LastEventResolution = null;
+            AddLog(Localization.T("log.event", Localization.T(evt.titleKey)));
         }
 
         public void AddLog(string line)

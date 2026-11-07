@@ -28,7 +28,7 @@
                     <ui:Label name="integrity-value" text="100%" class="chip-value" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label name="phase-label" text="PHASE 1 · THE SHIP" class="phase-label" />
+            <ui:Label name="phase-label" text="PHASE 2 · CREW &amp; EVENTS" class="phase-label" />
         </ui:VisualElement>
 
         <ui:VisualElement name="ship" class="ship">
@@ -49,7 +49,8 @@
                 <ui:Button name="unassign-button" text="UNASSIGN" class="btn secondary action-small" />
                 <ui:Button name="debug-button" text="DEBUG (F1)" class="btn secondary action-small" />
                 <ui:Button name="carnet-button" text="VIEW ID CARD" class="btn secondary action-small" />
-                <ui:Label name="help-text" text="Click or drag a crew token to a room.&#10;Advance the turn to produce and consume.&#10;The Workshop repairs the hull; the Kitchen makes food.&#10;Click a token to open its ID card." class="help-text" />
+                <ui:Button name="relations-button" text="RELATIONS" class="btn secondary action-small" />
+                <ui:Label name="help-text" text="Click or drag a crew token to a room.&#10;Advance the turn to produce, consume and trigger events.&#10;Crew who share a room build bonds; friends work better together.&#10;Click a token for its ID card; RELATIONS shows every bond." class="help-text" />
             </ui:VisualElement>
         </ui:VisualElement>
 
@@ -106,6 +107,7 @@
                             </ui:VisualElement>
                         </ui:VisualElement>
                         <ui:Label name="carnet-traits" text="" class="carnet-traits" />
+                        <ui:Label name="carnet-relations" text="" class="carnet-relations" />
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement class="carnet-bars">
@@ -141,7 +143,7 @@
         <ui:VisualElement name="debug-modal" class="modal-overlay hidden">
             <ui:VisualElement class="modal-panel debug-panel">
                 <ui:VisualElement class="modal-header">
-                    <ui:Label name="debug-title" text="DEBUG · PHASE 1" class="modal-title" />
+                    <ui:Label name="debug-title" text="DEBUG · PHASE 2" class="modal-title" />
                     <ui:Button name="debug-close" text="X" class="icon-button" />
                 </ui:VisualElement>
                 <ui:VisualElement class="debug-grid">
@@ -153,9 +155,40 @@
                     <ui:Button name="debug-repair" text="REPAIR HULL +20" class="btn secondary debug-button" />
                     <ui:Button name="debug-kill" text="KILL SELECTED" class="btn secondary debug-button" />
                     <ui:Button name="debug-defeat" text="FORCE DEFEAT" class="btn secondary debug-button" />
+                    <ui:Button name="debug-event" text="TRIGGER EVENT" class="btn secondary debug-button" />
                     <ui:Button name="debug-language" text="LANGUAGE: ENGLISH" class="btn secondary debug-button" />
                 </ui:VisualElement>
                 <ui:Label name="debug-note" text="Test shortcuts. F1 or ESC to close." class="debug-note" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="event-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel event-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="event-title" text="Event" class="modal-title" />
+                </ui:VisualElement>
+                <ui:Label name="event-description" text="" class="event-description" />
+                <ui:Label name="event-hint" text="Choose how the crew responds. A matching trait changes the outcome." class="event-hint" />
+                <ui:VisualElement name="event-options" class="event-options" />
+                <ui:VisualElement name="event-outcome" class="event-outcome hidden">
+                    <ui:Label name="event-outcome-heading" text="OUTCOME" class="event-section-title" />
+                    <ui:Label name="event-outcome-text" text="" class="event-outcome-text" />
+                    <ui:Label name="event-effects-heading" text="EFFECTS" class="event-section-title" />
+                    <ui:Label name="event-outcome-effects" text="" class="event-outcome-effects" />
+                    <ui:Button name="event-continue" text="CONTINUE" class="btn primary event-continue" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="relations-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel relations-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="relations-title" text="CREW RELATIONS" class="modal-title" />
+                    <ui:Button name="relations-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:Label name="relations-subtitle" text="" class="relations-subtitle" />
+                <ui:ScrollView name="relations-rows" class="relations-rows" />
+                <ui:Button name="relations-close-bottom" text="CLOSE" class="btn primary relations-close-button" />
             </ui:VisualElement>
         </ui:VisualElement>
 

@@ -15,6 +15,7 @@ namespace ShiftingWinds
 
             RoomSystem.Resolve(state, log);
             NeedsSystem.Resolve(state, log);
+            RelationshipSystem.ResolveTurn(state, log);
             IntegritySystem.Resolve(state, log);
 
             state.CleanupDeadCrew(log);

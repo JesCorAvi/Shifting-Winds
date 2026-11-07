@@ -22,7 +22,7 @@ namespace ShiftingWinds
             float repair = 0f;
 
             foreach (RoomState workshop in state.BuiltRooms(RoomType.Workshop))
-                repair += EstimateWorkshopRepair(workshop, state.Config);
+                repair += EstimateWorkshopRepair(workshop, state);
 
             float before = state.Integrity;
             state.Integrity = Mathf.Clamp(state.Integrity - wear + repair, 0f, state.Config.maxIntegrity);
@@ -44,11 +44,12 @@ namespace ShiftingWinds
         /// <summary>
         /// Estimación usada por la UI para mostrar la reparación del turno actual.
         /// </summary>
-        public static float EstimateWorkshopRepair(RoomState workshop, GameConfig config)
+        public static float EstimateWorkshopRepair(RoomState workshop, GameState state)
         {
-            if (workshop == null || !workshop.IsBuilt || workshop.Definition.type != RoomType.Workshop)
+            if (state == null || workshop == null || !workshop.IsBuilt || workshop.Definition.type != RoomType.Workshop)
                 return 0f;
 
+            GameConfig config = state.Config;
             float total = 0f;
             foreach (CrewMember worker in workshop.Workers)
             {
@@ -59,6 +60,7 @@ namespace ShiftingWinds
                                    + worker.Strength * config.repairPerStrength;
 
                 float amount = baseAmount * worker.Efficiency(config);
+                amount *= RelationshipSystem.TeamworkMultiplier(state, worker);
 
                 if (worker.HasTrait(TraitId.Manitas))
                     amount *= config.manitasRepairMultiplier;

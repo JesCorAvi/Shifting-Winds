@@ -6,7 +6,8 @@ namespace ShiftingWinds
 {
     /// <summary>
     /// Producción de las salas que generan recursos.
-    /// En Fase 1 solo la Cocina produce Comida de forma directa.
+    /// La Cocina produce Comida; la afinidad con los compañeros de sala
+    /// modula la eficiencia de cada trabajador.
     /// </summary>
     public static class RoomSystem
     {
@@ -15,7 +16,7 @@ namespace ShiftingWinds
             float foodProduced = 0f;
 
             foreach (RoomState kitchen in state.BuiltRooms(RoomType.Kitchen))
-                foodProduced += EstimateFoodProduction(kitchen, state.Config);
+                foodProduced += EstimateFoodProduction(kitchen, state);
 
             int roundedFood = Mathf.RoundToInt(foodProduced);
             if (roundedFood > 0)
@@ -28,11 +29,12 @@ namespace ShiftingWinds
         /// <summary>
         /// Estimación usada por la UI para mostrar la producción del turno actual.
         /// </summary>
-        public static float EstimateFoodProduction(RoomState kitchen, GameConfig config)
+        public static float EstimateFoodProduction(RoomState kitchen, GameState state)
         {
-            if (kitchen == null || !kitchen.IsBuilt || kitchen.Definition.type != RoomType.Kitchen)
+            if (state == null || kitchen == null || !kitchen.IsBuilt || kitchen.Definition.type != RoomType.Kitchen)
                 return 0f;
 
+            GameConfig config = state.Config;
             float total = 0f;
             foreach (CrewMember worker in kitchen.Workers)
             {
@@ -41,6 +43,7 @@ namespace ShiftingWinds
 
                 float baseAmount = config.foodBasePerWorker + worker.Strength * config.foodPerStrength;
                 float amount = baseAmount * worker.Efficiency(config);
+                amount *= RelationshipSystem.TeamworkMultiplier(state, worker);
 
                 if (worker.HasTrait(TraitId.Gymrat))
                     amount *= config.gymratWorkMultiplier;

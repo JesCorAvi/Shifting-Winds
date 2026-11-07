@@ -60,6 +60,7 @@ namespace ShiftingWinds
                 {
                     crew.Energy += state.Config.energyRestGain;
                     crew.Morale += state.Config.restingMoraleGain;
+                    crew.Trauma -= state.Config.traumaRecoveryRest;
                 }
                 else if (roomType.HasValue)
                 {
@@ -76,7 +77,10 @@ namespace ShiftingWinds
                     crew.Morale -= state.Config.moraleLowNeedPenalty;
 
                 if (roomType == RoomType.Recreation)
+                {
                     crew.Morale += state.Config.recreationMoraleGain;
+                    crew.Trauma -= state.Config.traumaRecoveryRecreation;
+                }
 
                 if (hasRecreationWorker)
                     crew.Morale += RecreationTeamMoraleBonus;

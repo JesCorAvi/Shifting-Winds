@@ -9,7 +9,7 @@ using UnityEngine.UIElements;
 namespace ShiftingWinds.Editor
 {
     /// <summary>
-    /// Crea los assets de datos de la Fase 1 y prepara la escena Prototype.unity
+    /// Crea los assets de datos del prototipo y prepara la escena Prototype.unity
     /// conservando la escena SampleScene. Es idempotente: se puede volver a ejecutar.
     /// </summary>
     public static class Phase1Setup
@@ -18,6 +18,7 @@ namespace ShiftingWinds.Editor
         private const string SampleScenePath = "Assets/Scenes/SampleScene.unity";
         private const string DataRoot = "Assets/Data";
 
+        [MenuItem("Shifting Winds/Setup del prototipo")]
         [MenuItem("Shifting Winds/Setup Fase 1")]
         public static void SetupPhase1()
         {
@@ -31,11 +32,7 @@ namespace ShiftingWinds.Editor
             GameConfig config = CreateOrLoad<GameConfig>($"{DataRoot}/GameConfig.asset");
             ShipLayout shipLayout = CreateOrLoad<ShipLayout>($"{DataRoot}/ShipLayout.asset");
             LocalizationDatabase localization = CreateOrLoad<LocalizationDatabase>($"{DataRoot}/Localization.asset");
-            if (localization.entries == null || localization.entries.Count == 0)
-            {
-                localization.entries = Localization.GetDefaultEntries();
-                EditorUtility.SetDirty(localization);
-            }
+            MergeLocalizationDefaults(localization);
             if (shipLayout.canvasSize == Vector2.zero)
                 shipLayout.canvasSize = new Vector2(1920f, 1080f);
             if (shipLayout.canvasScale <= 0.0001f)
@@ -133,6 +130,7 @@ namespace ShiftingWinds.Editor
             database.buildableRooms = new List<RoomDefinition> { bedsExtra, kitchen, workshop, recreation };
             database.crew = new List<CrewDefinition> { elena, marco, nadia, tomas, lucia };
             database.traits = allTraits;
+            database.events = CreateEventAssets();
             database.shipHullSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/FlyingShip.png");
             database.skySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/SkyBackground.png");
             EditorUtility.SetDirty(database);
@@ -164,7 +162,7 @@ namespace ShiftingWinds.Editor
             PrepareScene(database, mainUxml, panelSettings, roomTemplate, cardTemplate, tokenTemplate, buildRowTemplate);
             Selection.activeObject = database;
             EditorGUIUtility.PingObject(database);
-            Debug.Log("[ShiftingWinds] Fase 1 preparada con UI Toolkit. Abre Assets/Scenes/Prototype.unity y pulsa Play.");
+            Debug.Log("[ShiftingWinds] Prototipo (Fases 1-2) preparado con UI Toolkit. Abre Assets/Scenes/Prototype.unity y pulsa Play.");
         }
 
         private static PanelSettings GetOrCreatePanelSettings()
@@ -434,12 +432,92 @@ namespace ShiftingWinds.Editor
             return asset;
         }
 
+        private static List<EventDefinition> CreateEventAssets()
+        {
+            List<EventDefinition> assets = new List<EventDefinition>();
+            List<EventDefinition> defaults = EventLibrary.CreateDefaults();
+
+            foreach (EventDefinition source in defaults)
+            {
+                if (source == null)
+                    continue;
+
+                string path = $"{DataRoot}/Events/{source.eventId}.asset";
+                bool created = !System.IO.File.Exists(path);
+                EventDefinition asset = CreateOrLoad<EventDefinition>(path);
+
+                if (created)
+                {
+                    EditorUtility.CopySerialized(source, asset);
+                    EditorUtility.SetDirty(asset);
+                }
+
+                assets.Add(asset);
+                Object.DestroyImmediate(source);
+            }
+
+            return assets;
+        }
+
+        private static void MergeLocalizationDefaults(LocalizationDatabase localization)
+        {
+            if (localization == null)
+                return;
+
+            if (localization.entries == null)
+                localization.entries = new List<LocalizationEntry>();
+
+            // Estas claves son etiquetas de sistema que cambian con la fase;
+            // se actualizan aunque el asset ya exista. El resto se conserva.
+            HashSet<string> systemKeys = new HashSet<string>
+            {
+                "ui.phase",
+                "ui.help",
+                "ui.debug.title",
+                "ui.room.recreation_status",
+                "trait.Impulsivo.desc",
+                "trait.Naturalista.desc",
+                "trait.Introvertido.desc",
+                "trait.Extrovertido.desc"
+            };
+
+            Dictionary<string, LocalizationEntry> existing = new Dictionary<string, LocalizationEntry>();
+            foreach (LocalizationEntry entry in localization.entries)
+            {
+                if (entry != null && !string.IsNullOrEmpty(entry.key))
+                    existing[entry.key] = entry;
+            }
+
+            foreach (LocalizationEntry entry in Localization.GetDefaultEntries())
+            {
+                if (entry == null || string.IsNullOrEmpty(entry.key))
+                    continue;
+
+                if (existing.TryGetValue(entry.key, out LocalizationEntry current))
+                {
+                    if (!systemKeys.Contains(entry.key))
+                        continue;
+
+                    current.english = entry.english;
+                    current.spanish = entry.spanish;
+                }
+                else
+                {
+                    localization.entries.Add(entry);
+                    existing[entry.key] = entry;
+                }
+            }
+
+            EditorUtility.SetDirty(localization);
+        }
+
         private static void EnsureFolders()
         {
             EnsureFolder(DataRoot);
             EnsureFolder($"{DataRoot}/Traits");
             EnsureFolder($"{DataRoot}/Rooms");
             EnsureFolder($"{DataRoot}/Crew");
+            EnsureFolder($"{DataRoot}/Events");
         }
 
         private static void EnsureFolder(string path)

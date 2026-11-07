@@ -8,9 +8,9 @@ using UnityEngine.UIElements;
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Controlador de la interfaz UI Toolkit de la Fase 1. El árbol visual vive
-    /// en Assets/UI/Phase1.uxml y los estilos en Phase1.uss; aquí solo se enlazan
-    /// datos, eventos y referencias de arte sustituibles.
+    /// Controlador de la interfaz UI Toolkit. El árbol visual vive en
+    /// Assets/UI/Phase1.uxml y los estilos en Phase1.uss; aquí solo se enlazan
+    /// datos, eventos, relaciones y referencias de arte sustituibles.
     /// </summary>
     public class Phase1UIController : MonoBehaviour
     {
@@ -48,6 +48,7 @@ namespace ShiftingWinds
         private Button unassignButton;
         private Button debugButton;
         private Button carnetButton;
+        private Button relationsButton;
 
         private VisualElement shipElement;
         private VisualElement roomLayer;
@@ -77,6 +78,7 @@ namespace ShiftingWinds
         private Label carnetStatF;
         private Label carnetStatT;
         private Label carnetTraits;
+        private Label carnetRelations;
         private Label carnetHungerLabel;
         private Label carnetEnergyLabel;
         private Label carnetMoraleLabel;
@@ -95,6 +97,25 @@ namespace ShiftingWinds
         private Label debugNote;
         private Button debugClose;
         private Button debugLanguageButton;
+
+        private VisualElement eventModal;
+        private Label eventTitle;
+        private Label eventDescription;
+        private Label eventHint;
+        private VisualElement eventOptions;
+        private VisualElement eventOutcome;
+        private Label eventOutcomeHeading;
+        private Label eventOutcomeText;
+        private Label eventEffectsHeading;
+        private Label eventOutcomeEffects;
+        private Button eventContinue;
+
+        private VisualElement relationsModal;
+        private Label relationsTitle;
+        private Label relationsSubtitle;
+        private VisualElement relationsRows;
+        private Button relationsClose;
+        private Button relationsCloseBottom;
 
         private VisualElement gameOverModal;
         private Label gameOverTitle;
@@ -164,6 +185,11 @@ namespace ShiftingWinds
             if (!initialized || Keyboard.current == null)
                 return;
 
+            // Mientras hay un evento pendiente, el modal manda: no se abren
+            // otras ventanas ni se avanza el turno con atajos.
+            if (controller != null && controller.HasPendingEvent)
+                return;
+
             if (Keyboard.current.f1Key.wasPressedThisFrame)
             {
                 if (controller.State != null && !controller.State.IsGameOver)
@@ -172,7 +198,9 @@ namespace ShiftingWinds
 
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                if (IsOpen(carnetModal))
+                if (IsOpen(relationsModal))
+                    HideRelations();
+                else if (IsOpen(carnetModal))
                     HideCarnet();
                 else if (IsOpen(buildModal))
                     HideBuild();
@@ -204,6 +232,7 @@ namespace ShiftingWinds
             unassignButton = root.Q<Button>("unassign-button");
             debugButton = root.Q<Button>("debug-button");
             carnetButton = root.Q<Button>("carnet-button");
+            relationsButton = root.Q<Button>("relations-button");
 
             shipElement = root.Q<VisualElement>("ship");
             roomLayer = root.Q<VisualElement>("room-layer");
@@ -235,6 +264,7 @@ namespace ShiftingWinds
             carnetStatF = root.Q<Label>("carnet-stat-f");
             carnetStatT = root.Q<Label>("carnet-stat-t");
             carnetTraits = root.Q<Label>("carnet-traits");
+            carnetRelations = root.Q<Label>("carnet-relations");
             carnetHungerLabel = root.Q<Label>("carnet-hunger-label");
             carnetEnergyLabel = root.Q<Label>("carnet-energy-label");
             carnetMoraleLabel = root.Q<Label>("carnet-morale-label");
@@ -253,6 +283,25 @@ namespace ShiftingWinds
             debugNote = root.Q<Label>("debug-note");
             debugClose = root.Q<Button>("debug-close");
             debugLanguageButton = root.Q<Button>("debug-language");
+
+            eventModal = root.Q<VisualElement>("event-modal");
+            eventTitle = root.Q<Label>("event-title");
+            eventDescription = root.Q<Label>("event-description");
+            eventHint = root.Q<Label>("event-hint");
+            eventOptions = root.Q<VisualElement>("event-options");
+            eventOutcome = root.Q<VisualElement>("event-outcome");
+            eventOutcomeHeading = root.Q<Label>("event-outcome-heading");
+            eventOutcomeText = root.Q<Label>("event-outcome-text");
+            eventEffectsHeading = root.Q<Label>("event-effects-heading");
+            eventOutcomeEffects = root.Q<Label>("event-outcome-effects");
+            eventContinue = root.Q<Button>("event-continue");
+
+            relationsModal = root.Q<VisualElement>("relations-modal");
+            relationsTitle = root.Q<Label>("relations-title");
+            relationsSubtitle = root.Q<Label>("relations-subtitle");
+            relationsRows = root.Q<VisualElement>("relations-rows");
+            relationsClose = root.Q<Button>("relations-close");
+            relationsCloseBottom = root.Q<Button>("relations-close-bottom");
 
             gameOverModal = root.Q<VisualElement>("game-over");
             gameOverTitle = root.Q<Label>("game-over-title");
@@ -360,6 +409,7 @@ namespace ShiftingWinds
                 if (controller.SelectedCrew != null)
                     OpenCarnet(controller.SelectedCrew);
             };
+            relationsButton.clicked += ToggleRelations;
 
             buildClose.clicked += HideBuild;
             carnetClose.clicked += HideCarnet;
@@ -367,11 +417,16 @@ namespace ShiftingWinds
             carnetRestButton.clicked += () => controller.RestSelectedCrew();
             carnetUnassignButton.clicked += () => controller.UnassignSelectedCrew();
             debugClose.clicked += HideDebug;
+            eventContinue.clicked += controller.DismissEvent;
+            relationsClose.clicked += HideRelations;
+            relationsCloseBottom.clicked += HideRelations;
             restartButton.clicked += () =>
             {
                 HideBuild();
                 HideCarnet();
                 HideDebug();
+                HideRelations();
+                Hide(eventModal);
                 bootstrap.RestartGame();
             };
 
@@ -383,6 +438,7 @@ namespace ShiftingWinds
             root.Q<Button>("debug-repair").clicked += () => controller.RepairHullDebug(20f);
             root.Q<Button>("debug-kill").clicked += controller.KillSelectedDebug;
             root.Q<Button>("debug-defeat").clicked += controller.ForceDefeatDebug;
+            root.Q<Button>("debug-event").clicked += controller.TriggerEventDebug;
             if (debugLanguageButton != null)
                 debugLanguageButton.clicked += ToggleLanguage;
         }
@@ -403,6 +459,7 @@ namespace ShiftingWinds
             if (unassignButton != null) unassignButton.text = Localization.T("ui.unassign");
             if (debugButton != null) debugButton.text = Localization.T("ui.debug");
             if (carnetButton != null) carnetButton.text = Localization.T("ui.carnet");
+            if (relationsButton != null) relationsButton.text = Localization.T("ui.relations");
 
             if (buildTitle != null) buildTitle.text = Localization.T("ui.build.title");
             if (carnetTitle != null) carnetTitle.text = Localization.T("ui.carnet.title");
@@ -414,6 +471,15 @@ namespace ShiftingWinds
             if (carnetMoraleLabel != null) carnetMoraleLabel.text = Localization.T("ui.carnet.morale");
             if (carnetHealthLabel != null) carnetHealthLabel.text = Localization.T("ui.carnet.health");
 
+            if (eventHint != null) eventHint.text = Localization.T("ui.event.hint");
+            if (eventOutcomeHeading != null) eventOutcomeHeading.text = Localization.T("ui.event.outcome");
+            if (eventEffectsHeading != null) eventEffectsHeading.text = Localization.T("ui.event.effects");
+            if (eventContinue != null) eventContinue.text = Localization.T("ui.event.continue");
+
+            if (relationsTitle != null) relationsTitle.text = Localization.T("ui.relations.title");
+            if (relationsSubtitle != null) relationsSubtitle.text = Localization.T("ui.relations.subtitle");
+            if (relationsCloseBottom != null) relationsCloseBottom.text = Localization.T("ui.relations.close");
+
             if (debugTitle != null) debugTitle.text = Localization.T("ui.debug.title");
             SetButtonText("debug-food", "ui.debug.food");
             SetButtonText("debug-material", "ui.debug.material");
@@ -423,6 +489,7 @@ namespace ShiftingWinds
             SetButtonText("debug-repair", "ui.debug.repair");
             SetButtonText("debug-kill", "ui.debug.kill");
             SetButtonText("debug-defeat", "ui.debug.defeat");
+            SetButtonText("debug-event", "ui.debug.event");
             if (debugLanguageButton != null)
                 debugLanguageButton.text = Localization.T("ui.debug.language", Localization.LanguageLabel(Localization.CurrentLanguage));
             if (debugNote != null) debugNote.text = Localization.T("ui.debug.note");
@@ -508,14 +575,19 @@ namespace ShiftingWinds
             }
 
             bool gameOver = state.IsGameOver;
-            bool hasSelection = controller.SelectedCrew != null && !gameOver;
-            advanceButton.SetEnabled(!gameOver);
+            bool pendingEvent = controller.HasPendingEvent;
+            bool interactable = !gameOver && !pendingEvent;
+            bool hasSelection = controller.SelectedCrew != null && interactable;
+
+            advanceButton.SetEnabled(interactable);
             restButton.SetEnabled(hasSelection);
             unassignButton.SetEnabled(hasSelection && controller.SelectedCrew.AssignedRoom != null);
-            debugButton.SetEnabled(!gameOver);
+            debugButton.SetEnabled(interactable);
             carnetButton.SetEnabled(hasSelection);
+            relationsButton.SetEnabled(interactable);
 
             UpdateLog();
+            UpdateEventModal(state);
             UpdateGameOver(state);
 
             if (IsOpen(buildModal))
@@ -523,6 +595,9 @@ namespace ShiftingWinds
 
             if (IsOpen(carnetModal))
                 RefreshCarnet();
+
+            if (IsOpen(relationsModal))
+                RefreshRelations();
         }
 
         private void UpdateCrewTokens(GameState state)
@@ -570,8 +645,11 @@ namespace ShiftingWinds
 
         private void AnimateTokens()
         {
-            if (!initialized || controller == null || controller.State == null || controller.State.IsGameOver)
+            if (!initialized || controller == null || controller.State == null
+                || controller.State.IsGameOver || controller.HasPendingEvent)
+            {
                 return;
+            }
 
             float now = Time.time;
             Vector2 tokenSize = TokenSize;
@@ -646,6 +724,8 @@ namespace ShiftingWinds
                 HideBuild();
                 HideCarnet();
                 HideDebug();
+                HideRelations();
+                Hide(eventModal);
                 Show(gameOverModal);
                 gameOverReason.text = state.GameOverReason;
                 gameOverTurns.text = Localization.T("ui.gameover.turns", Mathf.Max(0, state.Turn - 1));
@@ -654,6 +734,288 @@ namespace ShiftingWinds
             {
                 Hide(gameOverModal);
             }
+        }
+
+        private void UpdateEventModal(GameState state)
+        {
+            if (controller.PendingEvent == null)
+            {
+                Hide(eventModal);
+                return;
+            }
+
+            HideBuild();
+            HideCarnet();
+            HideDebug();
+            HideRelations();
+            Show(eventModal);
+
+            EventDefinition evt = controller.PendingEvent;
+            eventTitle.text = Localization.T(evt.titleKey);
+            eventDescription.text = Localization.T(evt.descriptionKey);
+
+            EventSystem.EventResolution resolution = controller.LastEventResolution;
+            bool resolved = resolution != null;
+
+            if (eventHint != null)
+                eventHint.style.display = resolved ? DisplayStyle.None : DisplayStyle.Flex;
+            if (eventOptions != null)
+                eventOptions.style.display = resolved ? DisplayStyle.None : DisplayStyle.Flex;
+
+            if (!resolved)
+            {
+                Hide(eventOutcome);
+                BuildEventOptions(evt, state);
+                return;
+            }
+
+            Show(eventOutcome);
+            eventOutcomeText.text = Localization.T(
+                resolution.Outcome.textKey,
+                resolution.Involved != null ? resolution.Involved.FirstName : string.Empty);
+
+            string effects = EventSystem.DescribeEffects(resolution.Outcome, resolution.Involved);
+            eventOutcomeEffects.text = effects;
+            if (eventEffectsHeading != null)
+                eventEffectsHeading.style.display = string.IsNullOrEmpty(effects) ? DisplayStyle.None : DisplayStyle.Flex;
+            if (eventOutcomeEffects != null)
+                eventOutcomeEffects.style.display = string.IsNullOrEmpty(effects) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        private void BuildEventOptions(EventDefinition evt, GameState state)
+        {
+            if (eventOptions == null)
+                return;
+
+            eventOptions.Clear();
+            if (evt.options == null)
+                return;
+
+            for (int i = 0; i < evt.options.Count; i++)
+            {
+                EventOption option = evt.options[i];
+                if (option == null)
+                    continue;
+
+                int optionIndex = i;
+                bool canChoose = EventSystem.CanChooseOption(state, option);
+                CrewMember involved = EventSystem.FindInvolvedCrew(state, option);
+
+                VisualElement row = new VisualElement();
+                row.AddToClassList("event-option");
+                if (!canChoose)
+                    row.AddToClassList("is-disabled");
+
+                Label label = new Label(Localization.T(option.labelKey));
+                label.AddToClassList("event-option-label");
+
+                Label hint = new Label(BuildEventOptionHint(option, involved, canChoose));
+                hint.AddToClassList("event-option-hint");
+
+                Button hit = new Button(() => controller.ChooseEventOption(optionIndex));
+                hit.AddToClassList("event-option-hit");
+                hit.focusable = false;
+                hit.SetEnabled(canChoose);
+
+                row.Add(label);
+                row.Add(hint);
+                row.Add(hit);
+                eventOptions.Add(row);
+            }
+        }
+
+        private string BuildEventOptionHint(EventOption option, CrewMember involved, bool canChoose)
+        {
+            string traitHint;
+            if (option.requiredTrait == TraitId.None)
+            {
+                traitHint = Localization.T("ui.event.plain");
+            }
+            else
+            {
+                string traitName = Localization.TraitName(option.requiredTrait);
+                traitHint = involved != null
+                    ? Localization.T("ui.event.trait_ready", traitName, involved.FirstName)
+                    : Localization.T("ui.event.trait_missing", traitName);
+            }
+
+            if (canChoose)
+                return traitHint;
+
+            string blocked = controller.State != null && !controller.State.HasRecruitAvailable
+                ? Localization.T("ui.event.no_survivors")
+                : Localization.T("ui.event.no_bed");
+            return blocked + " · " + traitHint;
+        }
+
+        private void ToggleRelations()
+        {
+            if (IsOpen(relationsModal))
+            {
+                HideRelations();
+                return;
+            }
+
+            OpenRelations();
+        }
+
+        private void OpenRelations()
+        {
+            if (controller.State == null || controller.State.IsGameOver || controller.HasPendingEvent)
+                return;
+
+            HideBuild();
+            HideCarnet();
+            HideDebug();
+            Show(relationsModal);
+            RefreshRelations();
+        }
+
+        private void HideRelations()
+        {
+            Hide(relationsModal);
+            if (relationsRows != null)
+                relationsRows.Clear();
+        }
+
+        private void RefreshRelations()
+        {
+            if (relationsRows == null || controller.State == null)
+                return;
+
+            relationsRows.Clear();
+
+            List<CrewMember> living = new List<CrewMember>();
+            foreach (CrewMember crew in controller.State.Crew)
+            {
+                if (crew != null && crew.IsAlive)
+                    living.Add(crew);
+            }
+
+            if (living.Count < 2)
+            {
+                Label empty = new Label(Localization.T("ui.relations.empty"));
+                empty.AddToClassList("relations-subtitle");
+                relationsRows.Add(empty);
+                return;
+            }
+
+            for (int i = 0; i < living.Count; i++)
+            {
+                for (int j = i + 1; j < living.Count; j++)
+                {
+                    CrewMember a = living[i];
+                    CrewMember b = living[j];
+                    float affinity = RelationshipSystem.GetAffinity(controller.State, a, b);
+                    bool sharing = a.AssignedRoom != null
+                                   && a.AssignedRoom == b.AssignedRoom
+                                   && a.AssignedRoom.IsBuilt;
+
+                    VisualElement row = new VisualElement();
+                    row.AddToClassList("relation-row");
+
+                    VisualElement head = new VisualElement();
+                    head.AddToClassList("relation-head");
+
+                    Label names = new Label($"{a.FirstName} — {b.FirstName}");
+                    names.AddToClassList("relation-names");
+
+                    Label status = new Label(RelationshipStatusText(affinity, sharing));
+                    status.AddToClassList("relation-status");
+                    status.AddToClassList(RelationshipStatusClass(affinity));
+
+                    Label value = new Label(affinity.ToString("+0;-0;0"));
+                    value.AddToClassList("relation-value");
+
+                    head.Add(names);
+                    head.Add(status);
+                    head.Add(value);
+
+                    VisualElement bar = new VisualElement();
+                    bar.AddToClassList("relation-bar");
+
+                    VisualElement fill = new VisualElement();
+                    fill.AddToClassList("relation-fill");
+                    fill.AddToClassList(affinity >= 0f ? "positive" : "negative");
+                    fill.style.width = Length.Percent(Mathf.Abs(affinity));
+                    bar.Add(fill);
+
+                    row.Add(head);
+                    row.Add(bar);
+                    relationsRows.Add(row);
+                }
+            }
+        }
+
+        private string RelationshipStatusText(float affinity, bool sharing)
+        {
+            string status;
+            if (affinity >= controller.State.Config.friendThreshold)
+                status = Localization.T("ui.relations.friends");
+            else if (affinity <= controller.State.Config.rivalThreshold)
+                status = Localization.T("ui.relations.rivals");
+            else
+                status = Localization.T("ui.relations.neutral");
+
+            if (sharing)
+                status += Localization.T("ui.relations.sharing");
+
+            return status;
+        }
+
+        private string RelationshipStatusClass(float affinity)
+        {
+            if (affinity >= controller.State.Config.friendThreshold)
+                return "is-friends";
+            if (affinity <= controller.State.Config.rivalThreshold)
+                return "is-rivals";
+            return "is-neutral";
+        }
+
+        private string BuildBondSummary(CrewMember crew)
+        {
+            if (controller.State == null || crew == null)
+                return Localization.T("ui.carnet.no_bonds");
+
+            CrewMember best = null;
+            CrewMember worst = null;
+            float bestValue = float.MinValue;
+            float worstValue = float.MaxValue;
+            int others = 0;
+
+            foreach (CrewMember other in controller.State.Crew)
+            {
+                if (other == null || other == crew || !other.IsAlive)
+                    continue;
+
+                others++;
+                float affinity = RelationshipSystem.GetAffinity(controller.State, crew, other);
+                if (affinity > bestValue)
+                {
+                    bestValue = affinity;
+                    best = other;
+                }
+
+                if (affinity < worstValue)
+                {
+                    worstValue = affinity;
+                    worst = other;
+                }
+            }
+
+            if (others == 0 || best == null)
+                return Localization.T("ui.carnet.no_bonds");
+
+            if (Mathf.Abs(bestValue) < 1f && Mathf.Abs(worstValue) < 1f)
+                return Localization.T("ui.carnet.no_bonds");
+
+            StringBuilder builder = new StringBuilder();
+            builder.Append(best.FirstName).Append(' ').Append(bestValue.ToString("+0;-0;0"));
+
+            if (worst != null && worst != best && Mathf.Abs(worstValue) >= 1f)
+                builder.Append(" · ").Append(worst.FirstName).Append(' ').Append(worstValue.ToString("+0;-0;0"));
+
+            return builder.ToString();
         }
 
         private void SetValueState(Label label, float value, float warnBelow, float dangerBelow)
@@ -709,6 +1071,7 @@ namespace ShiftingWinds
             pendingBuildSlot = slotIndex;
             HideCarnet();
             HideDebug();
+            HideRelations();
             Show(buildModal);
             RefreshBuildModal();
         }
@@ -752,6 +1115,7 @@ namespace ShiftingWinds
             controller.SelectCrew(crew);
             HideBuild();
             HideDebug();
+            HideRelations();
             Show(carnetModal);
             RefreshCarnet();
         }
@@ -797,6 +1161,9 @@ namespace ShiftingWinds
                 ? Localization.T("ui.carnet.no_traits")
                 : Localization.T("ui.carnet.traits", traits);
 
+            if (carnetRelations != null)
+                carnetRelations.text = Localization.T("ui.carnet.relations", BuildBondSummary(crew));
+
             SetBar(carnetHungerFill, carnetHungerValue, crew.Hunger);
             SetBar(carnetEnergyFill, carnetEnergyValue, crew.Energy);
             SetBar(carnetMoraleFill, carnetMoraleValue, crew.Morale);
@@ -819,6 +1186,7 @@ namespace ShiftingWinds
 
             HideBuild();
             HideCarnet();
+            HideRelations();
             Show(debugModal);
         }
 
@@ -1196,14 +1564,14 @@ namespace ShiftingWinds
                 {
                     case RoomType.Kitchen:
                     {
-                        float food = RoomSystem.EstimateFoodProduction(room, state.Config);
+                        float food = RoomSystem.EstimateFoodProduction(room, state);
                         return food > 0.01f
                             ? Localization.T("ui.room.food_status", food.ToString("0.#"))
                             : Localization.T("ui.room.no_cook");
                     }
                     case RoomType.Workshop:
                     {
-                        float repair = IntegritySystem.EstimateWorkshopRepair(room, state.Config);
+                        float repair = IntegritySystem.EstimateWorkshopRepair(room, state);
                         return repair > 0.01f
                             ? Localization.T("ui.room.repair_status", repair.ToString("0.#"))
                             : Localization.T("ui.room.no_mechanic");
@@ -1212,7 +1580,10 @@ namespace ShiftingWinds
                         return Localization.T("ui.room.beds_status", room.Workers.Count, room.Definition.bedCapacity, state.Config.energyRestGain.ToString("0"));
                     case RoomType.Recreation:
                         return room.Workers.Count > 0
-                            ? Localization.T("ui.room.recreation_status", state.Config.recreationMoraleGain.ToString("0"))
+                            ? Localization.T(
+                                "ui.room.recreation_status",
+                                state.Config.recreationMoraleGain.ToString("0"),
+                                state.Config.traumaRecoveryRecreation.ToString("0"))
                             : Localization.T("ui.room.no_staff");
                     case RoomType.Helm:
                         return room.Workers.Count > 0

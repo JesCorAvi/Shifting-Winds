@@ -22,6 +22,9 @@ namespace ShiftingWinds
         public List<CrewDefinition> crew = new List<CrewDefinition>();
         public List<TraitDefinition> traits = new List<TraitDefinition>();
 
+        [Header("Eventos (Fase 2)")]
+        public List<EventDefinition> events = new List<EventDefinition>();
+
         [Header("Disposición física del interior (editable)")]
         public ShipLayout shipLayout;
 

@@ -36,6 +36,8 @@ namespace ShiftingWinds
         public float lowNeedThreshold = 30f;
         public float restingMoraleGain = 2f;
         public float recreationMoraleGain = 12f;
+        public float traumaRecoveryRest = 1f;
+        public float traumaRecoveryRecreation = 2f;
         public float healthLossNoFood = 5f;
         public float healthLossNoEnergy = 3f;
         public float healthRecovery = 2f;
@@ -65,5 +67,24 @@ namespace ShiftingWinds
         [Range(0f, 1f)] public float lowEnergyEfficiencyMultiplier = 0.5f;
         [Range(0f, 100f)] public float lowMoraleThreshold = 20f;
         [Range(0f, 100f)] public float lowEnergyThreshold = 20f;
+
+        [Header("Eventos (Fase 2)")]
+        [Range(0f, 1f)] public float eventChance = 0.55f;
+        [Min(1)] public int firstEventTurn = 2;
+        [Min(0)] public int eventMinGapTurns = 2;
+
+        [Header("Afinidad (Fase 2)")]
+        [Tooltip("Afinidad base por turno al compartir sala.")]
+        public float affinityShareGain = 3f;
+        public float affinityExtrovertBonus = 2f;
+        public float affinityIntrovertPenalty = 1f;
+        public float affinityOptimistBonus = 1f;
+        public float affinityPessimistPenalty = 1f;
+        [Range(0f, 100f)] public float friendThreshold = 25f;
+        [Range(-100f, 0f)] public float rivalThreshold = -25f;
+        public float friendMoraleBonus = 2f;
+        public float rivalMoralePenalty = 2f;
+        [Tooltip("Cuánto modula la afinidad media con los compañeros de sala la producción (0.15 = ±15%).")]
+        [Range(0f, 1f)] public float affinityWorkBonus = 0.15f;
     }
 }

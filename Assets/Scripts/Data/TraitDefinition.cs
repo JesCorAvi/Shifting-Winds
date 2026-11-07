@@ -11,7 +11,10 @@ namespace ShiftingWinds
         Impulsivo,
         Naturalista,
         Introvertido,
-        Extrovertido
+        Extrovertido,
+        // Solo se usa en opciones de evento sin control de rasgo.
+        // Se añade al final para no alterar los valores ya serializados.
+        None
     }
 
     /// <summary>
