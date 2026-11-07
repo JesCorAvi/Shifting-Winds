@@ -21,7 +21,15 @@ namespace ShiftingWinds
                 CreateNightmares(),
                 CreateFarm(),
                 CreateArgument(),
-                CreateStowaway()
+                CreateStowaway(),
+                CreateLootClinic(),
+                CreateLootGenerator(),
+                CreateLootSurvivor(),
+                CreateLootCollapse(),
+                CreateLootDogs(),
+                CreateDangerRaiders(),
+                CreateDangerStorm(),
+                CreateDangerSandstorm()
             };
         }
 
@@ -205,6 +213,186 @@ namespace ShiftingWinds
             return evt;
         }
 
+        private static EventDefinition CreateLootClinic()
+        {
+            EventDefinition evt = Create("loot_clinic", "event.loot_clinic.title", "event.loot_clinic.desc", 1, 2, 1f);
+            evt.category = EventCategory.Loot;
+            evt.options.Add(Option(
+                "event.loot_clinic.opt1.label",
+                TraitId.Manitas,
+                Outcome("event.loot_clinic.opt1.trait", food: 4, partyTrauma: -3f, involvedMorale: 2f),
+                Outcome("event.loot_clinic.opt1.default", food: 1, partyHealth: -2f)));
+            evt.options.Add(Option(
+                "event.loot_clinic.opt2.label",
+                TraitId.Impulsivo,
+                Outcome("event.loot_clinic.opt2.trait", food: 6, partyHealth: -6f, partyTrauma: 4f),
+                Outcome("event.loot_clinic.opt2.default", food: 3, partyTrauma: 3f)));
+            evt.options.Add(Option(
+                "event.loot_clinic.opt3.label",
+                TraitId.None,
+                null,
+                Outcome("event.loot_clinic.opt3.default", partyMorale: 1f)));
+            return evt;
+        }
+
+        private static EventDefinition CreateLootGenerator()
+        {
+            EventDefinition evt = Create("loot_generator", "event.loot_generator.title", "event.loot_generator.desc", 1, 2, 1f);
+            evt.category = EventCategory.Loot;
+            evt.options.Add(Option(
+                "event.loot_generator.opt1.label",
+                TraitId.Manitas,
+                Outcome("event.loot_generator.opt1.trait", materials: 10, partyEnergy: -8f),
+                Outcome("event.loot_generator.opt1.default", materials: 5, partyEnergy: -12f)));
+            evt.options.Add(Option(
+                "event.loot_generator.opt2.label",
+                TraitId.Gymrat,
+                Outcome("event.loot_generator.opt2.trait", materials: 7, partyEnergy: -6f, partyTrauma: 2f),
+                Outcome("event.loot_generator.opt2.default", materials: 1, partyEnergy: -6f)));
+            evt.options.Add(Option(
+                "event.loot_generator.opt3.label",
+                TraitId.None,
+                null,
+                Outcome("event.loot_generator.opt3.default", partyMorale: 1f)));
+            return evt;
+        }
+
+        private static EventDefinition CreateLootSurvivor()
+        {
+            EventDefinition evt = Create("loot_survivor", "event.loot_survivor.title", "event.loot_survivor.desc", 1, 2, 1f);
+            evt.category = EventCategory.Loot;
+
+            EventOption rescue = Option(
+                "event.loot_survivor.opt1.label",
+                TraitId.Gymrat,
+                Outcome("event.loot_survivor.opt1.trait", food: -1, groupMorale: 4f, partyHealth: -3f, recruit: true),
+                Outcome("event.loot_survivor.opt1.default", food: -1, groupMorale: 2f, partyHealth: -7f, recruit: true));
+            rescue.requiresFreeBed = true;
+            evt.options.Add(rescue);
+
+            evt.options.Add(Option(
+                "event.loot_survivor.opt2.label",
+                TraitId.Optimista,
+                Outcome("event.loot_survivor.opt2.trait", food: -2, groupMorale: 3f, partyMorale: 2f),
+                Outcome("event.loot_survivor.opt2.default", food: -2, groupMorale: -2f, partyTrauma: 2f)));
+            evt.options.Add(Option(
+                "event.loot_survivor.opt3.label",
+                TraitId.None,
+                null,
+                Outcome("event.loot_survivor.opt3.default", groupMorale: -4f, partyTrauma: 3f)));
+            return evt;
+        }
+
+        private static EventDefinition CreateLootCollapse()
+        {
+            EventDefinition evt = Create("loot_collapse", "event.loot_collapse.title", "event.loot_collapse.desc", 1, 2, 1f);
+            evt.category = EventCategory.Loot;
+            evt.options.Add(Option(
+                "event.loot_collapse.opt1.label",
+                TraitId.Gymrat,
+                Outcome("event.loot_collapse.opt1.trait", materials: 4, groupMorale: 2f, partyHealth: -4f),
+                Outcome("event.loot_collapse.opt1.default", materials: 2, partyHealth: -9f, partyTrauma: 4f)));
+            evt.options.Add(Option(
+                "event.loot_collapse.opt2.label",
+                TraitId.Impulsivo,
+                Outcome("event.loot_collapse.opt2.trait", materials: -3, partyHealth: -2f, partyMorale: -2f),
+                Outcome("event.loot_collapse.opt2.default", materials: -4, partyHealth: -4f, partyMorale: -3f)));
+            evt.options.Add(Option(
+                "event.loot_collapse.opt3.label",
+                TraitId.None,
+                null,
+                Outcome("event.loot_collapse.opt3.default", partyEnergy: -6f, partyMorale: -1f, partyTrauma: 2f)));
+            return evt;
+        }
+
+        private static EventDefinition CreateLootDogs()
+        {
+            EventDefinition evt = Create("loot_dogs", "event.loot_dogs.title", "event.loot_dogs.desc", 1, 2, 1f);
+            evt.category = EventCategory.Loot;
+            evt.options.Add(Option(
+                "event.loot_dogs.opt1.label",
+                TraitId.Impulsivo,
+                Outcome("event.loot_dogs.opt1.trait", food: 5, partyHealth: -8f, partyTrauma: 3f),
+                Outcome("event.loot_dogs.opt1.default", food: 2, partyHealth: -10f, partyTrauma: 4f)));
+            evt.options.Add(Option(
+                "event.loot_dogs.opt2.label",
+                TraitId.Naturalista,
+                Outcome("event.loot_dogs.opt2.trait", food: -2, partyMorale: 3f),
+                Outcome("event.loot_dogs.opt2.default", food: -2, partyHealth: -3f, partyTrauma: 2f)));
+            evt.options.Add(Option(
+                "event.loot_dogs.opt3.label",
+                TraitId.None,
+                null,
+                Outcome("event.loot_dogs.opt3.default", partyMorale: -2f, partyTrauma: 1f)));
+            return evt;
+        }
+
+        private static EventDefinition CreateDangerRaiders()
+        {
+            EventDefinition evt = Create("danger_raiders", "event.danger_raiders.title", "event.danger_raiders.desc", 1, 3, 1f);
+            evt.category = EventCategory.Danger;
+            evt.options.Add(Option(
+                "event.danger_raiders.opt1.label",
+                TraitId.Gymrat,
+                Outcome("event.danger_raiders.opt1.trait", integrity: -4f, groupMorale: 2f),
+                Outcome("event.danger_raiders.opt1.default", integrity: -12f, groupHealth: -3f, groupMorale: -4f)));
+            evt.options.Add(Option(
+                "event.danger_raiders.opt2.label",
+                TraitId.Pesimista,
+                Outcome("event.danger_raiders.opt2.trait", materials: -6, groupMorale: 1f),
+                Outcome("event.danger_raiders.opt2.default", materials: -10, groupMorale: -3f)));
+            evt.options.Add(Option(
+                "event.danger_raiders.opt3.label",
+                TraitId.Introvertido,
+                Outcome("event.danger_raiders.opt3.trait", groupMorale: 2f, groupEnergy: -4f),
+                Outcome("event.danger_raiders.opt3.default", materials: -4, groupEnergy: -6f, groupMorale: -2f)));
+            return evt;
+        }
+
+        private static EventDefinition CreateDangerStorm()
+        {
+            EventDefinition evt = Create("danger_storm", "event.danger_storm.title", "event.danger_storm.desc", 1, 3, 1f);
+            evt.category = EventCategory.Danger;
+            evt.options.Add(Option(
+                "event.danger_storm.opt1.label",
+                TraitId.Naturalista,
+                Outcome("event.danger_storm.opt1.trait", integrity: -5f, groupEnergy: -5f),
+                Outcome("event.danger_storm.opt1.default", integrity: -14f, groupHealth: -4f, groupEnergy: -8f)));
+            evt.options.Add(Option(
+                "event.danger_storm.opt2.label",
+                TraitId.Manitas,
+                Outcome("event.danger_storm.opt2.trait", integrity: -8f, groupEnergy: -4f, groupMorale: 1f),
+                Outcome("event.danger_storm.opt2.default", integrity: -18f, groupHealth: -5f, groupMorale: -4f)));
+            evt.options.Add(Option(
+                "event.danger_storm.opt3.label",
+                TraitId.None,
+                null,
+                Outcome("event.danger_storm.opt3.default", materials: -5, integrity: -3f, groupMorale: -1f)));
+            return evt;
+        }
+
+        private static EventDefinition CreateDangerSandstorm()
+        {
+            EventDefinition evt = Create("danger_sandstorm", "event.danger_sandstorm.title", "event.danger_sandstorm.desc", 1, 3, 1f);
+            evt.category = EventCategory.Danger;
+            evt.options.Add(Option(
+                "event.danger_sandstorm.opt1.label",
+                TraitId.Manitas,
+                Outcome("event.danger_sandstorm.opt1.trait", integrity: -2f, groupHealth: -1f),
+                Outcome("event.danger_sandstorm.opt1.default", integrity: -4f, groupHealth: -5f, groupEnergy: -4f)));
+            evt.options.Add(Option(
+                "event.danger_sandstorm.opt2.label",
+                TraitId.Optimista,
+                Outcome("event.danger_sandstorm.opt2.trait", groupMorale: 3f, groupEnergy: -6f),
+                Outcome("event.danger_sandstorm.opt2.default", groupMorale: -3f, groupEnergy: -8f)));
+            evt.options.Add(Option(
+                "event.danger_sandstorm.opt3.label",
+                TraitId.Naturalista,
+                Outcome("event.danger_sandstorm.opt3.trait", integrity: -1f, groupEnergy: -4f, groupMorale: 1f),
+                Outcome("event.danger_sandstorm.opt3.default", groupEnergy: -10f, groupMorale: -2f)));
+            return evt;
+        }
+
         private static EventDefinition Create(string id, string titleKey, string descriptionKey, int minTurn, int cooldown, float weight)
         {
             EventDefinition evt = ScriptableObject.CreateInstance<EventDefinition>();
@@ -242,6 +430,10 @@ namespace ShiftingWinds
             float involvedHealth = 0f,
             float involvedEnergy = 0f,
             float involvedTrauma = 0f,
+            float partyMorale = 0f,
+            float partyHealth = 0f,
+            float partyEnergy = 0f,
+            float partyTrauma = 0f,
             float lowestPairAffinity = 0f,
             bool recruit = false)
         {
@@ -259,6 +451,10 @@ namespace ShiftingWinds
                 involvedHealth = involvedHealth,
                 involvedEnergy = involvedEnergy,
                 involvedTrauma = involvedTrauma,
+                partyMorale = partyMorale,
+                partyHealth = partyHealth,
+                partyEnergy = partyEnergy,
+                partyTrauma = partyTrauma,
                 lowestPairAffinity = lowestPairAffinity,
                 recruit = recruit
             };

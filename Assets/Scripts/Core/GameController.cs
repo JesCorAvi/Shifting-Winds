@@ -16,13 +16,20 @@ namespace ShiftingWinds
         public EventDefinition PendingEvent { get; private set; }
         public EventSystem.EventResolution LastEventResolution { get; private set; }
         public bool HasPendingEvent => PendingEvent != null;
+        public bool HasLootResult { get; private set; }
+        public int LootFoodGained { get; private set; }
+        public int LootMaterialsGained { get; private set; }
+        public bool LootWasLost { get; private set; }
+        public IReadOnlyList<CrewMember> PendingLooters => pendingLooters;
 
         public event Action StateChanged;
 
         private readonly List<string> logEntries = new List<string>();
         private readonly List<EventDefinition> eventPool = new List<EventDefinition>();
+        private readonly List<CrewMember> pendingLooters = new List<CrewMember>();
         private const int MaxLogEntries = 80;
         private int debugEventCursor;
+        private int pendingLootNodeIndex = -1;
 
         public IReadOnlyList<string> LogLines => logEntries;
 
@@ -33,6 +40,9 @@ namespace ShiftingWinds
             SelectedCrew = null;
             PendingEvent = null;
             LastEventResolution = null;
+            ResetLootResult();
+            pendingLooters.Clear();
+            pendingLootNodeIndex = -1;
             debugEventCursor = 0;
             BuildEventPool(database);
             logEntries.Clear();
@@ -176,12 +186,43 @@ namespace ShiftingWinds
                 return false;
             }
 
+            bool isLootEvent = PendingEvent.category == EventCategory.Loot;
+            IReadOnlyList<CrewMember> party = isLootEvent ? pendingLooters : null;
+
             List<string> eventLog = new List<string>();
-            EventSystem.EventResolution resolution = EventSystem.Resolve(State, PendingEvent, optionIndex, eventLog);
+            EventSystem.EventResolution resolution = EventSystem.Resolve(
+                State,
+                PendingEvent,
+                optionIndex,
+                eventLog,
+                party,
+                isLootEvent ? party : null);
+
             if (resolution == null)
                 return false;
 
             LastEventResolution = resolution;
+            ResetLootResult();
+
+            if (isLootEvent)
+            {
+                LootSystem.ApplyBaseLoot(
+                    State,
+                    pendingLootNodeIndex,
+                    pendingLooters,
+                    out int food,
+                    out int materials,
+                    out bool lost,
+                    eventLog);
+
+                HasLootResult = true;
+                LootFoodGained = food;
+                LootMaterialsGained = materials;
+                LootWasLost = lost;
+            }
+
+            pendingLooters.Clear();
+            pendingLootNodeIndex = -1;
             logEntries.AddRange(eventLog);
             TrimLog();
             NotifyStateChanged();
@@ -193,9 +234,117 @@ namespace ShiftingWinds
             if (PendingEvent == null)
                 return;
 
+            EventDefinition dismissed = PendingEvent;
+            bool wasLoot = LastEventResolution != null
+                           && dismissed.category == EventCategory.Loot;
+
             PendingEvent = null;
             LastEventResolution = null;
+            ResetLootResult();
+
+            if (wasLoot && !State.IsGameOver && State.Map != null && State.Map.IsLanded)
+                TryTriggerLootDanger();
+
             NotifyStateChanged();
+        }
+
+        public bool StartLoot(IReadOnlyList<CrewMember> looters)
+        {
+            if (State == null || State.IsGameOver || PendingEvent != null || !MapSystem.CanLoot(State))
+                return false;
+
+            if (looters == null || looters.Count == 0)
+                return false;
+
+            int maxParty = Mathf.Max(1, State.Config.lootMaxParty);
+            List<CrewMember> party = new List<CrewMember>();
+
+            foreach (CrewMember looter in looters)
+            {
+                if (looter == null || !looter.IsAlive || !State.Crew.Contains(looter) || party.Contains(looter))
+                    continue;
+
+                party.Add(looter);
+                if (party.Count >= maxParty)
+                    break;
+            }
+
+            if (party.Count == 0)
+                return false;
+
+            if (!MapSystem.ConsumeLootCharge(State, out string message))
+            {
+                AddLog(message);
+                NotifyStateChanged();
+                return false;
+            }
+
+            pendingLooters.Clear();
+            pendingLooters.AddRange(party);
+            pendingLootNodeIndex = State.Map.CurrentNodeIndex;
+            ResetLootResult();
+
+            string nodeName = MapSystem.GetNodeName(State, pendingLootNodeIndex);
+            AddLog(Localization.T("log.loot_start", nodeName, party.Count));
+
+            MapNodeState nodeState = State.Map.CurrentNodeState;
+            if (nodeState != null && nodeState.LootCharges <= 0)
+                AddLog(Localization.T("log.node_depleted", nodeName));
+
+            EventDefinition lootEvent = EventSystem.SelectEvent(State, eventPool, EventCategory.Loot);
+            if (lootEvent == null)
+                lootEvent = EventSystem.SelectEvent(State, eventPool, EventCategory.Loot, true);
+
+            if (lootEvent != null)
+            {
+                BeginEvent(lootEvent);
+            }
+            else
+            {
+                List<string> lootLog = new List<string>();
+                LootSystem.ApplyBaseLoot(
+                    State,
+                    pendingLootNodeIndex,
+                    pendingLooters,
+                    out int food,
+                    out int materials,
+                    out bool lost,
+                    lootLog);
+
+                HasLootResult = true;
+                LootFoodGained = food;
+                LootMaterialsGained = materials;
+                LootWasLost = lost;
+                pendingLooters.Clear();
+                pendingLootNodeIndex = -1;
+                logEntries.AddRange(lootLog);
+                TrimLog();
+            }
+
+            NotifyStateChanged();
+            return true;
+        }
+
+        public bool SetSail(int destinationIndex)
+        {
+            if (State == null || State.IsGameOver || PendingEvent != null)
+                return false;
+
+            bool success = MapSystem.TryStartTravel(State, destinationIndex, out string message);
+            AddLog(message);
+            NotifyStateChanged();
+            return success;
+        }
+
+        public bool TakeOff()
+        {
+            if (State == null || State.IsGameOver || PendingEvent != null)
+                return false;
+
+            bool success = MapSystem.TryTakeOff(State, out string message);
+            AddLog(message);
+            NotifyStateChanged();
+            return success;
         }
 
         public void TriggerEventDebug()
@@ -203,13 +352,22 @@ namespace ShiftingWinds
             if (State == null || State.IsGameOver || PendingEvent != null || eventPool.Count == 0)
                 return;
 
+            EventCategory category = State.Map != null && State.Map.IsLanded
+                ? EventCategory.Danger
+                : EventCategory.Ship;
+
             for (int i = 0; i < eventPool.Count; i++)
             {
                 EventDefinition candidate = eventPool[debugEventCursor % eventPool.Count];
                 debugEventCursor++;
 
-                if (candidate == null || candidate.options == null || candidate.options.Count == 0)
+                if (candidate == null
+                    || candidate.category != category
+                    || candidate.options == null
+                    || candidate.options.Count == 0)
+                {
                     continue;
+                }
 
                 BeginEvent(candidate);
                 NotifyStateChanged();
@@ -297,6 +455,9 @@ namespace ShiftingWinds
             SelectedCrew = null;
             PendingEvent = null;
             LastEventResolution = null;
+            ResetLootResult();
+            pendingLooters.Clear();
+            pendingLootNodeIndex = -1;
             debugEventCursor = 0;
             logEntries.Clear();
             AddLog(Localization.T("log.new_run"));
@@ -317,16 +478,75 @@ namespace ShiftingWinds
                 }
             }
 
-            // El prototipo funciona aunque el setup todavía no haya creado los
-            // assets de eventos: usa las definiciones integradas en memoria.
-            if (eventPool.Count == 0)
-                eventPool.AddRange(EventLibrary.CreateDefaults());
+            bool hasShip = false;
+            bool hasLoot = false;
+            bool hasDanger = false;
+            foreach (EventDefinition evt in eventPool)
+            {
+                if (evt.category == EventCategory.Loot)
+                    hasLoot = true;
+                else if (evt.category == EventCategory.Danger)
+                    hasDanger = true;
+                else
+                    hasShip = true;
+            }
+
+            // El prototipo funciona aunque el setup no haya creado los assets
+            // o venga de una fase anterior con solo eventos de nave: completa
+            // las categorías que falten con las definiciones integradas.
+            if (eventPool.Count == 0 || !hasShip || !hasLoot || !hasDanger)
+            {
+                foreach (EventDefinition evt in EventLibrary.CreateDefaults())
+                {
+                    if (evt == null)
+                        continue;
+
+                    bool exists = false;
+                    foreach (EventDefinition current in eventPool)
+                    {
+                        if (current != null && current.eventId == evt.eventId)
+                        {
+                            exists = true;
+                            break;
+                        }
+                    }
+
+                    if (!exists)
+                        eventPool.Add(evt);
+                }
+            }
         }
 
         private void TryTriggerEvent()
         {
-            if (EventSystem.TryTrigger(State, eventPool, out EventDefinition evt))
+            EventCategory category = State.Map != null && State.Map.IsLanded
+                ? EventCategory.Danger
+                : EventCategory.Ship;
+
+            if (EventSystem.TryTrigger(State, eventPool, category, out EventDefinition evt))
                 BeginEvent(evt);
+        }
+
+        private void TryTriggerLootDanger()
+        {
+            if (State == null || State.Config == null)
+                return;
+
+            if (State.Config.landedDangerChance <= 0f
+                || UnityEngine.Random.value > State.Config.landedDangerChance)
+            {
+                return;
+            }
+
+            EventDefinition danger = EventSystem.SelectEvent(State, eventPool, EventCategory.Danger);
+            if (danger == null)
+                danger = EventSystem.SelectEvent(State, eventPool, EventCategory.Danger, true);
+
+            if (danger == null)
+                return;
+
+            AddLog(Localization.T("log.landed_danger"));
+            BeginEvent(danger);
         }
 
         private void BeginEvent(EventDefinition evt)
@@ -336,7 +556,16 @@ namespace ShiftingWinds
 
             PendingEvent = evt;
             LastEventResolution = null;
+            ResetLootResult();
             AddLog(Localization.T("log.event", Localization.T(evt.titleKey)));
+        }
+
+        private void ResetLootResult()
+        {
+            HasLootResult = false;
+            LootFoodGained = 0;
+            LootMaterialsGained = 0;
+            LootWasLost = false;
         }
 
         public void AddLog(string line)

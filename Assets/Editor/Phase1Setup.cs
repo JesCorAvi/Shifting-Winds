@@ -131,6 +131,7 @@ namespace ShiftingWinds.Editor
             database.crew = new List<CrewDefinition> { elena, marco, nadia, tomas, lucia };
             database.traits = allTraits;
             database.events = CreateEventAssets();
+            database.mapNodes = CreateMapNodeAssets();
             database.shipHullSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/FlyingShip.png");
             database.skySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/SkyBackground.png");
             EditorUtility.SetDirty(database);
@@ -459,6 +460,33 @@ namespace ShiftingWinds.Editor
             return assets;
         }
 
+        private static List<MapNodeDefinition> CreateMapNodeAssets()
+        {
+            List<MapNodeDefinition> assets = new List<MapNodeDefinition>();
+            List<MapNodeDefinition> defaults = MapLibrary.CreateDefaultNodes();
+
+            foreach (MapNodeDefinition source in defaults)
+            {
+                if (source == null)
+                    continue;
+
+                string path = $"{DataRoot}/Map/{source.nodeId}.asset";
+                bool created = !System.IO.File.Exists(path);
+                MapNodeDefinition asset = CreateOrLoad<MapNodeDefinition>(path);
+
+                if (created)
+                {
+                    EditorUtility.CopySerialized(source, asset);
+                    EditorUtility.SetDirty(asset);
+                }
+
+                assets.Add(asset);
+                Object.DestroyImmediate(source);
+            }
+
+            return assets;
+        }
+
         private static void MergeLocalizationDefaults(LocalizationDatabase localization)
         {
             if (localization == null)
@@ -474,6 +502,7 @@ namespace ShiftingWinds.Editor
                 "ui.phase",
                 "ui.help",
                 "ui.debug.title",
+                "log.hint",
                 "ui.room.recreation_status",
                 "trait.Impulsivo.desc",
                 "trait.Naturalista.desc",
@@ -518,6 +547,7 @@ namespace ShiftingWinds.Editor
             EnsureFolder($"{DataRoot}/Rooms");
             EnsureFolder($"{DataRoot}/Crew");
             EnsureFolder($"{DataRoot}/Events");
+            EnsureFolder($"{DataRoot}/Map");
         }
 
         private static void EnsureFolder(string path)

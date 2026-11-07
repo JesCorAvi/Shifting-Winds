@@ -4,6 +4,13 @@ using UnityEngine;
 
 namespace ShiftingWinds
 {
+    public enum EventCategory
+    {
+        Ship,
+        Loot,
+        Danger
+    }
+
     /// <summary>
     /// Efecto de una rama de evento. Los textos viven en la tabla de
     /// localización; los números se pueden ajustar desde el Inspector.
@@ -25,6 +32,12 @@ namespace ShiftingWinds
         public float groupHealth;
         public float groupEnergy;
         public float groupTrauma;
+
+        [Header("Partida de saqueo (solo eventos Loot)")]
+        public float partyMorale;
+        public float partyHealth;
+        public float partyEnergy;
+        public float partyTrauma;
 
         [Header("Tripulante implicado (el que tiene el rasgo)")]
         public float involvedMorale;
@@ -64,6 +77,8 @@ namespace ShiftingWinds
         [Header("Identidad")]
         [Tooltip("Identificador único; se usa para los cooldowns y el nombre del asset.")]
         public string eventId = "event";
+        [Tooltip("Ship = eventos aleatorios de la nave; Loot = al saquear; Danger = peligro en tierra.")]
+        public EventCategory category = EventCategory.Ship;
         [Tooltip("Clave de localización del título, por ejemplo event.storm.title.")]
         public string titleKey;
         [Tooltip("Clave de localización de la descripción, por ejemplo event.storm.desc.")]

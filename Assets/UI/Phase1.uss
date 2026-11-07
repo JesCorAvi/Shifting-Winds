@@ -84,6 +84,13 @@
 .chip.people { border-left-color: var(--people); }
 .chip.morale { border-left-color: var(--morale); }
 .chip.integrity { border-left-color: var(--integrity); }
+.chip.location { width: 230px; border-left-color: var(--accent); overflow: hidden; }
+
+.chip.location .chip-value {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
 
 .chip-label {
     font-size: 10px;
@@ -811,6 +818,25 @@
     width: 900px;
 }
 
+.event-category {
+    font-size: 11px;
+    color: var(--accent);
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
+
+.event-category.category-ship {
+    color: var(--accent);
+}
+
+.event-category.category-loot {
+    color: var(--food);
+}
+
+.event-category.category-danger {
+    color: var(--danger);
+}
+
 .event-description {
     font-size: 16px;
     color: var(--text);
@@ -998,6 +1024,277 @@
     height: 48px;
     font-size: 14px;
     margin-top: 10px;
+}
+
+.map-panel {
+    width: 1240px;
+    height: 800px;
+}
+
+.map-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: normal;
+    margin-bottom: 6px;
+}
+
+.map-status {
+    font-size: 15px;
+    color: var(--accent);
+    -unity-font-style: bold;
+    margin-bottom: 10px;
+}
+
+.map-body {
+    flex-direction: row;
+    height: 560px;
+}
+
+.map-canvas {
+    position: relative;
+    width: 820px;
+    height: 500px;
+    margin-right: 16px;
+    background-color: rgba(6, 12, 16, 0.92);
+    border-width: 1px;
+    border-color: var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.map-side {
+    width: 340px;
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.map-node-title {
+    font-size: 22px;
+    color: var(--text);
+    -unity-font-style: bold;
+}
+
+.map-node-desc {
+    height: 58px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: normal;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.map-node-info {
+    font-size: 12px;
+    color: var(--text);
+    white-space: normal;
+    margin-top: 8px;
+}
+
+.map-section-title {
+    font-size: 11px;
+    color: var(--accent);
+    -unity-font-style: bold;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+.map-routes {
+    flex-direction: column;
+}
+
+.map-route {
+    height: 38px;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.map-route.selected {
+    border-color: var(--selection);
+}
+
+.map-action {
+    height: 44px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.map-close-button {
+    width: 220px;
+    height: 46px;
+    margin-top: 10px;
+}
+
+.map-node {
+    position: absolute;
+    width: 150px;
+    height: 62px;
+    padding: 7px 9px;
+    background-color: var(--panel-alt);
+    border-radius: 8px;
+    border-width: 2px;
+    border-color: var(--border);
+    overflow: hidden;
+}
+
+.map-node.is-current {
+    border-color: var(--accent);
+    background-color: rgb(36, 46, 54);
+}
+
+.map-node.is-selected {
+    border-color: var(--selection);
+}
+
+.map-node.is-reachable {
+    border-color: var(--success);
+}
+
+.map-node.is-depleted {
+    opacity: 0.55;
+}
+
+.map-node-icon {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 20px;
+    height: 20px;
+}
+
+.map-node-name {
+    margin-right: 22px;
+    font-size: 14px;
+    color: var(--text);
+    -unity-font-style: bold;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.map-node-charges {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.map-node-hit {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+    opacity: 0;
+}
+
+.map-route-line {
+    position: absolute;
+    height: 3px;
+    background-color: rgba(111, 163, 201, 0.45);
+    border-radius: 2px;
+}
+
+.map-route-line.is-from-current {
+    height: 4px;
+    background-color: var(--selection);
+}
+
+.loot-panel {
+    width: 780px;
+    height: 700px;
+}
+
+.loot-node {
+    font-size: 20px;
+    color: var(--accent);
+    -unity-font-style: bold;
+}
+
+.loot-info {
+    font-size: 13px;
+    color: var(--text);
+    white-space: normal;
+    margin-top: 6px;
+}
+
+.loot-hint {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: normal;
+    margin-top: 6px;
+}
+
+.loot-selected {
+    font-size: 12px;
+    color: var(--accent);
+    -unity-font-style: bold;
+    margin-top: 6px;
+}
+
+.loot-rows {
+    flex-grow: 1;
+    margin-top: 10px;
+}
+
+.loot-row {
+    position: relative;
+    height: 58px;
+    margin-bottom: 6px;
+    padding: 8px 12px;
+    background-color: var(--panel-alt);
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: var(--border);
+    flex-direction: row;
+    align-items: center;
+}
+
+.loot-row.is-selected {
+    border-color: var(--selection);
+    background-color: rgb(34, 48, 58);
+}
+
+.loot-row-name {
+    flex-grow: 1;
+    font-size: 14px;
+    color: var(--text);
+    -unity-font-style: bold;
+}
+
+.loot-row-meta {
+    width: 240px;
+    font-size: 11px;
+    color: var(--muted);
+    -unity-text-align: middle-right;
+}
+
+.loot-row-hit {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+    opacity: 0;
+}
+
+.loot-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.loot-action {
+    width: 220px;
+    height: 48px;
+    margin-left: 10px;
+    font-size: 14px;
 }
 
 .debug-panel {

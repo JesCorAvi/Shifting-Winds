@@ -17,6 +17,7 @@ namespace ShiftingWinds
             NeedsSystem.Resolve(state, log);
             RelationshipSystem.ResolveTurn(state, log);
             IntegritySystem.Resolve(state, log);
+            MapSystem.ResolveTurn(state, log);
 
             state.CleanupDeadCrew(log);
             state.CheckGameOver();

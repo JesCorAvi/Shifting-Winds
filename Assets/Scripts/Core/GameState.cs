@@ -24,6 +24,8 @@ namespace ShiftingWinds
         public readonly List<CrewMember> Crew = new List<CrewMember>();
         public readonly List<RoomState> Rooms = new List<RoomState>();
         public readonly List<CrewRelationship> Relationships = new List<CrewRelationship>();
+        public readonly List<MapNodeDefinition> MapNodes = new List<MapNodeDefinition>();
+        public MapState Map;
         private readonly HashSet<CrewDefinition> usedCrewDefinitions = new HashSet<CrewDefinition>();
         private readonly Dictionary<string, int> lastEventTurnByEventId = new Dictionary<string, int>();
 
@@ -61,7 +63,26 @@ namespace ShiftingWinds
             for (int i = 0; i < crewToCreate; i++)
                 state.AddCrew(database.crew[i]);
 
+            state.InitializeMap(database);
             return state;
+        }
+
+        private void InitializeMap(GameDatabase database)
+        {
+            if (database.mapNodes != null)
+            {
+                foreach (MapNodeDefinition node in database.mapNodes)
+                {
+                    if (node != null)
+                        MapNodes.Add(node);
+                }
+            }
+
+            // El prototipo funciona sin setup: usa los 6 nodos integrados.
+            if (MapNodes.Count == 0)
+                MapNodes.AddRange(MapLibrary.CreateDefaultNodes());
+
+            MapSystem.InitializeMap(this);
         }
 
         public int BedCapacity => BuiltRooms(RoomType.Beds).Sum(r => r.Definition.bedCapacity);

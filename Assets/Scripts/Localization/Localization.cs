@@ -16,6 +16,16 @@ namespace ShiftingWinds
 
         private static readonly Dictionary<string, LocalizationEntry> entries = new Dictionary<string, LocalizationEntry>();
 
+        // Etiquetas de sistema que deben seguir a la build aunque el asset de
+        // localización venga de una fase anterior.
+        private static readonly HashSet<string> SystemKeys = new HashSet<string>
+        {
+            "ui.phase",
+            "ui.help",
+            "ui.debug.title",
+            "log.hint"
+        };
+
         static Localization()
         {
             ResetToDefaults();
@@ -34,6 +44,17 @@ namespace ShiftingWinds
                     continue;
 
                 entries[entry.key] = entry;
+            }
+
+            ApplySystemDefaults();
+        }
+
+        private static void ApplySystemDefaults()
+        {
+            foreach (LocalizationEntry entry in GetDefaultEntries())
+            {
+                if (entry != null && SystemKeys.Contains(entry.key))
+                    entries[entry.key] = entry;
             }
         }
 
@@ -84,6 +105,24 @@ namespace ShiftingWinds
             return string.IsNullOrEmpty(name) ? "?" : name.Substring(0, 1).ToUpperInvariant();
         }
 
+        public static string MapNodeName(MapNodeDefinition node)
+        {
+            if (node == null)
+                return string.Empty;
+
+            string key = $"map.node.{node.nodeId}.name";
+            return entries.ContainsKey(key) ? T(key) : node.displayName;
+        }
+
+        public static string MapNodeDescription(MapNodeDefinition node)
+        {
+            if (node == null)
+                return string.Empty;
+
+            string key = $"map.node.{node.nodeId}.desc";
+            return entries.ContainsKey(key) ? T(key) : node.description;
+        }
+
         public static string TraitName(TraitDefinition trait)
         {
             if (trait == null)
@@ -121,7 +160,7 @@ namespace ShiftingWinds
                 E("ui.people", "PEOPLE", "PERSONAS"),
                 E("ui.morale", "MORALE", "MORAL"),
                 E("ui.integrity", "INTEGRITY", "INTEGRIDAD"),
-                E("ui.phase", "PHASE 2 · CREW & EVENTS", "FASE 2 · TRIPULACIÓN Y EVENTOS"),
+                E("ui.phase", "PHASE 3 · WINDS & SALVAGE", "FASE 3 · VIENTOS Y SAQUEO"),
                 E("ui.log", "LOG", "REGISTRO"),
                 E("ui.log.empty", "No news yet.", "Sin novedades."),
                 E("ui.advance", "ADVANCE TURN", "AVANZAR TURNO"),
@@ -129,7 +168,7 @@ namespace ShiftingWinds
                 E("ui.unassign", "UNASSIGN", "QUITAR DE SALA"),
                 E("ui.debug", "DEBUG (F1)", "DEBUG (F1)"),
                 E("ui.carnet", "VIEW ID CARD", "VER CARNET"),
-                E("ui.help", "Click or drag a crew token to a room.\nAdvance the turn to produce, consume and trigger events.\nCrew who share a room build bonds; friends work better together.\nClick a token for its ID card; RELATIONS shows every bond.", "Clica o arrastra una ficha a una sala.\nAvanza el turno para producir, consumir y lanzar eventos.\nLos que comparten sala crean vínculos; los amigos trabajan mejor.\nClica una ficha para su carnet; RELACIONES muestra los vínculos."),
+                E("ui.help", "Click or drag a crew token to a room.\nOpen MAP & WINDS to sail, land and loot nodes.\nCurrents shift every 3 turns; a route commits when you set sail.\nWhile landed, loot with 1-3 crew and take off before danger finds you.", "Clica o arrastra una ficha a una sala.\nAbre MAPA Y VIENTOS para navegar, aterrizar y saquear nodos.\nLas corrientes cambian cada 3 turnos; la ruta se compromete al zarpar.\nEn tierra, saquea con 1-3 tripulantes y despega antes de que llegue el peligro."),
                 E("ui.room.empty_title", "EMPTY SLOT", "HUECO VACÍO"),
                 E("ui.room.empty_hint", "Click to build a room.", "Pulsa para construir una sala."),
                 E("ui.room.available", "{0} rooms available.", "{0} salas disponibles."),
@@ -166,7 +205,7 @@ namespace ShiftingWinds
                 E("ui.carnet.rest", "REST", "DESCANSAR"),
                 E("ui.carnet.unassign", "UNASSIGN", "QUITAR DE SALA"),
                 E("ui.carnet.close", "CLOSE", "CERRAR"),
-                E("ui.debug.title", "DEBUG · PHASE 2", "DEBUG · FASE 2"),
+                E("ui.debug.title", "DEBUG · PHASE 3", "DEBUG · FASE 3"),
                 E("ui.debug.food", "+10 FOOD", "+10 COMIDA"),
                 E("ui.debug.material", "+20 MATERIAL", "+20 MATERIAL"),
                 E("ui.debug.recruit", "RECRUIT", "RECLUTAR"),
@@ -178,6 +217,45 @@ namespace ShiftingWinds
                 E("ui.debug.note", "Test shortcuts. F1 or ESC to close.", "Atajos de prueba. F1 o ESC para cerrar."),
                 E("ui.debug.language", "LANGUAGE: {0}", "IDIOMA: {0}"),
                 E("ui.debug.event", "TRIGGER EVENT", "LANZAR EVENTO"),
+                E("ui.map", "MAP & WINDS", "MAPA Y VIENTOS"),
+                E("ui.map.traveling", "TRAVELING · {0}", "VIAJANDO · {0}"),
+                E("ui.map.landed", "LANDED · LOOT", "ATERRIZADO · SAQUEAR"),
+                E("ui.map.title", "WINDS & ROUTES", "VIENTOS Y RUTAS"),
+                E("ui.map.subtitle", "Currents shift every {0} turns. A route is committed once you set sail.", "Las corrientes cambian cada {0} turnos. La ruta se compromete al zarpar."),
+                E("ui.map.status.anchored", "Anchored at {0}. Currents shift in {1} turns.", "Anclados en {0}. Las corrientes cambian en {1} turnos."),
+                E("ui.map.status.traveling", "Under way to {0} · {1} turns left.", "En camino a {0} · quedan {1} turnos."),
+                E("ui.map.status.landed", "Landed at {0}. The ship is exposed.", "Aterrizados en {0}. La nave está expuesta."),
+                E("ui.map.routes", "ACTIVE CURRENTS", "CORRIENTES ACTIVAS"),
+                E("ui.map.route", "{0} · {1} turns", "{0} · {1} turnos"),
+                E("ui.map.sail", "SET SAIL", "ZARPAR"),
+                E("ui.map.loot", "LOOT", "SAQUEAR"),
+                E("ui.map.takeoff", "TAKE OFF", "DESPEGAR"),
+                E("ui.map.close", "CLOSE", "CERRAR"),
+                E("ui.map.no_route", "No active current to this node.", "No hay corriente activa a este nodo."),
+                E("ui.map.current", "CURRENT", "ACTUAL"),
+                E("ui.map.charges", "{0}/{1} salvage", "{0}/{1} saqueo"),
+                E("ui.map.no_salvage", "NO SALVAGE", "SIN SAQUEO"),
+                E("ui.map.node_travel", "Travel: {0} turns", "Viaje: {0} turnos"),
+                E("ui.map.node_loot", "Base haul: Food {0} · Material {1}", "Botín base: Comida {0} · Material {1}"),
+                E("ui.map.node_info", "{0}/{1} salvage · Base haul: Food {2} · Material {3}", "{0}/{1} saqueo · Botín base: Comida {2} · Material {3}"),
+                E("ui.map.landed_hint", "Take off before setting sail.", "Despega antes de zarpar."),
+                E("ui.map.traveling_hint", "The route is committed. Finish the journey first.", "La ruta está comprometida. Termina el viaje primero."),
+                E("ui.location", "LOCATION", "UBICACIÓN"),
+                E("ui.location.traveling", "{0} · {1} turns", "{0} · {1} turnos"),
+                E("ui.location.landed", "{0} · LANDED", "{0} · ATERRIZADO"),
+                E("ui.loot.title", "LOOTING PARTY", "PARTIDA DE SAQUEO"),
+                E("ui.loot.node", "Salvaging: {0}", "Saqueando: {0}"),
+                E("ui.loot.info", "Salvage left: {0}/{1} · Base haul: Food {2} · Material {3}", "Saqueo restante: {0}/{1} · Botín base: Comida {2} · Material {3}"),
+                E("ui.loot.hint", "Select 1-{0} crew. Traits change the outcome; injuries are possible.", "Selecciona 1-{0} tripulantes. Los rasgos cambian el desenlace; puede haber heridos."),
+                E("ui.loot.selected", "{0}/{1} selected", "{0}/{1} seleccionados"),
+                E("ui.loot.confirm", "SEND THE PARTY", "ENVIAR LA PARTIDA"),
+                E("ui.loot.cancel", "CANCEL", "CANCELAR"),
+                E("ui.loot.close", "CLOSE", "CERRAR"),
+                E("ui.loot.no_charges", "This node has no salvage left.", "Este nodo no tiene saqueo."),
+                E("ui.loot.row_meta", "{0} · Health {1}", "{0} · Salud {1}"),
+                E("ui.event.category.ship", "SHIP EVENT", "EVENTO DE LA NAVE"),
+                E("ui.event.category.loot", "LOOTING", "SAQUEO"),
+                E("ui.event.category.danger", "DANGER", "PELIGRO"),
                 E("ui.relations", "RELATIONS", "RELACIONES"),
                 E("ui.relations.title", "CREW RELATIONS", "RELACIONES DE LA TRIPULACIÓN"),
                 E("ui.relations.subtitle", "Crew who share a room grow closer or further apart. Friends lift morale; rivals drag it down.", "Los tripulantes que comparten sala se acercan o se distancian. Los amigos suben la moral; los rivales la hunden."),
@@ -191,6 +269,7 @@ namespace ShiftingWinds
                 E("ui.event.continue", "CONTINUE", "CONTINUAR"),
                 E("ui.event.trait_ready", "TRAIT · {0} — {1}", "RASGO · {0} — {1}"),
                 E("ui.event.trait_missing", "TRAIT · {0} — no crew aboard", "RASGO · {0} — nadie a bordo"),
+                E("ui.event.trait_missing_party", "TRAIT · {0} — not in the party", "RASGO · {0} — no está en la partida"),
                 E("ui.event.plain", "NO TRAIT CHECK", "SIN CONTROL DE RASGO"),
                 E("ui.event.no_bed", "NO FREE BUNK", "SIN LITERA LIBRE"),
                 E("ui.event.no_survivors", "NO SURVIVORS LEFT", "NO QUEDAN SUPERVIVIENTES"),
@@ -214,6 +293,18 @@ namespace ShiftingWinds
                 E("room.workshop.desc", "Repairs the hull. A Handy crew member is more effective.", "Repara el casco. Manitas mejora la reparación."),
                 E("room.recreation.name", "Rec Room", "Recreación"),
                 E("room.recreation.desc", "Restores Morale for assigned crew and a little for everyone.", "Recupera Ánimo de los asignados y un poco del grupo."),
+                E("map.node.nest.name", "The Nest", "El Nido"),
+                E("map.node.nest.desc", "The crew's safe anchorage. There is nothing worth salvaging here.", "El anclaje seguro de la tripulación. No hay nada que saquear aquí."),
+                E("map.node.ashfall.name", "Ashfall", "Ceniza"),
+                E("map.node.ashfall.desc", "A buried town under gray ash. Tools and scrap in equal measure.", "Un pueblo enterrado bajo ceniza gris. Herramientas y chatarra a partes iguales."),
+                E("map.node.greenhouse.name", "Greenhouse", "Invernadero"),
+                E("map.node.greenhouse.desc", "Cracked glass and dead vines, but the seed vault might still hold.", "Cristales rotos y enredaderas muertas, pero la cámara de semillas podría guardar algo."),
+                E("map.node.narrows.name", "The Narrows", "El Estrecho"),
+                E("map.node.narrows.desc", "A canyon choked with wrecked convoy trucks.", "Un cañón atascado de camiones de convoy destrozados."),
+                E("map.node.scrapyard.name", "Scrapyard", "El Desguace"),
+                E("map.node.scrapyard.desc", "A mountain of rusted machinery and stripped hulls.", "Una montaña de maquinaria oxidada y cascos desguazados."),
+                E("map.node.deadlake.name", "Dead Lake", "Lago Muerto"),
+                E("map.node.deadlake.desc", "A dry lakebed dotted with sunken boats and old camps.", "Un lecho seco salpicado de barcas hundidas y campamentos viejos."),
                 E("trait.Manitas.name", "Handy", "Manitas"),
                 E("trait.Manitas.desc", "Repairs the hull 50% faster in the Workshop.", "Repara el casco un 50% más rápido en el Taller."),
                 E("trait.Gymrat.name", "Gym Rat", "Gymrat"),
@@ -325,10 +416,103 @@ namespace ShiftingWinds
                 E("event.stowaway.opt3.trait", "{0} finds a hidden tool roll, then lets the stranger keep their boots. Nobody argues.", "{0} encuentra un rollo de herramientas escondido y deja que el desconocido se quede con sus botas. Nadie protesta."),
                 E("event.stowaway.opt3.default", "The search turns ugly. There is little to show for it.", "El registro se vuelve feo. Apenas hay nada que mostrar."),
 
+                // Eventos de saqueo (Fase 3).
+                E("event.loot_clinic.title", "The Ruined Clinic", "La clínica en ruinas"),
+                E("event.loot_clinic.desc", "Dust and shattered glass. A few sealed cabinets might still hold something useful.", "Polvo y cristales rotos. Puede que algunas vitrinas selladas guarden algo útil."),
+                E("event.loot_clinic.opt1.label", "Search the cabinets", "Registrar las vitrinas"),
+                E("event.loot_clinic.opt1.trait", "{0} pries the cabinets open without breaking the seals. Bandages and pills — and a little food.", "{0} abre las vitrinas sin romper los sellos. Vendas, pastillas... y algo de comida."),
+                E("event.loot_clinic.opt1.default", "The cabinets crumble at the touch. A few supplies survive.", "Las vitrinas se deshacen al tocarlas. Sobreviven unos pocos suministros."),
+                E("event.loot_clinic.opt2.label", "Smash and grab", "Romper y coger"),
+                E("event.loot_clinic.opt2.trait", "{0} kicks the cabinets apart and grabs everything in reach. Glass cuts deep, but the haul is good.", "{0} derriba las vitrinas a patadas y agarra todo lo que alcanza. El cristal corta, pero el botín es bueno."),
+                E("event.loot_clinic.opt2.default", "The noise draws attention. The party grabs what it can and runs.", "El ruido llama la atención. La partida coge lo que puede y corre."),
+                E("event.loot_clinic.opt3.label", "Leave it", "Dejarlo"),
+                E("event.loot_clinic.opt3.default", "The clinic is too quiet. The party backs out.", "La clínica está demasiado silenciosa. La partida retrocede."),
+
+                E("event.loot_generator.title", "The Dead Generator", "El generador muerto"),
+                E("event.loot_generator.desc", "A hulking generator sits half-buried in ash. Its copper guts are still intact.", "Un generador enorme está semienterrado en ceniza. Sus tripas de cobre siguen intactas."),
+                E("event.loot_generator.opt1.label", "Strip the copper", "Extraer el cobre"),
+                E("event.loot_generator.opt1.trait", "{0} knows exactly where to cut. The copper comes free in clean coils.", "{0} sabe exactamente dónde cortar. El cobre sale en bobinas limpias."),
+                E("event.loot_generator.opt1.default", "The party hacks at the casing until their arms ache.", "La partida golpea la carcasa hasta que le duelen los brazos."),
+                E("event.loot_generator.opt2.label", "Drain the fuel lines", "Vaciar las líneas de combustible"),
+                E("event.loot_generator.opt2.trait", "{0} wrenches the lines open and fills every can they brought.", "{0} abre las líneas a la fuerza y llena todas las latas que trajeron."),
+                E("event.loot_generator.opt2.default", "The lines are dry and the cans stay empty.", "Las líneas están secas y las latas se quedan vacías."),
+                E("event.loot_generator.opt3.label", "Mark it and move on", "Marcarlo y seguir"),
+                E("event.loot_generator.opt3.default", "The generator stays where it fell.", "El generador se queda donde cayó."),
+
+                E("event.loot_survivor.title", "Someone in the Rubble", "Alguien entre los escombros"),
+                E("event.loot_survivor.desc", "A weak voice calls from under a collapsed wall. They are pinned, not dead.", "Una voz débil llama bajo una pared derrumbada. Están atrapados, no muertos."),
+                E("event.loot_survivor.opt1.label", "Dig them out", "Sacarlos de ahí"),
+                E("event.loot_survivor.opt1.trait", "{0} lifts the slab and pulls the survivor free. They have a bad leg, but they can walk.", "{0} levanta la losa y saca al superviviente. Tiene una pierna mala, pero puede caminar."),
+                E("event.loot_survivor.opt1.default", "The party digs with bare hands. The survivor is free, but it takes a toll.", "La partida cava con las manos desnudas. El superviviente queda libre, pero les pasa factura."),
+                E("event.loot_survivor.opt2.label", "Pass supplies through the gap", "Pasar suministros por el hueco"),
+                E("event.loot_survivor.opt2.trait", "{0} kneels by the gap and talks to them while passing water. The voice grows steadier.", "{0} se arrodilla junto al hueco y les habla mientras les pasa agua. La voz se vuelve más firme."),
+                E("event.loot_survivor.opt2.default", "The party leaves a canteen and moves on. The voice follows them.", "La partida deja una cantimplora y sigue. La voz los persigue."),
+                E("event.loot_survivor.opt3.label", "Leave", "Marcharse"),
+                E("event.loot_survivor.opt3.default", "The rubble settles behind them.", "Los escombros se asientan a sus espaldas."),
+
+                E("event.loot_collapse.title", "The Floor Gives Way", "El suelo cede"),
+                E("event.loot_collapse.desc", "The floor of the old warehouse groans. Half the party is already inside.", "El suelo del viejo almacén cruje. Media partida ya está dentro."),
+                E("event.loot_collapse.opt1.label", "Pull them out", "Sacarlos"),
+                E("event.loot_collapse.opt1.trait", "{0} hauls two of them back through the gap before the floor drops.", "{0} saca a dos por el hueco antes de que el suelo caiga."),
+                E("event.loot_collapse.opt1.default", "The party drags everyone out, but not before the floor takes its due.", "La partida los saca a todos, pero el suelo se cobra su parte."),
+                E("event.loot_collapse.opt2.label", "Cut the packs loose", "Soltar las mochilas"),
+                E("event.loot_collapse.opt2.trait", "{0} cuts the straps and shoves them toward the door. The packs fall with the floor.", "{0} corta las correas y los empuja hacia la puerta. Las mochilas caen con el suelo."),
+                E("event.loot_collapse.opt2.default", "The packs go down with the floor. The party escapes empty-handed.", "Las mochilas caen con el suelo. La partida escapa con las manos vacías."),
+                E("event.loot_collapse.opt3.label", "Freeze", "Quedarse quietos"),
+                E("event.loot_collapse.opt3.default", "The floor holds, barely. Everyone backs out slowly.", "El suelo aguanta, apenas. Todos retroceden despacio."),
+
+                E("event.loot_dogs.title", "Wild Dogs", "Perros salvajes"),
+                E("event.loot_dogs.desc", "A pack of thin dogs circles the salvage. They are hungry, not stupid.", "Una jauría de perros flacos rodea el botín. Tienen hambre, no son tontos."),
+                E("event.loot_dogs.opt1.label", "Fight them off", "Ahuyentarlos"),
+                E("event.loot_dogs.opt1.trait", "{0} charges the pack with a pipe. The dogs scatter, leaving their den.", "{0} carga contra la jauría con un tubo. Los perros se dispersan y abandonan su guarida."),
+                E("event.loot_dogs.opt1.default", "The party fights them off with sticks. It is ugly and close.", "La partida los ahuyenta con palos. Es feo y demasiado cerca."),
+                E("event.loot_dogs.opt2.label", "Throw them food", "Lanzarles comida"),
+                E("event.loot_dogs.opt2.trait", "{0} tosses a ration wide and calm. The pack follows it, not the party.", "{0} lanza una ración lejos y con calma. La jauría la sigue a ella, no a la partida."),
+                E("event.loot_dogs.opt2.default", "The dogs take the ration and keep circling. The party retreats.", "Los perros se llevan la ración y siguen rondando. La partida se retira."),
+                E("event.loot_dogs.opt3.label", "Back away", "Retroceder"),
+                E("event.loot_dogs.opt3.default", "The party leaves the salvage to the dogs.", "La partida deja el botín a los perros."),
+
+                // Eventos de peligro mientras la nave está en tierra.
+                E("event.danger_raiders.title", "Scavengers on the Ridge", "Carroñeros en la cresta"),
+                E("event.danger_raiders.desc", "Figures with rifles are working their way down the slope toward the airship. They have seen you.", "Figuras con rifles bajan por la ladera hacia el dirigible. Os han visto."),
+                E("event.danger_raiders.opt1.label", "Stand your ground", "Mantener la posición"),
+                E("event.danger_raiders.opt1.trait", "{0} organizes the defense and holds the ramp. A few shots, no casualties.", "{0} organiza la defensa y aguanta la rampa. Unos disparos, sin bajas."),
+                E("event.danger_raiders.opt1.default", "The crew fires wildly and drives them off. The hull pays for it.", "La tripulación dispara sin orden y los ahuyenta. El casco lo paga."),
+                E("event.danger_raiders.opt2.label", "Pay them off", "Pagarles"),
+                E("event.danger_raiders.opt2.trait", "{0} counts out a bribe and haggles them down. They leave.", "{0} cuenta un soborno y regatea hasta bajarlo. Se marchan."),
+                E("event.danger_raiders.opt2.default", "The scavengers take the offering and keep walking. It costs more than it should.", "Los carroñeros toman la ofrenda y siguen su camino. Cuesta más de lo que debería."),
+                E("event.danger_raiders.opt3.label", "Hide and wait", "Esconderse y esperar"),
+                E("event.danger_raiders.opt3.trait", "{0} kills the lights and keeps everyone still. The raiders pass.", "{0} apaga las luces y mantiene a todos quietos. Los carroñeros pasan de largo."),
+                E("event.danger_raiders.opt3.default", "The crew hides in the hold for hours. The raiders take a crate.", "La tripulación se esconde en la bodega durante horas. Los carroñeros se llevan una caja."),
+
+                E("event.danger_storm.title", "A Storm Wall", "Un muro de tormenta"),
+                E("event.danger_storm.desc", "The horizon turns black and starts to move. A storm wall is coming across the flats.", "El horizonte se vuelve negro y empieza a moverse. Un muro de tormenta cruza la llanura."),
+                E("event.danger_storm.opt1.label", "Climb through it", "Ascender a través"),
+                E("event.danger_storm.opt1.trait", "{0} reads the wall and finds the thin edge. The ship climbs through.", "{0} lee el muro y encuentra su borde débil. La nave asciende a través."),
+                E("event.danger_storm.opt1.default", "The ship climbs blind and takes the full blow.", "La nave asciende a ciegas y recibe el golpe completo."),
+                E("event.danger_storm.opt2.label", "Anchor down and brace", "Anclar y asegurar"),
+                E("event.danger_storm.opt2.trait", "{0} lashes the hull to the ground and seals the vents. The ship shakes but holds.", "{0} ata el casco al suelo y sella las ventilaciones. La nave tiembla pero aguanta."),
+                E("event.danger_storm.opt2.default", "The anchors tear loose and the hull screams.", "Los anclajes se sueltan y el casco grita."),
+                E("event.danger_storm.opt3.label", "Dump ballast", "Soltar lastre"),
+                E("event.danger_storm.opt3.default", "The crew dumps cargo to keep the ship steady.", "La tripulación suelta carga para mantener la nave estable."),
+
+                E("event.danger_sandstorm.title", "Ash Storm", "Tormenta de ceniza"),
+                E("event.danger_sandstorm.desc", "The wind rises and the air turns gray. Ash gets into everything.", "El viento arrecia y el aire se vuelve gris. La ceniza se mete en todo."),
+                E("event.danger_sandstorm.opt1.label", "Seal the ship", "Sellar la nave"),
+                E("event.danger_sandstorm.opt1.trait", "{0} patches the vents and seals the deck. The crew breathes easy.", "{0} parchea las ventilaciones y sella la cubierta. La tripulación respira tranquila."),
+                E("event.danger_sandstorm.opt1.default", "The crew stuffs rags into the gaps. It is not enough.", "La tripulación mete trapos en las grietas. No es suficiente."),
+                E("event.danger_sandstorm.opt2.label", "Wait it out", "Esperar a que pase"),
+                E("event.danger_sandstorm.opt2.trait", "{0} keeps the crew busy with stories while the storm passes. Spirits hold.", "{0} mantiene a la tripulación entretenida con historias mientras pasa la tormenta. El ánimo aguanta."),
+                E("event.danger_sandstorm.opt2.default", "The storm lasts longer than anyone expected. The crew sits in silence.", "La tormenta dura más de lo esperado. La tripulación se sienta en silencio."),
+                E("event.danger_sandstorm.opt3.label", "Move deeper into the wreck", "Adentrarse en los restos"),
+                E("event.danger_sandstorm.opt3.trait", "{0} leads the crew into a sheltered trench. The ship waits alone.", "{0} guía a la tripulación a una trinchera resguardada. La nave espera sola."),
+                E("event.danger_sandstorm.opt3.default", "The party gets lost in the ash and comes back exhausted.", "La partida se pierde en la ceniza y vuelve agotada."),
+
                 E("event.effect.food", "Food {0}", "Comida {0}"),
                 E("event.effect.materials", "Material {0}", "Material {0}"),
                 E("event.effect.integrity", "Hull {0}", "Casco {0}"),
                 E("event.effect.group", "Crew {0} {1}", "Tripulación: {0} {1}"),
+                E("event.effect.party", "Loot party {0} {1}", "Partida: {0} {1}"),
                 E("event.effect.involved", "{0}: {1} {2}", "{0}: {1} {2}"),
                 E("event.effect.affinity", "Bond {0}", "Vínculo {0}"),
                 E("event.effect.recruit", "New survivor", "Nuevo superviviente"),
@@ -337,6 +521,24 @@ namespace ShiftingWinds
                 E("event.stat.energy", "energy", "energía"),
                 E("event.stat.trauma", "trauma", "trauma"),
 
+                E("loot.result", "Loot: {0} food · {1} material", "Botín: {0} comida · {1} material"),
+                E("loot.result_lost", "The salvage never made it back.", "El botín nunca regresó."),
+                E("log.travel_start", "The airship sets sail for {0}. {1} turns.", "El dirigible zarpa hacia {0}. {1} turnos."),
+                E("log.travel_progress", "Under way to {0} · {1} turns left.", "En camino a {0} · quedan {1} turnos."),
+                E("log.arrived", "Arrived at {0}. The airship lands.", "Llegada a {0}. El dirigible aterriza."),
+                E("log.takeoff", "The airship lifts off from {0}.", "El dirigible despega de {0}."),
+                E("log.travel_invalid", "Invalid destination.", "Destino inválido."),
+                E("log.already_sailing", "The airship is already under way.", "El dirigible ya está en camino."),
+                E("log.takeoff_first", "Take off before setting sail.", "Despega antes de zarpar."),
+                E("log.no_current", "No active current to {0}.", "No hay corriente activa hacia {0}."),
+                E("log.not_landed", "The airship is not on the ground.", "El dirigible no está en tierra."),
+                E("log.loot_unavailable", "There is nothing to loot here right now.", "Ahora mismo no hay nada que saquear aquí."),
+                E("log.loot_start", "The looting party goes down at {0} ({1} crew).", "La partida de saqueo baja en {0} ({1} tripulantes)."),
+                E("log.loot_base", "Recovered {0} food and {1} material.", "Se recuperaron {0} de comida y {1} de material."),
+                E("log.loot_lost", "The looting party is lost. The salvage from {0} is abandoned.", "La partida de saqueo se ha perdido. El botín de {0} queda abandonado."),
+                E("log.node_depleted", "{0} is picked clean.", "A {0} no le queda nada."),
+                E("log.node_replenished", "New salvage has appeared at {0}.", "Ha aparecido nuevo botín en {0}."),
+                E("log.landed_danger", "Danger while the ship is on the ground!", "¡Peligro con la nave en tierra!"),
                 E("log.event", "Event: {0}.", "Evento: {0}."),
                 E("log.event_result", "{0}", "{0}"),
                 E("log.event_pending", "Resolve the current event first.", "Resuelve el evento actual primero."),
@@ -344,7 +546,7 @@ namespace ShiftingWinds
                 E("log.friends", "{0} and {1} are becoming friends.", "{0} y {1} se están haciendo amigos."),
                 E("log.rivals", "{0} and {1} are at each other's throats.", "{0} y {1} están a la greña."),
                 E("log.welcome", "The airship takes off. Manage the crew and keep the hull intact.", "El dirigible despega. Gestiona a la tripulación y mantén el casco entero."),
-                E("log.hint", "Click a crew token and then a room, or drag the token. Advance the turn to produce, consume and face events.", "Clica un tripulante y luego una sala, o arrastra su ficha. Avanza el turno para producir, consumir y afrontar eventos."),
+                E("log.hint", "Click a crew token and then a room, or drag the token. Open MAP & WINDS to sail and loot. Advance the turn to produce, consume and face events.", "Clica un tripulante y luego una sala, o arrastra su ficha. Abre MAPA Y VIENTOS para navegar y saquear. Avanza el turno para producir, consumir y afrontar eventos."),
                 E("log.select_first", "Select a crew member in the roster first.", "Selecciona primero un tripulante en la barra inferior."),
                 E("log.no_selection", "No crew member selected.", "No hay tripulante seleccionado."),
                 E("log.select_alive", "Select a living crew member.", "Selecciona un tripulante vivo."),

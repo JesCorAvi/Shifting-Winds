@@ -20,7 +20,11 @@ namespace ShiftingWinds
             public bool UsedTrait => Involved != null;
         }
 
-        public static bool TryTrigger(GameState state, IReadOnlyList<EventDefinition> events, out EventDefinition triggered)
+        public static bool TryTrigger(
+            GameState state,
+            IReadOnlyList<EventDefinition> events,
+            EventCategory category,
+            out EventDefinition triggered)
         {
             triggered = null;
 
@@ -37,41 +41,39 @@ namespace ShiftingWinds
             if (config.eventChance <= 0f || Random.value > config.eventChance)
                 return false;
 
-            List<EventDefinition> candidates = new List<EventDefinition>();
-            float totalWeight = 0f;
-
-            foreach (EventDefinition evt in events)
-            {
-                if (!IsEligible(state, evt))
-                    continue;
-
-                candidates.Add(evt);
-                totalWeight += Mathf.Max(0.01f, evt.weight);
-            }
-
+            List<EventDefinition> candidates = BuildCandidates(state, events, category, false);
             if (candidates.Count == 0)
                 return false;
 
-            float roll = Random.value * totalWeight;
-            foreach (EventDefinition evt in candidates)
-            {
-                roll -= Mathf.Max(0.01f, evt.weight);
-                if (roll > 0f)
-                    continue;
-
-                triggered = evt;
-                break;
-            }
-
-            if (triggered == null)
-                triggered = candidates[candidates.Count - 1];
-
+            triggered = PickWeighted(candidates);
             state.LastEventTurn = state.Turn;
             state.MarkEventTriggered(triggered.eventId, state.Turn);
             return true;
         }
 
-        public static bool IsEligible(GameState state, EventDefinition evt)
+        /// <summary>
+        /// Elección forzada para saqueo o peligro en tierra. Ignora la
+        /// probabilidad y el hueco global, pero respeta requisitos y cooldown.
+        /// </summary>
+        public static EventDefinition SelectEvent(
+            GameState state,
+            IReadOnlyList<EventDefinition> events,
+            EventCategory category,
+            bool ignoreCooldown = false)
+        {
+            if (state == null || state.IsGameOver || events == null || events.Count == 0)
+                return null;
+
+            List<EventDefinition> candidates = BuildCandidates(state, events, category, ignoreCooldown);
+            if (candidates.Count == 0)
+                return null;
+
+            EventDefinition selected = PickWeighted(candidates);
+            state.MarkEventTriggered(selected.eventId, state.Turn);
+            return selected;
+        }
+
+        public static bool IsEligible(GameState state, EventDefinition evt, bool ignoreCooldown = false)
         {
             if (state == null || evt == null)
                 return false;
@@ -82,8 +84,11 @@ namespace ShiftingWinds
             if (state.Turn < evt.minTurn)
                 return false;
 
-            if (state.Turn - state.GetLastEventTurn(evt.eventId) < evt.cooldownTurns)
+            if (!ignoreCooldown
+                && state.Turn - state.GetLastEventTurn(evt.eventId) < evt.cooldownTurns)
+            {
                 return false;
+            }
 
             if (state.LivingCrewCount < Mathf.Max(1, evt.minLivingCrew))
                 return false;
@@ -92,6 +97,47 @@ namespace ShiftingWinds
                 return false;
 
             return true;
+        }
+
+        private static List<EventDefinition> BuildCandidates(
+            GameState state,
+            IReadOnlyList<EventDefinition> events,
+            EventCategory category,
+            bool ignoreCooldown)
+        {
+            List<EventDefinition> candidates = new List<EventDefinition>();
+
+            foreach (EventDefinition evt in events)
+            {
+                if (evt == null || evt.category != category)
+                    continue;
+
+                if (!IsEligible(state, evt, ignoreCooldown))
+                    continue;
+
+                candidates.Add(evt);
+            }
+
+            return candidates;
+        }
+
+        private static EventDefinition PickWeighted(List<EventDefinition> candidates)
+        {
+            float totalWeight = 0f;
+            foreach (EventDefinition evt in candidates)
+                totalWeight += Mathf.Max(0.01f, evt.weight);
+
+            float roll = Random.value * totalWeight;
+            foreach (EventDefinition evt in candidates)
+            {
+                roll -= Mathf.Max(0.01f, evt.weight);
+                if (roll > 0f)
+                    continue;
+
+                return evt;
+            }
+
+            return candidates[candidates.Count - 1];
         }
 
         public static bool CanChooseOption(GameState state, EventOption option)
@@ -111,12 +157,16 @@ namespace ShiftingWinds
             return true;
         }
 
-        public static CrewMember FindInvolvedCrew(GameState state, EventOption option)
+        public static CrewMember FindInvolvedCrew(
+            GameState state,
+            EventOption option,
+            IReadOnlyList<CrewMember> candidates = null)
         {
             if (state == null || option == null || option.requiredTrait == TraitId.None)
                 return null;
 
-            foreach (CrewMember crew in state.Crew)
+            IReadOnlyList<CrewMember> pool = candidates ?? state.Crew;
+            foreach (CrewMember crew in pool)
             {
                 if (crew != null && crew.IsAlive && crew.HasTrait(option.requiredTrait))
                     return crew;
@@ -125,7 +175,13 @@ namespace ShiftingWinds
             return null;
         }
 
-        public static EventResolution Resolve(GameState state, EventDefinition evt, int optionIndex, List<string> log)
+        public static EventResolution Resolve(
+            GameState state,
+            EventDefinition evt,
+            int optionIndex,
+            List<string> log,
+            IReadOnlyList<CrewMember> party = null,
+            IReadOnlyList<CrewMember> candidateCrew = null)
         {
             if (state == null || evt == null || evt.options == null
                 || optionIndex < 0 || optionIndex >= evt.options.Count)
@@ -137,7 +193,7 @@ namespace ShiftingWinds
             if (!CanChooseOption(state, option))
                 return null;
 
-            CrewMember involved = FindInvolvedCrew(state, option);
+            CrewMember involved = FindInvolvedCrew(state, option, candidateCrew);
             EventOutcome outcome = involved != null && option.traitOutcome != null
                 ? option.traitOutcome
                 : option.defaultOutcome;
@@ -145,7 +201,7 @@ namespace ShiftingWinds
             if (outcome == null)
                 outcome = new EventOutcome();
 
-            ApplyOutcome(state, outcome, involved, log);
+            ApplyOutcome(state, outcome, involved, party, log);
 
             EventResolution resolution = new EventResolution
             {
@@ -184,6 +240,11 @@ namespace ShiftingWinds
             AddGroupEffect(parts, "event.stat.energy", outcome.groupEnergy);
             AddGroupEffect(parts, "event.stat.trauma", outcome.groupTrauma);
 
+            AddPartyEffect(parts, "event.stat.morale", outcome.partyMorale);
+            AddPartyEffect(parts, "event.stat.health", outcome.partyHealth);
+            AddPartyEffect(parts, "event.stat.energy", outcome.partyEnergy);
+            AddPartyEffect(parts, "event.stat.trauma", outcome.partyTrauma);
+
             if (involved != null)
             {
                 AddInvolvedEffect(parts, involved, "event.stat.morale", outcome.involvedMorale);
@@ -201,7 +262,12 @@ namespace ShiftingWinds
             return string.Join("  ·  ", parts);
         }
 
-        private static void ApplyOutcome(GameState state, EventOutcome outcome, CrewMember involved, List<string> log)
+        private static void ApplyOutcome(
+            GameState state,
+            EventOutcome outcome,
+            CrewMember involved,
+            IReadOnlyList<CrewMember> party,
+            List<string> log)
         {
             state.Food = Mathf.Max(0, state.Food + outcome.food);
             state.Materials = Mathf.Max(0, state.Materials + outcome.materials);
@@ -229,6 +295,21 @@ namespace ShiftingWinds
                 involved.Energy += outcome.involvedEnergy;
                 involved.Trauma += outcome.involvedTrauma;
                 involved.ClampValues();
+            }
+
+            if (party != null)
+            {
+                foreach (CrewMember looter in party)
+                {
+                    if (looter == null || !looter.IsAlive || !state.Crew.Contains(looter))
+                        continue;
+
+                    looter.Morale += outcome.partyMorale;
+                    looter.Health += outcome.partyHealth;
+                    looter.Energy += outcome.partyEnergy;
+                    looter.Trauma += outcome.partyTrauma;
+                    looter.ClampValues();
+                }
             }
 
             if (outcome.recruit)
@@ -275,6 +356,17 @@ namespace ShiftingWinds
             parts.Add(Localization.T(
                 "event.effect.involved",
                 involved.FirstName,
+                Localization.T(statKey),
+                Signed(value)));
+        }
+
+        private static void AddPartyEffect(List<string> parts, string statKey, float value)
+        {
+            if (Mathf.Abs(value) < 0.01f)
+                return;
+
+            parts.Add(Localization.T(
+                "event.effect.party",
                 Localization.T(statKey),
                 Signed(value)));
         }

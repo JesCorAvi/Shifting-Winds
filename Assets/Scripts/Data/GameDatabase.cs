@@ -25,6 +25,9 @@ namespace ShiftingWinds
         [Header("Eventos (Fase 2)")]
         public List<EventDefinition> events = new List<EventDefinition>();
 
+        [Header("Mapa de vientos (Fase 3)")]
+        public List<MapNodeDefinition> mapNodes = new List<MapNodeDefinition>();
+
         [Header("Disposición física del interior (editable)")]
         public ShipLayout shipLayout;
 

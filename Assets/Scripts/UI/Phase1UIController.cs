@@ -49,6 +49,10 @@ namespace ShiftingWinds
         private Button debugButton;
         private Button carnetButton;
         private Button relationsButton;
+        private Button mapButton;
+
+        private Label locationLabel;
+        private Label locationValue;
 
         private VisualElement shipElement;
         private VisualElement roomLayer;
@@ -100,6 +104,7 @@ namespace ShiftingWinds
 
         private VisualElement eventModal;
         private Label eventTitle;
+        private Label eventCategory;
         private Label eventDescription;
         private Label eventHint;
         private VisualElement eventOptions;
@@ -117,6 +122,33 @@ namespace ShiftingWinds
         private Button relationsClose;
         private Button relationsCloseBottom;
 
+        private VisualElement mapModal;
+        private Label mapTitle;
+        private Label mapSubtitle;
+        private Label mapStatus;
+        private VisualElement mapCanvas;
+        private Label mapNodeName;
+        private Label mapNodeDesc;
+        private Label mapNodeInfo;
+        private Label mapRoutesTitle;
+        private VisualElement mapRoutes;
+        private Button mapSail;
+        private Button mapLoot;
+        private Button mapTakeoff;
+        private Button mapClose;
+        private Button mapCloseBottom;
+
+        private VisualElement lootModal;
+        private Label lootTitle;
+        private Label lootNode;
+        private Label lootInfo;
+        private Label lootHint;
+        private Label lootSelected;
+        private VisualElement lootRows;
+        private Button lootConfirm;
+        private Button lootCancel;
+        private Button lootClose;
+
         private VisualElement gameOverModal;
         private Label gameOverTitle;
         private Label gameOverReason;
@@ -131,12 +163,18 @@ namespace ShiftingWinds
         private CrewMember inspectedCrew;
         private int pendingBuildSlot = -1;
         private bool initialized;
+        private int selectedMapNode = -1;
+        private readonly List<CrewMember> lootSelection = new List<CrewMember>();
 
         private const int RoomCount = 8;
         private const int CrewCardCount = 5;
         private const int BuildRoomCount = 4;
         private const float ReferenceWidth = 1920f;
         private const float ReferenceHeight = 1080f;
+        private const float MapCanvasWidth = 820f;
+        private const float MapCanvasHeight = 500f;
+        private const float MapNodeWidth = 150f;
+        private const float MapNodeHeight = 62f;
 
         public void Initialize(GameController gameController, GameDatabase gameDatabase, GameBootstrap gameBootstrap)
         {
@@ -198,7 +236,11 @@ namespace ShiftingWinds
 
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                if (IsOpen(relationsModal))
+                if (IsOpen(lootModal))
+                    CancelLoot();
+                else if (IsOpen(mapModal))
+                    HideMap();
+                else if (IsOpen(relationsModal))
                     HideRelations();
                 else if (IsOpen(carnetModal))
                     HideCarnet();
@@ -224,6 +266,8 @@ namespace ShiftingWinds
             peopleValue = root.Q<Label>("people-value");
             moraleValue = root.Q<Label>("morale-value");
             integrityValue = root.Q<Label>("integrity-value");
+            locationLabel = root.Q<Label>("location-label");
+            locationValue = root.Q<Label>("location-value");
             logText = root.Q<Label>("log-text");
             helpText = root.Q<Label>("help-text");
 
@@ -233,6 +277,7 @@ namespace ShiftingWinds
             debugButton = root.Q<Button>("debug-button");
             carnetButton = root.Q<Button>("carnet-button");
             relationsButton = root.Q<Button>("relations-button");
+            mapButton = root.Q<Button>("map-button");
 
             shipElement = root.Q<VisualElement>("ship");
             roomLayer = root.Q<VisualElement>("room-layer");
@@ -286,6 +331,7 @@ namespace ShiftingWinds
 
             eventModal = root.Q<VisualElement>("event-modal");
             eventTitle = root.Q<Label>("event-title");
+            eventCategory = root.Q<Label>("event-category");
             eventDescription = root.Q<Label>("event-description");
             eventHint = root.Q<Label>("event-hint");
             eventOptions = root.Q<VisualElement>("event-options");
@@ -302,6 +348,33 @@ namespace ShiftingWinds
             relationsRows = root.Q<VisualElement>("relations-rows");
             relationsClose = root.Q<Button>("relations-close");
             relationsCloseBottom = root.Q<Button>("relations-close-bottom");
+
+            mapModal = root.Q<VisualElement>("map-modal");
+            mapTitle = root.Q<Label>("map-title");
+            mapSubtitle = root.Q<Label>("map-subtitle");
+            mapStatus = root.Q<Label>("map-status");
+            mapCanvas = root.Q<VisualElement>("map-canvas");
+            mapNodeName = root.Q<Label>("map-node-name");
+            mapNodeDesc = root.Q<Label>("map-node-desc");
+            mapNodeInfo = root.Q<Label>("map-node-info");
+            mapRoutesTitle = root.Q<Label>("map-routes-title");
+            mapRoutes = root.Q<VisualElement>("map-routes");
+            mapSail = root.Q<Button>("map-sail");
+            mapLoot = root.Q<Button>("map-loot");
+            mapTakeoff = root.Q<Button>("map-takeoff");
+            mapClose = root.Q<Button>("map-close");
+            mapCloseBottom = root.Q<Button>("map-close-bottom");
+
+            lootModal = root.Q<VisualElement>("loot-modal");
+            lootTitle = root.Q<Label>("loot-title");
+            lootNode = root.Q<Label>("loot-node");
+            lootInfo = root.Q<Label>("loot-info");
+            lootHint = root.Q<Label>("loot-hint");
+            lootSelected = root.Q<Label>("loot-selected");
+            lootRows = root.Q<VisualElement>("loot-rows");
+            lootConfirm = root.Q<Button>("loot-confirm");
+            lootCancel = root.Q<Button>("loot-cancel");
+            lootClose = root.Q<Button>("loot-close");
 
             gameOverModal = root.Q<VisualElement>("game-over");
             gameOverTitle = root.Q<Label>("game-over-title");
@@ -410,6 +483,7 @@ namespace ShiftingWinds
                     OpenCarnet(controller.SelectedCrew);
             };
             relationsButton.clicked += ToggleRelations;
+            mapButton.clicked += ToggleMap;
 
             buildClose.clicked += HideBuild;
             carnetClose.clicked += HideCarnet;
@@ -420,12 +494,25 @@ namespace ShiftingWinds
             eventContinue.clicked += controller.DismissEvent;
             relationsClose.clicked += HideRelations;
             relationsCloseBottom.clicked += HideRelations;
+
+            mapClose.clicked += HideMap;
+            mapCloseBottom.clicked += HideMap;
+            mapSail.clicked += OnSetSailClicked;
+            mapLoot.clicked += OpenLoot;
+            mapTakeoff.clicked += OnTakeOffClicked;
+
+            lootClose.clicked += CancelLoot;
+            lootCancel.clicked += CancelLoot;
+            lootConfirm.clicked += OnConfirmLoot;
+
             restartButton.clicked += () =>
             {
                 HideBuild();
                 HideCarnet();
                 HideDebug();
                 HideRelations();
+                HideMap();
+                HideLoot();
                 Hide(eventModal);
                 bootstrap.RestartGame();
             };
@@ -460,6 +547,8 @@ namespace ShiftingWinds
             if (debugButton != null) debugButton.text = Localization.T("ui.debug");
             if (carnetButton != null) carnetButton.text = Localization.T("ui.carnet");
             if (relationsButton != null) relationsButton.text = Localization.T("ui.relations");
+            if (mapButton != null) mapButton.text = Localization.T("ui.map");
+            if (locationLabel != null) locationLabel.text = Localization.T("ui.location");
 
             if (buildTitle != null) buildTitle.text = Localization.T("ui.build.title");
             if (carnetTitle != null) carnetTitle.text = Localization.T("ui.carnet.title");
@@ -479,6 +568,19 @@ namespace ShiftingWinds
             if (relationsTitle != null) relationsTitle.text = Localization.T("ui.relations.title");
             if (relationsSubtitle != null) relationsSubtitle.text = Localization.T("ui.relations.subtitle");
             if (relationsCloseBottom != null) relationsCloseBottom.text = Localization.T("ui.relations.close");
+
+            if (mapTitle != null) mapTitle.text = Localization.T("ui.map.title");
+            if (mapSubtitle != null)
+                mapSubtitle.text = Localization.T("ui.map.subtitle", database.config != null ? database.config.windCycleTurns : 3);
+            if (mapRoutesTitle != null) mapRoutesTitle.text = Localization.T("ui.map.routes");
+            if (mapSail != null) mapSail.text = Localization.T("ui.map.sail");
+            if (mapLoot != null) mapLoot.text = Localization.T("ui.map.loot");
+            if (mapTakeoff != null) mapTakeoff.text = Localization.T("ui.map.takeoff");
+            if (mapCloseBottom != null) mapCloseBottom.text = Localization.T("ui.map.close");
+
+            if (lootTitle != null) lootTitle.text = Localization.T("ui.loot.title");
+            if (lootConfirm != null) lootConfirm.text = Localization.T("ui.loot.confirm");
+            if (lootCancel != null) lootCancel.text = Localization.T("ui.loot.cancel");
 
             if (debugTitle != null) debugTitle.text = Localization.T("ui.debug.title");
             SetButtonText("debug-food", "ui.debug.food");
@@ -585,7 +687,10 @@ namespace ShiftingWinds
             debugButton.SetEnabled(interactable);
             carnetButton.SetEnabled(hasSelection);
             relationsButton.SetEnabled(interactable);
+            mapButton.SetEnabled(interactable);
 
+            UpdateLocationChip(state);
+            UpdateMapButton(state);
             UpdateLog();
             UpdateEventModal(state);
             UpdateGameOver(state);
@@ -598,6 +703,12 @@ namespace ShiftingWinds
 
             if (IsOpen(relationsModal))
                 RefreshRelations();
+
+            if (IsOpen(mapModal))
+                RefreshMap();
+
+            if (IsOpen(lootModal))
+                RefreshLootModal();
         }
 
         private void UpdateCrewTokens(GameState state)
@@ -725,6 +836,8 @@ namespace ShiftingWinds
                 HideCarnet();
                 HideDebug();
                 HideRelations();
+                HideMap();
+                HideLoot();
                 Hide(eventModal);
                 Show(gameOverModal);
                 gameOverReason.text = state.GameOverReason;
@@ -748,10 +861,13 @@ namespace ShiftingWinds
             HideCarnet();
             HideDebug();
             HideRelations();
+            HideMap();
+            HideLoot();
             Show(eventModal);
 
             EventDefinition evt = controller.PendingEvent;
             eventTitle.text = Localization.T(evt.titleKey);
+            SetEventCategory(evt.category);
             eventDescription.text = Localization.T(evt.descriptionKey);
 
             EventSystem.EventResolution resolution = controller.LastEventResolution;
@@ -775,6 +891,16 @@ namespace ShiftingWinds
                 resolution.Involved != null ? resolution.Involved.FirstName : string.Empty);
 
             string effects = EventSystem.DescribeEffects(resolution.Outcome, resolution.Involved);
+
+            if (controller.HasLootResult)
+            {
+                string loot = controller.LootWasLost
+                    ? Localization.T("loot.result_lost")
+                    : Localization.T("loot.result", controller.LootFoodGained, controller.LootMaterialsGained);
+
+                effects = string.IsNullOrEmpty(effects) ? loot : effects + "  ·  " + loot;
+            }
+
             eventOutcomeEffects.text = effects;
             if (eventEffectsHeading != null)
                 eventEffectsHeading.style.display = string.IsNullOrEmpty(effects) ? DisplayStyle.None : DisplayStyle.Flex;
@@ -799,7 +925,11 @@ namespace ShiftingWinds
 
                 int optionIndex = i;
                 bool canChoose = EventSystem.CanChooseOption(state, option);
-                CrewMember involved = EventSystem.FindInvolvedCrew(state, option);
+                IReadOnlyList<CrewMember> candidates = controller.PendingEvent != null
+                                                       && controller.PendingEvent.category == EventCategory.Loot
+                    ? controller.PendingLooters
+                    : null;
+                CrewMember involved = EventSystem.FindInvolvedCrew(state, option, candidates);
 
                 VisualElement row = new VisualElement();
                 row.AddToClassList("event-option");
@@ -809,7 +939,7 @@ namespace ShiftingWinds
                 Label label = new Label(Localization.T(option.labelKey));
                 label.AddToClassList("event-option-label");
 
-                Label hint = new Label(BuildEventOptionHint(option, involved, canChoose));
+                Label hint = new Label(BuildEventOptionHint(evt.category, option, involved, canChoose));
                 hint.AddToClassList("event-option-hint");
 
                 Button hit = new Button(() => controller.ChooseEventOption(optionIndex));
@@ -824,7 +954,11 @@ namespace ShiftingWinds
             }
         }
 
-        private string BuildEventOptionHint(EventOption option, CrewMember involved, bool canChoose)
+        private string BuildEventOptionHint(
+            EventCategory category,
+            EventOption option,
+            CrewMember involved,
+            bool canChoose)
         {
             string traitHint;
             if (option.requiredTrait == TraitId.None)
@@ -834,9 +968,16 @@ namespace ShiftingWinds
             else
             {
                 string traitName = Localization.TraitName(option.requiredTrait);
-                traitHint = involved != null
-                    ? Localization.T("ui.event.trait_ready", traitName, involved.FirstName)
-                    : Localization.T("ui.event.trait_missing", traitName);
+                if (involved != null)
+                {
+                    traitHint = Localization.T("ui.event.trait_ready", traitName, involved.FirstName);
+                }
+                else
+                {
+                    traitHint = Localization.T(category == EventCategory.Loot
+                        ? "ui.event.trait_missing_party"
+                        : "ui.event.trait_missing", traitName);
+                }
             }
 
             if (canChoose)
@@ -846,6 +987,513 @@ namespace ShiftingWinds
                 ? Localization.T("ui.event.no_survivors")
                 : Localization.T("ui.event.no_bed");
             return blocked + " · " + traitHint;
+        }
+
+        private void SetEventCategory(EventCategory category)
+        {
+            if (eventCategory == null)
+                return;
+
+            eventCategory.RemoveFromClassList("category-ship");
+            eventCategory.RemoveFromClassList("category-loot");
+            eventCategory.RemoveFromClassList("category-danger");
+
+            switch (category)
+            {
+                case EventCategory.Loot:
+                    eventCategory.text = Localization.T("ui.event.category.loot");
+                    eventCategory.AddToClassList("category-loot");
+                    break;
+                case EventCategory.Danger:
+                    eventCategory.text = Localization.T("ui.event.category.danger");
+                    eventCategory.AddToClassList("category-danger");
+                    break;
+                default:
+                    eventCategory.text = Localization.T("ui.event.category.ship");
+                    eventCategory.AddToClassList("category-ship");
+                    break;
+            }
+        }
+
+        private void UpdateLocationChip(GameState state)
+        {
+            if (locationValue == null || state.Map == null)
+                return;
+
+            if (state.Map.Travel != null)
+            {
+                locationValue.text = Localization.T(
+                    "ui.location.traveling",
+                    MapSystem.GetTravelDestinationName(state),
+                    state.Map.Travel.TurnsRemaining);
+            }
+            else if (state.Map.IsLanded)
+            {
+                locationValue.text = Localization.T("ui.location.landed", MapSystem.GetCurrentNodeName(state));
+            }
+            else
+            {
+                locationValue.text = MapSystem.GetCurrentNodeName(state);
+            }
+        }
+
+        private void UpdateMapButton(GameState state)
+        {
+            if (mapButton == null || state.Map == null)
+                return;
+
+            if (state.Map.Travel != null)
+            {
+                mapButton.text = Localization.T("ui.map.traveling", state.Map.Travel.TurnsRemaining);
+            }
+            else if (state.Map.IsLanded)
+            {
+                mapButton.text = Localization.T("ui.map.landed");
+            }
+            else
+            {
+                mapButton.text = Localization.T("ui.map");
+            }
+        }
+
+        private void ToggleMap()
+        {
+            if (IsOpen(mapModal))
+            {
+                HideMap();
+                return;
+            }
+
+            OpenMap();
+        }
+
+        private void OpenMap()
+        {
+            if (controller.State == null || controller.State.IsGameOver || controller.HasPendingEvent)
+                return;
+
+            HideBuild();
+            HideCarnet();
+            HideDebug();
+            HideRelations();
+            HideLoot();
+            Show(mapModal);
+
+            selectedMapNode = controller.State.Map != null && controller.State.Map.Travel != null
+                ? controller.State.Map.Travel.ToNodeIndex
+                : controller.State.Map != null ? controller.State.Map.CurrentNodeIndex : -1;
+
+            RefreshMap();
+        }
+
+        private void HideMap()
+        {
+            Hide(mapModal);
+            selectedMapNode = -1;
+        }
+
+        private void RefreshMap()
+        {
+            GameState state = controller.State;
+            if (state == null || state.Map == null || mapCanvas == null)
+                return;
+
+            mapCanvas.Clear();
+            mapRoutes.Clear();
+            mapSubtitle.text = Localization.T("ui.map.subtitle", state.Config.windCycleTurns);
+
+            if (state.Map.Travel != null)
+            {
+                mapStatus.text = Localization.T(
+                    "ui.map.status.traveling",
+                    MapSystem.GetTravelDestinationName(state),
+                    state.Map.Travel.TurnsRemaining);
+            }
+            else if (state.Map.IsLanded)
+            {
+                mapStatus.text = Localization.T("ui.map.status.landed", MapSystem.GetCurrentNodeName(state));
+            }
+            else
+            {
+                mapStatus.text = Localization.T(
+                    "ui.map.status.anchored",
+                    MapSystem.GetCurrentNodeName(state),
+                    WindSystem.GetTurnsUntilShift(state));
+            }
+
+            List<WindRoute> routes = WindSystem.GetActiveRoutes(state);
+            foreach (WindRoute route in routes)
+                AddMapRouteLine(state, route);
+
+            for (int i = 0; i < state.MapNodes.Count; i++)
+                AddMapNode(state, i);
+
+            RefreshMapSide(state);
+        }
+
+        private void AddMapRouteLine(GameState state, WindRoute route)
+        {
+            if (route == null
+                || route.fromNode < 0 || route.fromNode >= state.MapNodes.Count
+                || route.toNode < 0 || route.toNode >= state.MapNodes.Count)
+            {
+                return;
+            }
+
+            Vector2 from = MapNodeUiPosition(state.MapNodes[route.fromNode]);
+            Vector2 to = MapNodeUiPosition(state.MapNodes[route.toNode]);
+            Vector2 delta = to - from;
+            float distance = delta.magnitude;
+            if (distance < 1f)
+                return;
+
+            Vector2 middle = (from + to) * 0.5f;
+            float angle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
+
+            VisualElement line = new VisualElement();
+            line.AddToClassList("map-route-line");
+            if (route.fromNode == state.Map.CurrentNodeIndex)
+                line.AddToClassList("is-from-current");
+            line.pickingMode = PickingMode.Ignore;
+            line.style.left = middle.x - distance * 0.5f;
+            line.style.top = middle.y - 2f;
+            line.style.width = distance;
+            line.style.rotate = new Rotate(new Angle(angle, AngleUnit.Degree));
+            mapCanvas.Add(line);
+        }
+
+        private void AddMapNode(GameState state, int index)
+        {
+            if (index < 0 || index >= state.MapNodes.Count)
+                return;
+
+            MapNodeDefinition definition = state.MapNodes[index];
+            if (definition == null)
+                return;
+
+            Vector2 center = MapNodeUiPosition(definition);
+            bool current = index == state.Map.CurrentNodeIndex;
+            bool selected = index == selectedMapNode;
+            bool reachable = state.Map.Travel == null
+                             && !state.Map.IsLanded
+                             && WindSystem.GetRoute(state, state.Map.CurrentNodeIndex, index) != null;
+            int charges = MapSystem.GetLootCharges(state, index);
+            bool depleted = definition.maxLootCharges > 0 && charges <= 0;
+
+            VisualElement node = new VisualElement();
+            node.AddToClassList("map-node");
+            node.style.left = Mathf.Clamp(
+                center.x - MapNodeWidth * 0.5f,
+                0f,
+                MapCanvasWidth - MapNodeWidth);
+            node.style.top = Mathf.Clamp(
+                center.y - MapNodeHeight * 0.5f,
+                0f,
+                MapCanvasHeight - MapNodeHeight);
+            node.style.borderLeftColor = definition.placeholderColor;
+            node.style.borderLeftWidth = 5f;
+            if (current)
+                node.AddToClassList("is-current");
+            if (selected)
+                node.AddToClassList("is-selected");
+            if (reachable)
+                node.AddToClassList("is-reachable");
+            if (depleted)
+                node.AddToClassList("is-depleted");
+
+            if (definition.icon != null)
+            {
+                Image icon = new Image();
+                icon.sprite = definition.icon;
+                icon.scaleMode = ScaleMode.ScaleToFit;
+                icon.AddToClassList("map-node-icon");
+                icon.pickingMode = PickingMode.Ignore;
+                node.Add(icon);
+            }
+
+            Label name = new Label(Localization.MapNodeName(definition));
+            name.AddToClassList("map-node-name");
+            name.pickingMode = PickingMode.Ignore;
+
+            string chargesText = definition.maxLootCharges > 0
+                ? Localization.T("ui.map.charges", charges, definition.maxLootCharges)
+                : Localization.T("ui.map.no_salvage");
+            Label chargesLabel = new Label(chargesText);
+            chargesLabel.AddToClassList("map-node-charges");
+            chargesLabel.pickingMode = PickingMode.Ignore;
+
+            Button hit = new Button(() => SelectMapNode(index));
+            hit.AddToClassList("map-node-hit");
+            hit.focusable = false;
+
+            node.Add(name);
+            node.Add(chargesLabel);
+            node.Add(hit);
+            mapCanvas.Add(node);
+        }
+
+        private void RefreshMapSide(GameState state)
+        {
+            int displayIndex = selectedMapNode >= 0 && selectedMapNode < state.MapNodes.Count
+                ? selectedMapNode
+                : state.Map.CurrentNodeIndex;
+
+            MapNodeDefinition definition = state.MapNodes[displayIndex];
+            mapNodeName.text = Localization.MapNodeName(definition);
+            mapNodeDesc.text = Localization.MapNodeDescription(definition);
+
+            int charges = MapSystem.GetLootCharges(state, displayIndex);
+            string info = definition.maxLootCharges > 0
+                ? Localization.T("ui.map.node_info", charges, definition.maxLootCharges, definition.lootFood, definition.lootMaterials)
+                : Localization.T("ui.map.no_salvage");
+
+            if (state.Map.Travel != null)
+            {
+                info += "\n" + Localization.T("ui.map.traveling_hint");
+            }
+            else if (state.Map.IsLanded)
+            {
+                info += "\n" + Localization.T("ui.map.landed_hint");
+            }
+            else if (displayIndex != state.Map.CurrentNodeIndex)
+            {
+                WindRoute route = WindSystem.GetRoute(state, state.Map.CurrentNodeIndex, displayIndex);
+                info += "\n" + (route != null
+                    ? Localization.T("ui.map.node_travel", route.travelTurns)
+                    : Localization.T("ui.map.no_route"));
+            }
+
+            mapNodeInfo.text = info;
+            mapRoutes.Clear();
+
+            if (state.Map.Travel != null)
+            {
+                AddMapRoutesHint(Localization.T("ui.map.traveling_hint"));
+            }
+            else if (state.Map.IsLanded)
+            {
+                AddMapRoutesHint(Localization.T("ui.map.landed_hint"));
+            }
+            else
+            {
+                List<WindRoute> routes = WindSystem.GetRoutesFrom(state, state.Map.CurrentNodeIndex);
+                if (routes.Count == 0)
+                {
+                    AddMapRoutesHint(Localization.T("ui.map.no_route"));
+                }
+                else
+                {
+                    foreach (WindRoute route in routes)
+                    {
+                        int destination = route.toNode;
+                        Button routeButton = new Button(() => SelectMapNode(destination));
+                        routeButton.AddToClassList("btn");
+                        routeButton.AddToClassList("secondary");
+                        routeButton.AddToClassList("map-route");
+                        if (destination == selectedMapNode)
+                            routeButton.AddToClassList("selected");
+                        routeButton.text = Localization.T(
+                            "ui.map.route",
+                            MapSystem.GetNodeName(state, destination),
+                            route.travelTurns);
+                        mapRoutes.Add(routeButton);
+                    }
+                }
+            }
+
+            bool traveling = state.Map.Travel != null;
+            bool landed = state.Map.IsLanded;
+
+            mapSail.style.display = !traveling && !landed ? DisplayStyle.Flex : DisplayStyle.None;
+            mapLoot.style.display = landed ? DisplayStyle.Flex : DisplayStyle.None;
+            mapTakeoff.style.display = landed ? DisplayStyle.Flex : DisplayStyle.None;
+
+            if (!traveling && !landed)
+            {
+                WindRoute selectedRoute = displayIndex != state.Map.CurrentNodeIndex
+                    ? WindSystem.GetRoute(state, state.Map.CurrentNodeIndex, displayIndex)
+                    : null;
+                mapSail.SetEnabled(selectedRoute != null);
+            }
+
+            if (landed)
+            {
+                mapLoot.SetEnabled(MapSystem.CanLoot(state));
+                mapTakeoff.SetEnabled(true);
+            }
+        }
+
+        private void AddMapRoutesHint(string text)
+        {
+            Label hint = new Label(text);
+            hint.AddToClassList("map-node-info");
+            mapRoutes.Add(hint);
+        }
+
+        private void SelectMapNode(int index)
+        {
+            if (controller.State == null || controller.State.IsGameOver || controller.HasPendingEvent)
+                return;
+
+            if (index < 0 || index >= controller.State.MapNodes.Count)
+                return;
+
+            selectedMapNode = index;
+            RefreshMap();
+        }
+
+        private void OnSetSailClicked()
+        {
+            if (selectedMapNode >= 0)
+                controller.SetSail(selectedMapNode);
+        }
+
+        private void OnTakeOffClicked()
+        {
+            controller.TakeOff();
+        }
+
+        private static Vector2 MapNodeUiPosition(MapNodeDefinition node)
+        {
+            Vector2 position = node != null ? node.mapPosition : Vector2.zero;
+            return new Vector2(
+                MapCanvasWidth * 0.5f + position.x,
+                MapCanvasHeight * 0.5f - position.y);
+        }
+
+        private void OpenLoot()
+        {
+            if (controller.State == null || controller.State.IsGameOver || controller.HasPendingEvent)
+                return;
+
+            if (!MapSystem.CanLoot(controller.State))
+                return;
+
+            HideBuild();
+            HideCarnet();
+            HideDebug();
+            HideRelations();
+            HideMap();
+            lootSelection.Clear();
+            Show(lootModal);
+            RefreshLootModal();
+        }
+
+        private void HideLoot()
+        {
+            Hide(lootModal);
+            lootSelection.Clear();
+        }
+
+        private void CancelLoot()
+        {
+            HideLoot();
+            OpenMap();
+        }
+
+        private void RefreshLootModal()
+        {
+            GameState state = controller.State;
+            if (state == null || state.Map == null || !state.Map.IsLanded)
+            {
+                HideLoot();
+                return;
+            }
+
+            int nodeIndex = state.Map.CurrentNodeIndex;
+            if (nodeIndex < 0 || nodeIndex >= state.MapNodes.Count)
+                return;
+
+            MapNodeDefinition definition = state.MapNodes[nodeIndex];
+            int charges = MapSystem.GetLootCharges(state, nodeIndex);
+            int maxCharges = definition != null ? definition.maxLootCharges : 0;
+
+            LootSystem.EstimateBaseLoot(
+                definition,
+                Mathf.Max(1, lootSelection.Count),
+                state.Config,
+                out int food,
+                out int materials);
+
+            lootNode.text = Localization.T("ui.loot.node", Localization.MapNodeName(definition));
+            lootInfo.text = Localization.T("ui.loot.info", charges, maxCharges, food, materials);
+            lootHint.text = charges > 0
+                ? Localization.T("ui.loot.hint", state.Config.lootMaxParty)
+                : Localization.T("ui.loot.no_charges");
+
+            lootSelection.RemoveAll(crew => crew == null || !crew.IsAlive || !state.Crew.Contains(crew));
+            lootRows.Clear();
+
+            foreach (CrewMember crew in state.Crew)
+            {
+                if (crew == null || !crew.IsAlive)
+                    continue;
+
+                bool selected = lootSelection.Contains(crew);
+                VisualElement row = new VisualElement();
+                row.AddToClassList("loot-row");
+                if (selected)
+                    row.AddToClassList("is-selected");
+
+                Label name = new Label(crew.FullName);
+                name.AddToClassList("loot-row-name");
+                name.pickingMode = PickingMode.Ignore;
+
+                Label meta = new Label(Localization.T(
+                    "ui.loot.row_meta",
+                    crew.AssignmentLabel,
+                    crew.Health.ToString("0")));
+                meta.AddToClassList("loot-row-meta");
+                meta.pickingMode = PickingMode.Ignore;
+
+                Button hit = new Button(() => ToggleLootSelection(crew));
+                hit.AddToClassList("loot-row-hit");
+                hit.focusable = false;
+
+                row.Add(name);
+                row.Add(meta);
+                row.Add(hit);
+                lootRows.Add(row);
+            }
+
+            lootSelected.text = Localization.T(
+                "ui.loot.selected",
+                lootSelection.Count,
+                state.Config.lootMaxParty);
+            lootConfirm.SetEnabled(charges > 0 && lootSelection.Count > 0);
+            lootConfirm.text = Localization.T("ui.loot.confirm");
+        }
+
+        private void ToggleLootSelection(CrewMember crew)
+        {
+            if (crew == null || controller.State == null || controller.State.IsGameOver || controller.HasPendingEvent)
+                return;
+
+            if (lootSelection.Contains(crew))
+            {
+                lootSelection.Remove(crew);
+            }
+            else if (lootSelection.Count < controller.State.Config.lootMaxParty)
+            {
+                lootSelection.Add(crew);
+            }
+            else
+            {
+                return;
+            }
+
+            RefreshLootModal();
+        }
+
+        private void OnConfirmLoot()
+        {
+            if (lootSelection.Count == 0)
+                return;
+
+            if (controller.StartLoot(new List<CrewMember>(lootSelection)))
+                HideLoot();
+            else
+                RefreshLootModal();
         }
 
         private void ToggleRelations()
@@ -867,6 +1515,8 @@ namespace ShiftingWinds
             HideBuild();
             HideCarnet();
             HideDebug();
+            HideMap();
+            HideLoot();
             Show(relationsModal);
             RefreshRelations();
         }
@@ -1072,6 +1722,8 @@ namespace ShiftingWinds
             HideCarnet();
             HideDebug();
             HideRelations();
+            HideMap();
+            HideLoot();
             Show(buildModal);
             RefreshBuildModal();
         }
@@ -1116,6 +1768,8 @@ namespace ShiftingWinds
             HideBuild();
             HideDebug();
             HideRelations();
+            HideMap();
+            HideLoot();
             Show(carnetModal);
             RefreshCarnet();
         }
@@ -1187,6 +1841,8 @@ namespace ShiftingWinds
             HideBuild();
             HideCarnet();
             HideRelations();
+            HideMap();
+            HideLoot();
             Show(debugModal);
         }
 

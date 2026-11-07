@@ -86,5 +86,13 @@ namespace ShiftingWinds
         public float rivalMoralePenalty = 2f;
         [Tooltip("Cuánto modula la afinidad media con los compañeros de sala la producción (0.15 = ±15%).")]
         [Range(0f, 1f)] public float affinityWorkBonus = 0.15f;
+
+        [Header("Vientos, viajes y saqueo (Fase 3)")]
+        [Min(1)] public int windCycleTurns = 3;
+        [Min(1)] public int lootMaxParty = 3;
+        [Range(0f, 1f)] public float landedDangerChance = 0.65f;
+        [Tooltip("Factor base del botín según el tamaño de la partida.")]
+        public float lootPartyBaseFactor = 0.75f;
+        public float lootPartyFactorPerCrew = 0.15f;
     }
 }

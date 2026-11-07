@@ -27,8 +27,12 @@
                     <ui:Label name="integrity-label" text="INTEGRITY" class="chip-label" />
                     <ui:Label name="integrity-value" text="100%" class="chip-value" />
                 </ui:VisualElement>
+                <ui:VisualElement name="location-chip" class="chip location">
+                    <ui:Label name="location-label" text="LOCATION" class="chip-label" />
+                    <ui:Label name="location-value" text="The Nest" class="chip-value" />
+                </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label name="phase-label" text="PHASE 2 · CREW &amp; EVENTS" class="phase-label" />
+            <ui:Label name="phase-label" text="PHASE 3 · WINDS &amp; SALVAGE" class="phase-label" />
         </ui:VisualElement>
 
         <ui:VisualElement name="ship" class="ship">
@@ -45,12 +49,13 @@
             <ui:VisualElement name="crew-cards" class="crew-cards" />
             <ui:VisualElement name="actions" class="actions">
                 <ui:Button name="advance-button" text="ADVANCE TURN" class="btn primary advance-button" />
+                <ui:Button name="map-button" text="MAP &amp; WINDS" class="btn secondary action-small" />
                 <ui:Button name="rest-button" text="REST" class="btn secondary action-small" />
                 <ui:Button name="unassign-button" text="UNASSIGN" class="btn secondary action-small" />
                 <ui:Button name="debug-button" text="DEBUG (F1)" class="btn secondary action-small" />
                 <ui:Button name="carnet-button" text="VIEW ID CARD" class="btn secondary action-small" />
                 <ui:Button name="relations-button" text="RELATIONS" class="btn secondary action-small" />
-                <ui:Label name="help-text" text="Click or drag a crew token to a room.&#10;Advance the turn to produce, consume and trigger events.&#10;Crew who share a room build bonds; friends work better together.&#10;Click a token for its ID card; RELATIONS shows every bond." class="help-text" />
+                <ui:Label name="help-text" text="Click or drag a crew token to a room.&#10;Open MAP &amp; WINDS to sail, land and loot nodes.&#10;Currents shift every 3 turns; a route commits when you set sail.&#10;While landed, loot with 1-3 crew and take off before danger finds you." class="help-text" />
             </ui:VisualElement>
         </ui:VisualElement>
 
@@ -143,7 +148,7 @@
         <ui:VisualElement name="debug-modal" class="modal-overlay hidden">
             <ui:VisualElement class="modal-panel debug-panel">
                 <ui:VisualElement class="modal-header">
-                    <ui:Label name="debug-title" text="DEBUG · PHASE 2" class="modal-title" />
+                    <ui:Label name="debug-title" text="DEBUG · PHASE 3" class="modal-title" />
                     <ui:Button name="debug-close" text="X" class="icon-button" />
                 </ui:VisualElement>
                 <ui:VisualElement class="debug-grid">
@@ -167,6 +172,7 @@
                 <ui:VisualElement class="modal-header">
                     <ui:Label name="event-title" text="Event" class="modal-title" />
                 </ui:VisualElement>
+                <ui:Label name="event-category" text="SHIP EVENT" class="event-category" />
                 <ui:Label name="event-description" text="" class="event-description" />
                 <ui:Label name="event-hint" text="Choose how the crew responds. A matching trait changes the outcome." class="event-hint" />
                 <ui:VisualElement name="event-options" class="event-options" />
@@ -189,6 +195,49 @@
                 <ui:Label name="relations-subtitle" text="" class="relations-subtitle" />
                 <ui:ScrollView name="relations-rows" class="relations-rows" />
                 <ui:Button name="relations-close-bottom" text="CLOSE" class="btn primary relations-close-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="map-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel map-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="map-title" text="WINDS &amp; ROUTES" class="modal-title" />
+                    <ui:Button name="map-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:Label name="map-subtitle" text="Currents shift every 3 turns. A route is committed once you set sail." class="map-subtitle" />
+                <ui:Label name="map-status" text="" class="map-status" />
+                <ui:VisualElement class="map-body">
+                    <ui:VisualElement name="map-canvas" class="map-canvas" />
+                    <ui:VisualElement class="map-side">
+                        <ui:Label name="map-node-name" text="The Nest" class="map-node-title" />
+                        <ui:Label name="map-node-desc" text="" class="map-node-desc" />
+                        <ui:Label name="map-node-info" text="" class="map-node-info" />
+                        <ui:Label name="map-routes-title" text="ACTIVE CURRENTS" class="map-section-title" />
+                        <ui:VisualElement name="map-routes" class="map-routes" />
+                        <ui:Button name="map-sail" text="SET SAIL" class="btn primary map-action" />
+                        <ui:Button name="map-loot" text="LOOT" class="btn primary map-action" />
+                        <ui:Button name="map-takeoff" text="TAKE OFF" class="btn secondary map-action" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="map-close-bottom" text="CLOSE" class="btn secondary map-close-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="loot-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel loot-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="loot-title" text="LOOTING PARTY" class="modal-title" />
+                    <ui:Button name="loot-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:Label name="loot-node" text="" class="loot-node" />
+                <ui:Label name="loot-info" text="" class="loot-info" />
+                <ui:Label name="loot-hint" text="" class="loot-hint" />
+                <ui:Label name="loot-selected" text="" class="loot-selected" />
+                <ui:ScrollView name="loot-rows" class="loot-rows" />
+                <ui:VisualElement class="loot-actions">
+                    <ui:Button name="loot-cancel" text="CANCEL" class="btn secondary loot-action" />
+                    <ui:Button name="loot-confirm" text="SEND THE PARTY" class="btn primary loot-action" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
 
