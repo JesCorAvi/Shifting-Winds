@@ -79,7 +79,6 @@ namespace ShiftingWinds.Editor
         };
         private Vector2 assetMasterScroll;
         private Vector2 assetDetailScroll;
-        private int selectedCrewIndex = 0;
         private int roomSubCategoryTab = 0; // 0: Iniciales, 1: Construibles
         private int selectedRoomIndex = 0;
         private int selectedBiomeAssetIndex = 0;

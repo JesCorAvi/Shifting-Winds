@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: storm
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.EventDefinition
   eventId: storm
+  category: 0
   titleKey: event.storm.title
   descriptionKey: event.storm.desc
   minTurn: 2
@@ -34,6 +35,10 @@ MonoBehaviour:
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
       involvedMorale: 0
       involvedHealth: 0
       involvedEnergy: 0
@@ -49,6 +54,10 @@ MonoBehaviour:
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
       involvedMorale: 0
       involvedHealth: 0
       involvedEnergy: 0
@@ -67,6 +76,10 @@ MonoBehaviour:
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
       involvedMorale: 0
       involvedHealth: 0
       involvedEnergy: 0
@@ -82,6 +95,10 @@ MonoBehaviour:
       groupHealth: 0
       groupEnergy: -6
       groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
       involvedMorale: 0
       involvedHealth: 0
       involvedEnergy: 0
@@ -100,6 +117,10 @@ MonoBehaviour:
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
       involvedMorale: 0
       involvedHealth: 0
       involvedEnergy: 0
@@ -115,6 +136,10 @@ MonoBehaviour:
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
       involvedMorale: 0
       involvedHealth: 0
       involvedEnergy: 0

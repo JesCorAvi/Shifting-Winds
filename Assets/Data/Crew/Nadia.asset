@@ -17,6 +17,22 @@ MonoBehaviour:
   portrait: {fileID: 0}
   characterSprite: {fileID: 21300000, guid: 0221f5807ea46cb4b9c8b11518693bf1, type: 3}
   placeholderColor: {r: 0.55, g: 0.42, b: 0.32, a: 1}
+  appearance:
+    bodyTypeId: standard
+    skinToneIndex: 0
+    skinColor: {r: 0.86, g: 0.72, b: 0.58, a: 1}
+    hairStyleIndex: 1
+    hairStyleId: short_01
+    hairColor: {r: 0.22, g: 0.16, b: 0.12, a: 1}
+    facialHairIndex: 0
+    facialHairId: none
+    faceDetailIndex: 0
+    faceDetailId: none
+    outfitIndex: 0
+    outfitId: pilot_tunic
+    outfitPrimaryColor: {r: 0.24, g: 0.38, b: 0.48, a: 1}
+    outfitSecondaryColor: {r: 0.72, g: 0.54, b: 0.32, a: 1}
+    bodyScale: 1
   strength: 3
   intelligence: 7
   faith: 6

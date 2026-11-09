@@ -35,6 +35,8 @@ namespace ShiftingWinds
         public int LastEventTurn = -999;
         public bool IsGameOver;
         public string GameOverReason = string.Empty;
+        public string ShipName = "Céfiro Errante";
+        public bool IsInitialEmbarkationPending = true;
 
         public static GameState Create(GameDatabase database)
         {
@@ -62,9 +64,9 @@ namespace ShiftingWinds
                 room.Definition = definition;
             }
 
-            int crewToCreate = database.config != null ? database.config.startingCrew : 2;
+            int crewToCreate = database.config != null ? database.config.startingCrew : 3;
             for (int i = 0; i < crewToCreate; i++)
-                state.AddRandomCrew();
+                state.AddRandomCrew(enqueueForPrompt: false);
 
             state.InitializeMap(database);
             return state;
@@ -312,17 +314,20 @@ namespace ShiftingWinds
             return true;
         }
 
-        public CrewMember AddRandomCrew()
+        public CrewMember AddRandomCrew(bool enqueueForPrompt = true)
         {
             CharacterCustomizationLibrary lib = Database != null ? Database.characterLibrary : null;
             CrewMember member = CrewMember.CreateRandomCrew(Config, lib, Database != null ? Database.traits : null);
             Crew.Add(member);
-            PendingCustomizationCrew.Enqueue(member);
-            OnCrewRecruited?.Invoke(member);
+            if (enqueueForPrompt)
+            {
+                PendingCustomizationCrew.Enqueue(member);
+                OnCrewRecruited?.Invoke(member);
+            }
             return member;
         }
 
-        public CrewMember AddCrew(CrewDefinition definition)
+        public CrewMember AddCrew(CrewDefinition definition, bool enqueueForPrompt = true)
         {
             if (definition == null)
                 return null;
@@ -331,8 +336,11 @@ namespace ShiftingWinds
             CharacterCustomizationLibrary lib = Database != null ? Database.characterLibrary : null;
             CrewMember member = new CrewMember(definition, Config, lib);
             Crew.Add(member);
-            PendingCustomizationCrew.Enqueue(member);
-            OnCrewRecruited?.Invoke(member);
+            if (enqueueForPrompt)
+            {
+                PendingCustomizationCrew.Enqueue(member);
+                OnCrewRecruited?.Invoke(member);
+            }
             return member;
         }
 

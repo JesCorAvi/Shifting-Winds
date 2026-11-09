@@ -1948,3 +1948,33 @@ MonoBehaviour:
   - key: custom.editor.token_hint
     english: In-Ship Appearance
     spanish: Aspecto en Nave
+  - key: embark.title
+    english: 'NEW EXPEDITION: PREPARE SHIP'
+    spanish: "NUEVA EXPEDICI\xD3N: PREPARAR NAVE"
+  - key: embark.subtitle
+    english: Customize your airship and select your starting crew before setting
+      sail.
+    spanish: "Personaliza tu nav\xEDo volador y selecciona la tripulaci\xF3n inicial
+      antes de zarpar."
+  - key: embark.ship_label
+    english: 'Airship Name:'
+    spanish: 'Nombre de la Nave:'
+  - key: embark.tab_prefix
+    english: Crew Member
+    spanish: Tripulante
+  - key: embark.traits_section
+    english: PERSONALITY TRAITS (CHOOSE UP TO 2)
+    spanish: RASGOS DE PERSONALIDAD (ELIGE HASTA 2)
+  - key: embark.traits_hint
+    english: Select initial traits for this crew member.
+    spanish: Selecciona los rasgos iniciales para este tripulante.
+  - key: embark.traits_none
+    english: No traits selected
+    spanish: Sin rasgos seleccionados
+  - key: embark.launch
+    english: "\U0001F680 SET SAIL: EMBARK"
+    spanish: "\U0001F680 ZARPAR: INICIAR EXPEDICI\xD3N"
+  - key: log.embark_success
+    english: The airship {0} sets sail into the shifting winds with its initial crew!
+    spanish: "\xA1La nave {0} zarpa hacia los vientos cambiantes con su tripulaci\xF3n
+      inicial!"

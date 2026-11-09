@@ -752,6 +752,15 @@ namespace ShiftingWinds
                 E("ui.button.expedition", "EXPEDITION · {0}", "EXPEDICIÓN · {0}"),
 
                 // --- PERSONALIZACIÓN DE PERSONAJES  ---
+                E("embark.title", "NEW EXPEDITION: PREPARE SHIP", "NUEVA EXPEDICIÓN: PREPARAR NAVE"),
+                E("embark.subtitle", "Customize your airship and select your starting crew before setting sail.", "Personaliza tu navío volador y selecciona la tripulación inicial antes de zarpar."),
+                E("embark.ship_label", "Airship Name:", "Nombre de la Nave:"),
+                E("embark.tab_prefix", "Crew Member", "Tripulante"),
+                E("embark.traits_section", "PERSONALITY TRAITS (CHOOSE UP TO 2)", "RASGOS DE PERSONALIDAD (ELIGE HASTA 2)"),
+                E("embark.traits_hint", "Select initial traits for this crew member.", "Selecciona los rasgos iniciales para este tripulante."),
+                E("embark.traits_none", "No traits selected", "Sin rasgos seleccionados"),
+                E("embark.launch", "🚀 SET SAIL: EMBARK", "🚀 ZARPAR: INICIAR EXPEDICIÓN"),
+                E("log.embark_success", "The airship {0} sets sail into the shifting winds with its initial crew!", "¡La nave {0} zarpa hacia los vientos cambiantes con su tripulación inicial!"),
                 E("custom.prompt.title", "NEW CREW MEMBER", "NUEVO TRIPULANTE"),
                 E("custom.prompt.subtitle", "{0} has joined the crew. Would you like to customize their appearance, name, and style?", "¡{0} se ha unido a la nave! ¿Deseas personalizar su nombre y apariencia?"),
                 E("custom.prompt.skip", "KEEP APPEARANCE", "MANTENER ASPECTO"),
