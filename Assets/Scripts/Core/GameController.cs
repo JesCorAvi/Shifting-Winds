@@ -21,6 +21,11 @@ namespace ShiftingWinds
         public int LootMaterialsGained { get; private set; }
         public bool LootWasLost { get; private set; }
         public IReadOnlyList<CrewMember> PendingLooters => pendingLooters;
+        public RunStats Stats => State != null ? State.Stats : null;
+        public int RunScore => State != null && State.Stats != null ? State.Stats.Score(State.Turn) : 0;
+        public int BestScore { get; private set; }
+        public int BestTurns { get; private set; }
+        public bool IsNewBest { get; private set; }
 
         public event Action StateChanged;
 
@@ -30,6 +35,7 @@ namespace ShiftingWinds
         private const int MaxLogEntries = 80;
         private int debugEventCursor;
         private int pendingLootNodeIndex = -1;
+        private bool runRecordSubmitted;
 
         public IReadOnlyList<string> LogLines => logEntries;
 
@@ -44,6 +50,10 @@ namespace ShiftingWinds
             pendingLooters.Clear();
             pendingLootNodeIndex = -1;
             debugEventCursor = 0;
+            runRecordSubmitted = false;
+            IsNewBest = false;
+            BestScore = RunRecord.BestScore;
+            BestTurns = RunRecord.BestTurns;
             BuildEventPool(database);
             logEntries.Clear();
             AddLog(Localization.T("log.welcome"));
@@ -204,6 +214,9 @@ namespace ShiftingWinds
             LastEventResolution = resolution;
             ResetLootResult();
 
+            if (State.Stats != null)
+                State.Stats.EventsResolved++;
+
             if (isLootEvent)
             {
                 LootSystem.ApplyBaseLoot(
@@ -283,6 +296,9 @@ namespace ShiftingWinds
             pendingLooters.AddRange(party);
             pendingLootNodeIndex = State.Map.CurrentNodeIndex;
             ResetLootResult();
+
+            if (State.Stats != null)
+                State.Stats.LootRuns++;
 
             string nodeName = MapSystem.GetNodeName(State, pendingLootNodeIndex);
             AddLog(Localization.T("log.loot_start", nodeName, party.Count));
@@ -459,6 +475,10 @@ namespace ShiftingWinds
             pendingLooters.Clear();
             pendingLootNodeIndex = -1;
             debugEventCursor = 0;
+            runRecordSubmitted = false;
+            IsNewBest = false;
+            BestScore = RunRecord.BestScore;
+            BestTurns = RunRecord.BestTurns;
             logEntries.Clear();
             AddLog(Localization.T("log.new_run"));
             AddLog(Localization.T("log.new_run_hint"));
@@ -532,11 +552,11 @@ namespace ShiftingWinds
             if (State == null || State.Config == null)
                 return;
 
-            if (State.Config.landedDangerChance <= 0f
-                || UnityEngine.Random.value > State.Config.landedDangerChance)
-            {
+            float dangerChance = Mathf.Clamp01(
+                State.Config.landedDangerChance + DifficultySystem.GetLandedDangerBonus(State));
+
+            if (dangerChance <= 0f || UnityEngine.Random.value > dangerChance)
                 return;
-            }
 
             EventDefinition danger = EventSystem.SelectEvent(State, eventPool, EventCategory.Danger);
             if (danger == null)
@@ -588,7 +608,26 @@ namespace ShiftingWinds
             if (SelectedCrew != null && (!State.Crew.Contains(SelectedCrew) || !SelectedCrew.IsAlive))
                 SelectedCrew = null;
 
+            SubmitRunRecordIfNeeded();
             StateChanged?.Invoke();
+        }
+
+        private void SubmitRunRecordIfNeeded()
+        {
+            if (runRecordSubmitted || State == null || !State.IsGameOver)
+                return;
+
+            runRecordSubmitted = true;
+            DifficultySystem.UpdateMaxTier(State);
+            int turns = Mathf.Max(0, State.Turn - 1);
+            IsNewBest = RunRecord.Submit(
+                RunScore,
+                turns,
+                out int bestScore,
+                out int bestTurns);
+
+            BestScore = bestScore;
+            BestTurns = bestTurns;
         }
     }
 }

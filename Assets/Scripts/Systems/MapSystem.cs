@@ -54,6 +54,13 @@ namespace ShiftingWinds
             state.Map.CurrentNodeIndex = travel.ToNodeIndex;
             state.Map.Travel = null;
             state.Map.IsLanded = true;
+
+            if (state.Stats != null)
+            {
+                state.Stats.NodesVisited++;
+                state.Stats.TravelTurns += travel.TotalTurns;
+            }
+
             log?.Add(Localization.T("log.arrived", destination));
         }
 

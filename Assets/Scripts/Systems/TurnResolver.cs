@@ -26,6 +26,7 @@ namespace ShiftingWinds
                 log.Add(state.GameOverReason);
 
             state.Turn++;
+            DifficultySystem.UpdateMaxTier(state);
             return log;
         }
     }

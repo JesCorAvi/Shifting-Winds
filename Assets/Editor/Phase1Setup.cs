@@ -163,7 +163,7 @@ namespace ShiftingWinds.Editor
             PrepareScene(database, mainUxml, panelSettings, roomTemplate, cardTemplate, tokenTemplate, buildRowTemplate);
             Selection.activeObject = database;
             EditorGUIUtility.PingObject(database);
-            Debug.Log("[ShiftingWinds] Prototipo (Fases 1-2) preparado con UI Toolkit. Abre Assets/Scenes/Prototype.unity y pulsa Play.");
+            Debug.Log("[ShiftingWinds] Prototipo completo (Fases 1-4) preparado con UI Toolkit. Abre Assets/Scenes/Prototype.unity y pulsa Play.");
         }
 
         private static PanelSettings GetOrCreatePanelSettings()

@@ -50,9 +50,12 @@ namespace ShiftingWinds
         private Button carnetButton;
         private Button relationsButton;
         private Button mapButton;
+        private Button helpButton;
 
         private Label locationLabel;
         private Label locationValue;
+        private Label threatLabel;
+        private Label threatValue;
 
         private VisualElement shipElement;
         private VisualElement roomLayer;
@@ -149,10 +152,21 @@ namespace ShiftingWinds
         private Button lootCancel;
         private Button lootClose;
 
+        private VisualElement helpModal;
+        private Label helpTitle;
+        private Label helpSubtitle;
+        private Label helpBody;
+        private Button helpClose;
+        private Button helpCloseBottom;
+
         private VisualElement gameOverModal;
         private Label gameOverTitle;
         private Label gameOverReason;
         private Label gameOverTurns;
+        private Label gameOverSummaryTitle;
+        private Label gameOverStats;
+        private Label gameOverScore;
+        private Label gameOverRecord;
         private Button restartButton;
 
         private readonly List<RoomSlotUI> roomSlots = new List<RoomSlotUI>();
@@ -175,6 +189,7 @@ namespace ShiftingWinds
         private const float MapCanvasHeight = 500f;
         private const float MapNodeWidth = 150f;
         private const float MapNodeHeight = 62f;
+        private const string OnboardingPrefsKey = "ShiftingWinds.OnboardingSeen.v1";
 
         public void Initialize(GameController gameController, GameDatabase gameDatabase, GameBootstrap gameBootstrap)
         {
@@ -202,6 +217,7 @@ namespace ShiftingWinds
             initialized = true;
             Refresh();
             root.schedule.Execute(AnimateTokens).Every(50);
+            TryShowOnboarding();
         }
 
         private void OnDestroy()
@@ -236,7 +252,9 @@ namespace ShiftingWinds
 
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                if (IsOpen(lootModal))
+                if (IsOpen(helpModal))
+                    HideHelp();
+                else if (IsOpen(lootModal))
                     CancelLoot();
                 else if (IsOpen(mapModal))
                     HideMap();
@@ -268,6 +286,8 @@ namespace ShiftingWinds
             integrityValue = root.Q<Label>("integrity-value");
             locationLabel = root.Q<Label>("location-label");
             locationValue = root.Q<Label>("location-value");
+            threatLabel = root.Q<Label>("threat-label");
+            threatValue = root.Q<Label>("threat-value");
             logText = root.Q<Label>("log-text");
             helpText = root.Q<Label>("help-text");
 
@@ -278,6 +298,7 @@ namespace ShiftingWinds
             carnetButton = root.Q<Button>("carnet-button");
             relationsButton = root.Q<Button>("relations-button");
             mapButton = root.Q<Button>("map-button");
+            helpButton = root.Q<Button>("help-button");
 
             shipElement = root.Q<VisualElement>("ship");
             roomLayer = root.Q<VisualElement>("room-layer");
@@ -376,10 +397,21 @@ namespace ShiftingWinds
             lootCancel = root.Q<Button>("loot-cancel");
             lootClose = root.Q<Button>("loot-close");
 
+            helpModal = root.Q<VisualElement>("help-modal");
+            helpTitle = root.Q<Label>("help-title");
+            helpSubtitle = root.Q<Label>("help-subtitle");
+            helpBody = root.Q<Label>("help-body");
+            helpClose = root.Q<Button>("help-close");
+            helpCloseBottom = root.Q<Button>("help-close-bottom");
+
             gameOverModal = root.Q<VisualElement>("game-over");
             gameOverTitle = root.Q<Label>("game-over-title");
             gameOverReason = root.Q<Label>("game-over-reason");
             gameOverTurns = root.Q<Label>("game-over-turns");
+            gameOverSummaryTitle = root.Q<Label>("game-over-summary-title");
+            gameOverStats = root.Q<Label>("game-over-stats");
+            gameOverScore = root.Q<Label>("game-over-score");
+            gameOverRecord = root.Q<Label>("game-over-record");
             restartButton = root.Q<Button>("restart-button");
 
             if (carnetPortrait != null)
@@ -484,6 +516,7 @@ namespace ShiftingWinds
             };
             relationsButton.clicked += ToggleRelations;
             mapButton.clicked += ToggleMap;
+            helpButton.clicked += ToggleHelp;
 
             buildClose.clicked += HideBuild;
             carnetClose.clicked += HideCarnet;
@@ -505,6 +538,9 @@ namespace ShiftingWinds
             lootCancel.clicked += CancelLoot;
             lootConfirm.clicked += OnConfirmLoot;
 
+            helpClose.clicked += HideHelp;
+            helpCloseBottom.clicked += HideHelp;
+
             restartButton.clicked += () =>
             {
                 HideBuild();
@@ -513,6 +549,7 @@ namespace ShiftingWinds
                 HideRelations();
                 HideMap();
                 HideLoot();
+                HideHelp();
                 Hide(eventModal);
                 bootstrap.RestartGame();
             };
@@ -548,7 +585,9 @@ namespace ShiftingWinds
             if (carnetButton != null) carnetButton.text = Localization.T("ui.carnet");
             if (relationsButton != null) relationsButton.text = Localization.T("ui.relations");
             if (mapButton != null) mapButton.text = Localization.T("ui.map");
+            if (helpButton != null) helpButton.text = Localization.T("ui.help.button");
             if (locationLabel != null) locationLabel.text = Localization.T("ui.location");
+            if (threatLabel != null) threatLabel.text = Localization.T("ui.threat");
 
             if (buildTitle != null) buildTitle.text = Localization.T("ui.build.title");
             if (carnetTitle != null) carnetTitle.text = Localization.T("ui.carnet.title");
@@ -582,6 +621,14 @@ namespace ShiftingWinds
             if (lootConfirm != null) lootConfirm.text = Localization.T("ui.loot.confirm");
             if (lootCancel != null) lootCancel.text = Localization.T("ui.loot.cancel");
 
+            if (helpTitle != null) helpTitle.text = Localization.T("ui.help.title");
+            if (helpSubtitle != null) helpSubtitle.text = Localization.T("ui.help.subtitle");
+            if (helpBody != null)
+                helpBody.text = Localization.T(
+                    "ui.help.body",
+                    database.config != null ? database.config.difficultyTierTurns : 8);
+            if (helpCloseBottom != null) helpCloseBottom.text = Localization.T("ui.help.close");
+
             if (debugTitle != null) debugTitle.text = Localization.T("ui.debug.title");
             SetButtonText("debug-food", "ui.debug.food");
             SetButtonText("debug-material", "ui.debug.material");
@@ -597,6 +644,7 @@ namespace ShiftingWinds
             if (debugNote != null) debugNote.text = Localization.T("ui.debug.note");
 
             if (gameOverTitle != null) gameOverTitle.text = Localization.T("ui.gameover.title");
+            if (gameOverSummaryTitle != null) gameOverSummaryTitle.text = Localization.T("ui.gameover.summary");
             if (restartButton != null) restartButton.text = Localization.T("ui.gameover.restart");
         }
 
@@ -688,9 +736,11 @@ namespace ShiftingWinds
             carnetButton.SetEnabled(hasSelection);
             relationsButton.SetEnabled(interactable);
             mapButton.SetEnabled(interactable);
+            helpButton.SetEnabled(interactable);
 
             UpdateLocationChip(state);
             UpdateMapButton(state);
+            UpdateThreatChip(state);
             UpdateLog();
             UpdateEventModal(state);
             UpdateGameOver(state);
@@ -838,10 +888,41 @@ namespace ShiftingWinds
                 HideRelations();
                 HideMap();
                 HideLoot();
+                HideHelp();
                 Hide(eventModal);
                 Show(gameOverModal);
                 gameOverReason.text = state.GameOverReason;
                 gameOverTurns.text = Localization.T("ui.gameover.turns", Mathf.Max(0, state.Turn - 1));
+
+                RunStats stats = controller.Stats;
+                int nodes = stats != null ? stats.NodesVisited : 0;
+                int events = stats != null ? stats.EventsResolved : 0;
+                int lootRuns = stats != null ? stats.LootRuns : 0;
+                int recruited = stats != null ? stats.CrewRecruited : 0;
+                int lost = stats != null ? stats.CrewLost : 0;
+                string threat = DifficultySystem.GetTierName(DifficultySystem.GetTier(state));
+
+                gameOverStats.text = Localization.T(
+                    "ui.gameover.stats",
+                    nodes,
+                    events,
+                    lootRuns,
+                    recruited,
+                    lost,
+                    threat);
+
+                gameOverScore.text = Localization.T("ui.gameover.score", controller.RunScore);
+
+                if (controller.IsNewBest)
+                {
+                    gameOverRecord.text = Localization.T("ui.gameover.new_best", controller.BestScore);
+                    gameOverRecord.AddToClassList("is-new-best");
+                }
+                else
+                {
+                    gameOverRecord.text = Localization.T("ui.gameover.best", controller.BestScore);
+                    gameOverRecord.RemoveFromClassList("is-new-best");
+                }
             }
             else
             {
@@ -863,6 +944,7 @@ namespace ShiftingWinds
             HideRelations();
             HideMap();
             HideLoot();
+            HideHelp();
             Show(eventModal);
 
             EventDefinition evt = controller.PendingEvent;
@@ -1056,6 +1138,65 @@ namespace ShiftingWinds
             }
         }
 
+        private void UpdateThreatChip(GameState state)
+        {
+            if (threatValue == null || state == null)
+                return;
+
+            int tier = DifficultySystem.GetTier(state);
+            threatValue.text = DifficultySystem.GetTierName(tier);
+            threatValue.RemoveFromClassList("value-warn");
+            threatValue.RemoveFromClassList("value-danger");
+
+            if (tier >= 3)
+                threatValue.AddToClassList("value-danger");
+            else if (tier >= 1)
+                threatValue.AddToClassList("value-warn");
+        }
+
+        private void ToggleHelp()
+        {
+            if (IsOpen(helpModal))
+            {
+                HideHelp();
+                return;
+            }
+
+            OpenHelp();
+        }
+
+        private void OpenHelp()
+        {
+            if (helpModal == null || controller.State == null
+                || controller.State.IsGameOver || controller.HasPendingEvent)
+            {
+                return;
+            }
+
+            HideBuild();
+            HideCarnet();
+            HideDebug();
+            HideRelations();
+            HideMap();
+            HideLoot();
+            Show(helpModal);
+        }
+
+        private void HideHelp()
+        {
+            Hide(helpModal);
+        }
+
+        private void TryShowOnboarding()
+        {
+            if (PlayerPrefs.GetInt(OnboardingPrefsKey, 0) != 0)
+                return;
+
+            PlayerPrefs.SetInt(OnboardingPrefsKey, 1);
+            PlayerPrefs.Save();
+            OpenHelp();
+        }
+
         private void ToggleMap()
         {
             if (IsOpen(mapModal))
@@ -1077,6 +1218,7 @@ namespace ShiftingWinds
             HideDebug();
             HideRelations();
             HideLoot();
+            HideHelp();
             Show(mapModal);
 
             selectedMapNode = controller.State.Map != null && controller.State.Map.Travel != null
@@ -1374,6 +1516,7 @@ namespace ShiftingWinds
             HideDebug();
             HideRelations();
             HideMap();
+            HideHelp();
             lootSelection.Clear();
             Show(lootModal);
             RefreshLootModal();
@@ -1517,6 +1660,7 @@ namespace ShiftingWinds
             HideDebug();
             HideMap();
             HideLoot();
+            HideHelp();
             Show(relationsModal);
             RefreshRelations();
         }
@@ -1724,6 +1868,7 @@ namespace ShiftingWinds
             HideRelations();
             HideMap();
             HideLoot();
+            HideHelp();
             Show(buildModal);
             RefreshBuildModal();
         }
@@ -1770,6 +1915,7 @@ namespace ShiftingWinds
             HideRelations();
             HideMap();
             HideLoot();
+            HideHelp();
             Show(carnetModal);
             RefreshCarnet();
         }
@@ -1843,6 +1989,7 @@ namespace ShiftingWinds
             HideRelations();
             HideMap();
             HideLoot();
+            HideHelp();
             Show(debugModal);
         }
 

@@ -38,7 +38,10 @@ namespace ShiftingWinds
             if (state.Turn - state.LastEventTurn < config.eventMinGapTurns)
                 return false;
 
-            if (config.eventChance <= 0f || Random.value > config.eventChance)
+            float eventChance = Mathf.Clamp01(
+                config.eventChance + DifficultySystem.GetEventChanceBonus(state));
+
+            if (eventChance <= 0f || Random.value > eventChance)
                 return false;
 
             List<EventDefinition> candidates = BuildCandidates(state, events, category, false);

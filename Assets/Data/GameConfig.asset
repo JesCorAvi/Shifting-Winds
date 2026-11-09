@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ce28bfe037a59c4fa92e8a0f7f49b78, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.GameConfig
-  startingFood: 10
-  startingMaterials: 30
+  startingFood: 12
+  startingMaterials: 35
   startingCrew: 3
   maxCrew: 5
   startingIntegrity: 100
@@ -38,9 +38,9 @@ MonoBehaviour:
   healthLossNoEnergy: 3
   healthRecovery: 2
   healthRecoveryThreshold: 50
-  foodBasePerWorker: 2
+  foodBasePerWorker: 2.2
   foodPerStrength: 0.25
-  repairBasePerWorker: 1.2
+  repairBasePerWorker: 1.4
   repairPerStrength: 0.15
   manitasRepairMultiplier: 1.5
   gymratWorkMultiplier: 1.2

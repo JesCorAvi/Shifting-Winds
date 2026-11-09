@@ -31,8 +31,12 @@
                     <ui:Label name="location-label" text="LOCATION" class="chip-label" />
                     <ui:Label name="location-value" text="The Nest" class="chip-value" />
                 </ui:VisualElement>
+                <ui:VisualElement name="threat-chip" class="chip threat">
+                    <ui:Label name="threat-label" text="PRESSURE" class="chip-label" />
+                    <ui:Label name="threat-value" text="CALM" class="chip-value" />
+                </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label name="phase-label" text="PHASE 3 · WINDS &amp; SALVAGE" class="phase-label" />
+            <ui:Label name="phase-label" text="ENDLESS FLIGHT" class="phase-label" />
         </ui:VisualElement>
 
         <ui:VisualElement name="ship" class="ship">
@@ -55,6 +59,7 @@
                 <ui:Button name="debug-button" text="DEBUG (F1)" class="btn secondary action-small" />
                 <ui:Button name="carnet-button" text="VIEW ID CARD" class="btn secondary action-small" />
                 <ui:Button name="relations-button" text="RELATIONS" class="btn secondary action-small" />
+                <ui:Button name="help-button" text="HOW TO PLAY" class="btn secondary action-small" />
                 <ui:Label name="help-text" text="Click or drag a crew token to a room.&#10;Open MAP &amp; WINDS to sail, land and loot nodes.&#10;Currents shift every 3 turns; a route commits when you set sail.&#10;While landed, loot with 1-3 crew and take off before danger finds you." class="help-text" />
             </ui:VisualElement>
         </ui:VisualElement>
@@ -148,7 +153,7 @@
         <ui:VisualElement name="debug-modal" class="modal-overlay hidden">
             <ui:VisualElement class="modal-panel debug-panel">
                 <ui:VisualElement class="modal-header">
-                    <ui:Label name="debug-title" text="DEBUG · PHASE 3" class="modal-title" />
+                    <ui:Label name="debug-title" text="DEBUG · TOOLS" class="modal-title" />
                     <ui:Button name="debug-close" text="X" class="icon-button" />
                 </ui:VisualElement>
                 <ui:VisualElement class="debug-grid">
@@ -241,11 +246,27 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
+        <ui:VisualElement name="help-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel help-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="help-title" text="HOW TO FLY" class="modal-title" />
+                    <ui:Button name="help-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:Label name="help-subtitle" text="Keep the airship in the air for as long as you can." class="help-subtitle" />
+                <ui:Label name="help-body" text="" class="help-body" />
+                <ui:Button name="help-close-bottom" text="GOT IT" class="btn primary help-close-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
         <ui:VisualElement name="game-over" class="modal-overlay hidden">
             <ui:VisualElement class="modal-panel game-over-panel">
                 <ui:Label name="game-over-title" text="RUN OVER" class="game-over-title" />
                 <ui:Label name="game-over-reason" text="" class="game-over-reason" />
                 <ui:Label name="game-over-turns" text="" class="game-over-turns" />
+                <ui:Label name="game-over-summary-title" text="RUN SUMMARY" class="game-over-summary-title" />
+                <ui:Label name="game-over-stats" text="" class="game-over-stats" />
+                <ui:Label name="game-over-score" text="" class="game-over-score" />
+                <ui:Label name="game-over-record" text="" class="game-over-record" />
                 <ui:Button name="restart-button" text="RESTART" class="btn primary restart-button" />
             </ui:VisualElement>
         </ui:VisualElement>

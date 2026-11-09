@@ -26,6 +26,7 @@ namespace ShiftingWinds
         public readonly List<CrewRelationship> Relationships = new List<CrewRelationship>();
         public readonly List<MapNodeDefinition> MapNodes = new List<MapNodeDefinition>();
         public MapState Map;
+        public RunStats Stats = new RunStats();
         private readonly HashSet<CrewDefinition> usedCrewDefinitions = new HashSet<CrewDefinition>();
         private readonly Dictionary<string, int> lastEventTurnByEventId = new Dictionary<string, int>();
 
@@ -288,6 +289,8 @@ namespace ShiftingWinds
             }
 
             AddCrew(next);
+            if (Stats != null)
+                Stats.CrewRecruited++;
             message = Localization.T("log.recruit", next.FullName);
             return true;
         }
@@ -313,6 +316,8 @@ namespace ShiftingWinds
                     crew.AssignedRoom.Unassign(crew);
 
                 Relationships.RemoveAll(relationship => relationship == null || relationship.Involves(crew));
+                if (Stats != null)
+                    Stats.CrewLost++;
                 log?.Add(Localization.T("log.dead", crew.FullName));
                 Crew.RemoveAt(i);
             }

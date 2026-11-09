@@ -10,8 +10,8 @@ namespace ShiftingWinds
     public class GameConfig : ScriptableObject
     {
         [Header("Recursos iniciales")]
-        public int startingFood = 10;
-        public int startingMaterials = 30;
+        public int startingFood = 12;
+        public int startingMaterials = 35;
         public int startingCrew = 3;
         public int maxCrew = 5;
         public float startingIntegrity = 100f;
@@ -44,9 +44,9 @@ namespace ShiftingWinds
         public float healthRecoveryThreshold = 50f;
 
         [Header("Producción")]
-        public float foodBasePerWorker = 2f;
+        public float foodBasePerWorker = 2.2f;
         public float foodPerStrength = 0.25f;
-        public float repairBasePerWorker = 1.2f;
+        public float repairBasePerWorker = 1.4f;
         public float repairPerStrength = 0.15f;
         public float manitasRepairMultiplier = 1.5f;
         public float gymratWorkMultiplier = 1.2f;
@@ -94,5 +94,13 @@ namespace ShiftingWinds
         [Tooltip("Factor base del botín según el tamaño de la partida.")]
         public float lootPartyBaseFactor = 0.75f;
         public float lootPartyFactorPerCrew = 0.15f;
+
+        [Header("Dificultad infinita (Fase 4)")]
+        [Tooltip("Turnos que hay que sobrevivir para subir un nivel de presión.")]
+        [Min(1)] public int difficultyTierTurns = 8;
+        [Min(0)] public int difficultyMaxTier = 4;
+        public float difficultyHullWearPerTier = 0.35f;
+        [Range(0f, 0.2f)] public float difficultyEventChancePerTier = 0.04f;
+        [Range(0f, 0.2f)] public float difficultyLandedDangerPerTier = 0.02f;
     }
 }

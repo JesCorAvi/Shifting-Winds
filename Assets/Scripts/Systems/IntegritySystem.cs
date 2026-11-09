@@ -15,7 +15,7 @@ namespace ShiftingWinds
             bool hasPilot = state.GetFirstBuiltRoom(RoomType.Helm) != null
                             && state.GetFirstBuiltRoom(RoomType.Helm).Workers.Any(c => c.IsAlive);
 
-            float wear = state.Config.integrityWearPerTurn;
+            float wear = state.Config.integrityWearPerTurn + DifficultySystem.GetExtraHullWear(state);
             if (hasPilot)
                 wear *= state.Config.pilotWearMultiplier;
 

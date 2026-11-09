@@ -74,6 +74,12 @@ namespace ShiftingWinds
             state.Food += food;
             state.Materials += materials;
 
+            if (state.Stats != null)
+            {
+                state.Stats.FoodLooted += food;
+                state.Stats.MaterialsLooted += materials;
+            }
+
             log?.Add(Localization.T("log.loot_base", food, materials));
         }
     }
