@@ -3,6 +3,7 @@
     <Style src="Phase1.uss" />
     <ui:VisualElement name="app" class="app">
         <ui:VisualElement name="sky" class="sky" />
+        <ui:VisualElement name="ground" class="ground" />
 
         <ui:VisualElement name="top-bar" class="top-bar">
             <ui:Label name="turn-label" text="Turn 1" class="turn" />
@@ -212,7 +213,21 @@
                 <ui:Label name="map-subtitle" text="Currents shift every 3 turns. A route is committed once you set sail." class="map-subtitle" />
                 <ui:Label name="map-status" text="" class="map-status" />
                 <ui:VisualElement class="map-body">
-                    <ui:VisualElement name="map-canvas" class="map-canvas" />
+                    <ui:VisualElement name="map-canvas" class="map-canvas">
+                        <ui:VisualElement name="map-tooltip" class="map-tooltip hidden">
+                            <ui:VisualElement class="map-tooltip-top">
+                                <ui:Label name="map-tooltip-icon" text="🌲" class="map-tooltip-icon" />
+                                <ui:VisualElement class="map-tooltip-header-text">
+                                    <ui:Label name="map-tooltip-name" text="Nombre del Nodo" class="map-tooltip-name" />
+                                    <ui:Label name="map-tooltip-biome" text="Bioma" class="map-tooltip-biome" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Label name="map-tooltip-desc" text="Descripción" class="map-tooltip-desc" />
+                            <ui:VisualElement class="map-tooltip-sep" />
+                            <ui:Label name="map-tooltip-loot" text="Botín: 2/2 cargas" class="map-tooltip-meta" />
+                            <ui:Label name="map-tooltip-travel" text="Vuelo: 1 turno" class="map-tooltip-travel" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
                     <ui:VisualElement class="map-side">
                         <ui:Label name="map-node-name" text="The Nest" class="map-node-title" />
                         <ui:Label name="map-node-desc" text="" class="map-node-desc" />
@@ -243,6 +258,17 @@
                     <ui:Button name="loot-cancel" text="CANCEL" class="btn secondary loot-action" />
                     <ui:Button name="loot-confirm" text="SEND THE PARTY" class="btn primary loot-action" />
                 </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="wind-shift-modal" class="modal-overlay wind-shift-overlay hidden">
+            <ui:VisualElement class="wind-shift-banner">
+                <ui:Label name="wind-shift-eyebrow" text="ATMOSPHERIC SHIFT" class="wind-shift-eyebrow" />
+                <ui:Label name="wind-shift-title" text="WIND SHIFT" class="wind-shift-title" />
+                <ui:VisualElement class="wind-shift-separator" />
+                <ui:Label name="wind-shift-name" text="PATRÓN I: GALERNA DEL NORTE" class="wind-shift-name" />
+                <ui:Label name="wind-shift-desc" text="Las corrientes han virado. Nuevos frentes favorables se han abierto en el mapa." class="wind-shift-desc" />
+                <ui:Button name="wind-shift-close" text="CONTINUAR VIAJE" class="btn primary wind-shift-button" />
             </ui:VisualElement>
         </ui:VisualElement>
 

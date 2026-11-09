@@ -95,6 +95,12 @@ namespace ShiftingWinds
         public float lootPartyBaseFactor = 0.75f;
         public float lootPartyFactorPerCrew = 0.15f;
 
+        [Header("Generación Procedural y Rejugabilidad")]
+        [Tooltip("Si es true, en cada inicio de partida los biomas y tipos de cada nodo exterior se asignan de forma aleatoria.")]
+        public bool randomizeNodesOnNewRun = true;
+        [Tooltip("Si es true, el patrón de viento con el que arranca la partida se elige al azar entre los disponibles.")]
+        public bool randomizeStartingWind = true;
+
         [Header("Dificultad infinita (Fase 4)")]
         [Tooltip("Turnos que hay que sobrevivir para subir un nivel de presión.")]
         [Min(1)] public int difficultyTierTurns = 8;

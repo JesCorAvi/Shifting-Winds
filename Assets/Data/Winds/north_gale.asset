@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be144a6fc892fa24a9d29abe0fbc0fac, type: 3}
+  m_Name: WindPattern_1
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.WindPatternDefinition
+  patternId: north_gale
+  patternName: "Patr\xF3n I: Galerna del Norte"
+  dramaticSubtitle: "Vientos ascendentes que impulsan la nave hacia las alturas y
+    ruinas norte\xF1as."
+  visualWindAngle: 75
+  windStreakOverlay: {fileID: 0}
+  connections:
+  - fromNodeIndex: 0
+    toNodeIndex: 2
+    isFavorable: 1
+    turnsModifier: -1
+  - fromNodeIndex: 0
+    toNodeIndex: 7
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 0
+    toNodeIndex: 13
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 1
+    toNodeIndex: 10
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 2
+    toNodeIndex: 3
+    isFavorable: 1
+    turnsModifier: -1
+  - fromNodeIndex: 3
+    toNodeIndex: 16
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 7
+    toNodeIndex: 1
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 8
+    toNodeIndex: 7
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 9
+    toNodeIndex: 8
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 10
+    toNodeIndex: 11
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 11
+    toNodeIndex: 12
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 12
+    toNodeIndex: 4
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 13
+    toNodeIndex: 14
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 14
+    toNodeIndex: 15
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 16
+    toNodeIndex: 17
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 17
+    toNodeIndex: 18
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 18
+    toNodeIndex: 6
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 4
+    toNodeIndex: 0
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 5
+    toNodeIndex: 0
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 6
+    toNodeIndex: 0
+    isFavorable: 1
+    turnsModifier: 0

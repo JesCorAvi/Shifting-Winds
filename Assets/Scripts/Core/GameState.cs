@@ -79,9 +79,19 @@ namespace ShiftingWinds
                 }
             }
 
-            // El prototipo funciona sin setup: usa los 6 nodos integrados.
+            // El prototipo funciona sin setup: usa los 19 nodos integrados.
             if (MapNodes.Count == 0)
                 MapNodes.AddRange(MapLibrary.CreateDefaultNodes());
+
+            // En cada inicio de partida, aleatorizar lo que es cada nodo si está activo en la config
+            bool shouldRandomize = database != null && database.config != null
+                ? database.config.randomizeNodesOnNewRun
+                : true;
+
+            if (shouldRandomize)
+            {
+                MapSystem.RandomizeMapNodes(this, database);
+            }
 
             MapSystem.InitializeMap(this);
         }

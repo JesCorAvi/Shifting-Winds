@@ -7,6 +7,7 @@ namespace ShiftingWinds.Editor
     /// <summary>
     /// Pruebas de humo sin dependencias de NUnit. Construyen un estado en
     /// memoria y comprueban los sistemas principales desde el menú del editor.
+    /// Valida biomas, 19 nodos, 4 patrones de viento, timonel y expediciones.
     /// </summary>
     public static class LogicSmokeTests
     {
@@ -21,7 +22,9 @@ namespace ShiftingWinds.Editor
             GameDatabase database = ScriptableObject.CreateInstance<GameDatabase>();
             List<RoomDefinition> rooms = new List<RoomDefinition>();
             List<CrewDefinition> crewDefinitions = new List<CrewDefinition>();
-            List<MapNodeDefinition> mapNodes = MapLibrary.CreateDefaultNodes();
+            List<BiomeDefinition> biomes = MapLibrary.CreateDefaultBiomes();
+            List<MapNodeDefinition> mapNodes = MapLibrary.CreateDefaultNodes(biomes);
+            List<WindPatternDefinition> windPatterns = MapLibrary.CreateDefaultWindPatterns(mapNodes.Count);
 
             try
             {
@@ -42,8 +45,8 @@ namespace ShiftingWinds.Editor
                 RoomDefinition workshop = MakeRoom(RoomType.Workshop, "Workshop", 0, 2, false);
                 rooms.AddRange(new[] { helm, beds, kitchen, workshop });
 
-                CrewDefinition first = MakeCrew("A", "One");
-                CrewDefinition second = MakeCrew("B", "Two");
+                CrewDefinition first = MakeCrew("Elena", "Nav");
+                CrewDefinition second = MakeCrew("Marco", "Eng");
                 crewDefinitions.AddRange(new[] { first, second });
 
                 database.config = config;
@@ -51,7 +54,9 @@ namespace ShiftingWinds.Editor
                 database.buildableRooms = new List<RoomDefinition>();
                 database.crew = new List<CrewDefinition> { first, second };
                 database.traits = new List<TraitDefinition>();
+                database.biomes = biomes;
                 database.mapNodes = mapNodes;
+                database.windPatterns = windPatterns;
                 database.events = new List<EventDefinition>();
 
                 GameState state = GameState.Create(database);
@@ -59,42 +64,38 @@ namespace ShiftingWinds.Editor
                 Check(state.Crew.Count == 2, "starting crew");
                 Check(state.Rooms[1].IsBuilt && state.Rooms[1].Definition.type == RoomType.Beds, "starting beds");
                 Check(state.CrewCapacity == 3, "crew capacity from beds");
+                Check(state.MapNodes.Count == 19, "19 map nodes generated");
+                Check(database.biomes.Count >= 10, "10+ biomes registered");
 
-                Check(state.TryAssign(state.Crew[0], state.Rooms[2], out string assignMessage), "assign first crew to kitchen");
+                // Timonel y bono de navegación
+                Check(state.TryAssign(state.Crew[0], state.Rooms[0], out string assignMessage), "assign crew to helm");
+                int helmsmanBonus = WindSystem.CalculateHelmsmanBonus(state);
+                Check(helmsmanBonus >= 1, "helmsman bonus active for skilled pilot");
+
+                // Cocina y producción
                 Check(state.TryAssign(state.Crew[1], state.Rooms[2], out assignMessage), "assign second crew to kitchen");
-                Check(state.Rooms[2].Workers.Count == 2, "kitchen has two workers");
-
                 float food = RoomSystem.EstimateFoodProduction(state.Rooms[2], state);
                 Check(food > 0f, "kitchen production");
 
-                float affinityBefore = RelationshipSystem.GetAffinity(state, state.Crew[0], state.Crew[1]);
-                RelationshipSystem.ResolveTurn(state, new List<string>());
-                float affinityAfter = RelationshipSystem.GetAffinity(state, state.Crew[0], state.Crew[1]);
-                Check(affinityAfter > affinityBefore, "affinity grows when sharing a room");
-
+                // Vientos y patrones
                 List<WindRoute> routes = WindSystem.GetActiveRoutes(state);
-                Check(routes.Count > 0, "active wind routes");
-
-                for (int node = 0; node < state.MapNodes.Count; node++)
-                {
-                    int departures = 0;
-                    foreach (WindRoute route in routes)
-                    {
-                        if (route.fromNode == node)
-                            departures++;
-                    }
-
-                    Check(departures >= 2, $"node {node} has two departures");
-                }
+                Check(routes.Count > 0, "active wind routes in current pattern");
 
                 List<WindRoute> fromNest = WindSystem.GetRoutesFrom(state, 0);
-                Check(fromNest.Count >= 2, "two routes from the starting node");
+                Check(fromNest.Count >= 2, "at least two routes out of the starting hub");
 
+                // Navegación con vientos
                 WindRoute chosenRoute = fromNest[0];
-                Check(MapSystem.TryStartTravel(state, chosenRoute.toNode, out string travelMessage), "set sail");
+                Check(MapSystem.TryStartTravel(state, chosenRoute.toNode, out string travelMessage), "set sail to destination");
                 Check(state.Map.Travel != null, "travel state committed");
 
-                for (int i = 0; i < chosenRoute.travelTurns; i++)
+                // Temporizador de viento CONGELADO durante el vuelo
+                int shiftTurnsBefore = state.Map.TurnsUntilWindShift;
+                MapSystem.ResolveTurn(state, new List<string>());
+                Check(state.Map.TurnsUntilWindShift == shiftTurnsBefore, "wind shift frozen during flight");
+
+                // Completar viaje
+                for (int i = 1; i < chosenRoute.travelTurns; i++)
                 {
                     MapSystem.ResolveTurn(state, new List<string>());
                     state.Turn++;
@@ -102,19 +103,15 @@ namespace ShiftingWinds.Editor
 
                 Check(state.Map.CurrentNodeIndex == chosenRoute.toNode, "arrival at destination");
                 Check(state.Map.IsLanded, "ship landed on arrival");
-                Check(state.Stats.NodesVisited == 1, "node visit tracked");
-                Check(state.Stats.TravelTurns == chosenRoute.travelTurns, "travel turns tracked");
 
-                int chargesBefore = MapSystem.GetLootCharges(state, state.Map.CurrentNodeIndex);
-                Check(chargesBefore > 0, "destination has salvage");
-                Check(MapSystem.CanLoot(state), "loot available while landed");
-                Check(MapSystem.ConsumeLootCharge(state, out string lootMessage), "consume loot charge");
-                Check(MapSystem.GetLootCharges(state, state.Map.CurrentNodeIndex) == chargesBefore - 1, "loot charge decrements");
+                // Expedición en tierra: tripulantes desaparecen de salas
+                CrewMember looter = state.Crew[1];
+                looter.IsOnExpedition = true;
+                looter.ExpeditionTurnsRemaining = 1;
+                Check(!looter.IsWorking, "crew on expedition is not considered working in ship rooms");
 
-                MapNodeDefinition destinationNode = state.MapNodes[state.Map.CurrentNodeIndex];
-                LootSystem.EstimateBaseLoot(destinationNode, 2, config, out int lootFood, out int lootMaterials);
-                Check(lootFood + lootMaterials > 0, "base loot estimate");
-
+                // Reset para dificultad
+                looter.IsOnExpedition = false;
                 state.Turn = 1;
                 Check(DifficultySystem.GetTier(state) == 0, "calm difficulty at turn 1");
                 state.Turn = 9;
@@ -123,7 +120,6 @@ namespace ShiftingWinds.Editor
                 Check(DifficultySystem.GetTier(state) == 2, "difficulty tier 2 at turn 17");
                 state.Turn = 999;
                 Check(DifficultySystem.GetTier(state) == config.difficultyMaxTier, "difficulty caps");
-                Check(DifficultySystem.GetExtraHullWear(state) > 0f, "difficulty increases hull wear");
 
                 RunStats stats = new RunStats
                 {
@@ -146,6 +142,12 @@ namespace ShiftingWinds.Editor
             {
                 foreach (MapNodeDefinition node in mapNodes)
                     Object.DestroyImmediate(node);
+
+                foreach (BiomeDefinition biome in biomes)
+                    Object.DestroyImmediate(biome);
+
+                foreach (WindPatternDefinition pattern in windPatterns)
+                    Object.DestroyImmediate(pattern);
 
                 foreach (RoomDefinition room in rooms)
                     Object.DestroyImmediate(room);

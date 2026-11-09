@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b553e2b1dc1f854a975e1ea551a8ad1, type: 3}
+  m_Name: dense_forest
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.BiomeDefinition
+  biomeId: dense_forest
+  displayName: Bosque Denso
+  category: 1
+  description: "Vegetaci\xF3n salvaje y densa niebla. Abundante alimento silvestre
+    pero riesgo elevado."
+  backgroundSky: {fileID: 0}
+  groundLandscape: {fileID: 0}
+  mapPinIcon: {fileID: 0}
+  ambientColor: {r: 0.14, g: 0.35, b: 0.2, a: 1}
+  groundColor: {r: 0.08, g: 0.2, b: 0.12, a: 1}
+  defaultFood: 11
+  defaultMaterials: 4
+  defaultLootCharges: 2
+  replenishTurns: 6
+  defaultExpeditionTurns: 2
+  dangerChance: 0.55
+  favoredTrait: 5

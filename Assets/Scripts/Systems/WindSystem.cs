@@ -4,68 +4,119 @@ using UnityEngine;
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Corrientes de viento. Cada ciclo de 3 turnos se activan dos recorridos
-    /// cerrados por los 6 nodos, de modo que cada nodo siempre tiene dos salidas.
-    /// La duración de cada tramo depende de la distancia entre los nodos.
+    /// Sistema de Corrientes de Viento y Navegación.
+    /// Maneja los patrones de viento, los giros climáticos (congelados en vuelo),
+    /// el anuncio épico y el cálculo de duración de viaje según distancia,
+    /// favorabilidad del viento y la habilidad del timonel.
     /// </summary>
     public static class WindSystem
     {
-        private static readonly int[][] CycleVariants =
-        {
-            new[] { 0, 1, 2, 3, 4, 5 },
-            new[] { 0, 2, 4, 1, 3, 5 },
-            new[] { 0, 3, 1, 4, 2, 5 },
-            new[] { 0, 5, 3, 1, 4, 2 }
-        };
+        private const float DistancePerTurn = 130f;
 
-        private const float DistancePerTurn = 110f;
+        public static WindPatternDefinition GetActivePattern(GameState state)
+        {
+            if (state == null)
+                return null;
+
+            List<WindPatternDefinition> patterns = GetPatterns(state);
+            if (patterns == null || patterns.Count == 0)
+                return null;
+
+            int index = state.Map != null ? state.Map.WindPatternIndex : 0;
+            int safeIndex = ((index % patterns.Count) + patterns.Count) % patterns.Count;
+            return patterns[safeIndex];
+        }
+
+        public static List<WindPatternDefinition> GetPatterns(GameState state)
+        {
+            if (state != null && state.Database != null && state.Database.windPatterns != null && state.Database.windPatterns.Count > 0)
+                return state.Database.windPatterns;
+
+            return MapLibrary.CreateDefaultWindPatterns(state?.MapNodes?.Count ?? 19);
+        }
 
         public static int GetCycleIndex(GameState state)
         {
-            if (state == null)
-                return 0;
-
-            int cycleTurns = Mathf.Max(1, state.Config.windCycleTurns);
-            int index = Mathf.Max(0, state.Turn - 1) / cycleTurns;
-            int count = CycleVariants.Length;
-            return ((index % count) + count) % count;
+            return state?.Map != null ? state.Map.WindPatternIndex : 0;
         }
 
         public static int GetTurnsUntilShift(GameState state)
         {
-            if (state == null)
-                return 1;
-
-            int cycleTurns = Mathf.Max(1, state.Config.windCycleTurns);
-            return cycleTurns - ((Mathf.Max(0, state.Turn - 1)) % cycleTurns);
+            return state?.Map != null ? state.Map.TurnsUntilWindShift : 3;
         }
 
+        /// <summary>
+        /// Comprueba y avanza el ciclo de vientos.
+        /// REGLA: Si la nave está viajando, el viento NO cambia (se congela el temporizador).
+        /// </summary>
+        public static void ResolveTurn(GameState state, List<string> log)
+        {
+            if (state == null || state.Map == null)
+                return;
+
+            state.Map.WindShiftOccurredThisTurn = false;
+
+            // Congelado durante el viaje
+            if (state.Map.IsTraveling)
+                return;
+
+            state.Map.TurnsUntilWindShift--;
+
+            if (state.Map.TurnsUntilWindShift <= 0)
+            {
+                List<WindPatternDefinition> patterns = GetPatterns(state);
+                int count = Mathf.Max(1, patterns.Count);
+
+                state.Map.WindPatternIndex = (state.Map.WindPatternIndex + 1) % count;
+                // Entre 3 y 5 turnos estables
+                state.Map.TurnsUntilWindShift = Random.Range(3, 6);
+                state.Map.WindShiftOccurredThisTurn = true;
+
+                WindPatternDefinition newPattern = GetActivePattern(state);
+                if (newPattern != null)
+                {
+                    state.Map.LastShiftPatternName = newPattern.patternName;
+                    state.Map.LastShiftSubtitle = newPattern.dramaticSubtitle;
+                    log?.Add(Localization.T("log.wind_shift", newPattern.patternName));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Obtiene todas las rutas activas generadas por las corrientes del patrón actual.
+        /// </summary>
         public static List<WindRoute> GetActiveRoutes(GameState state)
         {
             List<WindRoute> routes = new List<WindRoute>();
             if (state == null || state.MapNodes == null || state.MapNodes.Count < 2)
                 return routes;
 
-            int count = state.MapNodes.Count;
-
-            // El prototipo tiene 6 nodos. Si se añaden más, se usa un anillo
-            // con atajo para no quedarse sin salidas.
-            if (count != 6)
+            WindPatternDefinition activePattern = GetActivePattern(state);
+            if (activePattern != null && activePattern.connections != null)
             {
-                for (int i = 0; i < count; i++)
+                foreach (WindConnection conn in activePattern.connections)
                 {
-                    AddRoute(state, routes, i, (i + 1) % count);
-                    if (count > 2)
-                        AddRoute(state, routes, i, (i + 2) % count);
+                    if (conn.fromNodeIndex >= 0 && conn.fromNodeIndex < state.MapNodes.Count &&
+                        conn.toNodeIndex >= 0 && conn.toNodeIndex < state.MapNodes.Count)
+                    {
+                        int turns = CalculateTravelTurns(state, conn.fromNodeIndex, conn.toNodeIndex, out bool favorable);
+                        routes.Add(new WindRoute(conn.fromNodeIndex, conn.toNodeIndex, turns, favorable));
+                    }
                 }
-
-                return routes;
             }
 
-            int baseIndex = GetCycleIndex(state);
-            AddCycle(state, routes, CycleVariants[baseIndex]);
-            AddCycle(state, routes, CycleVariants[(baseIndex + 1) % CycleVariants.Length]);
-            EnsureTwoDepartures(state, routes);
+            // Fallback si no hay conexiones definidas para que ningún nodo quede aislado
+            if (routes.Count == 0)
+            {
+                int count = state.MapNodes.Count;
+                for (int i = 0; i < count; i++)
+                {
+                    int next = (i + 1) % count;
+                    int turns = CalculateTravelTurns(state, i, next, out bool favorable);
+                    routes.Add(new WindRoute(i, next, turns, favorable));
+                }
+            }
+
             return routes;
         }
 
@@ -89,7 +140,98 @@ namespace ShiftingWinds
                     return route;
             }
 
+            // Si no hay ruta en el patrón activo, se puede volar igual con viento en contra/cruzado
+            if (fromNode >= 0 && fromNode < state.MapNodes.Count && toNode >= 0 && toNode < state.MapNodes.Count)
+            {
+                int turns = CalculateTravelTurns(state, fromNode, toNode, out bool favorable);
+                return new WindRoute(fromNode, toNode, turns, favorable);
+            }
+
             return null;
+        }
+
+        /// <summary>
+        /// Cálculo de duración de viaje:
+        /// Distancia base + Modificador de viento favorable/desfavorable - Bono del timonel.
+        /// </summary>
+        public static int CalculateTravelTurns(GameState state, int fromIndex, int toIndex, out bool isFavorable)
+        {
+            isFavorable = false;
+            if (state == null || state.MapNodes == null || fromIndex < 0 || toIndex < 0 ||
+                fromIndex >= state.MapNodes.Count || toIndex >= state.MapNodes.Count)
+            {
+                return 2;
+            }
+
+            MapNodeDefinition from = state.MapNodes[fromIndex];
+            MapNodeDefinition to = state.MapNodes[toIndex];
+            if (from == null || to == null)
+                return 2;
+
+            float distance = Vector2.Distance(from.mapPosition, to.mapPosition);
+            int baseTurns = Mathf.Clamp(Mathf.RoundToInt(distance / DistancePerTurn), 1, 3);
+
+            // 1. Viento Favorable vs Desfavorable
+            int windMod = 0;
+            WindPatternDefinition pattern = GetActivePattern(state);
+            if (pattern != null && pattern.HasConnection(fromIndex, toIndex, out bool favorable, out int customMod))
+            {
+                isFavorable = favorable;
+                windMod = favorable ? -1 + customMod : 1 + customMod;
+            }
+            else
+            {
+                // Viento cruzado / en contra si no hay flecha directa
+                windMod = 1;
+                isFavorable = false;
+            }
+
+            // 2. Habilidad del Timonel
+            int helmsmanBonus = CalculateHelmsmanBonus(state);
+
+            // Resultado final: mínimo 1 turno
+            int finalTurns = Mathf.Max(1, baseTurns + windMod - helmsmanBonus);
+            return finalTurns;
+        }
+
+        /// <summary>
+        /// Evalúa la habilidad del tripulante en la sala de Timón (Helm).
+        /// Considera Inteligencia, Eficiencia y rasgos de pilotaje.
+        /// </summary>
+        public static int CalculateHelmsmanBonus(GameState state)
+        {
+            if (state == null || state.Rooms == null)
+                return 0;
+
+            RoomState helmRoom = null;
+            for (int i = 0; i < state.Rooms.Count; i++)
+            {
+                if (state.Rooms[i] != null && state.Rooms[i].IsBuilt &&
+                    state.Rooms[i].Definition != null && state.Rooms[i].Definition.type == RoomType.Helm)
+                {
+                    helmRoom = state.Rooms[i];
+                    break;
+                }
+            }
+
+            if (helmRoom == null || helmRoom.Workers == null || helmRoom.Workers.Count == 0)
+                return 0;
+
+            CrewMember pilot = helmRoom.Workers[0];
+            if (pilot == null || !pilot.IsAlive || pilot.IsOnExpedition)
+                return 0;
+
+            float efficiency = pilot.Efficiency(state.Config);
+            int intelligence = pilot.Intelligence;
+
+            // Si el piloto tiene buena inteligencia y eficiencia, otorga 1 turno de reducción
+            if (intelligence >= 3 && efficiency >= 0.5f)
+                return 1;
+
+            if (pilot.HasTrait(TraitId.Manitas) && efficiency >= 0.7f)
+                return 1;
+
+            return 0;
         }
 
         public static MapNodeDefinition GetNodeDefinition(GameState state, int index)
@@ -98,82 +240,6 @@ namespace ShiftingWinds
                 return null;
 
             return state.MapNodes[index];
-        }
-
-        private static void AddCycle(GameState state, List<WindRoute> routes, int[] cycle)
-        {
-            for (int i = 0; i < cycle.Length; i++)
-            {
-                int from = cycle[i];
-                int to = cycle[(i + 1) % cycle.Length];
-                AddRoute(state, routes, from, to);
-            }
-        }
-
-        private static void EnsureTwoDepartures(GameState state, List<WindRoute> routes)
-        {
-            int count = state.MapNodes.Count;
-            int[] offsets = { 2, 3, 1, 4, 5 };
-
-            for (int from = 0; from < count; from++)
-            {
-                int departures = 0;
-                foreach (WindRoute route in routes)
-                {
-                    if (route.fromNode == from)
-                        departures++;
-                }
-
-                if (departures >= 2)
-                    continue;
-
-                foreach (int offset in offsets)
-                {
-                    int to = (from + offset) % count;
-                    if (to == from)
-                        continue;
-
-                    bool exists = false;
-                    foreach (WindRoute route in routes)
-                    {
-                        if (route.fromNode == from && route.toNode == to)
-                        {
-                            exists = true;
-                            break;
-                        }
-                    }
-
-                    if (exists)
-                        continue;
-
-                    AddRoute(state, routes, from, to);
-                    break;
-                }
-            }
-        }
-
-        private static void AddRoute(GameState state, List<WindRoute> routes, int from, int to)
-        {
-            foreach (WindRoute existing in routes)
-            {
-                if (existing.fromNode == from && existing.toNode == to)
-                    return;
-            }
-
-            int turns = GetTravelTurns(
-                GetNodeDefinition(state, from),
-                GetNodeDefinition(state, to));
-
-            routes.Add(new WindRoute(from, to, turns));
-        }
-
-        private static int GetTravelTurns(MapNodeDefinition from, MapNodeDefinition to)
-        {
-            if (from == null || to == null)
-                return 2;
-
-            float distance = Vector2.Distance(from.mapPosition, to.mapPosition);
-            return Mathf.Clamp(Mathf.RoundToInt(distance / DistancePerTurn), 2, 4);
         }
     }
 }

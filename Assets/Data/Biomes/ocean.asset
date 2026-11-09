@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b553e2b1dc1f854a975e1ea551a8ad1, type: 3}
+  m_Name: ocean
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.BiomeDefinition
+  biomeId: ocean
+  displayName: "Oc\xE9ano"
+  category: 6
+  description: "Aguas profundas e inh\xF3spitas. Corrientes de viento muy r\xE1pidas
+    pero sin bot\xEDn terrestre."
+  backgroundSky: {fileID: 0}
+  groundLandscape: {fileID: 0}
+  mapPinIcon: {fileID: 0}
+  ambientColor: {r: 0.2, g: 0.36, b: 0.55, a: 1}
+  groundColor: {r: 0.1, g: 0.2, b: 0.35, a: 1}
+  defaultFood: 1
+  defaultMaterials: 1
+  defaultLootCharges: 1
+  replenishTurns: 4
+  defaultExpeditionTurns: 1
+  dangerChance: 0.45
+  favoredTrait: 0

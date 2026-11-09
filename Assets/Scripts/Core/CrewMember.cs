@@ -16,6 +16,8 @@ namespace ShiftingWinds
         public float Morale;
         public float Trauma;
         public RoomState AssignedRoom;
+        public bool IsOnExpedition;
+        public int ExpeditionTurnsRemaining;
 
         public CrewMember(CrewDefinition definition, GameConfig config)
         {
@@ -36,13 +38,20 @@ namespace ShiftingWinds
         public bool IsAlive => Health > 0.01f;
 
         public bool IsWorking =>
-            AssignedRoom != null && AssignedRoom.IsBuilt && AssignedRoom.Definition.type != RoomType.Beds;
+            !IsOnExpedition && AssignedRoom != null && AssignedRoom.IsBuilt && AssignedRoom.Definition.type != RoomType.Beds;
 
         public bool IsResting =>
-            AssignedRoom != null && AssignedRoom.IsBuilt && AssignedRoom.Definition.type == RoomType.Beds;
+            !IsOnExpedition && AssignedRoom != null && AssignedRoom.IsBuilt && AssignedRoom.Definition.type == RoomType.Beds;
 
-        public string AssignmentLabel =>
-            AssignedRoom == null || !AssignedRoom.IsBuilt ? Localization.T("assignment.deck") : AssignedRoom.DisplayName;
+        public string AssignmentLabel
+        {
+            get
+            {
+                if (IsOnExpedition)
+                    return Localization.T("assignment.expedition", ExpeditionTurnsRemaining);
+                return AssignedRoom == null || !AssignedRoom.IsBuilt ? Localization.T("assignment.deck") : AssignedRoom.DisplayName;
+            }
+        }
 
         public IReadOnlyList<TraitDefinition> Traits =>
             Definition != null && Definition.traits != null ? Definition.traits : System.Array.Empty<TraitDefinition>();

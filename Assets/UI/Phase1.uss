@@ -35,6 +35,25 @@
     bottom: 0;
     background-color: rgb(47, 111, 174);
     -unity-background-scale-mode: scale-and-crop;
+    transition-property: background-color;
+    transition-duration: 0.5s;
+}
+
+.ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 380px;
+    background-color: transparent;
+    -unity-background-scale-mode: scale-and-crop;
+    opacity: 0;
+    transition-property: opacity, background-color;
+    transition-duration: 0.5s;
+}
+
+.ground.is-visible {
+    opacity: 1;
 }
 
 .top-bar {
@@ -1133,55 +1152,90 @@
 
 .map-node {
     position: absolute;
-    width: 150px;
-    height: 62px;
-    padding: 7px 9px;
-    background-color: var(--panel-alt);
-    border-radius: 8px;
-    border-width: 2px;
-    border-color: var(--border);
-    overflow: hidden;
+    width: 48px;
+    height: 48px;
+    border-radius: 24px;
+    background-color: rgb(18, 26, 36);
+    border-width: 2.5px;
+    border-color: rgba(255, 255, 255, 0.3);
+    align-items: center;
+    justify-content: center;
+    transition-property: scale, border-color, background-color;
+    transition-duration: 0.15s;
+}
+
+.map-node:hover {
+    scale: 1.15;
+    border-color: rgb(255, 255, 255);
 }
 
 .map-node.is-current {
-    border-color: var(--accent);
-    background-color: rgb(36, 46, 54);
+    border-width: 3.5px;
+    border-color: rgb(240, 180, 40);
+    background-color: rgb(40, 52, 70);
+    scale: 1.15;
 }
 
 .map-node.is-selected {
-    border-color: var(--selection);
+    border-width: 3.5px;
+    border-color: rgb(100, 210, 255);
+    background-color: rgb(26, 46, 68);
 }
 
 .map-node.is-reachable {
-    border-color: var(--success);
+    border-color: rgb(75, 205, 120);
 }
 
 .map-node.is-depleted {
-    opacity: 0.55;
+    opacity: 0.45;
+}
+
+.map-node-symbol {
+    font-size: 22px;
+    -unity-text-align: middle-center;
+    color: rgb(240, 248, 255);
 }
 
 .map-node-icon {
+    width: 28px;
+    height: 28px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.map-node-badge {
     position: absolute;
-    right: 6px;
-    top: 6px;
+    right: -4px;
+    bottom: -4px;
     width: 20px;
     height: 20px;
+    border-radius: 10px;
+    background-color: rgb(16, 24, 36);
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.65);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
 }
 
-.map-node-name {
-    margin-right: 22px;
-    font-size: 14px;
-    color: var(--text);
+.map-node-badge.is-favorable {
+    border-color: rgb(240, 180, 40);
+    background-color: rgb(28, 40, 58);
+}
+
+.map-node-badge-text {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 11px;
+    color: rgb(255, 255, 255);
     -unity-font-style: bold;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
+    -unity-text-align: middle-center;
 }
 
-.map-node-charges {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 2px;
+.map-node-badge.is-favorable .map-node-badge-text {
+    color: rgb(255, 220, 100);
 }
 
 .map-node-hit {
@@ -1197,6 +1251,68 @@
     opacity: 0;
 }
 
+.map-tooltip {
+    position: absolute;
+    width: 270px;
+    padding: 12px 14px;
+    background-color: rgba(12, 18, 28, 0.96);
+    border-radius: 10px;
+    border-width: 1.5px;
+    border-color: rgb(240, 180, 40);
+}
+
+.map-tooltip-top {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.map-tooltip-icon {
+    font-size: 26px;
+    margin-right: 10px;
+}
+
+.map-tooltip-header-text {
+    flex-grow: 1;
+}
+
+.map-tooltip-name {
+    font-size: 15px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+}
+
+.map-tooltip-biome {
+    font-size: 11px;
+    color: rgb(120, 220, 255);
+    -unity-font-style: bold;
+}
+
+.map-tooltip-desc {
+    font-size: 12px;
+    color: rgb(180, 195, 210);
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.map-tooltip-sep {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+    margin-bottom: 6px;
+}
+
+.map-tooltip-meta {
+    font-size: 11px;
+    color: rgb(210, 225, 240);
+    margin-bottom: 3px;
+}
+
+.map-tooltip-travel {
+    font-size: 11px;
+    color: rgb(240, 190, 60);
+    -unity-font-style: bold;
+}
+
 .map-route-line {
     position: absolute;
     height: 3px;
@@ -1207,6 +1323,41 @@
 .map-route-line.is-from-current {
     height: 4px;
     background-color: var(--selection);
+}
+
+.map-route-line.is-traveling-route {
+    height: 5px;
+    background-color: rgb(255, 215, 60);
+}
+
+.map-route-chevron {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    top: -4.5px;
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-color: rgba(140, 200, 245, 0.9);
+    border-right-color: rgba(140, 200, 245, 0.9);
+    rotate: 45deg;
+}
+
+.map-route-line.is-from-current .map-route-chevron {
+    top: -4px;
+    border-top-width: 3.5px;
+    border-right-width: 3.5px;
+    border-top-color: var(--selection);
+    border-right-color: var(--selection);
+}
+
+.map-route-line.is-traveling-route .map-route-chevron {
+    top: -3.5px;
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-top-color: rgb(255, 220, 80);
+    border-right-color: rgb(255, 220, 80);
 }
 
 .loot-panel {
@@ -1420,4 +1571,72 @@
     height: 60px;
     font-size: 19px;
     margin-top: 26px;
+}
+
+/* Modal Épico: WIND SHIFT */
+.wind-shift-overlay {
+    background-color: rgba(6, 12, 22, 0.88);
+    align-items: center;
+    justify-content: center;
+}
+
+.wind-shift-banner {
+    width: 860px;
+    padding: 38px 48px;
+    background-color: rgb(15, 23, 38);
+    border-radius: 16px;
+    border-width: 2px;
+    border-color: rgb(240, 180, 40);
+    align-items: center;
+}
+
+.wind-shift-eyebrow {
+    font-size: 14px;
+    color: rgb(240, 180, 40);
+    -unity-font-style: bold;
+    letter-spacing: 5px;
+    margin-bottom: 6px;
+}
+
+.wind-shift-title {
+    font-size: 46px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    letter-spacing: 8px;
+    -unity-text-align: middle-center;
+}
+
+.wind-shift-separator {
+    width: 320px;
+    height: 3px;
+    background-color: rgb(240, 180, 40);
+    margin-top: 14px;
+    margin-bottom: 18px;
+}
+
+.wind-shift-name {
+    font-size: 26px;
+    color: rgb(120, 225, 255);
+    -unity-font-style: bold;
+    margin-bottom: 10px;
+    -unity-text-align: middle-center;
+}
+
+.wind-shift-desc {
+    font-size: 16px;
+    color: rgb(200, 215, 230);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 26px;
+    max-width: 680px;
+}
+
+.wind-shift-button {
+    width: 240px;
+    height: 52px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    background-color: rgb(240, 180, 40);
+    color: rgb(10, 15, 25);
+    border-radius: 8px;
 }

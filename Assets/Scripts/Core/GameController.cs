@@ -170,7 +170,9 @@ namespace ShiftingWinds
             }
             else
             {
-                TryTriggerEvent();
+                CheckExpeditionReturn();
+                if (PendingEvent == null)
+                    TryTriggerEvent();
             }
 
             NotifyStateChanged();
@@ -292,20 +294,67 @@ namespace ShiftingWinds
                 return false;
             }
 
-            pendingLooters.Clear();
-            pendingLooters.AddRange(party);
-            pendingLootNodeIndex = State.Map.CurrentNodeIndex;
-            ResetLootResult();
+            int nodeIndex = State.Map.CurrentNodeIndex;
+            MapNodeDefinition node = State.MapNodes[nodeIndex];
+            int expeditionTurns = node != null ? node.EffectiveExpeditionTurns : 1;
+
+            // Desasignar de salas y marcar que están fuera de la nave
+            foreach (CrewMember looter in party)
+            {
+                if (looter.AssignedRoom != null)
+                    looter.AssignedRoom.Unassign(looter);
+
+                looter.IsOnExpedition = true;
+                looter.ExpeditionTurnsRemaining = expeditionTurns;
+            }
+
+            State.Map.Expedition = new MapExpedition
+            {
+                NodeIndex = nodeIndex,
+                TotalTurns = expeditionTurns,
+                TurnsRemaining = expeditionTurns
+            };
+            State.Map.Expedition.Looters.AddRange(party);
 
             if (State.Stats != null)
                 State.Stats.LootRuns++;
 
-            string nodeName = MapSystem.GetNodeName(State, pendingLootNodeIndex);
-            AddLog(Localization.T("log.loot_start", nodeName, party.Count));
+            string nodeName = MapSystem.GetNodeName(State, nodeIndex);
+            AddLog(Localization.T("log.loot_dispatched", nodeName, party.Count, expeditionTurns));
 
             MapNodeState nodeState = State.Map.CurrentNodeState;
             if (nodeState != null && nodeState.LootCharges <= 0)
                 AddLog(Localization.T("log.node_depleted", nodeName));
+
+            NotifyStateChanged();
+            return true;
+        }
+
+        private void CheckExpeditionReturn()
+        {
+            if (State == null || State.Map == null || State.Map.Expedition == null)
+                return;
+
+            if (State.Map.Expedition.TurnsRemaining > 0)
+                return;
+
+            MapExpedition expedition = State.Map.Expedition;
+            pendingLooters.Clear();
+            pendingLooters.AddRange(expedition.Looters);
+            pendingLootNodeIndex = expedition.NodeIndex;
+            ResetLootResult();
+
+            // Restaurar presencia en el barco
+            foreach (CrewMember looter in expedition.Looters)
+            {
+                if (looter != null)
+                {
+                    looter.IsOnExpedition = false;
+                    looter.ExpeditionTurnsRemaining = 0;
+                }
+            }
+
+            State.Map.Expedition = null;
 
             EventDefinition lootEvent = EventSystem.SelectEvent(State, eventPool, EventCategory.Loot);
             if (lootEvent == null)
@@ -336,9 +385,6 @@ namespace ShiftingWinds
                 logEntries.AddRange(lootLog);
                 TrimLog();
             }
-
-            NotifyStateChanged();
-            return true;
         }
 
         public bool SetSail(int destinationIndex)

@@ -47,7 +47,55 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 29339f7ae26167d468eb14c202581c1e, type: 2}
   - {fileID: 11400000, guid: 6b8a6705a4854b04bbef6825d0fea64c, type: 2}
   - {fileID: 11400000, guid: 75436e7f374b24344ad7ad20057a2788, type: 2}
+  - {fileID: 11400000, guid: 02824161dbed6a948a9939a09443bf8d, type: 2}
+  - {fileID: 11400000, guid: d62224afce0a7a2498584379b6fe6630, type: 2}
+  - {fileID: 11400000, guid: c50cb84991f5fd24da32edff71f7d5bc, type: 2}
+  - {fileID: 11400000, guid: de513f4759fc1414c872d242b76aa121, type: 2}
+  - {fileID: 11400000, guid: c7cc32e70279d0d49b09656302861e45, type: 2}
+  - {fileID: 11400000, guid: e9a06a43784d0fd45bb8ee3c30fbb8b2, type: 2}
+  - {fileID: 11400000, guid: c59aa2c6453c4ed40bed98a65805d84e, type: 2}
+  - {fileID: 11400000, guid: 656e960eb4e78a14192b56ed01f8d83d, type: 2}
+  biomes:
+  - {fileID: 11400000, guid: b2ccad2a52091d04a9a655ca64726a42, type: 2}
+  - {fileID: 11400000, guid: bcd6d9872391c1643919a318313e1ef5, type: 2}
+  - {fileID: 11400000, guid: 51265962f3359894fb784fd65dd552aa, type: 2}
+  - {fileID: 11400000, guid: 98f381a8f0c48ff4183fbbd68e8db5fd, type: 2}
+  - {fileID: 11400000, guid: a23f62077f17ace42aeb17f2c6f4503f, type: 2}
+  - {fileID: 11400000, guid: 9c8b115f29b89404982f558e5739c8d0, type: 2}
+  - {fileID: 11400000, guid: 2a23773121baf644caea7852671ca9e1, type: 2}
+  - {fileID: 11400000, guid: c1eb0333baac034449b932eb25921443, type: 2}
+  - {fileID: 11400000, guid: 44e26b17ac3323e4a8593a43d89564c3, type: 2}
+  - {fileID: 11400000, guid: 84ebfaeeb9d7b9e43b8a3a6c54c29ba7, type: 2}
+  - {fileID: 11400000, guid: 1fd97fc73ab26b74e85a929b02383e20, type: 2}
+  mapNodes:
+  - {fileID: 11400000, guid: 1cfc7b8b4df72cd40a598373be528453, type: 2}
+  - {fileID: 11400000, guid: 2f92891f72b88f84e902c723880426dd, type: 2}
+  - {fileID: 11400000, guid: ca0344d425e484b48b223dfc88e4d634, type: 2}
+  - {fileID: 11400000, guid: 563c85a4ccd63eb41a4b4650ed22043b, type: 2}
+  - {fileID: 11400000, guid: 6e56adc77f608124e844df99ea67ce42, type: 2}
+  - {fileID: 11400000, guid: 67aff82f250431149b115514e6b67000, type: 2}
+  - {fileID: 11400000, guid: a6203cea70e6c1649b725ab8aac4ab76, type: 2}
+  - {fileID: 11400000, guid: c52c50a96ba8e724c87613bca6fb12f8, type: 2}
+  - {fileID: 11400000, guid: 7323d18ac9d62164ca61805b224d2c89, type: 2}
+  - {fileID: 11400000, guid: aae311e5bddf5364ba821372b3f3a6e0, type: 2}
+  - {fileID: 11400000, guid: 1759040615b005440aa017d6e87bfeb8, type: 2}
+  - {fileID: 11400000, guid: c3706457d22ea70498d8b22f3f65119e, type: 2}
+  - {fileID: 11400000, guid: b4b18ffc939afaf479cc8216510bb063, type: 2}
+  - {fileID: 11400000, guid: adf95434c2ee2b146b55466a8f6c764a, type: 2}
+  - {fileID: 11400000, guid: 21ea9393f8113a54b9b944bd2360be16, type: 2}
+  - {fileID: 11400000, guid: 75eecbed077bcc147a569451769ed29c, type: 2}
+  - {fileID: 11400000, guid: 65c0c3afc43322a44836783ceec26fb4, type: 2}
+  - {fileID: 11400000, guid: 814b57ad5acadf64395e32781b031bd7, type: 2}
+  - {fileID: 11400000, guid: 7b8a3e52a488b834a81b815c39e72f34, type: 2}
+  windPatterns:
+  - {fileID: 11400000, guid: d10290b7772aeac49bafd5e77abf18a4, type: 2}
+  - {fileID: 11400000, guid: f243777566662764b903a327cfa2c708, type: 2}
+  - {fileID: 11400000, guid: 89bf2e83dc3173a4495b65929eb043ef, type: 2}
+  - {fileID: 11400000, guid: 362257d1ed48e7c4abcdd0ab766c5abc, type: 2}
   shipLayout: {fileID: 11400000, guid: 38cbdd7a58609d646a88806b03f4c93d, type: 2}
   localization: {fileID: 11400000, guid: 0bcad8b503d4cfd47a52e4061f2806a0, type: 2}
   shipHullSprite: {fileID: 21300000, guid: e247621dcf5e938469c1e8bd90459f01, type: 3}
+  shipLandedSprite: {fileID: 0}
   skySprite: {fileID: 21300000, guid: dc06169ef31dc5b4286e8e0778186fbe, type: 3}
+  windShiftBannerSprite: {fileID: 0}
+  windShiftAudio: {fileID: 0}

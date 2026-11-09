@@ -4,8 +4,8 @@ using UnityEngine;
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Viaje comprometido, aterrizaje, despegue y agotamiento/replenitud de
-    /// los nodos. Las corrientes se consultan a WindSystem.
+    /// Gestión de la navegación, estado de aterrizaje, despegue, reposición de nodos
+    /// y resolución de expediciones de saqueo en tierra.
     /// </summary>
     public static class MapSystem
     {
@@ -14,18 +14,30 @@ namespace ShiftingWinds
             if (state == null)
                 return;
 
+            int startingPattern = 0;
+            if (state.Database != null && state.Database.config != null && state.Database.config.randomizeStartingWind)
+            {
+                int totalPatterns = state.Database.windPatterns != null && state.Database.windPatterns.Count > 0
+                    ? state.Database.windPatterns.Count
+                    : 4;
+                startingPattern = Random.Range(0, totalPatterns);
+            }
+
             state.Map = new MapState
             {
                 CurrentNodeIndex = 0,
                 IsLanded = false,
-                Travel = null
+                Travel = null,
+                WindPatternIndex = startingPattern,
+                TurnsUntilWindShift = Random.Range(3, 6),
+                Expedition = null
             };
 
             foreach (MapNodeDefinition definition in state.MapNodes)
             {
                 state.Map.Nodes.Add(new MapNodeState
                 {
-                    LootCharges = definition != null ? Mathf.Max(0, definition.maxLootCharges) : 0,
+                    LootCharges = definition != null ? Mathf.Max(0, definition.EffectiveLootCharges) : 0,
                     LastLootTurn = -999
                 });
             }
@@ -37,31 +49,50 @@ namespace ShiftingWinds
                 return;
 
             ReplenishNodes(state, log);
+            WindSystem.ResolveTurn(state, log);
 
+            // 1. Avance del viaje en vuelo
             MapTravel travel = state.Map.Travel;
-            if (travel == null)
-                return;
-
-            travel.TurnsRemaining--;
-
-            string destination = GetNodeName(state, travel.ToNodeIndex);
-            if (travel.TurnsRemaining > 0)
+            if (travel != null)
             {
-                log?.Add(Localization.T("log.travel_progress", destination, travel.TurnsRemaining));
-                return;
+                travel.TurnsRemaining--;
+                string destination = GetNodeName(state, travel.ToNodeIndex);
+                if (travel.TurnsRemaining > 0)
+                {
+                    log?.Add(Localization.T("log.travel_progress", destination, travel.TurnsRemaining));
+                }
+                else
+                {
+                    state.Map.CurrentNodeIndex = travel.ToNodeIndex;
+                    state.Map.Travel = null;
+                    state.Map.IsLanded = true;
+
+                    if (state.Stats != null)
+                    {
+                        state.Stats.NodesVisited++;
+                        state.Stats.TravelTurns += travel.TotalTurns;
+                    }
+
+                    log?.Add(Localization.T("log.arrived", destination));
+                }
             }
 
-            state.Map.CurrentNodeIndex = travel.ToNodeIndex;
-            state.Map.Travel = null;
-            state.Map.IsLanded = true;
-
-            if (state.Stats != null)
+            // 2. Avance de la expedición en tierra
+            MapExpedition expedition = state.Map.Expedition;
+            if (expedition != null && expedition.TurnsRemaining > 0)
             {
-                state.Stats.NodesVisited++;
-                state.Stats.TravelTurns += travel.TotalTurns;
-            }
+                expedition.TurnsRemaining--;
+                string nodeName = GetNodeName(state, expedition.NodeIndex);
 
-            log?.Add(Localization.T("log.arrived", destination));
+                if (expedition.TurnsRemaining > 0)
+                {
+                    log?.Add(Localization.T("log.expedition_progress", nodeName, expedition.TurnsRemaining));
+                }
+                else
+                {
+                    log?.Add(Localization.T("log.expedition_returned", nodeName));
+                }
+            }
         }
 
         public static bool TryStartTravel(GameState state, int destinationIndex, out string message)
@@ -86,6 +117,12 @@ namespace ShiftingWinds
                 return false;
             }
 
+            if (state.Map.IsExpeditionActive)
+            {
+                message = Localization.T("log.cannot_leave_expedition");
+                return false;
+            }
+
             if (state.Map.IsLanded)
             {
                 message = Localization.T("log.takeoff_first");
@@ -99,25 +136,20 @@ namespace ShiftingWinds
                 return false;
             }
 
-            WindRoute route = WindSystem.GetRoute(state, state.Map.CurrentNodeIndex, destinationIndex);
-            if (route == null)
-            {
-                message = Localization.T("log.no_current", GetNodeName(state, destinationIndex));
-                return false;
-            }
+            int travelTurns = WindSystem.CalculateTravelTurns(
+                state, state.Map.CurrentNodeIndex, destinationIndex, out bool isFavorable);
 
             state.Map.Travel = new MapTravel
             {
                 FromNodeIndex = state.Map.CurrentNodeIndex,
                 ToNodeIndex = destinationIndex,
-                TotalTurns = route.travelTurns,
-                TurnsRemaining = route.travelTurns
+                TotalTurns = travelTurns,
+                TurnsRemaining = travelTurns
             };
 
-            message = Localization.T(
-                "log.travel_start",
-                GetNodeName(state, destinationIndex),
-                route.travelTurns);
+            string destName = GetNodeName(state, destinationIndex);
+            string windNotice = isFavorable ? Localization.T("log.wind_favorable") : Localization.T("log.wind_unfavorable");
+            message = Localization.T("log.travel_start_detail", destName, travelTurns, windNotice);
             return true;
         }
 
@@ -128,6 +160,12 @@ namespace ShiftingWinds
             if (state == null || state.Map == null || !state.Map.IsLanded)
             {
                 message = Localization.T("log.not_landed");
+                return false;
+            }
+
+            if (state.Map.IsExpeditionActive)
+            {
+                message = Localization.T("log.cannot_takeoff_expedition", state.Map.Expedition.TurnsRemaining);
                 return false;
             }
 
@@ -143,6 +181,10 @@ namespace ShiftingWinds
                 return false;
 
             if (!state.Map.IsLanded || state.Map.Travel != null)
+                return false;
+
+            // No se puede iniciar otra expedición si ya hay una en curso
+            if (state.Map.IsExpeditionActive)
                 return false;
 
             if (state.LivingCrewCount <= 0)
@@ -208,18 +250,118 @@ namespace ShiftingWinds
                 if (definition == null || nodeState == null)
                     continue;
 
-                int maxCharges = Mathf.Max(0, definition.maxLootCharges);
+                int maxCharges = Mathf.Max(0, definition.EffectiveLootCharges);
                 if (maxCharges <= 0 || nodeState.LootCharges >= maxCharges)
                     continue;
 
-                if (definition.replenishTurns > 0
-                    && state.Turn - nodeState.LastLootTurn < definition.replenishTurns)
-                {
+                int replenish = definition.EffectiveReplenishTurns;
+                if (replenish > 0 && state.Turn - nodeState.LastLootTurn < replenish)
                     continue;
-                }
 
                 nodeState.LootCharges = maxCharges;
                 log?.Add(Localization.T("log.node_replenished", Localization.MapNodeName(definition)));
+            }
+        }
+
+        /// <summary>
+        /// Generación procedural de cada inicio de partida:
+        /// Conserva la posición del canvas de cada nodo (la red geográfica y las rutas de viento),
+        /// pero aleatoriza el bioma, botín, nombre e identidad de todos los nodos exteriores (1..N).
+        /// El nodo 0 permanece siempre como el Hub central de inicio (Pueblo Central).
+        /// </summary>
+        public static void RandomizeMapNodes(GameState state, GameDatabase database)
+        {
+            if (state == null || state.MapNodes == null || state.MapNodes.Count <= 1)
+                return;
+
+            // 1. Instanciar copias en memoria para no mutar los assets en disco
+            for (int i = 0; i < state.MapNodes.Count; i++)
+            {
+                if (state.MapNodes[i] != null)
+                    state.MapNodes[i] = Object.Instantiate(state.MapNodes[i]);
+            }
+
+            List<BiomeDefinition> biomes = new List<BiomeDefinition>();
+            if (database != null && database.biomes != null && database.biomes.Count > 0)
+            {
+                foreach (BiomeDefinition b in database.biomes)
+                {
+                    if (b != null && b.category != BiomeCategory.CentralHub)
+                        biomes.Add(b);
+                }
+            }
+
+            if (biomes.Count == 0)
+            {
+                foreach (BiomeDefinition b in MapLibrary.CreateDefaultBiomes())
+                {
+                    if (b != null && b.category != BiomeCategory.CentralHub)
+                        biomes.Add(b);
+                }
+            }
+
+            if (biomes.Count == 0)
+                return;
+
+            // 2. Barajamos las 18 identidades temáticas por defecto para variedad y balance
+            List<MapNodeDefinition> templates = MapLibrary.CreateDefaultNodes(biomes);
+            List<MapNodeDefinition> outerTemplates = new List<MapNodeDefinition>();
+            for (int i = 1; i < templates.Count; i++)
+            {
+                if (templates[i] != null)
+                    outerTemplates.Add(templates[i]);
+            }
+
+            // Barajar templates
+            for (int i = outerTemplates.Count - 1; i > 0; i--)
+            {
+                int r = Random.Range(0, i + 1);
+                MapNodeDefinition tmp = outerTemplates[i];
+                outerTemplates[i] = outerTemplates[r];
+                outerTemplates[r] = tmp;
+            }
+
+            // 3. Asignar a cada nodo exterior (1..N) conservando su mapPosition original
+            for (int i = 1; i < state.MapNodes.Count; i++)
+            {
+                MapNodeDefinition node = state.MapNodes[i];
+                if (node == null) continue;
+
+                Vector2 originalPos = node.mapPosition;
+
+                if (i - 1 < outerTemplates.Count)
+                {
+                    MapNodeDefinition template = outerTemplates[i - 1];
+                    node.nodeId = template.nodeId;
+                    node.displayName = template.displayName;
+                    node.description = template.description;
+                    node.biome = template.biome;
+                    node.lootFood = template.lootFood;
+                    node.lootMaterials = template.lootMaterials;
+                    node.maxLootCharges = template.maxLootCharges;
+                    node.replenishTurns = template.replenishTurns;
+                    node.customExpeditionTurns = template.customExpeditionTurns;
+                    node.icon = template.icon;
+                    node.uniqueArtworkOverride = template.uniqueArtworkOverride;
+                    node.placeholderColor = template.placeholderColor;
+                }
+                else
+                {
+                    BiomeDefinition rolledBiome = biomes[Random.Range(0, biomes.Count)];
+                    node.biome = rolledBiome;
+                    node.nodeId = $"node_{i}_{rolledBiome.biomeId}";
+                    node.displayName = Localization.BiomeName(rolledBiome);
+                    node.description = Localization.BiomeDescription(rolledBiome);
+                    node.lootFood = 0;
+                    node.lootMaterials = 0;
+                    node.maxLootCharges = rolledBiome.defaultLootCharges;
+                    node.replenishTurns = rolledBiome.replenishTurns;
+                    node.customExpeditionTurns = rolledBiome.defaultExpeditionTurns;
+                    node.placeholderColor = rolledBiome.ambientColor;
+                    node.icon = rolledBiome.mapPinIcon;
+                }
+
+                node.mapPosition = originalPos;
             }
         }
     }

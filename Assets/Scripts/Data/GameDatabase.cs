@@ -25,8 +25,14 @@ namespace ShiftingWinds
         [Header("Eventos (Fase 2)")]
         public List<EventDefinition> events = new List<EventDefinition>();
 
-        [Header("Mapa de vientos (Fase 3)")]
+        [Header("Biomas (Artistas y Diseñadores)")]
+        public List<BiomeDefinition> biomes = new List<BiomeDefinition>();
+
+        [Header("Mapa de Nodos")]
         public List<MapNodeDefinition> mapNodes = new List<MapNodeDefinition>();
+
+        [Header("Patrones de Viento (Frente Climático)")]
+        public List<WindPatternDefinition> windPatterns = new List<WindPatternDefinition>();
 
         [Header("Disposición física del interior (editable)")]
         public ShipLayout shipLayout;
@@ -36,7 +42,13 @@ namespace ShiftingWinds
 
         [Header("Arte de fondo y casco (sustituible)")]
         public Sprite shipHullSprite;
+        [Tooltip("Sprite del barco posado en tierra (tren de aterrizaje, anclas desplegadas).")]
+        public Sprite shipLandedSprite;
         public Sprite skySprite;
+
+        [Header("Efectos de Anuncio Épico de Viento")]
+        public Sprite windShiftBannerSprite;
+        public AudioClip windShiftAudio;
 
         public RoomDefinition GetStartingRoomAt(int startingIndex)
         {
@@ -52,6 +64,24 @@ namespace ShiftingWinds
                 return null;
 
             return crew[index];
+        }
+
+        public BiomeDefinition GetBiome(string id)
+        {
+            if (biomes == null) return null;
+            for (int i = 0; i < biomes.Count; i++)
+            {
+                if (biomes[i] != null && biomes[i].biomeId == id)
+                    return biomes[i];
+            }
+            return null;
+        }
+
+        public WindPatternDefinition GetWindPattern(int index)
+        {
+            if (windPatterns == null || windPatterns.Count == 0) return null;
+            int safeIndex = ((index % windPatterns.Count) + windPatterns.Count) % windPatterns.Count;
+            return windPatterns[safeIndex];
         }
     }
 }

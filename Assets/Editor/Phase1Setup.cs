@@ -18,8 +18,7 @@ namespace ShiftingWinds.Editor
         private const string SampleScenePath = "Assets/Scenes/SampleScene.unity";
         private const string DataRoot = "Assets/Data";
 
-        [MenuItem("Shifting Winds/Setup del prototipo")]
-        [MenuItem("Shifting Winds/Setup Fase 1")]
+        [MenuItem("Shifting Winds/Resetear o Regenerar Prototipo", priority = 100)]
         public static void SetupPhase1()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -131,7 +130,9 @@ namespace ShiftingWinds.Editor
             database.crew = new List<CrewDefinition> { elena, marco, nadia, tomas, lucia };
             database.traits = allTraits;
             database.events = CreateEventAssets();
-            database.mapNodes = CreateMapNodeAssets();
+            database.biomes = CreateBiomeAssets();
+            database.mapNodes = CreateMapNodeAssets(database.biomes);
+            database.windPatterns = CreateWindPatternAssets(database.mapNodes.Count);
             database.shipHullSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/FlyingShip.png");
             database.skySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/SkyBackground.png");
             EditorUtility.SetDirty(database);
@@ -460,10 +461,64 @@ namespace ShiftingWinds.Editor
             return assets;
         }
 
-        private static List<MapNodeDefinition> CreateMapNodeAssets()
+        private static List<BiomeDefinition> CreateBiomeAssets()
+        {
+            List<BiomeDefinition> assets = new List<BiomeDefinition>();
+            List<BiomeDefinition> defaults = MapLibrary.CreateDefaultBiomes();
+
+            foreach (BiomeDefinition source in defaults)
+            {
+                if (source == null)
+                    continue;
+
+                string path = $"{DataRoot}/Biomes/{source.biomeId}.asset";
+                bool created = !System.IO.File.Exists(path);
+                BiomeDefinition asset = CreateOrLoad<BiomeDefinition>(path);
+
+                if (created)
+                {
+                    EditorUtility.CopySerialized(source, asset);
+                    EditorUtility.SetDirty(asset);
+                }
+
+                assets.Add(asset);
+                Object.DestroyImmediate(source);
+            }
+
+            return assets;
+        }
+
+        private static List<WindPatternDefinition> CreateWindPatternAssets(int nodeCount)
+        {
+            List<WindPatternDefinition> assets = new List<WindPatternDefinition>();
+            List<WindPatternDefinition> defaults = MapLibrary.CreateDefaultWindPatterns(nodeCount);
+
+            foreach (WindPatternDefinition source in defaults)
+            {
+                if (source == null)
+                    continue;
+
+                string path = $"{DataRoot}/Winds/{source.patternId}.asset";
+                bool created = !System.IO.File.Exists(path);
+                WindPatternDefinition asset = CreateOrLoad<WindPatternDefinition>(path);
+
+                if (created)
+                {
+                    EditorUtility.CopySerialized(source, asset);
+                    EditorUtility.SetDirty(asset);
+                }
+
+                assets.Add(asset);
+                Object.DestroyImmediate(source);
+            }
+
+            return assets;
+        }
+
+        private static List<MapNodeDefinition> CreateMapNodeAssets(List<BiomeDefinition> biomes)
         {
             List<MapNodeDefinition> assets = new List<MapNodeDefinition>();
-            List<MapNodeDefinition> defaults = MapLibrary.CreateDefaultNodes();
+            List<MapNodeDefinition> defaults = MapLibrary.CreateDefaultNodes(biomes);
 
             foreach (MapNodeDefinition source in defaults)
             {
@@ -547,6 +602,8 @@ namespace ShiftingWinds.Editor
             EnsureFolder($"{DataRoot}/Rooms");
             EnsureFolder($"{DataRoot}/Crew");
             EnsureFolder($"{DataRoot}/Events");
+            EnsureFolder($"{DataRoot}/Biomes");
+            EnsureFolder($"{DataRoot}/Winds");
             EnsureFolder($"{DataRoot}/Map");
         }
 

@@ -25,8 +25,8 @@ namespace ShiftingWinds
             float factor = config.lootPartyBaseFactor
                            + config.lootPartyFactorPerCrew * Mathf.Clamp(partySize, 1, config.lootMaxParty);
 
-            food = Mathf.RoundToInt(node.lootFood * factor);
-            materials = Mathf.RoundToInt(node.lootMaterials * factor);
+            food = Mathf.RoundToInt(node.EffectiveFood * factor);
+            materials = Mathf.RoundToInt(node.EffectiveMaterials * factor);
         }
 
         public static void ApplyBaseLoot(
