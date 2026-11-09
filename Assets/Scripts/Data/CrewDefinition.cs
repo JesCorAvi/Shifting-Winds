@@ -18,6 +18,8 @@ namespace ShiftingWinds
         [Tooltip("Sprite de cuerpo completo que se mueve por el barco. Si está vacío se usa el retrato.")]
         public Sprite characterSprite;
         public Color placeholderColor = new Color(0.78f, 0.62f, 0.45f, 1f);
+        [Tooltip("Configuración modular de apariencia . Si está vacía se genera aleatoriamente.")]
+        public CrewAppearance appearance;
 
         [Header("Atributos")]
         [Range(1, 10)] public int strength = 3;

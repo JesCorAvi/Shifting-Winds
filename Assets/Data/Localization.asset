@@ -1766,3 +1766,185 @@ MonoBehaviour:
   - key: ui.button.expedition
     english: "EXPEDITION \xB7 {0}"
     spanish: "EXPEDICI\xD3N \xB7 {0}"
+  - key: custom.prompt.title
+    english: NEW CREW MEMBER
+    spanish: NUEVO TRIPULANTE
+  - key: custom.prompt.subtitle
+    english: '{0} has joined the crew. Would you like to customize their appearance,
+      name, and style?'
+    spanish: "\xA1{0} se ha unido a la nave! \xBFDeseas personalizar su nombre y
+      apariencia?"
+  - key: custom.prompt.skip
+    english: KEEP APPEARANCE
+    spanish: MANTENER ASPECTO
+  - key: custom.prompt.edit
+    english: CUSTOMIZE
+    spanish: PERSONALIZAR
+  - key: custom.editor.title
+    english: CUSTOMIZE CREW MEMBER
+    spanish: PERSONALIZAR TRIPULANTE
+  - key: custom.editor.save
+    english: SAVE CREW MEMBER
+    spanish: GUARDAR TRIPULANTE
+  - key: custom.editor.cancel
+    english: CANCEL
+    spanish: CANCELAR
+  - key: custom.editor.random_all
+    english: RANDOMIZE ALL
+    spanish: ALEATORIO COMPLETO
+  - key: custom.editor.random_name
+    english: RANDOM NAME
+    spanish: GENERAR NOMBRE
+  - key: custom.editor.reset
+    english: RESET
+    spanish: RESTABLECER
+  - key: custom.editor.identity
+    english: IDENTITY
+    spanish: IDENTIDAD
+  - key: custom.editor.firstname
+    english: 'First Name:'
+    spanish: 'Nombre:'
+  - key: custom.editor.surname
+    english: 'Surname:'
+    spanish: 'Apellido:'
+  - key: custom.editor.body_section
+    english: PHYSIQUE & SKIN
+    spanish: "FISIONOM\xCDA Y PIEL"
+  - key: custom.editor.body_type
+    english: 'Body Type:'
+    spanish: 'Tipo de Cuerpo:'
+  - key: custom.editor.skin_tone
+    english: 'Skin Tone:'
+    spanish: 'Tono de Piel:'
+  - key: custom.editor.hair_section
+    english: HAIR & FACIAL HAIR
+    spanish: CABELLO Y VELLO FACIAL
+  - key: custom.editor.hair_style
+    english: 'Hairstyle:'
+    spanish: 'Estilo de Pelo:'
+  - key: custom.editor.hair_color
+    english: 'Hair Color:'
+    spanish: 'Color de Pelo:'
+  - key: custom.editor.facial_hair
+    english: 'Facial Hair:'
+    spanish: 'Barba / Vello:'
+  - key: custom.editor.face_section
+    english: FACE & ACCESSORIES
+    spanish: ROSTRO Y ACCESORIOS
+  - key: custom.editor.face_detail
+    english: 'Facial Detail:'
+    spanish: 'Detalle Facial:'
+  - key: custom.editor.outfit_section
+    english: OUTFIT & CLOTHING
+    spanish: ATUENDO Y VESTIMENTA
+  - key: custom.editor.outfit
+    english: 'Outfit / Clothes:'
+    spanish: 'Ropa / Uniforme:'
+  - key: custom.editor.cloth_primary
+    english: 'Primary Color:'
+    spanish: 'Color Principal:'
+  - key: custom.editor.cloth_secondary
+    english: 'Secondary Color:'
+    spanish: 'Color Secundario:'
+  - key: custom.body.standard
+    english: Standard
+    spanish: "Est\xE1ndar"
+  - key: custom.body.slender
+    english: Slender
+    spanish: Delgado
+  - key: custom.body.muscular
+    english: Athletic
+    spanish: "Atl\xE9tico"
+  - key: custom.body.heavy
+    english: Heavy
+    spanish: Robusto
+  - key: custom.hair.bald
+    english: Bald
+    spanish: Calvo
+  - key: custom.hair.short
+    english: Short Crop
+    spanish: Corto
+  - key: custom.hair.messy
+    english: Messy Tufts
+    spanish: Despeinado
+  - key: custom.hair.ponytail
+    english: Ponytail
+    spanish: Coleta
+  - key: custom.hair.shaved
+    english: Undercut
+    spanish: Rapado Lateral
+  - key: custom.hair.braids
+    english: Warrior Braids
+    spanish: Trenzas
+  - key: custom.hair.long
+    english: Wild Mane
+    spanish: Melena Salvaje
+  - key: custom.hair.mohawk
+    english: Wasteland Mohawk
+    spanish: Cresta Mohawk
+  - key: custom.hair.topknot
+    english: High Topknot
+    spanish: "Mo\xF1o Alto"
+  - key: custom.hair.dreads
+    english: Desert Dreads
+    spanish: Rastas
+  - key: custom.facial.none
+    english: Clean Shaven
+    spanish: Sin Barba
+  - key: custom.facial.stubble
+    english: Five O'Clock Shadow
+    spanish: Barba Corta
+  - key: custom.facial.full_beard
+    english: Full Bushy Beard
+    spanish: Barba Espesa
+  - key: custom.facial.goatee
+    english: Pointed Goatee
+    spanish: Perilla
+  - key: custom.facial.mustache
+    english: Grown Mustache
+    spanish: Bigote
+  - key: custom.facial.braided
+    english: Braided Beard
+    spanish: Barba Trenzada
+  - key: custom.detail.none
+    english: Clean Face
+    spanish: Sin Detalles
+  - key: custom.detail.eyepatch
+    english: Leather Eyepatch
+    spanish: Parche de Ojo
+  - key: custom.detail.eye_scar
+    english: Eye Slash Scar
+    spanish: Cicatriz en Ojo
+  - key: custom.detail.cross_scar
+    english: Crossed Battle Scar
+    spanish: Cicatriz en Cruz
+  - key: custom.detail.goggles
+    english: Forehead Goggles
+    spanish: Gafas de Piloto
+  - key: custom.detail.war_paint
+    english: Rust War Paint
+    spanish: Pintura de Guerra
+  - key: custom.detail.dust_mask
+    english: Filter Dust Mask
+    spanish: "M\xE1scara de Polvo"
+  - key: custom.outfit.pilot
+    english: Flight Pilot Tunic
+    spanish: "T\xFAnica de Piloto"
+  - key: custom.outfit.mechanic
+    english: Mechanic Overalls
+    spanish: "Mono de Mec\xE1nico"
+  - key: custom.outfit.nomad
+    english: Nomad Wanderer Robes
+    spanish: "Ropajes N\xF3madas"
+  - key: custom.outfit.sailor
+    english: Heavy Sailor Coat
+    spanish: Capote Marinero
+  - key: custom.outfit.scrap
+    english: Riveted Scrap Armor
+    spanish: Armadura de Chatarra
+  - key: custom.outfit.wanderer
+    english: Rugged Scavenger Vest
+    spanish: Chaleco de Vagabundo
+  - key: custom.editor.token_hint
+    english: In-Ship Appearance
+    spanish: Aspecto en Nave

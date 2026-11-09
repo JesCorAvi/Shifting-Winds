@@ -16,12 +16,12 @@ MonoBehaviour:
   displayName: "Metr\xF3polis Alta"
   description: Rascacielos cubiertos de nubes repletos de acero.
   biome: {fileID: 11400000, guid: 98f381a8f0c48ff4183fbbd68e8db5fd, type: 2}
-  mapPosition: {x: 0, y: 230}
+  mapPosition: {x: 2, y: 225}
   icon: {fileID: 0}
   uniqueArtworkOverride: {fileID: 0}
   placeholderColor: {r: 0.4, g: 0.38, b: 0.42, a: 1}
   lootFood: 0
   lootMaterials: 0
   maxLootCharges: 0
-  replenishTurns: 0
+  replenishTurns: 1
   customExpeditionTurns: 0

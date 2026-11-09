@@ -38,6 +38,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0f4c506d0471ff245b64e4367693d95f, type: 2}
   - {fileID: 11400000, guid: 699cd1111058db44b889077e95f70dfb, type: 2}
   - {fileID: 11400000, guid: 3f4198304ca1f924897efd14f76f7d6c, type: 2}
+  characterLibrary: {fileID: 11400000, guid: f431bd2103630a94fb3fb32853e44ce1, type: 2}
   events:
   - {fileID: 11400000, guid: be273720603418343bb3a989a44c2fd4, type: 2}
   - {fileID: 11400000, guid: 218833b9712f9404cb2eb4b9c343ee62, type: 2}

@@ -27,6 +27,8 @@ namespace ShiftingWinds
         public readonly List<MapNodeDefinition> MapNodes = new List<MapNodeDefinition>();
         public MapState Map;
         public RunStats Stats = new RunStats();
+        public readonly Queue<CrewMember> PendingCustomizationCrew = new Queue<CrewMember>();
+        public event System.Action<CrewMember> OnCrewRecruited;
         private readonly HashSet<CrewDefinition> usedCrewDefinitions = new HashSet<CrewDefinition>();
         private readonly Dictionary<string, int> lastEventTurnByEventId = new Dictionary<string, int>();
 
@@ -60,9 +62,9 @@ namespace ShiftingWinds
                 room.Definition = definition;
             }
 
-            int crewToCreate = Mathf.Min(database.config.startingCrew, database.crew.Count);
+            int crewToCreate = database.config != null ? database.config.startingCrew : 2;
             for (int i = 0; i < crewToCreate; i++)
-                state.AddCrew(database.crew[i]);
+                state.AddRandomCrew();
 
             state.InitializeMap(database);
             return state;
@@ -99,9 +101,7 @@ namespace ShiftingWinds
         public int BedCapacity => BuiltRooms(RoomType.Beds).Sum(r => r.Definition.bedCapacity);
         public int CrewCapacity => Mathf.Min(BedCapacity, Config.maxCrew);
         public int LivingCrewCount => Crew.Count(c => c.IsAlive);
-        public bool HasRecruitAvailable => Database != null
-                                          && Database.crew != null
-                                          && Database.crew.Any(definition => definition != null && !usedCrewDefinitions.Contains(definition));
+        public bool HasRecruitAvailable => LivingCrewCount < CrewCapacity;
 
         public float AverageMorale
         {
@@ -283,6 +283,12 @@ namespace ShiftingWinds
 
         public bool TryRecruitNext(out string message)
         {
+            return TryRecruitNext(out message, out _);
+        }
+
+        public bool TryRecruitNext(out string message, out CrewMember recruited)
+        {
+            recruited = null;
             message = string.Empty;
 
             if (LivingCrewCount >= CrewCapacity)
@@ -291,27 +297,43 @@ namespace ShiftingWinds
                 return false;
             }
 
-            CrewDefinition next = Database.crew.FirstOrDefault(d => d != null && !usedCrewDefinitions.Contains(d));
-            if (next == null)
-            {
-                message = Localization.T("log.recruit_none");
-                return false;
-            }
+            CrewDefinition next = Database != null && Database.crew != null
+                ? Database.crew.FirstOrDefault(d => d != null && !usedCrewDefinitions.Contains(d))
+                : null;
 
-            AddCrew(next);
+            if (next != null)
+                recruited = AddCrew(next);
+            else
+                recruited = AddRandomCrew();
+
             if (Stats != null)
                 Stats.CrewRecruited++;
-            message = Localization.T("log.recruit", next.FullName);
+            message = Localization.T("log.recruit", recruited.FullName);
             return true;
         }
 
-        public void AddCrew(CrewDefinition definition)
+        public CrewMember AddRandomCrew()
+        {
+            CharacterCustomizationLibrary lib = Database != null ? Database.characterLibrary : null;
+            CrewMember member = CrewMember.CreateRandomCrew(Config, lib, Database != null ? Database.traits : null);
+            Crew.Add(member);
+            PendingCustomizationCrew.Enqueue(member);
+            OnCrewRecruited?.Invoke(member);
+            return member;
+        }
+
+        public CrewMember AddCrew(CrewDefinition definition)
         {
             if (definition == null)
-                return;
+                return null;
 
             usedCrewDefinitions.Add(definition);
-            Crew.Add(new CrewMember(definition, Config));
+            CharacterCustomizationLibrary lib = Database != null ? Database.characterLibrary : null;
+            CrewMember member = new CrewMember(definition, Config, lib);
+            Crew.Add(member);
+            PendingCustomizationCrew.Enqueue(member);
+            OnCrewRecruited?.Invoke(member);
+            return member;
         }
 
         public void CleanupDeadCrew(List<string> log)

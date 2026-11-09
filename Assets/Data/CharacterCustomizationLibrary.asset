@@ -1,0 +1,293 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d15ba359f4e35b42b82184b40185548, type: 3}
+  m_Name: CharacterCustomizationLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.CharacterCustomizationLibrary
+  bodyTypes:
+  - id: standard
+    displayNameKey: custom.body.standard
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+  - id: slender
+    displayNameKey: custom.body.slender
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+  - id: muscular
+    displayNameKey: custom.body.muscular
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+  - id: heavy
+    displayNameKey: custom.body.heavy
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+  hairStyles:
+  - id: bald
+    displayNameKey: custom.hair.bald
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+  - id: short_01
+    displayNameKey: custom.hair.short
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+  - id: messy
+    displayNameKey: custom.hair.messy
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+  - id: ponytail
+    displayNameKey: custom.hair.ponytail
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+  - id: shaved_sides
+    displayNameKey: custom.hair.shaved
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+  - id: braids
+    displayNameKey: custom.hair.braids
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+  - id: long_wild
+    displayNameKey: custom.hair.long
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 6
+  - id: mohawk
+    displayNameKey: custom.hair.mohawk
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 7
+  - id: topknot
+    displayNameKey: custom.hair.topknot
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 8
+  - id: dreadlocks
+    displayNameKey: custom.hair.dreads
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 9
+  facialHairs:
+  - id: none
+    displayNameKey: custom.facial.none
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+  - id: stubble
+    displayNameKey: custom.facial.stubble
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+  - id: full_beard
+    displayNameKey: custom.facial.full_beard
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+  - id: goatee
+    displayNameKey: custom.facial.goatee
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+  - id: mustache
+    displayNameKey: custom.facial.mustache
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+  - id: braided_beard
+    displayNameKey: custom.facial.braided
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+  faceDetails:
+  - id: none
+    displayNameKey: custom.detail.none
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+  - id: eyepatch
+    displayNameKey: custom.detail.eyepatch
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+  - id: eye_scar
+    displayNameKey: custom.detail.eye_scar
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+  - id: cross_scar
+    displayNameKey: custom.detail.cross_scar
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+  - id: pilot_goggles
+    displayNameKey: custom.detail.goggles
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+  - id: war_paint
+    displayNameKey: custom.detail.war_paint
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+  - id: dust_mask
+    displayNameKey: custom.detail.dust_mask
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 6
+  outfits:
+  - id: pilot_tunic
+    displayNameKey: custom.outfit.pilot
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+  - id: mechanic_overalls
+    displayNameKey: custom.outfit.mechanic
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+  - id: nomad_robes
+    displayNameKey: custom.outfit.nomad
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+  - id: sailor_coat
+    displayNameKey: custom.outfit.sailor
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+  - id: scrap_armor
+    displayNameKey: custom.outfit.scrap
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+  - id: wanderer_vest
+    displayNameKey: custom.outfit.wanderer
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+  skinTones:
+  - {r: 0.94, g: 0.82, b: 0.72, a: 1}
+  - {r: 0.88, g: 0.74, b: 0.62, a: 1}
+  - {r: 0.82, g: 0.65, b: 0.52, a: 1}
+  - {r: 0.68, g: 0.5, b: 0.38, a: 1}
+  - {r: 0.52, g: 0.36, b: 0.25, a: 1}
+  - {r: 0.38, g: 0.25, b: 0.18, a: 1}
+  - {r: 0.78, g: 0.72, b: 0.68, a: 1}
+  hairColors:
+  - {r: 0.12, g: 0.1, b: 0.08, a: 1}
+  - {r: 0.28, g: 0.18, b: 0.12, a: 1}
+  - {r: 0.48, g: 0.32, b: 0.2, a: 1}
+  - {r: 0.74, g: 0.58, b: 0.36, a: 1}
+  - {r: 0.66, g: 0.3, b: 0.16, a: 1}
+  - {r: 0.65, g: 0.65, b: 0.68, a: 1}
+  - {r: 0.88, g: 0.88, b: 0.9, a: 1}
+  - {r: 0.35, g: 0.5, b: 0.55, a: 1}
+  clothingColors:
+  - {r: 0.24, g: 0.38, b: 0.48, a: 1}
+  - {r: 0.55, g: 0.28, b: 0.22, a: 1}
+  - {r: 0.35, g: 0.45, b: 0.3, a: 1}
+  - {r: 0.7, g: 0.55, b: 0.35, a: 1}
+  - {r: 0.3, g: 0.3, b: 0.32, a: 1}
+  - {r: 0.58, g: 0.48, b: 0.62, a: 1}
+  - {r: 0.78, g: 0.68, b: 0.52, a: 1}
+  - {r: 0.2, g: 0.2, b: 0.22, a: 1}
+  randomFirstNames:
+  - Elena
+  - Marco
+  - Sara
+  - Mateo
+  - Iris
+  - Nico
+  - Valeria
+  - Gael
+  - Clara
+  - Hugo
+  - Alba
+  - "Dar\xEDo"
+  - Maya
+  - Lucas
+  - Cora
+  - Bruno
+  - Juno
+  - Silas
+  - Rowan
+  - Kael
+  - Vesper
+  - Orion
+  - Tessa
+  - Fenn
+  randomSurnames:
+  - Navarro
+  - Vega
+  - "R\xEDos"
+  - Soto
+  - Ferrer
+  - Mendoza
+  - "Sol\xEDs"
+  - Garrido
+  - Viento
+  - Cumbres
+  - "Halc\xF3n"
+  - Niebla
+  - Marea
+  - Herrero
+  - Velas
+  - "Br\xFAjula"
+  - Gale
+  - Storm
+  - Drift
+  - Rust
+  - Keel
+  - Skye
+  - Frost
+  - Ash

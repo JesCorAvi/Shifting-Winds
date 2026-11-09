@@ -125,6 +125,24 @@ namespace ShiftingWinds.Editor
             database.config = config;
             database.shipLayout = shipLayout;
             database.localization = localization;
+
+            CharacterCustomizationLibrary charLib = CreateOrLoad<CharacterCustomizationLibrary>($"{DataRoot}/CharacterCustomizationLibrary.asset");
+            if (charLib.hairStyles == null || charLib.hairStyles.Count == 0)
+            {
+                CharacterCustomizationLibrary defaults = CharacterCustomizationLibrary.CreateDefault();
+                charLib.bodyTypes = defaults.bodyTypes;
+                charLib.hairStyles = defaults.hairStyles;
+                charLib.facialHairs = defaults.facialHairs;
+                charLib.faceDetails = defaults.faceDetails;
+                charLib.outfits = defaults.outfits;
+                charLib.skinTones = defaults.skinTones;
+                charLib.hairColors = defaults.hairColors;
+                charLib.clothingColors = defaults.clothingColors;
+                charLib.randomFirstNames = defaults.randomFirstNames;
+                charLib.randomSurnames = defaults.randomSurnames;
+                EditorUtility.SetDirty(charLib);
+            }
+            database.characterLibrary = charLib;
             database.startingRooms = new List<RoomDefinition> { helmStart, bedsStart, kitchenStart, workshopStart };
             database.buildableRooms = new List<RoomDefinition> { bedsExtra, kitchen, workshop, recreation };
             database.crew = new List<CrewDefinition> { elena, marco, nadia, tomas, lucia };

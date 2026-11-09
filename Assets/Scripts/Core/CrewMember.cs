@@ -19,22 +19,81 @@ namespace ShiftingWinds
         public bool IsOnExpedition;
         public int ExpeditionTurnsRemaining;
 
-        public CrewMember(CrewDefinition definition, GameConfig config)
+        public string CustomFirstName;
+        public string CustomSurname;
+        public CrewAppearance Appearance;
+
+        public int BaseStrength = 3;
+        public int BaseIntelligence = 3;
+        public int BaseFaith = 3;
+        public float BaseMaxHealth = 100f;
+        public List<TraitDefinition> CustomTraits = new List<TraitDefinition>();
+
+        private Sprite cachedPortrait;
+        private Sprite cachedCharacterToken;
+
+        public CrewMember(CrewDefinition definition, GameConfig config, CharacterCustomizationLibrary library = null)
         {
             Definition = definition;
-            Health = config.startingHealth;
-            Hunger = config.startingHunger;
-            Energy = config.startingEnergy;
-            Morale = config.startingMorale;
-            Trauma = Mathf.Clamp(definition.startingTrauma, 0f, 100f);
+            Health = config != null ? config.startingHealth : 100f;
+            Hunger = config != null ? config.startingHunger : 80f;
+            Energy = config != null ? config.startingEnergy : 80f;
+            Morale = config != null ? config.startingMorale : 70f;
+            Trauma = definition != null ? Mathf.Clamp(definition.startingTrauma, 0f, 100f) : 0f;
+
+            if (definition != null)
+            {
+                CustomFirstName = definition.crewName;
+                CustomSurname = definition.surname;
+                if (definition.appearance != null)
+                    Appearance = definition.appearance.Clone();
+                else
+                    Appearance = CrewAppearance.CreateRandom(library);
+            }
+            else
+            {
+                CustomFirstName = "Tripulante";
+                CustomSurname = string.Empty;
+                Appearance = CrewAppearance.CreateRandom(library);
+            }
         }
 
-        public string FullName => Definition != null ? Definition.FullName : "Tripulante";
-        public string FirstName => Definition != null ? Definition.crewName : "Tripulante";
-        public int Strength => Definition != null ? Definition.strength : 1;
-        public int Intelligence => Definition != null ? Definition.intelligence : 1;
-        public int Faith => Definition != null ? Definition.faith : 1;
-        public float MaxHealth => Definition != null ? Definition.maxHealth : 100f;
+        public string FirstName => !string.IsNullOrEmpty(CustomFirstName) ? CustomFirstName : (Definition != null ? Definition.crewName : "Tripulante");
+        public string Surname => !string.IsNullOrEmpty(CustomSurname) ? CustomSurname : (Definition != null ? Definition.surname : string.Empty);
+        public string FullName => $"{FirstName} {Surname}".Trim();
+        public string Initials => string.IsNullOrEmpty(FirstName) ? "?" : FirstName.Substring(0, 1) + (string.IsNullOrEmpty(Surname) ? "" : Surname.Substring(0, 1));
+
+        public Sprite PortraitSprite
+        {
+            get
+            {
+                if (cachedPortrait == null && Appearance != null)
+                    cachedPortrait = CharacterSpriteGenerator.GeneratePortrait(Appearance, null);
+
+                return cachedPortrait ?? (Definition != null ? Definition.portrait : null);
+            }
+        }
+
+        public Sprite CharacterSprite
+        {
+            get
+            {
+                if (cachedCharacterToken == null && Appearance != null)
+                    cachedCharacterToken = CharacterSpriteGenerator.GenerateCharacterToken(Appearance, null);
+
+                return cachedCharacterToken ?? (Definition != null ? (Definition.characterSprite ?? Definition.portrait) : null);
+            }
+        }
+
+        public void InvalidateSpriteCache(CharacterCustomizationLibrary library = null)
+        {
+            cachedPortrait = CharacterSpriteGenerator.GeneratePortrait(Appearance, library);
+            cachedCharacterToken = CharacterSpriteGenerator.GenerateCharacterToken(Appearance, library);
+        }
+        public int Strength => Definition != null ? Definition.strength : BaseStrength;
+        public int Intelligence => Definition != null ? Definition.intelligence : BaseIntelligence;
+        public int Faith => Definition != null ? Definition.faith : BaseFaith;
+        public float MaxHealth => Definition != null ? Definition.maxHealth : BaseMaxHealth;
         public bool IsAlive => Health > 0.01f;
 
         public bool IsWorking =>
@@ -54,34 +113,74 @@ namespace ShiftingWinds
         }
 
         public IReadOnlyList<TraitDefinition> Traits =>
-            Definition != null && Definition.traits != null ? Definition.traits : System.Array.Empty<TraitDefinition>();
+            CustomTraits != null && CustomTraits.Count > 0 ? CustomTraits :
+            (Definition != null && Definition.traits != null ? Definition.traits : System.Array.Empty<TraitDefinition>());
 
         public bool HasTrait(TraitId traitId)
         {
-            if (Definition == null || Definition.traits == null)
-                return false;
-
-            for (int i = 0; i < Definition.traits.Count; i++)
+            var traits = Traits;
+            if (traits == null) return false;
+            for (int i = 0; i < traits.Count; i++)
             {
-                if (Definition.traits[i] != null && Definition.traits[i].id == traitId)
+                if (traits[i] != null && traits[i].id == traitId)
                     return true;
             }
-
             return false;
         }
 
         public TraitDefinition GetTrait(TraitId traitId)
         {
-            if (Definition == null || Definition.traits == null)
-                return null;
-
-            for (int i = 0; i < Definition.traits.Count; i++)
+            var traits = Traits;
+            if (traits == null) return null;
+            for (int i = 0; i < traits.Count; i++)
             {
-                if (Definition.traits[i] != null && Definition.traits[i].id == traitId)
-                    return Definition.traits[i];
+                if (traits[i] != null && traits[i].id == traitId)
+                    return traits[i];
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Genera un tripulante 100% procedural con nombre, apariencia modular, atributos y rasgos aleatorios.
+        /// </summary>
+        public static CrewMember CreateRandomCrew(GameConfig config, CharacterCustomizationLibrary library, List<TraitDefinition> availableTraits)
+        {
+            CrewMember member = new CrewMember(null, config, library);
+
+            if (library != null)
+            {
+                var (fn, sn) = library.GenerateRandomName();
+                member.CustomFirstName = fn;
+                member.CustomSurname = sn;
+            }
+            else
+            {
+                member.CustomFirstName = "Tripulante";
+                member.CustomSurname = "";
             }
 
-            return null;
+            member.BaseStrength = UnityEngine.Random.Range(2, 7);
+            member.BaseIntelligence = UnityEngine.Random.Range(2, 7);
+            member.BaseFaith = UnityEngine.Random.Range(2, 7);
+            member.BaseMaxHealth = config != null ? config.startingHealth : 100f;
+
+            if (availableTraits != null && availableTraits.Count > 0)
+            {
+                int traitCount = UnityEngine.Random.Range(1, 3);
+                List<TraitDefinition> pool = new List<TraitDefinition>(availableTraits);
+                for (int i = 0; i < pool.Count; i++)
+                {
+                    int r = UnityEngine.Random.Range(i, pool.Count);
+                    var tmp = pool[i]; pool[i] = pool[r]; pool[r] = tmp;
+                }
+                for (int i = 0; i < Mathf.Min(traitCount, pool.Count); i++)
+                {
+                    if (pool[i] != null)
+                        member.CustomTraits.Add(pool[i]);
+                }
+            }
+
+            return member;
         }
 
         /// <summary>

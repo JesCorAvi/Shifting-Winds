@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 #endif
 
 /// <summary>
-/// Controlador de cámara 2D estilo Fallout Shelter.
+/// Controlador de cámara 2D estilo gestión y supervivencia.
 /// Proporciona movimiento por arrastre (panning), zoom con rueda del ratón,
 /// clamping dinámico según el aspecto de pantalla y autolimitación del zoom
 /// para nunca revelar áreas fuera del SpriteRenderer de fondo.

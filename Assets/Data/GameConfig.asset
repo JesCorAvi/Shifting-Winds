@@ -34,6 +34,8 @@ MonoBehaviour:
   lowNeedThreshold: 30
   restingMoraleGain: 2
   recreationMoraleGain: 12
+  traumaRecoveryRest: 1
+  traumaRecoveryRecreation: 2
   healthLossNoFood: 5
   healthLossNoEnergy: 3
   healthRecovery: 2
@@ -57,3 +59,28 @@ MonoBehaviour:
   lowEnergyEfficiencyMultiplier: 0.5
   lowMoraleThreshold: 20
   lowEnergyThreshold: 20
+  eventChance: 0.55
+  firstEventTurn: 2
+  eventMinGapTurns: 2
+  affinityShareGain: 3
+  affinityExtrovertBonus: 2
+  affinityIntrovertPenalty: 1
+  affinityOptimistBonus: 1
+  affinityPessimistPenalty: 1
+  friendThreshold: 25
+  rivalThreshold: -25
+  friendMoraleBonus: 2
+  rivalMoralePenalty: 2
+  affinityWorkBonus: 0.15
+  windCycleTurns: 3
+  lootMaxParty: 3
+  landedDangerChance: 0.65
+  lootPartyBaseFactor: 0.75
+  lootPartyFactorPerCrew: 0.15
+  randomizeNodesOnNewRun: 1
+  randomizeStartingWind: 1
+  difficultyTierTurns: 8
+  difficultyMaxTier: 4
+  difficultyHullWearPerTier: 0.35
+  difficultyEventChancePerTier: 0.04
+  difficultyLandedDangerPerTier: 0.02

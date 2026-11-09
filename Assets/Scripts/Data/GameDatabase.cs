@@ -21,6 +21,8 @@ namespace ShiftingWinds
         [Header("Personas")]
         public List<CrewDefinition> crew = new List<CrewDefinition>();
         public List<TraitDefinition> traits = new List<TraitDefinition>();
+        [Header("Personalización Modular de Personajes ")]
+        public CharacterCustomizationLibrary characterLibrary;
 
         [Header("Eventos (Fase 2)")]
         public List<EventDefinition> events = new List<EventDefinition>();
