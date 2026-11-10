@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -363,6 +364,34 @@ namespace ShiftingWinds
         private float viewPillHideTime = 0f;
         private bool isCurrentlyExteriorView = false;
 
+        // Estaciones Exteriores (Timón, Mástil, Vigía)
+        private VisualElement exteriorStationsLayer;
+        private VisualElement stationHelm;
+        private VisualElement stationMast;
+        private VisualElement stationVigia;
+        private VisualElement stationHelmBadge;
+        private VisualElement stationMastBadge;
+        private VisualElement stationVigiaBadge;
+        private Label stationHelmCap;
+        private Label stationMastCap;
+        private Label stationVigiaCap;
+        private Label stationHelmTitle;
+        private Label stationMastTitle;
+        private Label stationVigiaTitle;
+
+        // Tooltip Universal
+        private VisualElement gameTooltip;
+        private Label tooltipIcon;
+        private Label tooltipTitle;
+        private Label tooltipTag;
+        private Label tooltipDesc;
+        private Label tooltipEffect;
+        private Label tooltipCrew;
+        private Label tooltipHint;
+        private Label tooltipLblEffect;
+        private Label tooltipLblCrew;
+        private Sprite cachedEmptyRoomSprite;
+
         // Panning y navegación de cámara
         private Vector2 currentPanOffset = Vector2.zero;
         private Vector2 targetPanOffset = Vector2.zero;
@@ -631,6 +660,65 @@ namespace ShiftingWinds
             xrayScanBeam = root.Q<VisualElement>("xray-scan-beam");
             viewModePill = root.Q<VisualElement>("view-mode-pill");
             viewModeLabel = root.Q<Label>("view-mode-label");
+
+            gameTooltip = root.Q<VisualElement>("game-tooltip");
+            if (gameTooltip != null)
+            {
+                tooltipIcon = gameTooltip.Q<Label>("tooltip-icon");
+                tooltipTitle = gameTooltip.Q<Label>("tooltip-title");
+                tooltipTag = gameTooltip.Q<Label>("tooltip-tag");
+                tooltipDesc = gameTooltip.Q<Label>("tooltip-desc");
+                tooltipEffect = gameTooltip.Q<Label>("tooltip-effect");
+                tooltipCrew = gameTooltip.Q<Label>("tooltip-crew");
+                tooltipHint = gameTooltip.Q<Label>("tooltip-hint");
+                tooltipLblEffect = gameTooltip.Q<Label>("tooltip-lbl-effect");
+                tooltipLblCrew = gameTooltip.Q<Label>("tooltip-lbl-crew");
+            }
+#if UNITY_EDITOR
+            cachedEmptyRoomSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Rooms/Room_Empty.png");
+#endif
+
+            exteriorStationsLayer = root.Q<VisualElement>("exterior-stations-layer");
+            if (exteriorStationsLayer != null)
+                exteriorStationsLayer.pickingMode = PickingMode.Ignore;
+
+            stationHelm = root.Q<VisualElement>("station-helm");
+            stationMast = root.Q<VisualElement>("station-mast");
+            stationVigia = root.Q<VisualElement>("station-vigia");
+            if (stationHelm != null)
+            {
+                stationHelm.userData = 100;
+                stationHelmCap = stationHelm.Q<Label>("station-helm-cap");
+                stationHelmTitle = stationHelm.Q<Label>("station-helm-title");
+                stationHelmBadge = stationHelm.Q<VisualElement>(className: "station-badge");
+                stationHelm.RegisterCallback<ClickEvent>(evt => OnStationClicked(100));
+                stationHelm.RegisterCallback<PointerEnterEvent>(evt => ShowExteriorStationTooltip(evt, 0));
+                stationHelm.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                stationHelm.RegisterCallback<PointerLeaveEvent>(evt => HideTooltip());
+            }
+            if (stationMast != null)
+            {
+                stationMast.userData = 101;
+                stationMastCap = stationMast.Q<Label>("station-mast-cap");
+                stationMastTitle = stationMast.Q<Label>("station-mast-title");
+                stationMastBadge = stationMast.Q<VisualElement>(className: "station-badge");
+                stationMast.RegisterCallback<ClickEvent>(evt => OnStationClicked(101));
+                stationMast.RegisterCallback<PointerEnterEvent>(evt => ShowExteriorStationTooltip(evt, 1));
+                stationMast.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                stationMast.RegisterCallback<PointerLeaveEvent>(evt => HideTooltip());
+            }
+            if (stationVigia != null)
+            {
+                stationVigia.userData = 102;
+                stationVigiaCap = stationVigia.Q<Label>("station-vigia-cap");
+                stationVigiaTitle = stationVigia.Q<Label>("station-vigia-title");
+                stationVigiaBadge = stationVigia.Q<VisualElement>(className: "station-badge");
+                stationVigia.RegisterCallback<ClickEvent>(evt => OnStationClicked(102));
+                stationVigia.RegisterCallback<PointerEnterEvent>(evt => ShowExteriorStationTooltip(evt, 2));
+                stationVigia.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                stationVigia.RegisterCallback<PointerLeaveEvent>(evt => HideTooltip());
+            }
+
             if (crewDeck != null)
                 crewDeck.pickingMode = PickingMode.Ignore;
             crewCardsContainer = root.Q<VisualElement>("crew-cards");
@@ -970,6 +1058,12 @@ namespace ShiftingWinds
                 room.Hit.focusable = false;
                 room.Hit.clicked += () => OnRoomClicked(slotIndex);
                 room.Action.clicked += () => OnRoomAction(slotIndex);
+                room.Hit.RegisterCallback<PointerEnterEvent>(evt => ShowRoomTooltip(evt, room));
+                room.Hit.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                room.Hit.RegisterCallback<PointerLeaveEvent>(evt => HideTooltip());
+                room.Action.RegisterCallback<PointerEnterEvent>(evt => ShowRoomTooltip(evt, room));
+                room.Action.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                room.Action.RegisterCallback<PointerLeaveEvent>(evt => HideTooltip());
             }
 
             foreach (CrewCardUI card in crewCards)
@@ -1363,6 +1457,13 @@ namespace ShiftingWinds
             if (windShiftTitle != null) windShiftTitle.text = Localization.T("ui.wind_shift.title");
             if (windShiftClose != null) windShiftClose.text = Localization.T("ui.wind_shift.close");
             if (restartButton != null) restartButton.text = Localization.T("ui.gameover.restart");
+
+            if (stationHelmTitle != null) stationHelmTitle.text = Localization.T("station.helm");
+            if (stationMastTitle != null) stationMastTitle.text = Localization.T("station.mast");
+            if (stationVigiaTitle != null) stationVigiaTitle.text = Localization.T("station.crow_nest");
+            if (tooltipLblEffect != null) tooltipLblEffect.text = Localization.T("ui.tooltip.lbl_effect");
+            if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_crew");
+            if (viewModeLabel != null) viewModeLabel.text = isCurrentlyExteriorView ? Localization.T("view.mode_exterior") : Localization.T("view.mode_xray");
         }
 
         private void SetButtonText(string elementName, string key)
@@ -1536,7 +1637,23 @@ namespace ShiftingWinds
             for (int i = 0; i < roomSlots.Count; i++)
             {
                 RoomState room = state.Rooms[roomSlots[i].SlotIndex];
-                roomSlots[i].SetRoom(room, state);
+                roomSlots[i].SetRoom(room, state, cachedEmptyRoomSprite);
+            }
+
+            if (stationHelmCap != null && state.ExteriorHelm != null)
+            {
+                stationHelmCap.text = $"{state.ExteriorHelm.Workers.Count}/{state.ExteriorHelm.Capacity}";
+                stationHelmBadge?.EnableInClassList("full", state.ExteriorHelm.IsFull);
+            }
+            if (stationMastCap != null && state.MastStation != null)
+            {
+                stationMastCap.text = $"{state.MastStation.Workers.Count}/{state.MastStation.Capacity}";
+                stationMastBadge?.EnableInClassList("full", state.MastStation.IsFull);
+            }
+            if (stationVigiaCap != null && state.CrowNestStation != null)
+            {
+                stationVigiaCap.text = $"{state.CrowNestStation.Workers.Count}/{state.CrowNestStation.Capacity}";
+                stationVigiaBadge?.EnableInClassList("full", state.CrowNestStation.IsFull);
             }
 
             bool gameOver = state.IsGameOver;
@@ -1928,9 +2045,13 @@ namespace ShiftingWinds
 
                 Vector2 target;
                 bool isAssigned = token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.IsBuilt;
+                bool isExteriorStation = isAssigned && (token.Crew.AssignedRoom.Type == RoomType.ExteriorHelm 
+                                                    || token.Crew.AssignedRoom.Type == RoomType.Mast 
+                                                    || token.Crew.AssignedRoom.Type == RoomType.CrowNest);
 
-                // En modo navegación exterior, los tripulantes dentro de las salas quedan ocultos tras el casco
-                if (isAssigned)
+                // En modo navegación exterior, los tripulantes dentro de las salas quedan ocultos tras el casco,
+                // pero los que están en cubierta o estaciones exteriores permanecen siempre visibles.
+                if (isAssigned && !isExteriorStation)
                 {
                     token.Root.style.opacity = Mathf.Clamp01(1f - exteriorHullOpacity);
                 }
@@ -1946,11 +2067,30 @@ namespace ShiftingWinds
                     if (workerIndex < 0)
                         workerIndex = 0;
 
-                    Vector2 roomCenter = CanvasToShipUi(GetSlotCanvasPosition(room.SlotIndex));
-                    float offsetX = (workerIndex - (room.Workers.Count - 1) * 0.5f) * 26f;
-                    float centerX = roomCenter.x + offsetX;
-                    float targetY = roomCenter.y + RoomSize.y * 0.5f - tokenSize.y - 4f;
-                    target = new Vector2(centerX - tokenSize.x * 0.5f, targetY);
+                    if (room.Type == RoomType.ExteriorHelm)
+                    {
+                        // Puesto 0: Timón en cubierta
+                        target = new Vector2(372f, 226f);
+                    }
+                    else if (room.Type == RoomType.Mast)
+                    {
+                        // Puesto 1: Mástil en cubierta (hasta 2 marineros)
+                        float mastOffset = (workerIndex == 0 ? -20f : 24f);
+                        target = new Vector2(850f + mastOffset, 226f);
+                    }
+                    else if (room.Type == RoomType.CrowNest)
+                    {
+                        // Puesto 2: Vigía en la cofia alta del mástil
+                        target = new Vector2(848f, 52f);
+                    }
+                    else
+                    {
+                        Vector2 roomCenter = CanvasToShipUi(GetSlotCanvasPosition(room.SlotIndex));
+                        float offsetX = (workerIndex - (room.Workers.Count - 1) * 0.5f) * 26f;
+                        float centerX = roomCenter.x + offsetX;
+                        float targetY = roomCenter.y + RoomSize.y * 0.5f - tokenSize.y - 4f;
+                        target = new Vector2(centerX - tokenSize.x * 0.5f, targetY);
+                    }
                 }
                 else
                 {
@@ -2063,6 +2203,50 @@ namespace ShiftingWinds
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(recTilt));
                                 token.Root.style.left = token.CurrentLeft;
                                 token.Root.style.top = token.CurrentTop - recHop;
+                                break;
+
+                            case RoomType.ExteriorHelm:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "⛵";
+                                    token.StatusIcon.style.top = -16f;
+                                }
+                                float extHelmSway = Mathf.Sin(now * 1.8f) * 4f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(extHelmSway));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + Mathf.Sin(now * 1.8f) * 1.2f;
+                                break;
+
+                            case RoomType.Mast:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "⚓";
+                                    token.StatusIcon.style.top = -16f;
+                                }
+                                float pullCycle = Mathf.Sin(now * 3.4f + i * 1.6f);
+                                float pullHop = Mathf.Abs(pullCycle) * 3f;
+                                float pullTilt = pullCycle * 6f;
+                                float mastFacing = (i % 2 == 0) ? 1f : -1f;
+                                token.Character.style.scale = new Scale(new Vector2(mastFacing, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(pullTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + pullHop;
+                                break;
+
+                            case RoomType.CrowNest:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "🔭";
+                                    token.StatusIcon.style.top = -16f;
+                                }
+                                float scanCycle = Mathf.Sin(now * 1.1f);
+                                float lookTilt = scanCycle * 3.5f;
+                                float scanFacing = scanCycle >= 0f ? 1f : -1f;
+                                token.Character.style.scale = new Scale(new Vector2(scanFacing, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(lookTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + Mathf.Cos(now * 1.1f) * 1.2f;
                                 break;
 
                             default:
@@ -3308,6 +3492,30 @@ namespace ShiftingWinds
             controller.AssignSelectedCrew(room);
         }
 
+        private void OnStationClicked(int stationIndex)
+        {
+            if (controller == null || controller.State == null || controller.State.IsGameOver)
+                return;
+
+            int extIndex = stationIndex - 100;
+            if (extIndex < 0 || extIndex >= controller.State.ExteriorStations.Count)
+                return;
+
+            RoomState station = controller.State.ExteriorStations[extIndex];
+            if (controller.SelectedCrew != null)
+            {
+                controller.AssignSelectedCrew(station);
+            }
+            else if (station.Workers.Count > 0)
+            {
+                controller.SelectCrew(station.Workers[0]);
+            }
+            else
+            {
+                controller.AddLog(station.DisplayName + ": " + Localization.RoomDescription(station.Type));
+            }
+        }
+
         private void OnRoomAction(int slotIndex)
         {
             if (controller.State == null || controller.State.IsGameOver)
@@ -3520,7 +3728,16 @@ namespace ShiftingWinds
                 if (slotIndex >= 0 && controller.State != null && token.Crew != null)
                 {
                     controller.SelectCrew(token.Crew);
-                    controller.AssignSelectedCrew(controller.State.Rooms[slotIndex]);
+                    if (slotIndex >= 100)
+                    {
+                        int extIndex = slotIndex - 100;
+                        if (extIndex >= 0 && extIndex < controller.State.ExteriorStations.Count)
+                            controller.AssignSelectedCrew(controller.State.ExteriorStations[extIndex]);
+                    }
+                    else if (slotIndex < controller.State.Rooms.Count)
+                    {
+                        controller.AssignSelectedCrew(controller.State.Rooms[slotIndex]);
+                    }
                 }
                 else
                 {
@@ -3822,126 +4039,74 @@ namespace ShiftingWinds
         {
             public readonly VisualElement Root;
             public readonly int SlotIndex;
-            public readonly VisualElement IconBox;
-            public readonly Image Icon;
-            public readonly Label IconLabel;
-            public readonly Label Title;
-            public readonly Label Status;
-            public readonly Label Workers;
+            public readonly VisualElement Badge;
+            public readonly Label BadgeIcon;
+            public readonly Label BadgeName;
+            public readonly Label BadgeCount;
             public readonly Button Hit;
             public readonly Button Action;
+            public RoomState CurrentRoom { get; private set; }
 
             public RoomSlotUI(VisualElement root, int slotIndex)
             {
                 Root = root;
                 SlotIndex = slotIndex;
-                IconBox = root.Q<VisualElement>("room-icon-box");
-                Icon = root.Q<Image>("room-icon");
-                IconLabel = root.Q<Label>("room-icon-label");
-                Title = root.Q<Label>("room-title");
-                Status = root.Q<Label>("room-status");
-                Workers = root.Q<Label>("room-workers");
+                Badge = root.Q<VisualElement>("room-badge");
+                BadgeIcon = root.Q<Label>("room-badge-icon");
+                BadgeName = root.Q<Label>("room-badge-name");
+                BadgeCount = root.Q<Label>("room-badge-count");
                 Hit = root.Q<Button>("room-hit");
                 Action = root.Q<Button>("room-action");
             }
 
-            public void SetRoom(RoomState room, GameState state)
+            public void SetRoom(RoomState room, GameState state, Sprite emptyRoomSprite)
             {
+                CurrentRoom = room;
                 if (room == null || !room.IsBuilt)
                 {
                     Root.AddToClassList("empty");
-                    Root.style.backgroundImage = StyleKeyword.None;
-                    Root.style.backgroundColor = new Color(0.075f, 0.102f, 0.12f, 1f);
-                    Title.text = Localization.T("ui.room.empty_title");
-                    Title.AddToClassList("is-empty");
-                    Status.text = Localization.T("ui.room.empty_hint");
-                    Status.AddToClassList("is-muted");
-                    Workers.text = Localization.T("ui.room.available", state.Database.buildableRooms.Count);
-                    Workers.AddToClassList("is-muted");
-                    Icon.sprite = null;
-                    IconLabel.style.display = DisplayStyle.Flex;
-                    IconLabel.text = "+";
-                    IconLabel.style.color = new Color(0.62f, 0.66f, 0.70f, 1f);
-                    IconBox.style.backgroundColor = new Color(0.10f, 0.13f, 0.15f, 1f);
+                    if (emptyRoomSprite != null)
+                        Root.style.backgroundImage = new StyleBackground(emptyRoomSprite);
+                    else
+                        Root.style.backgroundColor = new Color(0.12f, 0.09f, 0.07f, 1f);
+
+                    if (Badge != null)
+                        Badge.style.display = DisplayStyle.None;
+
                     Action.style.display = DisplayStyle.Flex;
                     Action.SetEnabled(true);
                     Action.text = Localization.T("ui.room.build");
-                    Action.RemoveFromClassList("secondary");
-                    Action.AddToClassList("primary");
                     return;
                 }
 
                 RoomDefinition definition = room.Definition;
                 Root.RemoveFromClassList("empty");
-                Root.style.backgroundColor = definition.placeholderColor;
                 if (definition.backgroundSprite != null)
                     Root.style.backgroundImage = new StyleBackground(definition.backgroundSprite);
                 else
-                    Root.style.backgroundImage = StyleKeyword.None;
+                    Root.style.backgroundColor = definition.placeholderColor;
 
-                Title.text = room.DisplayName;
-                Title.RemoveFromClassList("is-empty");
+                Action.style.display = DisplayStyle.None;
 
-                if (definition.iconSprite != null)
+                if (Badge != null)
                 {
-                    Icon.sprite = definition.iconSprite;
-                    Icon.scaleMode = ScaleMode.ScaleToFit;
-                    IconLabel.style.display = DisplayStyle.None;
-                }
-                else
-                {
-                    Icon.sprite = null;
-                    IconLabel.style.display = DisplayStyle.Flex;
-                    IconLabel.text = Localization.RoomShortLabel(definition.type);
-                    IconLabel.style.color = GetContrastColor(definition.placeholderColor);
-                }
+                    Badge.style.display = DisplayStyle.Flex;
+                    if (BadgeIcon != null)
+                        BadgeIcon.text = GetRoomIcon(definition.type);
+                    if (BadgeName != null)
+                        BadgeName.text = Localization.RoomName(definition.type).ToUpperInvariant();
+                    if (BadgeCount != null)
+                        BadgeCount.text = $"[{room.Workers.Count}/{room.Capacity}]";
 
-                IconBox.style.backgroundColor = definition.placeholderColor;
-                Status.text = BuildStatus(room, state);
-                Status.RemoveFromClassList("is-muted");
-
-                if (room.Workers.Count == 0)
-                {
-                    Workers.text = definition.type == RoomType.Beds
-                        ? Localization.T("ui.room.beds_free")
-                        : Localization.T("ui.room.unassigned");
-                    Workers.AddToClassList("is-muted");
-                }
-                else
-                {
-                    StringBuilder names = new StringBuilder();
-                    for (int i = 0; i < room.Workers.Count; i++)
-                    {
-                        if (room.Workers[i] == null)
-                            continue;
-                        if (names.Length > 0)
-                            names.Append(" · ");
-                        names.Append(room.Workers[i].FirstName);
-                    }
-
-                    string prefixKey = definition.type == RoomType.Beds ? "ui.room.resting" : "ui.room.assigned";
-                    Workers.text = Localization.T(prefixKey, names.ToString());
-                    Workers.RemoveFromClassList("is-muted");
-                }
-
-                if (definition.type == RoomType.Workshop)
-                {
-                    Action.style.display = DisplayStyle.Flex;
-                    bool canRepair = state.Materials >= state.Config.repairMaterialCost
-                                     && state.Integrity < state.Config.maxIntegrity;
-                    Action.SetEnabled(canRepair);
-                    Action.text = Localization.T("ui.room.repair_button", state.Config.repairMaterialCost);
-                    Action.RemoveFromClassList("primary");
-                    Action.AddToClassList("secondary");
-                }
-                else
-                {
-                    Action.style.display = DisplayStyle.None;
+                    Badge.EnableInClassList("full", room.IsFull);
                 }
             }
 
-            private static string BuildStatus(RoomState room, GameState state)
+            public static string BuildStatus(RoomState room, GameState state)
             {
+                if (room == null || !room.IsBuilt)
+                    return string.Empty;
+
                 switch (room.Definition.type)
                 {
                     case RoomType.Kitchen:
@@ -3967,15 +4132,178 @@ namespace ShiftingWinds
                                 state.Config.recreationMoraleGain.ToString("0"),
                                 state.Config.traumaRecoveryRecreation.ToString("0"))
                             : Localization.T("ui.room.no_staff");
+                    case RoomType.ExteriorHelm:
                     case RoomType.Helm:
-                        return room.Workers.Count > 0
-                            ? Localization.T("ui.room.helm_pilot", ((1f - state.Config.pilotWearMultiplier) * 100f).ToString("0"))
-                            : Localization.T("ui.room.no_pilot");
+                        if (room.Workers.Count > 0)
+                            return Localization.T("ui.room.helm_pilot", ((1f - state.Config.pilotWearMultiplier) * 100f).ToString("0"));
+                        if (state.ExteriorHelm != null && state.ExteriorHelm.Workers.Count > 0)
+                            return Localization.T("ui.room.helm_pilot", ((1f - state.Config.pilotWearMultiplier) * 100f).ToString("0")) + " (cubierta)";
+                        return Localization.T("ui.room.no_pilot");
                     default:
                         return Localization.RoomDescription(room.Definition.type);
                 }
             }
         }
+
+        #region Universal Tooltips
+
+        private static string GetRoomIcon(RoomType type)
+        {
+            switch (type)
+            {
+                case RoomType.Beds: return "🛏️";
+                case RoomType.Kitchen: return "🍳";
+                case RoomType.Workshop: return "🔨";
+                case RoomType.Recreation: return "☕";
+                case RoomType.ExteriorHelm: return "⛵";
+                case RoomType.Mast: return "⚓";
+                case RoomType.CrowNest: return "🔭";
+                default: return "🏠";
+            }
+        }
+
+        private void ShowRoomTooltip(PointerEnterEvent evt, RoomSlotUI roomSlot)
+        {
+            if (gameTooltip == null || controller == null || controller.State == null)
+                return;
+
+            GameState state = controller.State;
+            RoomState room = roomSlot.CurrentRoom;
+
+            if (room == null || !room.IsBuilt)
+            {
+                if (tooltipIcon != null) tooltipIcon.text = "📐";
+                if (tooltipTitle != null) tooltipTitle.text = Localization.T("ui.room.empty_title");
+                if (tooltipTag != null) tooltipTag.text = Localization.T("ui.tooltip.tag.bay");
+                if (tooltipDesc != null) tooltipDesc.text = Localization.T("ui.tooltip.bay_desc");
+                if (tooltipEffect != null) tooltipEffect.text = Localization.T("ui.tooltip.bay_effect", state.Materials);
+                if (tooltipCrew != null) tooltipCrew.text = Localization.T("ui.tooltip.bay_crew");
+                if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.bay_hint");
+            }
+            else
+            {
+                RoomDefinition def = room.Definition;
+                if (tooltipIcon != null) tooltipIcon.text = GetRoomIcon(def.type);
+                if (tooltipTitle != null) tooltipTitle.text = room.DisplayName.ToUpperInvariant();
+                if (tooltipTag != null) tooltipTag.text = Localization.T("ui.tooltip.tag.interior");
+                if (tooltipDesc != null) tooltipDesc.text = Localization.RoomDescription(def.type);
+                if (tooltipEffect != null) tooltipEffect.text = RoomSlotUI.BuildStatus(room, state);
+
+                if (room.Workers.Count == 0)
+                {
+                    if (tooltipCrew != null) tooltipCrew.text = Localization.T("ui.tooltip.crew_empty", room.Capacity);
+                }
+                else
+                {
+                    string names = string.Join(" · ", room.Workers.Where(w => w != null).Select(w => w.FirstName));
+                    if (tooltipCrew != null) tooltipCrew.text = Localization.T("ui.tooltip.crew_count", room.Workers.Count, room.Capacity, names);
+                }
+
+                if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.hint_room");
+            }
+
+            gameTooltip.RemoveFromClassList("hidden");
+            PositionTooltip(evt.position);
+        }
+
+        private void ShowExteriorStationTooltip(PointerEnterEvent evt, int extIndex)
+        {
+            if (gameTooltip == null || controller == null || controller.State == null)
+                return;
+
+            GameState state = controller.State;
+            if (extIndex < 0 || extIndex >= state.ExteriorStations.Count)
+                return;
+
+            RoomState station = state.ExteriorStations[extIndex];
+            if (tooltipIcon != null) tooltipIcon.text = GetRoomIcon(station.Type);
+            if (tooltipTitle != null) tooltipTitle.text = station.DisplayName.ToUpperInvariant();
+            if (tooltipTag != null) tooltipTag.text = Localization.T("ui.tooltip.tag.deck");
+            if (tooltipDesc != null) tooltipDesc.text = Localization.RoomDescription(station.Type);
+
+            switch (station.Type)
+            {
+                case RoomType.ExteriorHelm:
+                    bool hasPilot = station.Workers.Any(w => w.IsAlive);
+                    if (tooltipEffect != null)
+                    {
+                        tooltipEffect.text = hasPilot
+                            ? Localization.T("ui.tooltip.helm_effect_on", ((1f - state.Config.pilotWearMultiplier) * 100f).ToString("0"))
+                            : Localization.T("ui.tooltip.helm_effect_off");
+                    }
+                    break;
+
+                case RoomType.Mast:
+                    int sailors = station.Workers.Count(w => w.IsAlive && !w.IsOnExpedition);
+                    if (tooltipEffect != null)
+                    {
+                        tooltipEffect.text = sailors >= 2
+                            ? Localization.T("ui.tooltip.mast_effect_full")
+                            : (sailors == 1 ? Localization.T("ui.tooltip.mast_effect_partial") : Localization.T("ui.tooltip.mast_effect_off"));
+                    }
+                    break;
+
+                case RoomType.CrowNest:
+                    bool hasLookout = station.Workers.Any(w => w.IsAlive && !w.IsOnExpedition);
+                    if (tooltipEffect != null)
+                    {
+                        tooltipEffect.text = hasLookout
+                            ? Localization.T("ui.tooltip.crows_effect_on")
+                            : Localization.T("ui.tooltip.crows_effect_off");
+                    }
+                    break;
+            }
+
+            if (station.Workers.Count == 0)
+            {
+                if (tooltipCrew != null) tooltipCrew.text = Localization.T("ui.tooltip.crew_empty", station.Capacity);
+            }
+            else
+            {
+                string names = string.Join(" · ", station.Workers.Where(w => w != null).Select(w => w.FirstName));
+                if (tooltipCrew != null) tooltipCrew.text = Localization.T("ui.tooltip.crew_count", station.Workers.Count, station.Capacity, names);
+            }
+
+            if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.hint_station");
+            gameTooltip.RemoveFromClassList("hidden");
+            PositionTooltip(evt.position);
+        }
+
+        private void MoveTooltip(PointerMoveEvent evt)
+        {
+            PositionTooltip(evt.position);
+        }
+
+        private void HideTooltip()
+        {
+            if (gameTooltip != null)
+                gameTooltip.AddToClassList("hidden");
+        }
+
+        private void PositionTooltip(Vector2 mousePosition)
+        {
+            if (gameTooltip == null || root == null)
+                return;
+
+            float tooltipWidth = gameTooltip.resolvedStyle.width > 0 ? gameTooltip.resolvedStyle.width : 290f;
+            float tooltipHeight = gameTooltip.resolvedStyle.height > 0 ? gameTooltip.resolvedStyle.height : 175f;
+            float screenWidth = root.resolvedStyle.width > 0 ? root.resolvedStyle.width : 1920f;
+            float screenHeight = root.resolvedStyle.height > 0 ? root.resolvedStyle.height : 1080f;
+
+            float targetX = mousePosition.x + 16f;
+            float targetY = mousePosition.y + 16f;
+
+            if (targetX + tooltipWidth > screenWidth - 12f)
+                targetX = mousePosition.x - tooltipWidth - 16f;
+
+            if (targetY + tooltipHeight > screenHeight - 12f)
+                targetY = mousePosition.y - tooltipHeight - 16f;
+
+            gameTooltip.style.left = Mathf.Max(12f, targetX);
+            gameTooltip.style.top = Mathf.Max(12f, targetY);
+        }
+
+        #endregion
 
         private class CrewCardUI
         {

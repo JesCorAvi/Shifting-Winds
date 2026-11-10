@@ -51,6 +51,31 @@
             <ui:VisualElement name="room-layer" class="layer" />
             <ui:VisualElement name="ship-exterior-cover" class="ship-exterior-cover" picking-mode="Ignore" />
             <ui:VisualElement name="xray-scan-beam" class="xray-scan-beam" picking-mode="Ignore" />
+            <ui:VisualElement name="exterior-stations-layer" class="layer" picking-mode="Ignore">
+                <ui:VisualElement name="prop-mast" class="ship-prop-mast" picking-mode="Ignore" />
+                <ui:VisualElement name="station-helm" class="exterior-station station-helm">
+                    <ui:VisualElement name="prop-wheel" class="ship-prop-wheel" picking-mode="Ignore" />
+                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
+                        <ui:Label name="station-helm-icon" class="station-badge-icon" text="⛵" picking-mode="Ignore" />
+                        <ui:Label name="station-helm-title" class="station-badge-title" text="TIMÓN" picking-mode="Ignore" />
+                        <ui:Label name="station-helm-cap" class="station-badge-cap" text="0/1" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="station-mast" class="exterior-station station-mast">
+                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
+                        <ui:Label name="station-mast-icon" class="station-badge-icon" text="⚓" picking-mode="Ignore" />
+                        <ui:Label name="station-mast-title" class="station-badge-title" text="MÁSTIL" picking-mode="Ignore" />
+                        <ui:Label name="station-mast-cap" class="station-badge-cap" text="0/2" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="station-vigia" class="exterior-station station-vigia">
+                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
+                        <ui:Label name="station-vigia-icon" class="station-badge-icon" text="🔭" picking-mode="Ignore" />
+                        <ui:Label name="station-vigia-title" class="station-badge-title" text="VIGÍA" picking-mode="Ignore" />
+                        <ui:Label name="station-vigia-cap" class="station-badge-cap" text="0/1" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:VisualElement name="crew-deck" class="layer" />
         </ui:VisualElement>
         <ui:VisualElement name="fore-wind-container" class="fore-wind-container" picking-mode="Ignore" />
@@ -591,6 +616,26 @@
                 <ui:Label name="game-over-record" text="" class="game-over-record" />
                 <ui:Button name="restart-button" text="RESTART" class="btn primary restart-button" />
             </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Tooltip Universal para Salas Interiores y Estaciones de Cubierta -->
+        <ui:VisualElement name="game-tooltip" class="game-tooltip hidden" picking-mode="Ignore">
+            <ui:VisualElement class="tooltip-header">
+                <ui:Label name="tooltip-icon" class="tooltip-icon" text="🏠" />
+                <ui:Label name="tooltip-title" class="tooltip-title" text="SALA" />
+                <ui:Label name="tooltip-tag" class="tooltip-tag" text="INTERIOR" />
+            </ui:VisualElement>
+            <ui:Label name="tooltip-desc" class="tooltip-desc" text="Descripción de lo que hace la sala." />
+            <ui:VisualElement class="tooltip-divider" />
+            <ui:VisualElement class="tooltip-row">
+                <ui:Label name="tooltip-lbl-effect" class="tooltip-row-label" text="Efecto:" />
+                <ui:Label name="tooltip-effect" class="tooltip-row-value" text="+4 Comida / turno" />
+            </ui:VisualElement>
+            <ui:VisualElement class="tooltip-row">
+                <ui:Label name="tooltip-lbl-crew" class="tooltip-row-label" text="Dotación:" />
+                <ui:Label name="tooltip-crew" class="tooltip-row-value" text="1/2 (Tripulante)" />
+            </ui:VisualElement>
+            <ui:Label name="tooltip-hint" class="tooltip-hint" text="Arrastra un tripulante o pulsa para asignar" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

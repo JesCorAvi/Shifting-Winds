@@ -242,6 +242,30 @@ namespace ShiftingWinds
                 E("ui.build.button", "BUILD", "CONSTRUIR"),
                 E("ui.build.no_materials", "NOT ENOUGH MATERIAL", "FALTA MATERIAL"),
                 E("ui.cost", "{0} MATERIAL", "{0} MATERIAL"),
+                // Tooltips universales y estaciones de cubierta
+                E("ui.tooltip.tag.interior", "INTERIOR ROOM", "SALA INTERIOR"),
+                E("ui.tooltip.tag.deck", "DECK STATION", "ESTACIÓN DE CUBIERTA"),
+                E("ui.tooltip.tag.bay", "AVAILABLE BAY", "BAHÍA DISPONIBLE"),
+                E("ui.tooltip.bay_desc", "Structural hull frame space ready to construct a new room with Materials.", "Espacio en el armazón del casco preparado para construir una nueva sala con Materiales."),
+                E("ui.tooltip.bay_effect", "{0} Materials in cargo", "{0} Materiales en almacén"),
+                E("ui.tooltip.bay_crew", "No room built", "Sin sala construida"),
+                E("ui.tooltip.bay_hint", "Click [+ BUILD] to select a room to construct.", "Pulsa en [+ CONSTRUIR] para elegir la sala a edificar."),
+                E("ui.tooltip.lbl_effect", "Effect:", "Efecto:"),
+                E("ui.tooltip.lbl_crew", "Crew:", "Dotación:"),
+                E("ui.tooltip.crew_empty", "0/{0} (No crew assigned)", "0/{0} (Sin tripulación)"),
+                E("ui.tooltip.crew_count", "{0}/{1} ({2})", "{0}/{1} ({2})"),
+                E("ui.tooltip.hint_room", "Drag a crew member to assign or click to manage.", "Arrastra un tripulante para asignar o pulsa para gestionar."),
+                E("ui.tooltip.hint_station", "Drag a crew member here to assign to this deck station.", "Arrastra un tripulante aquí para asignar a esta estación exterior."),
+                E("ui.tooltip.helm_effect_on", "Hull wear -{0}% · Helmsman bonus active", "Desgaste del casco -{0}% · Bono Timonel activo"),
+                E("ui.tooltip.helm_effect_off", "No helmsman · Hull suffers double wear", "Sin timonel · El casco sufre el doble de desgaste"),
+                E("ui.tooltip.mast_effect_full", "Trimmed sails: -1 travel turn on long routes", "Velas optimizadas: -1 turno de travesía en rutas largas"),
+                E("ui.tooltip.mast_effect_partial", "1 sailor at the rigging · Need 2 for full bonus", "1 marinero en el velamen · Se necesitan 2 para bono completo"),
+                E("ui.tooltip.mast_effect_off", "No sailors at the mast", "Sin marineros en el mástil"),
+                E("ui.tooltip.crows_effect_on", "Lookout on watch: +25% loot at salvage nodes", "Vigía en guardia: +25% botín en nodos de saqueo"),
+                E("ui.tooltip.crows_effect_off", "No lookout · No early salvage spotting", "Sin vigía · No hay anticipación de recursos"),
+                E("station.helm", "HELM", "TIMÓN"),
+                E("station.mast", "MAST", "MÁSTIL"),
+                E("station.crow_nest", "LOOKOUT", "VIGÍA"),
                 E("ui.carnet.title", "CREW ID CARD", "CARNET DE TRIPULANTE"),
                 E("ui.carnet.assignment", "Assignment: {0}", "Asignación: {0}"),
                 E("ui.carnet.traits", "TRAITS\n{0}", "RASGOS\n{0}"),
@@ -348,6 +372,14 @@ namespace ShiftingWinds
                 E("room.workshop.desc", "Repairs the hull. A Handy crew member is more effective.", "Repara el casco. Manitas mejora la reparación."),
                 E("room.recreation.name", "Rec Room", "Recreación"),
                 E("room.recreation.desc", "Restores Morale for assigned crew and a little for everyone.", "Recupera Ánimo de los asignados y un poco del grupo."),
+                E("room.exterior_helm.name", "Helm (Deck)", "Timón (Cubierta)"),
+                E("room.exterior_helm.desc", "Deck helm. A helmsman reduces hull wear and navigates shifting winds.", "Timón en cubierta. Un piloto reduce el desgaste del casco y sortea las corrientes."),
+                E("room.mast.name", "Mast", "Mástil"),
+                E("room.mast.desc", "Mast and rigging. Up to 2 sailors handle sails and speed up travel.", "Mástil y aparejos. Hasta 2 marineros operan el velamen y aceleran la navegación."),
+                E("room.crow_nest.name", "Crow's Nest", "Vigía"),
+                E("room.crow_nest.desc", "Lookout aloft. Scans the skies, warns of hazards, and spots valuable loot.", "Puesto de vigía en lo alto. Otea el horizonte, anticipa peligros y descubre mejor botín."),
+                E("log.lookout_bonus", "The lookout spots hidden supplies (+{0} Food, +{1} Materials).", "El vigía avista suministros ocultos (+{0} Comida, +{1} Materiales)."),
+                E("log.mast_boost", "Trimmed sails at the mast shorten travel by 1 turn.", "Las velas desplegadas en el mástil acortan el viaje en 1 turno."),
                 E("map.node.nest.name", "The Nest", "El Nido"),
                 E("map.node.nest.desc", "The crew's safe anchorage. There is nothing worth salvaging here.", "El anclaje seguro de la tripulación. No hay nada que saquear aquí."),
                 E("map.node.ashfall.name", "Ashfall", "Ceniza"),
@@ -866,6 +898,9 @@ namespace ShiftingWinds
                 case RoomType.Kitchen: return "kitchen";
                 case RoomType.Workshop: return "workshop";
                 case RoomType.Recreation: return "recreation";
+                case RoomType.ExteriorHelm: return "exterior_helm";
+                case RoomType.Mast: return "mast";
+                case RoomType.CrowNest: return "crow_nest";
                 default: return "helm";
             }
         }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace ShiftingWinds
@@ -81,6 +82,28 @@ namespace ShiftingWinds
             }
 
             log?.Add(Localization.T("log.loot_base", food, materials));
+
+            // Si hay un vigía apostado en la cofia del mástil, localiza suministros adicionales (+25%)
+            bool hasLookout = state.GetFirstBuiltRoom(RoomType.CrowNest) != null
+                           && state.GetFirstBuiltRoom(RoomType.CrowNest).Workers.Any(w => w != null && w.IsAlive && !w.IsOnExpedition);
+            if (hasLookout && (food > 0 || materials > 0))
+            {
+                int bonusFood = Mathf.Max(food > 0 ? 1 : 0, Mathf.RoundToInt(food * 0.25f));
+                int bonusMaterials = Mathf.Max(materials > 0 ? 1 : 0, Mathf.RoundToInt(materials * 0.25f));
+                if (bonusFood > 0 || bonusMaterials > 0)
+                {
+                    food += bonusFood;
+                    materials += bonusMaterials;
+                    state.Food += bonusFood;
+                    state.Materials += bonusMaterials;
+                    if (state.Stats != null)
+                    {
+                        state.Stats.FoodLooted += bonusFood;
+                        state.Stats.MaterialsLooted += bonusMaterials;
+                    }
+                    log?.Add(Localization.T("log.lookout_bonus", bonusFood, bonusMaterials));
+                }
+            }
         }
     }
 }

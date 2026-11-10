@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace ShiftingWinds
@@ -186,32 +187,51 @@ namespace ShiftingWinds
                 isFavorable = false;
             }
 
-            // 2. Habilidad del Timonel
+            // 2. Habilidad del Timonel y Operación del Mástil
             int helmsmanBonus = CalculateHelmsmanBonus(state);
+            int mastBonus = CalculateMastBonus(state);
 
             // Resultado final: mínimo 1 turno
-            int finalTurns = Mathf.Max(1, baseTurns + windMod - helmsmanBonus);
+            int finalTurns = Mathf.Max(1, baseTurns + windMod - helmsmanBonus - mastBonus);
             return finalTurns;
         }
 
         /// <summary>
-        /// Evalúa la habilidad del tripulante en la sala de Timón (Helm).
+        /// Evalúa la tripulación en el Mástil.
+        /// Hasta 2 tripulantes pueden maniobrar el velamen; si están activos agilizan el viaje (-1 turno).
+        /// </summary>
+        public static int CalculateMastBonus(GameState state)
+        {
+            if (state == null)
+                return 0;
+
+            RoomState mast = state.GetFirstBuiltRoom(RoomType.Mast);
+            if (mast == null || mast.Workers == null || mast.Workers.Count == 0)
+                return 0;
+
+            int activeSailors = mast.Workers.Count(w => w != null && w.IsAlive && !w.IsOnExpedition);
+            if (activeSailors >= 2)
+                return 1;
+
+            if (activeSailors >= 1 && mast.Workers.Any(w => w != null && w.IsAlive && w.Strength >= 4 && w.Efficiency(state.Config) >= 0.5f))
+                return 1;
+
+            return 0;
+        }
+
+        /// <summary>
+        /// Evalúa la habilidad del tripulante en la estación de Timón (exterior o interior).
         /// Considera Inteligencia, Eficiencia y rasgos de pilotaje.
         /// </summary>
         public static int CalculateHelmsmanBonus(GameState state)
         {
-            if (state == null || state.Rooms == null)
+            if (state == null)
                 return 0;
 
-            RoomState helmRoom = null;
-            for (int i = 0; i < state.Rooms.Count; i++)
+            RoomState helmRoom = state.GetFirstBuiltRoom(RoomType.ExteriorHelm);
+            if (helmRoom == null || helmRoom.Workers == null || helmRoom.Workers.Count == 0 || !helmRoom.Workers[0].IsAlive)
             {
-                if (state.Rooms[i] != null && state.Rooms[i].IsBuilt &&
-                    state.Rooms[i].Definition != null && state.Rooms[i].Definition.type == RoomType.Helm)
-                {
-                    helmRoom = state.Rooms[i];
-                    break;
-                }
+                helmRoom = state.GetFirstBuiltRoom(RoomType.Helm);
             }
 
             if (helmRoom == null || helmRoom.Workers == null || helmRoom.Workers.Count == 0)

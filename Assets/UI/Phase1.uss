@@ -147,6 +147,7 @@
     top: 80px;
     width: 1500px;
     height: 750px;
+    background-image: url('project://database/Assets/Sprites/FlyingShip.png');
     -unity-background-scale-mode: stretch-to-fill;
 }
 
@@ -172,94 +173,186 @@
     position: absolute;
     width: 250px;
     height: 128px;
-    padding-left: 8px;
-    padding-right: 8px;
-    padding-top: 6px;
-    padding-bottom: 6px;
     background-color: var(--panel);
-    border-radius: 8px;
-    border-width: 1px;
-    border-color: var(--border);
+    -unity-background-scale-mode: stretch-to-fill;
+    border-radius: 6px;
+    border-width: 1.5px;
+    border-color: rgba(45, 30, 20, 0.85);
     overflow: hidden;
+    transition-property: border-color;
+    transition-duration: 0.2s;
 }
 
 .room-slot:hover {
-    border-color: var(--selection);
+    border-color: #ffd875;
 }
 
 .room-slot.empty {
-    background-color: var(--empty);
-    border-color: rgb(74, 79, 84);
+    border-color: rgba(70, 50, 35, 0.85);
 }
 
-.room-header {
+.room-badge {
+    position: absolute;
+    left: 6px;
+    top: 6px;
     flex-direction: row;
     align-items: center;
-    height: 34px;
+    background-color: rgba(12, 18, 26, 0.88);
+    border-width: 1px;
+    border-color: rgba(212, 162, 54, 0.7);
+    border-radius: 8px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
 }
 
-.room-icon-box {
-    position: relative;
-    width: 32px;
-    height: 32px;
-    margin-right: 8px;
-    border-radius: 4px;
-    background-color: var(--panel-2);
-    align-items: center;
-    justify-content: center;
-}
-
-.room-icon {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-}
-
-.room-icon-label {
-    font-size: 18px;
-    -unity-font-style: bold;
-    -unity-text-align: middle-center;
-}
-
-.room-title {
-    flex-grow: 1;
-    font-size: 17px;
-    color: var(--text);
-    -unity-font-style: bold;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.room-title.is-empty {
-    color: var(--muted);
-}
-
-.room-status {
+.room-badge-icon {
     font-size: 11px;
-    color: var(--text);
+    margin-right: 4px;
+    padding: 0;
+}
+
+.room-badge-name {
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: #ffd875;
+    letter-spacing: 0.5px;
+    margin-right: 4px;
+    padding: 0;
+}
+
+.room-badge-count {
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: #b0c2d4;
+    padding: 0;
+}
+
+.room-badge.full {
+    border-color: #7ae890;
+}
+
+.room-badge.full .room-badge-count {
+    color: #7ae890;
+}
+
+.room-action {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    height: 32px;
+    padding-left: 18px;
+    padding-right: 18px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    background-color: #f5a623;
+    border-width: 1.5px;
+    border-color: #ffd875;
+    color: #1a1005;
+    border-radius: 6px;
+    cursor: link;
+    transition-property: background-color, scale;
+    transition-duration: 0.15s;
+}
+
+.room-action:hover {
+    background-color: #ffbe45;
+    scale: 1.06 1.06;
+}
+
+/* Tooltip Universal */
+.game-tooltip {
+    position: absolute;
+    width: 290px;
+    background-color: rgba(12, 18, 26, 0.96);
+    border-width: 1.5px;
+    border-color: #d4a236;
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+    opacity: 1;
+}
+
+.game-tooltip.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.tooltip-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.tooltip-icon {
+    font-size: 14px;
+    margin-right: 6px;
+    padding: 0;
+}
+
+.tooltip-title {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: #ffd875;
+    letter-spacing: 0.5px;
+    flex-grow: 1;
+    padding: 0;
+}
+
+.tooltip-tag {
+    font-size: 8px;
+    -unity-font-style: bold;
+    color: #8fa2b8;
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+.tooltip-desc {
+    font-size: 11px;
+    color: #cfdbe6;
     white-space: normal;
-    margin-top: 1px;
-    height: 30px;
-    overflow: hidden;
+    margin-bottom: 6px;
+    padding: 0;
 }
 
-.room-status.is-muted {
-    color: var(--muted);
+.tooltip-divider {
+    height: 1px;
+    background-color: rgba(212, 162, 54, 0.3);
+    margin-top: 2px;
+    margin-bottom: 6px;
 }
 
-.room-workers {
+.tooltip-row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+
+.tooltip-row-label {
     font-size: 10px;
-    color: var(--accent);
-    white-space: normal;
-    margin-top: 1px;
-    height: 26px;
-    overflow: hidden;
+    color: #8fa2b8;
+    -unity-font-style: bold;
+    padding: 0;
 }
 
-.room-workers.is-muted {
-    color: var(--muted);
+.tooltip-row-value {
+    font-size: 10px;
+    color: #7ae890;
+    -unity-font-style: bold;
+    padding: 0;
+}
+
+.tooltip-hint {
+    font-size: 9px;
+    color: #ffd875;
+    -unity-font-style: italic;
+    margin-top: 5px;
+    -unity-text-align: middle-center;
+    padding: 0;
 }
 
 .hit-area {
@@ -275,14 +368,6 @@
     opacity: 0;
 }
 
-.room-action {
-    position: absolute;
-    right: 8px;
-    bottom: 7px;
-    width: 136px;
-    height: 26px;
-    font-size: 10px;
-}
 
 .log-panel {
     position: absolute;
@@ -2330,4 +2415,109 @@
 /* --- Arrastre y Panning de Pantalla (Cámara) --- */
 .is-panning, .is-panning * {
     cursor: pan;
+}
+
+/* --- Estaciones Exteriores (Timón, Mástil, Vigía) --- */
+.ship-prop-mast {
+    position: absolute;
+    left: 810px;
+    top: 60px;
+    width: 140px;
+    height: 260px;
+    background-image: url('project://database/Assets/Sprites/ShipMast.png');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.exterior-station {
+    position: absolute;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: rgba(212, 162, 54, 0.4);
+    background-color: rgba(14, 20, 28, 0.25);
+    cursor: link;
+    transition-property: border-color, background-color;
+    transition-duration: 0.2s;
+}
+
+.exterior-station:hover {
+    border-color: #ffd875;
+    background-color: rgba(212, 162, 54, 0.15);
+}
+
+.station-helm {
+    left: 350px;
+    top: 215px;
+    width: 105px;
+    height: 105px;
+}
+
+.ship-prop-wheel {
+    position: absolute;
+    left: 26px;
+    top: 36px;
+    width: 52px;
+    height: 68px;
+    background-image: url('project://database/Assets/Sprites/ShipWheel.png');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.station-mast {
+    left: 810px;
+    top: 215px;
+    width: 140px;
+    height: 105px;
+}
+
+.station-vigia {
+    left: 835px;
+    top: 45px;
+    width: 90px;
+    height: 80px;
+}
+
+.station-badge {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    translate: -50% 0;
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(14, 20, 28, 0.92);
+    border-width: 1px;
+    border-color: #d4a236;
+    border-radius: 10px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.station-badge-icon {
+    font-size: 10px;
+    margin-right: 3px;
+    padding: 0;
+}
+
+.station-badge-title {
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: #e6edf5;
+    letter-spacing: 0.5px;
+    margin-right: 4px;
+    padding: 0;
+}
+
+.station-badge-cap {
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: #ffd875;
+    padding: 0;
+}
+
+.station-badge.full .station-badge-cap {
+    color: #7ae890;
+}
+
+.station-badge.full {
+    border-color: #7ae890;
 }

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "Recreaci\xF3n"
   description: "Recupera \xC1nimo de los asignados y un poco del grupo."
   shortLabel: R
-  backgroundSprite: {fileID: 0}
+  backgroundSprite: {fileID: 21300000, guid: a28b6baab148c3a4f9f2791fbd7132cc, type: 3}
   iconSprite: {fileID: 0}
   placeholderColor: {r: 0.33, g: 0.24, b: 0.34, a: 1}
   workSlots: 2

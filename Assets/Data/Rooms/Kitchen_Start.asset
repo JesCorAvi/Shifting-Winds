@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Cocina
   description: "Produce Comida seg\xFAn la Fuerza y la eficiencia de los asignados."
   shortLabel: K
-  backgroundSprite: {fileID: 0}
+  backgroundSprite: {fileID: 21300000, guid: 21330dd0988a77f44ba34870888eac02, type: 3}
   iconSprite: {fileID: 0}
   placeholderColor: {r: 0.37, g: 0.29, b: 0.21, a: 1}
   workSlots: 2

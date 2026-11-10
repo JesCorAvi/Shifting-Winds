@@ -8,7 +8,10 @@ namespace ShiftingWinds
         Beds,
         Kitchen,
         Workshop,
-        Recreation
+        Recreation,
+        ExteriorHelm,
+        Mast,
+        CrowNest
     }
 
     /// <summary>

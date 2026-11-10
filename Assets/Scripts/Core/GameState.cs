@@ -11,7 +11,7 @@ namespace ShiftingWinds
     public class GameState
     {
         public const int RoomSlotCount = 8;
-        private static readonly int[] StartingSlots = { 0, 1, 2, 4 };
+        private static readonly int[] StartingSlots = { 0, 1, 2 };
 
         public GameConfig Config;
         public GameDatabase Database;
@@ -23,6 +23,14 @@ namespace ShiftingWinds
 
         public readonly List<CrewMember> Crew = new List<CrewMember>();
         public readonly List<RoomState> Rooms = new List<RoomState>();
+        public const int ExteriorStationCount = 3;
+        public readonly List<RoomState> ExteriorStations = new List<RoomState>();
+
+        public RoomState ExteriorHelm => ExteriorStations.Count > 0 ? ExteriorStations[0] : null;
+        public RoomState MastStation => ExteriorStations.Count > 1 ? ExteriorStations[1] : null;
+        public RoomState CrowNestStation => ExteriorStations.Count > 2 ? ExteriorStations[2] : null;
+
+        public IEnumerable<RoomState> AllStations => Rooms.Concat(ExteriorStations);
         public readonly List<CrewRelationship> Relationships = new List<CrewRelationship>();
         public readonly List<MapNodeDefinition> MapNodes = new List<MapNodeDefinition>();
         public MapState Map;
@@ -63,6 +71,8 @@ namespace ShiftingWinds
                 room.InstanceNumber = state.NextInstanceNumber(definition.type);
                 room.Definition = definition;
             }
+
+            state.InitExteriorStations();
 
             int crewToCreate = database.config != null ? database.config.startingCrew : 3;
             for (int i = 0; i < crewToCreate; i++)
@@ -116,32 +126,82 @@ namespace ShiftingWinds
 
         public IEnumerable<RoomState> BuiltRooms(RoomType type)
         {
-            return Rooms.Where(r => r.IsBuilt && r.Definition.type == type);
+            return AllStations.Where(r => r != null && r.IsBuilt && r.Definition.type == type);
         }
 
         public RoomState GetFirstBuiltRoom(RoomType type)
         {
-            return Rooms.FirstOrDefault(r => r.IsBuilt && r.Definition.type == type);
+            return AllStations.FirstOrDefault(r => r != null && r.IsBuilt && r.Definition.type == type);
         }
 
         public RoomState GetFirstBedsWithSpace()
         {
-            return Rooms.FirstOrDefault(r => r.IsBuilt && r.Definition.type == RoomType.Beds && !r.IsFull);
+            return Rooms.FirstOrDefault(r => r != null && r.IsBuilt && r.Definition.type == RoomType.Beds && !r.IsFull);
         }
 
         public RoomState GetFirstRoomWithSpace(RoomType type)
         {
-            return Rooms.FirstOrDefault(r => r.IsBuilt && r.Definition.type == type && !r.IsFull);
+            return AllStations.FirstOrDefault(r => r != null && r.IsBuilt && r.Definition.type == type && !r.IsFull);
         }
 
         public bool HasBuiltRoom(RoomType type)
         {
-            return Rooms.Any(r => r.IsBuilt && r.Definition.type == type);
+            return AllStations.Any(r => r != null && r.IsBuilt && r.Definition.type == type);
         }
 
         public int CountBuiltRooms(RoomType type)
         {
-            return Rooms.Count(r => r.IsBuilt && r.Definition.type == type);
+            return AllStations.Count(r => r != null && r.IsBuilt && r.Definition.type == type);
+        }
+
+        public void InitExteriorStations()
+        {
+            ExteriorStations.Clear();
+
+            // 0: Timón exterior en cubierta (Capacidad: 1 tripulante)
+            RoomDefinition helmDef = ScriptableObject.CreateInstance<RoomDefinition>();
+            helmDef.name = "ExteriorHelm";
+            helmDef.type = RoomType.ExteriorHelm;
+            helmDef.displayName = "Timón";
+            helmDef.shortLabel = "T";
+            helmDef.workSlots = 1;
+            helmDef.buildable = false;
+            RoomState exteriorHelm = new RoomState(100)
+            {
+                Definition = helmDef,
+                InstanceNumber = 1
+            };
+            ExteriorStations.Add(exteriorHelm);
+
+            // 1: Mástil en cubierta (Capacidad: hasta 2 tripulantes)
+            RoomDefinition mastDef = ScriptableObject.CreateInstance<RoomDefinition>();
+            mastDef.name = "Mast";
+            mastDef.type = RoomType.Mast;
+            mastDef.displayName = "Mástil";
+            mastDef.shortLabel = "M";
+            mastDef.workSlots = 2;
+            mastDef.buildable = false;
+            RoomState mast = new RoomState(101)
+            {
+                Definition = mastDef,
+                InstanceNumber = 1
+            };
+            ExteriorStations.Add(mast);
+
+            // 2: Puesto de vigía en lo alto del mástil (Capacidad: 1 tripulante)
+            RoomDefinition crowDef = ScriptableObject.CreateInstance<RoomDefinition>();
+            crowDef.name = "CrowNest";
+            crowDef.type = RoomType.CrowNest;
+            crowDef.displayName = "Vigía";
+            crowDef.shortLabel = "V";
+            crowDef.workSlots = 1;
+            crowDef.buildable = false;
+            RoomState crowNest = new RoomState(102)
+            {
+                Definition = crowDef,
+                InstanceNumber = 1
+            };
+            ExteriorStations.Add(crowNest);
         }
 
         public bool IsRoomFull(RoomState room)

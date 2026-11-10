@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Taller
   description: "Repara el casco. Manitas mejora la reparaci\xF3n."
   shortLabel: W
-  backgroundSprite: {fileID: 0}
+  backgroundSprite: {fileID: 21300000, guid: 3a2ab6d7bdc3b7241bf97804cf85e213, type: 3}
   iconSprite: {fileID: 0}
   placeholderColor: {r: 0.21, g: 0.31, b: 0.29, a: 1}
   workSlots: 2

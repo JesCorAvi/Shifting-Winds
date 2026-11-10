@@ -39,18 +39,17 @@ namespace ShiftingWinds.Editor
                 config.startingMorale = 70f;
                 config.startingHealth = 100f;
 
-                RoomDefinition helm = MakeRoom(RoomType.Helm, "Helm", 0, 2, false);
                 RoomDefinition beds = MakeRoom(RoomType.Beds, "Beds", 3, 2, false);
                 RoomDefinition kitchen = MakeRoom(RoomType.Kitchen, "Kitchen", 0, 2, false);
                 RoomDefinition workshop = MakeRoom(RoomType.Workshop, "Workshop", 0, 2, false);
-                rooms.AddRange(new[] { helm, beds, kitchen, workshop });
+                rooms.AddRange(new[] { beds, kitchen, workshop });
 
                 CrewDefinition first = MakeCrew("Elena", "Nav");
                 CrewDefinition second = MakeCrew("Marco", "Eng");
                 crewDefinitions.AddRange(new[] { first, second });
 
                 database.config = config;
-                database.startingRooms = new List<RoomDefinition> { helm, beds, kitchen, workshop };
+                database.startingRooms = new List<RoomDefinition> { workshop, beds, kitchen };
                 database.buildableRooms = new List<RoomDefinition>();
                 database.crew = new List<CrewDefinition> { first, second };
                 database.traits = new List<TraitDefinition>();
@@ -62,19 +61,37 @@ namespace ShiftingWinds.Editor
                 GameState state = GameState.Create(database);
 
                 Check(state.Crew.Count == 2, "starting crew");
-                Check(state.Rooms[1].IsBuilt && state.Rooms[1].Definition.type == RoomType.Beds, "starting beds");
+                Check(state.Rooms[0].IsBuilt && state.Rooms[0].Definition.type == RoomType.Workshop, "starting workshop at slot 0");
+                Check(state.Rooms[1].IsBuilt && state.Rooms[1].Definition.type == RoomType.Beds, "starting beds at slot 1");
+                Check(state.Rooms[2].IsBuilt && state.Rooms[2].Definition.type == RoomType.Kitchen, "starting kitchen at slot 2");
+                Check(!state.Rooms[3].IsBuilt && !state.Rooms[4].IsBuilt, "slots 3 and 4 start empty");
                 Check(state.CrewCapacity == 3, "crew capacity from beds");
                 Check(state.MapNodes.Count == 19, "19 map nodes generated");
                 Check(database.biomes.Count >= 10, "10+ biomes registered");
 
-                // Timonel y bono de navegación
-                state.Crew[0].BaseIntelligence = 5;
-                Check(state.TryAssign(state.Crew[0], state.Rooms[0], out string assignMessage), "assign crew to helm");
-                int helmsmanBonus = WindSystem.CalculateHelmsmanBonus(state);
-                Check(helmsmanBonus >= 1, "helmsman bonus active for skilled pilot");
+                // Estaciones exteriores en cubierta (Timón, Mástil, Vigía)
+                Check(state.ExteriorStations.Count == 3, "3 exterior stations initialized");
+                Check(state.ExteriorHelm != null && state.ExteriorHelm.Capacity == 1, "exterior helm capacity 1");
+                Check(state.MastStation != null && state.MastStation.Capacity == 2, "mast station capacity 2");
+                Check(state.CrowNestStation != null && state.CrowNestStation.Capacity == 1, "crow nest capacity 1");
 
-                // Cocina y producción
-                Check(state.TryAssign(state.Crew[1], state.Rooms[2], out assignMessage), "assign second crew to kitchen");
+                // Timonel y bono de navegación en Timón exterior
+                state.Crew[0].BaseIntelligence = 5;
+                Check(state.TryAssign(state.Crew[0], state.ExteriorHelm, out string assignMessage), "assign crew to exterior helm");
+                int helmsmanBonus = WindSystem.CalculateHelmsmanBonus(state);
+                Check(helmsmanBonus >= 1, "helmsman bonus active for skilled pilot at exterior helm");
+
+                // Asignar al mástil
+                Check(state.TryAssign(state.Crew[1], state.MastStation, out assignMessage), "assign sailor to mast");
+                Check(state.MastStation.Workers.Count == 1, "mast has 1 worker");
+
+                // Asignar al vigía
+                CrewMember scout = state.Crew.Count > 2 ? state.Crew[2] : state.AddRandomCrew(false);
+                Check(state.TryAssign(scout, state.CrowNestStation, out assignMessage), "assign scout to crow nest");
+                Check(state.CrowNestStation.Workers.Count == 1, "crow nest has 1 worker");
+
+                // Devolver tripulante a cocina para continuar test de producción
+                Check(state.TryAssign(state.Crew[1], state.Rooms[2], out assignMessage), "reassign second crew to kitchen");
                 float food = RoomSystem.EstimateFoodProduction(state.Rooms[2], state);
                 Check(food > 0f, "kitchen production");
 
