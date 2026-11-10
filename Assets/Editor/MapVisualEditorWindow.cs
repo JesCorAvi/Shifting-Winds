@@ -102,6 +102,7 @@ namespace ShiftingWinds.Editor
         };
         private Vector2 charScroll;
         private CrewAppearance editorPreviewApp = new CrewAppearance();
+        private int charPreviewMode = 0;
         private Texture2D cachedEditorPreviewPortrait;
         private Texture2D cachedEditorPreviewToken;
 
@@ -1866,12 +1867,18 @@ private void DrawMapCanvasTab()
             EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.Width(280));
             EditorGUILayout.LabelField("Previsualización en Vivo", EditorStyles.boldLabel);
 
-            Sprite previewPortrait = CharacterSpriteGenerator.GeneratePortrait(editorPreviewApp, charLib, 128);
-            if (previewPortrait != null && previewPortrait.texture != null)
+            charPreviewMode = GUILayout.Toolbar(charPreviewMode, new string[] { "Retrato (Busto)", "Cuerpo Entero" });
+            EditorGUILayout.Space(4);
+
+            Sprite previewSprite = charPreviewMode == 0
+                ? CharacterSpriteGenerator.GeneratePortrait(editorPreviewApp, charLib, 256)
+                : CharacterSpriteGenerator.GenerateCharacterToken(editorPreviewApp, charLib, 64, 76);
+
+            if (previewSprite != null && previewSprite.texture != null)
             {
                 Rect r = GUILayoutUtility.GetRect(160, 160, GUILayout.ExpandWidth(false));
                 r.x += (260 - 160) * 0.5f;
-                EditorGUI.DrawTextureTransparent(r, previewPortrait.texture, ScaleMode.ScaleToFit);
+                EditorGUI.DrawTextureTransparent(r, previewSprite.texture, ScaleMode.ScaleToFit);
             }
 
             EditorGUILayout.Space(6);

@@ -28,12 +28,15 @@ namespace ShiftingWinds
         public int BaseFaith = 3;
         public float BaseMaxHealth = 100f;
         public List<TraitDefinition> CustomTraits = new List<TraitDefinition>();
+        public CharacterCustomizationLibrary CustomizationLibrary { get; set; }
 
         private Sprite cachedPortrait;
         private Sprite cachedCharacterToken;
+        private CharacterCustomizationLibrary ResolvedLibrary => CustomizationLibrary ?? CharacterSpriteGenerator.DefaultLibrary;
 
         public CrewMember(CrewDefinition definition, GameConfig config, CharacterCustomizationLibrary library = null)
         {
+            CustomizationLibrary = library;
             Definition = definition;
             Health = config != null ? config.startingHealth : 100f;
             Hunger = config != null ? config.startingHunger : 80f;
@@ -68,7 +71,7 @@ namespace ShiftingWinds
             get
             {
                 if (cachedPortrait == null && Appearance != null)
-                    cachedPortrait = CharacterSpriteGenerator.GeneratePortrait(Appearance, null);
+                    cachedPortrait = CharacterSpriteGenerator.GeneratePortrait(Appearance, ResolvedLibrary);
 
                 return cachedPortrait ?? (Definition != null ? Definition.portrait : null);
             }
@@ -79,7 +82,7 @@ namespace ShiftingWinds
             get
             {
                 if (cachedCharacterToken == null && Appearance != null)
-                    cachedCharacterToken = CharacterSpriteGenerator.GenerateCharacterToken(Appearance, null);
+                    cachedCharacterToken = CharacterSpriteGenerator.GenerateCharacterToken(Appearance, ResolvedLibrary);
 
                 return cachedCharacterToken ?? (Definition != null ? (Definition.characterSprite ?? Definition.portrait) : null);
             }
@@ -87,8 +90,10 @@ namespace ShiftingWinds
 
         public void InvalidateSpriteCache(CharacterCustomizationLibrary library = null)
         {
-            cachedPortrait = CharacterSpriteGenerator.GeneratePortrait(Appearance, library);
-            cachedCharacterToken = CharacterSpriteGenerator.GenerateCharacterToken(Appearance, library);
+            if (library != null)
+                CustomizationLibrary = library;
+            cachedPortrait = CharacterSpriteGenerator.GeneratePortrait(Appearance, ResolvedLibrary);
+            cachedCharacterToken = CharacterSpriteGenerator.GenerateCharacterToken(Appearance, ResolvedLibrary);
         }
         public int Strength => Definition != null ? Definition.strength : BaseStrength;
         public int Intelligence => Definition != null ? Definition.intelligence : BaseIntelligence;

@@ -15,28 +15,32 @@ MonoBehaviour:
   bodyTypes:
   - id: standard
     displayNameKey: custom.body.standard
-    portraitSprite: {fileID: 0}
-    fullBodySprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: 6b9a87364c2083845966722ce25cdd52, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 6b9a87364c2083845966722ce25cdd52, type: 3}
     icon: {fileID: 0}
     proceduralVariant: 0
+    tintWithColor: 0
   - id: slender
     displayNameKey: custom.body.slender
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 1
+    tintWithColor: 0
   - id: muscular
     displayNameKey: custom.body.muscular
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 2
+    tintWithColor: 0
   - id: heavy
     displayNameKey: custom.body.heavy
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 3
+    tintWithColor: 0
   hairStyles:
   - id: bald
     displayNameKey: custom.hair.bald
@@ -44,60 +48,70 @@ MonoBehaviour:
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 0
+    tintWithColor: 0
   - id: short_01
     displayNameKey: custom.hair.short
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 1
+    tintWithColor: 0
   - id: messy
     displayNameKey: custom.hair.messy
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 2
+    tintWithColor: 0
   - id: ponytail
     displayNameKey: custom.hair.ponytail
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 3
+    tintWithColor: 0
   - id: shaved_sides
     displayNameKey: custom.hair.shaved
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 4
+    tintWithColor: 0
   - id: braids
     displayNameKey: custom.hair.braids
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 5
+    tintWithColor: 0
   - id: long_wild
     displayNameKey: custom.hair.long
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 6
+    tintWithColor: 0
   - id: mohawk
     displayNameKey: custom.hair.mohawk
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 7
+    tintWithColor: 0
   - id: topknot
     displayNameKey: custom.hair.topknot
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 8
+    tintWithColor: 0
   - id: dreadlocks
     displayNameKey: custom.hair.dreads
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 9
+    tintWithColor: 0
   facialHairs:
   - id: none
     displayNameKey: custom.facial.none
@@ -105,36 +119,42 @@ MonoBehaviour:
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 0
+    tintWithColor: 0
   - id: stubble
     displayNameKey: custom.facial.stubble
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 1
+    tintWithColor: 0
   - id: full_beard
     displayNameKey: custom.facial.full_beard
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 2
+    tintWithColor: 0
   - id: goatee
     displayNameKey: custom.facial.goatee
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 3
+    tintWithColor: 0
   - id: mustache
     displayNameKey: custom.facial.mustache
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 4
+    tintWithColor: 0
   - id: braided_beard
     displayNameKey: custom.facial.braided
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 5
+    tintWithColor: 0
   faceDetails:
   - id: none
     displayNameKey: custom.detail.none
@@ -142,42 +162,49 @@ MonoBehaviour:
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 0
+    tintWithColor: 0
   - id: eyepatch
     displayNameKey: custom.detail.eyepatch
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 1
+    tintWithColor: 0
   - id: eye_scar
     displayNameKey: custom.detail.eye_scar
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 2
+    tintWithColor: 0
   - id: cross_scar
     displayNameKey: custom.detail.cross_scar
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 3
+    tintWithColor: 0
   - id: pilot_goggles
     displayNameKey: custom.detail.goggles
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 4
+    tintWithColor: 0
   - id: war_paint
     displayNameKey: custom.detail.war_paint
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 5
+    tintWithColor: 0
   - id: dust_mask
     displayNameKey: custom.detail.dust_mask
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 6
+    tintWithColor: 0
   outfits:
   - id: pilot_tunic
     displayNameKey: custom.outfit.pilot
@@ -185,36 +212,42 @@ MonoBehaviour:
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 0
+    tintWithColor: 0
   - id: mechanic_overalls
     displayNameKey: custom.outfit.mechanic
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 1
+    tintWithColor: 0
   - id: nomad_robes
     displayNameKey: custom.outfit.nomad
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 2
+    tintWithColor: 0
   - id: sailor_coat
     displayNameKey: custom.outfit.sailor
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 3
+    tintWithColor: 0
   - id: scrap_armor
     displayNameKey: custom.outfit.scrap
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 4
+    tintWithColor: 0
   - id: wanderer_vest
     displayNameKey: custom.outfit.wanderer
     portraitSprite: {fileID: 0}
     fullBodySprite: {fileID: 0}
     icon: {fileID: 0}
     proceduralVariant: 5
+    tintWithColor: 0
   skinTones:
   - {r: 0.94, g: 0.82, b: 0.72, a: 1}
   - {r: 0.88, g: 0.74, b: 0.62, a: 1}

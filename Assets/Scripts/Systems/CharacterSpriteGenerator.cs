@@ -43,57 +43,179 @@ namespace ShiftingWinds
             characterCache.Clear();
         }
 
+        public static CharacterCustomizationLibrary DefaultLibrary;
+
+        public static CharacterCustomizationLibrary ResolveLibrary(CharacterCustomizationLibrary lib)
+        {
+            if (lib != null) return lib;
+            if (DefaultLibrary != null) return DefaultLibrary;
+#if UNITY_EDITOR
+            return UnityEditor.AssetDatabase.LoadAssetAtPath<CharacterCustomizationLibrary>("Assets/Data/CharacterCustomizationLibrary.asset");
+#else
+            return null;
+#endif
+        }
+
+        public static CustomizationPartOption GetBodyOption(CharacterCustomizationLibrary lib, CrewAppearance app)
+        {
+            if (lib == null || lib.bodyTypes == null || lib.bodyTypes.Count == 0 || app == null)
+                return null;
+
+            if (app.bodyTypeIndex >= 0 && app.bodyTypeIndex < lib.bodyTypes.Count && lib.bodyTypes[app.bodyTypeIndex].id == app.bodyTypeId)
+                return lib.bodyTypes[app.bodyTypeIndex];
+
+            CustomizationPartOption found = lib.bodyTypes.Find(b => b.id == app.bodyTypeId);
+            if (found != null) return found;
+
+            return lib.bodyTypes[0];
+        }
+
+        public static CustomizationPartOption GetOutfitOption(CharacterCustomizationLibrary lib, CrewAppearance app)
+        {
+            if (lib == null || lib.outfits == null || lib.outfits.Count == 0 || app == null)
+                return null;
+            if (app.outfitIndex >= 0 && app.outfitIndex < lib.outfits.Count)
+                return lib.outfits[app.outfitIndex];
+            return lib.outfits.Find(o => o.id == app.outfitId);
+        }
+
+        public static CustomizationPartOption GetHairOption(CharacterCustomizationLibrary lib, CrewAppearance app)
+        {
+            if (lib == null || lib.hairStyles == null || lib.hairStyles.Count == 0 || app == null)
+                return null;
+            if (app.hairStyleIndex >= 0 && app.hairStyleIndex < lib.hairStyles.Count)
+                return lib.hairStyles[app.hairStyleIndex];
+            return lib.hairStyles.Find(h => h.id == app.hairStyleId);
+        }
+
+        public static CustomizationPartOption GetFacialHairOption(CharacterCustomizationLibrary lib, CrewAppearance app)
+        {
+            if (lib == null || lib.facialHairs == null || lib.facialHairs.Count == 0 || app == null)
+                return null;
+            if (app.facialHairIndex >= 0 && app.facialHairIndex < lib.facialHairs.Count)
+                return lib.facialHairs[app.facialHairIndex];
+            return lib.facialHairs.Find(f => f.id == app.facialHairId);
+        }
+
+        public static CustomizationPartOption GetFaceDetailOption(CharacterCustomizationLibrary lib, CrewAppearance app)
+        {
+            if (lib == null || lib.faceDetails == null || lib.faceDetails.Count == 0 || app == null)
+                return null;
+            if (app.faceDetailIndex >= 0 && app.faceDetailIndex < lib.faceDetails.Count)
+                return lib.faceDetails[app.faceDetailIndex];
+            return lib.faceDetails.Find(f => f.id == app.faceDetailId);
+        }
+
         public static string GetAppearanceKey(CrewAppearance app, bool isPortrait)
         {
+            return GetAppearanceKey(app, null, isPortrait);
+        }
+
+        public static string GetAppearanceKey(CrewAppearance app, CharacterCustomizationLibrary lib, bool isPortrait)
+        {
             if (app == null) return "default";
-            return $"{(isPortrait ? "P" : "C")}_{app.bodyTypeId}_{app.skinToneIndex}_{ColorUtility.ToHtmlStringRGBA(app.skinColor)}_" +
-                   $"{app.hairStyleIndex}_{app.hairStyleId}_{ColorUtility.ToHtmlStringRGBA(app.hairColor)}_" +
-                   $"{app.facialHairIndex}_{app.facialHairId}_{app.faceDetailIndex}_{app.faceDetailId}_{app.outfitIndex}_{app.outfitId}_" +
+            lib = ResolveLibrary(lib);
+            int bodySpr = 0, outfitSpr = 0, hairSpr = 0, beardSpr = 0, detailSpr = 0;
+            if (lib != null)
+            {
+                var b = GetBodyOption(lib, app);
+                if (b != null) bodySpr = isPortrait ? (b.portraitSprite != null ? b.portraitSprite.GetInstanceID() : 0) : (b.fullBodySprite != null ? b.fullBodySprite.GetInstanceID() : 0);
+
+                var o = GetOutfitOption(lib, app);
+                if (o != null) outfitSpr = isPortrait ? (o.portraitSprite != null ? o.portraitSprite.GetInstanceID() : 0) : (o.fullBodySprite != null ? o.fullBodySprite.GetInstanceID() : 0);
+
+                var h = GetHairOption(lib, app);
+                if (h != null) hairSpr = isPortrait ? (h.portraitSprite != null ? h.portraitSprite.GetInstanceID() : 0) : (h.fullBodySprite != null ? h.fullBodySprite.GetInstanceID() : 0);
+
+                var f = GetFacialHairOption(lib, app);
+                if (f != null) beardSpr = isPortrait ? (f.portraitSprite != null ? f.portraitSprite.GetInstanceID() : 0) : (f.fullBodySprite != null ? f.fullBodySprite.GetInstanceID() : 0);
+
+                var d = GetFaceDetailOption(lib, app);
+                if (d != null) detailSpr = isPortrait ? (d.portraitSprite != null ? d.portraitSprite.GetInstanceID() : 0) : (d.fullBodySprite != null ? d.fullBodySprite.GetInstanceID() : 0);
+            }
+
+            return $"{(isPortrait ? "P" : "C")}_{app.bodyTypeId}_{bodySpr}_{app.skinToneIndex}_{ColorUtility.ToHtmlStringRGBA(app.skinColor)}_" +
+                   $"{app.hairStyleIndex}_{app.hairStyleId}_{hairSpr}_{ColorUtility.ToHtmlStringRGBA(app.hairColor)}_" +
+                   $"{app.facialHairIndex}_{app.facialHairId}_{beardSpr}_{app.faceDetailIndex}_{app.faceDetailId}_{detailSpr}_" +
+                   $"{app.outfitIndex}_{app.outfitId}_{outfitSpr}_" +
                    $"{ColorUtility.ToHtmlStringRGBA(app.outfitPrimaryColor)}_{ColorUtility.ToHtmlStringRGBA(app.outfitSecondaryColor)}_{app.bodyScale:F2}";
         }
 
         /// <summary>
         /// Genera o recupera de caché el retrato (busto/cabeza) para un tripulante.
         /// </summary>
-        public static Sprite GeneratePortrait(CrewAppearance appearance, CharacterCustomizationLibrary library, int size = 128)
+        public static Sprite GeneratePortrait(CrewAppearance appearance, CharacterCustomizationLibrary library, int size = 256)
         {
             if (appearance == null)
                 appearance = new CrewAppearance();
 
-            string key = GetAppearanceKey(appearance, true);
+            library = ResolveLibrary(library);
+            string key = GetAppearanceKey(appearance, library, true) + $"_{size}";
             if (portraitCache.TryGetValue(key, out Sprite cached) && cached != null)
                 return cached;
 
-            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            tex.filterMode = FilterMode.Point;
-            Color32[] pixels = new Color32[size * size];
+            CustomizationPartOption bodyOpt = GetBodyOption(library, appearance);
+            CustomizationPartOption outfitOpt = GetOutfitOption(library, appearance);
+            CustomizationPartOption hairOpt = GetHairOption(library, appearance);
+            CustomizationPartOption beardOpt = GetFacialHairOption(library, appearance);
+            CustomizationPartOption detailOpt = GetFaceDetailOption(library, appearance);
+
+            bool hasCustomBody = bodyOpt != null && bodyOpt.portraitSprite != null;
+            bool hasAnyCustom = hasCustomBody || (outfitOpt != null && outfitOpt.portraitSprite != null) ||
+                                (hairOpt != null && hairOpt.portraitSprite != null);
+
+            int actualSize = hasAnyCustom ? Mathf.Max(size, 256) : size;
+
+            Texture2D tex = new Texture2D(actualSize, actualSize, TextureFormat.RGBA32, false);
+            tex.filterMode = hasAnyCustom ? FilterMode.Bilinear : FilterMode.Point;
+            Color32[] pixels = new Color32[actualSize * actualSize];
 
             Color32 clear = new Color32(0, 0, 0, 0);
             for (int i = 0; i < pixels.Length; i++)
                 pixels[i] = clear;
 
-            // 1. Dibujar Atuendo / Cuello / Hombros
-            DrawPortraitOutfit(pixels, size, appearance, library);
+            // 1. Dibujar Atuendo / Ropa
+            if (!hasCustomBody)
+            {
+                DrawPortraitOutfit(pixels, actualSize, appearance, library);
+            }
+            else if (outfitOpt != null && outfitOpt.portraitSprite != null)
+            {
+                Color outfitTint = outfitOpt.tintWithColor ? (Color)appearance.outfitPrimaryColor : Color.white;
+                BlitSprite(pixels, actualSize, actualSize, outfitOpt.portraitSprite, outfitTint, true, false);
+            }
 
-            // 2. Dibujar Cabeza y Cuello (Piel)
-            DrawPortraitHeadAndNeck(pixels, size, appearance, library);
+            // 2. Dibujar Cabeza y Cuello (Piel o sprite de cuerpo)
+            bool customBodyDrawn = DrawPortraitHeadAndNeck(pixels, actualSize, appearance, library);
 
-            // 3. Dibujar Ojos y Rostro
-            DrawPortraitFace(pixels, size, appearance);
+            // 3. Dibujar Ojos y Rostro (solo si es cuerpo procedural)
+            if (!customBodyDrawn)
+            {
+                DrawPortraitFace(pixels, actualSize, appearance);
+            }
 
             // 4. Dibujar Detalles Faciales (Cicatrices, Parches, Gafas)
-            DrawPortraitFaceDetails(pixels, size, appearance, library);
+            if (!customBodyDrawn || (detailOpt != null && detailOpt.portraitSprite != null))
+            {
+                DrawPortraitFaceDetails(pixels, actualSize, appearance, library);
+            }
 
             // 5. Dibujar Barba / Vello Facial
-            DrawPortraitFacialHair(pixels, size, appearance, library);
+            if (!customBodyDrawn || (beardOpt != null && beardOpt.portraitSprite != null))
+            {
+                DrawPortraitFacialHair(pixels, actualSize, appearance, library);
+            }
 
-            // 6. Dibujar Cabello
-            DrawPortraitHair(pixels, size, appearance, library);
+            // 6. Cabello
+            if (!customBodyDrawn || (hairOpt != null && hairOpt.portraitSprite != null))
+            {
+                DrawPortraitHair(pixels, actualSize, appearance, library);
+            }
 
             tex.SetPixels32(pixels);
             tex.Apply();
 
-            Sprite sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
+            Sprite sprite = Sprite.Create(tex, new Rect(0, 0, actualSize, actualSize), new Vector2(0.5f, 0.5f), 100f);
             portraitCache[key] = sprite;
             return sprite;
         }
@@ -106,24 +228,38 @@ namespace ShiftingWinds
             if (appearance == null)
                 appearance = new CrewAppearance();
 
-            string key = GetAppearanceKey(appearance, false);
+            library = ResolveLibrary(library);
+            string key = GetAppearanceKey(appearance, library, false) + $"_{width}x{height}";
             if (characterCache.TryGetValue(key, out Sprite cached) && cached != null)
                 return cached;
 
-            Texture2D tex = new Texture2D(width, height, TextureFormat.RGBA32, false);
-            tex.filterMode = FilterMode.Point;
-            Color32[] pixels = new Color32[width * height];
+            CustomizationPartOption bodyOpt = GetBodyOption(library, appearance);
+            CustomizationPartOption outfitOpt = GetOutfitOption(library, appearance);
+            CustomizationPartOption hairOpt = GetHairOption(library, appearance);
+            CustomizationPartOption beardOpt = GetFacialHairOption(library, appearance);
+            CustomizationPartOption detailOpt = GetFaceDetailOption(library, appearance);
+
+            bool hasCustomBody = bodyOpt != null && bodyOpt.fullBodySprite != null;
+            bool hasAnyCustom = hasCustomBody || (outfitOpt != null && outfitOpt.fullBodySprite != null) ||
+                                (hairOpt != null && hairOpt.fullBodySprite != null);
+
+            int actualW = hasAnyCustom ? Mathf.Max(width * 4, 256) : width;
+            int actualH = hasAnyCustom ? Mathf.Max(height * 4, 304) : height;
+
+            Texture2D tex = new Texture2D(actualW, actualH, TextureFormat.RGBA32, false);
+            tex.filterMode = hasAnyCustom ? FilterMode.Bilinear : FilterMode.Point;
+            Color32[] pixels = new Color32[actualW * actualH];
 
             Color32 clear = new Color32(0, 0, 0, 0);
             for (int i = 0; i < pixels.Length; i++)
                 pixels[i] = clear;
 
-            DrawFullBodyToken(pixels, width, height, appearance, library);
+            DrawFullBodyToken(pixels, actualW, actualH, appearance, library);
 
             tex.SetPixels32(pixels);
             tex.Apply();
 
-            Sprite sprite = Sprite.Create(tex, new Rect(0, 0, width, height), new Vector2(0.5f, 0.05f), 100f);
+            Sprite sprite = Sprite.Create(tex, new Rect(0, 0, actualW, actualH), new Vector2(0.5f, 0.05f), 100f);
             characterCache[key] = sprite;
             return sprite;
         }
@@ -132,13 +268,14 @@ namespace ShiftingWinds
         // RETRATO DE BUSTO (128x128)
         // =========================================================================
 
-                private static void DrawPortraitOutfit(Color32[] px, int s, CrewAppearance app, CharacterCustomizationLibrary lib)
+        private static bool DrawPortraitOutfit(Color32[] px, int s, CrewAppearance app, CharacterCustomizationLibrary lib)
         {
-            if (lib != null && app.outfitIndex >= 0 && app.outfitIndex < lib.outfits.Count)
+            CustomizationPartOption outfitOpt = GetOutfitOption(lib, app);
+            if (outfitOpt != null && outfitOpt.portraitSprite != null)
             {
-                Sprite customSprite = lib.outfits[app.outfitIndex].portraitSprite;
-                if (customSprite != null && BlitSprite(px, s, s, customSprite, app.outfitPrimaryColor))
-                    return;
+                Color tint = outfitOpt.tintWithColor ? (Color)app.outfitPrimaryColor : Color.white;
+                if (BlitSprite(px, s, s, outfitOpt.portraitSprite, tint, true, false))
+                    return true;
             }
 
             Color32 mainCloth = app.outfitPrimaryColor;
@@ -377,10 +514,19 @@ namespace ShiftingWinds
                     }
                 }
             }
+            return false;
         }
 
-        private static void DrawPortraitHeadAndNeck(Color32[] px, int s, CrewAppearance app, CharacterCustomizationLibrary lib)
+        private static bool DrawPortraitHeadAndNeck(Color32[] px, int s, CrewAppearance app, CharacterCustomizationLibrary lib)
         {
+            CustomizationPartOption bodyOpt = GetBodyOption(lib, app);
+            if (bodyOpt != null && bodyOpt.portraitSprite != null)
+            {
+                Color tint = bodyOpt.tintWithColor ? (Color)app.skinColor : Color.white;
+                if (BlitSprite(px, s, s, bodyOpt.portraitSprite, tint, true, false))
+                    return true;
+            }
+
             Color32 skin = app.skinColor;
             Color32 skinShadow = MultiplyColor(skin, 0.82f);
             Color32 skinHighlight = MultiplyColor(skin, 1.12f);
@@ -468,6 +614,7 @@ namespace ShiftingWinds
                     }
                 }
             }
+            return false;
         }
 
         private static void DrawPortraitFace(Color32[] px, int s, CrewAppearance app)
@@ -531,10 +678,11 @@ namespace ShiftingWinds
 
         private static void DrawPortraitFaceDetails(Color32[] px, int s, CrewAppearance app, CharacterCustomizationLibrary lib)
         {
-            if (lib != null && app.faceDetailIndex >= 0 && app.faceDetailIndex < lib.faceDetails.Count)
+            CustomizationPartOption detailOpt = GetFaceDetailOption(lib, app);
+            if (detailOpt != null && detailOpt.portraitSprite != null)
             {
-                Sprite customSprite = lib.faceDetails[app.faceDetailIndex].portraitSprite;
-                if (customSprite != null && BlitSprite(px, s, s, customSprite, Color.white))
+                Color tint = detailOpt.tintWithColor ? (Color)app.skinColor : Color.white;
+                if (BlitSprite(px, s, s, detailOpt.portraitSprite, tint, true, false))
                     return;
             }
 
@@ -631,10 +779,11 @@ namespace ShiftingWinds
 
         private static void DrawPortraitFacialHair(Color32[] px, int s, CrewAppearance app, CharacterCustomizationLibrary lib)
         {
-            if (lib != null && app.facialHairIndex >= 0 && app.facialHairIndex < lib.facialHairs.Count)
+            CustomizationPartOption beardOpt = GetFacialHairOption(lib, app);
+            if (beardOpt != null && beardOpt.portraitSprite != null)
             {
-                Sprite customSprite = lib.facialHairs[app.facialHairIndex].portraitSprite;
-                if (customSprite != null && BlitSprite(px, s, s, customSprite, app.hairColor))
+                Color tint = beardOpt.tintWithColor ? (Color)app.hairColor : Color.white;
+                if (BlitSprite(px, s, s, beardOpt.portraitSprite, tint, true, false))
                     return;
             }
 
@@ -706,10 +855,11 @@ namespace ShiftingWinds
 
         private static void DrawPortraitHair(Color32[] px, int s, CrewAppearance app, CharacterCustomizationLibrary lib)
         {
-            if (lib != null && app.hairStyleIndex >= 0 && app.hairStyleIndex < lib.hairStyles.Count)
+            CustomizationPartOption hairOpt = GetHairOption(lib, app);
+            if (hairOpt != null && hairOpt.portraitSprite != null)
             {
-                Sprite customSprite = lib.hairStyles[app.hairStyleIndex].portraitSprite;
-                if (customSprite != null && BlitSprite(px, s, s, customSprite, app.hairColor))
+                Color tint = hairOpt.tintWithColor ? (Color)app.hairColor : Color.white;
+                if (BlitSprite(px, s, s, hairOpt.portraitSprite, tint, true, false))
                     return;
             }
 
@@ -798,10 +948,49 @@ namespace ShiftingWinds
 
         private static void DrawFullBodyToken(Color32[] px, int w, int h, CrewAppearance app, CharacterCustomizationLibrary lib)
         {
-            if (lib != null && app.outfitIndex >= 0 && app.outfitIndex < lib.outfits.Count)
+            CustomizationPartOption bodyOpt = GetBodyOption(lib, app);
+            CustomizationPartOption outfitOpt = GetOutfitOption(lib, app);
+            CustomizationPartOption hairOpt = GetHairOption(lib, app);
+            CustomizationPartOption beardOpt = GetFacialHairOption(lib, app);
+            CustomizationPartOption detailOpt = GetFaceDetailOption(lib, app);
+
+            bool hasCustomBody = bodyOpt != null && bodyOpt.fullBodySprite != null;
+
+            if (hasCustomBody)
             {
-                Sprite customFull = lib.outfits[app.outfitIndex].fullBodySprite;
-                if (customFull != null && BlitSprite(px, w, h, customFull, app.outfitPrimaryColor))
+                Color bodyTint = bodyOpt.tintWithColor ? (Color)app.skinColor : Color.white;
+                BlitSprite(px, w, h, bodyOpt.fullBodySprite, bodyTint, true, true);
+
+                if (outfitOpt != null && outfitOpt.fullBodySprite != null)
+                {
+                    Color outfitTint = outfitOpt.tintWithColor ? (Color)app.outfitPrimaryColor : Color.white;
+                    BlitSprite(px, w, h, outfitOpt.fullBodySprite, outfitTint, true, true);
+                }
+
+                if (detailOpt != null && detailOpt.fullBodySprite != null)
+                {
+                    BlitSprite(px, w, h, detailOpt.fullBodySprite, Color.white, true, true);
+                }
+
+                if (beardOpt != null && beardOpt.fullBodySprite != null)
+                {
+                    Color beardTint = beardOpt.tintWithColor ? (Color)app.hairColor : Color.white;
+                    BlitSprite(px, w, h, beardOpt.fullBodySprite, beardTint, true, true);
+                }
+
+                if (hairOpt != null && hairOpt.fullBodySprite != null)
+                {
+                    Color hairTint = hairOpt.tintWithColor ? (Color)app.hairColor : Color.white;
+                    BlitSprite(px, w, h, hairOpt.fullBodySprite, hairTint, true, true);
+                }
+
+                return;
+            }
+
+            if (outfitOpt != null && outfitOpt.fullBodySprite != null)
+            {
+                Color outfitTint = outfitOpt.tintWithColor ? (Color)app.outfitPrimaryColor : Color.white;
+                if (BlitSprite(px, w, h, outfitOpt.fullBodySprite, outfitTint, true, true))
                     return;
             }
 
@@ -1338,42 +1527,170 @@ namespace ShiftingWinds
             );
         }
 
-        private static bool BlitSprite(Color32[] dest, int destW, int destH, Sprite srcSprite, Color tint)
+        private static Color[] GetSpritePixelsSafe(Sprite sprite, out int sw, out int sh)
         {
-            if (srcSprite == null || srcSprite.texture == null)
+            sw = 0;
+            sh = 0;
+            if (sprite == null) return null;
+
+            Texture2D tex = sprite.texture;
+            if (tex == null) return null;
+
+            Rect rect = sprite.rect;
+            int sx = Mathf.Clamp((int)rect.x, 0, tex.width);
+            int sy = Mathf.Clamp((int)rect.y, 0, tex.height);
+            sw = Mathf.Clamp((int)rect.width, 1, tex.width - sx);
+            sh = Mathf.Clamp((int)rect.height, 1, tex.height - sy);
+
+            if (tex.isReadable)
+            {
+                try
+                {
+                    return tex.GetPixels(sx, sy, sw, sh);
+                }
+                catch
+                {
+                    // Fallback to RenderTexture si falla GetPixels
+                }
+            }
+
+            RenderTexture rt = RenderTexture.GetTemporary(tex.width, tex.height, 0, RenderTextureFormat.ARGB32);
+            RenderTexture prev = RenderTexture.active;
+            try
+            {
+                Graphics.Blit(tex, rt);
+                RenderTexture.active = rt;
+                Texture2D readableCopy = new Texture2D(sw, sh, TextureFormat.RGBA32, false);
+                readableCopy.ReadPixels(new Rect(sx, sy, sw, sh), 0, 0);
+                readableCopy.Apply();
+                Color[] pixels = readableCopy.GetPixels();
+                Object.DestroyImmediate(readableCopy);
+                return pixels;
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[CharacterSpriteGenerator] No se pudieron leer píxeles de {sprite.name}: {ex.Message}");
+                return null;
+            }
+            finally
+            {
+                RenderTexture.active = prev;
+                RenderTexture.ReleaseTemporary(rt);
+            }
+        }
+
+                private static Color SampleArea(Color[] src, int sw, int sh, float u0, float v0, float u1, float v1)
+        {
+            int x0 = Mathf.Clamp((int)u0, 0, sw - 1);
+            int x1 = Mathf.Clamp((int)Mathf.Ceil(u1), x0 + 1, sw);
+            int y0 = Mathf.Clamp((int)v0, 0, sh - 1);
+            int y1 = Mathf.Clamp((int)Mathf.Ceil(v1), y0 + 1, sh);
+
+            if (x1 - x0 == 1 && y1 - y0 == 1)
+            {
+                return src[y0 * sw + x0];
+            }
+
+            float totalWeight = 0f;
+            float r = 0f, g = 0f, b = 0f, a = 0f;
+
+            for (int y = y0; y < y1; y++)
+            {
+                float wy = 1f;
+                if (y < v0) wy -= (v0 - y);
+                if (y + 1 > v1) wy -= (y + 1 - v1);
+                wy = Mathf.Clamp01(wy);
+
+                for (int x = x0; x < x1; x++)
+                {
+                    float wx = 1f;
+                    if (x < u0) wx -= (u0 - x);
+                    if (x + 1 > u1) wx -= (x + 1 - u1);
+                    wx = Mathf.Clamp01(wx);
+
+                    float w = wx * wy;
+                    if (w <= 0.001f) continue;
+
+                    Color c = src[y * sw + x];
+                    float alpha = c.a;
+                    r += c.r * alpha * w;
+                    g += c.g * alpha * w;
+                    b += c.b * alpha * w;
+                    a += alpha * w;
+                    totalWeight += w;
+                }
+            }
+
+            if (totalWeight <= 0.0001f || a <= 0.0001f)
+                return Color.clear;
+
+            return new Color(r / a, g / a, b / a, a / totalWeight);
+        }
+
+        private static bool BlitSprite(Color32[] dest, int destW, int destH, Sprite srcSprite, Color tint, bool preserveAspect = true, bool alignBottom = true)
+        {
+            if (srcSprite == null)
                 return false;
 
             try
             {
-                Texture2D srcTex = srcSprite.texture;
-                if (!srcTex.isReadable)
+                Color[] srcPixels = GetSpritePixelsSafe(srcSprite, out int sw, out int sh);
+                if (srcPixels == null || srcPixels.Length == 0 || sw <= 0 || sh <= 0)
                     return false;
 
-                Rect rect = srcSprite.rect;
-                int sx = (int)rect.x;
-                int sy = (int)rect.y;
-                int sw = (int)rect.width;
-                int sh = (int)rect.height;
-
-                Color[] srcPixels = srcTex.GetPixels(sx, sy, sw, sh);
-
-                for (int y = 0; y < destH; y++)
+                if (!preserveAspect)
                 {
-                    int srcY = (int)((float)y / destH * sh);
-                    for (int x = 0; x < destW; x++)
+                    for (int y = 0; y < destH; y++)
                     {
-                        int srcX = (int)((float)x / destW * sw);
-                        Color c = srcPixels[srcY * sw + srcX] * tint;
-                        if (c.a > 0.05f)
+                        float v0 = (float)y / destH * sh;
+                        float v1 = (float)(y + 1) / destH * sh;
+                        for (int x = 0; x < destW; x++)
                         {
-                            BlendPixel(dest, destW, destH, x, y, (Color32)c);
+                            float u0 = (float)x / destW * sw;
+                            float u1 = (float)(x + 1) / destW * sw;
+                            Color c = SampleArea(srcPixels, sw, sh, u0, v0, u1, v1) * tint;
+                            if (c.a > 0.005f)
+                            {
+                                BlendPixel(dest, destW, destH, x, y, (Color32)c);
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    float scale = Mathf.Min((float)destW / sw, (float)destH / sh);
+                    int drawW = Mathf.Max(1, Mathf.RoundToInt(sw * scale));
+                    int drawH = Mathf.Max(1, Mathf.RoundToInt(sh * scale));
+                    int offsetX = (destW - drawW) / 2;
+                    int offsetY = alignBottom ? 0 : (destH - drawH) / 2;
+
+                    for (int dy = 0; dy < drawH; dy++)
+                    {
+                        int y = offsetY + dy;
+                        if (y < 0 || y >= destH) continue;
+                        float v0 = (float)dy / drawH * sh;
+                        float v1 = (float)(dy + 1) / drawH * sh;
+
+                        for (int dx = 0; dx < drawW; dx++)
+                        {
+                            int x = offsetX + dx;
+                            if (x < 0 || x >= destW) continue;
+                            float u0 = (float)dx / drawW * sw;
+                            float u1 = (float)(dx + 1) / drawW * sw;
+
+                            Color c = SampleArea(srcPixels, sw, sh, u0, v0, u1, v1) * tint;
+                            if (c.a > 0.005f)
+                            {
+                                BlendPixel(dest, destW, destH, x, y, (Color32)c);
+                            }
                         }
                     }
                 }
                 return true;
             }
-            catch
+            catch (System.Exception ex)
             {
+                Debug.LogWarning($"[CharacterSpriteGenerator] Error al blittear sprite {srcSprite.name}: {ex.Message}");
                 return false;
             }
         }

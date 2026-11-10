@@ -12,6 +12,7 @@ namespace ShiftingWinds
     public class CrewAppearance
     {
         public string bodyTypeId = "standard";
+        public int bodyTypeIndex = 0;
         public int skinToneIndex = 0;
         public Color skinColor = new Color(0.86f, 0.72f, 0.58f, 1f);
 
@@ -38,6 +39,7 @@ namespace ShiftingWinds
             return new CrewAppearance
             {
                 bodyTypeId = this.bodyTypeId,
+                bodyTypeIndex = this.bodyTypeIndex,
                 skinToneIndex = this.skinToneIndex,
                 skinColor = this.skinColor,
                 hairStyleIndex = this.hairStyleIndex,
@@ -59,6 +61,7 @@ namespace ShiftingWinds
         {
             if (other == null) return;
             bodyTypeId = other.bodyTypeId;
+            bodyTypeIndex = other.bodyTypeIndex;
             skinToneIndex = other.skinToneIndex;
             skinColor = other.skinColor;
             hairStyleIndex = other.hairStyleIndex;
@@ -118,6 +121,7 @@ namespace ShiftingWinds
             if (library != null && library.bodyTypes != null && library.bodyTypes.Count > 0)
             {
                 int idx = UnityEngine.Random.Range(0, library.bodyTypes.Count);
+                bodyTypeIndex = idx;
                 bodyTypeId = library.bodyTypes[idx].id;
             }
 

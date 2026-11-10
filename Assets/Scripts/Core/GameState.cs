@@ -48,6 +48,9 @@ namespace ShiftingWinds
 
         public static GameState Create(GameDatabase database)
         {
+            if (database != null && database.characterLibrary != null)
+                CharacterSpriteGenerator.DefaultLibrary = database.characterLibrary;
+
             GameState state = new GameState
             {
                 Database = database,

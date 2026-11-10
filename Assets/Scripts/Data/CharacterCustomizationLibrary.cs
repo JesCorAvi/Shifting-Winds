@@ -16,6 +16,8 @@ namespace ShiftingWinds
         [Tooltip("Icono miniatura para el selector de la UI.")]
         public Sprite icon;
         public int proceduralVariant = 0;
+        [Tooltip("Si está activo, multiplica el sprite por el color de piel/atuendo/pelo. Si está inactivo (recomendado para arte final), preserva los colores exactos del artista.")]
+        public bool tintWithColor = false;
 
         public CustomizationPartOption() { }
 

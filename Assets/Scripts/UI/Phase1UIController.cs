@@ -460,6 +460,8 @@ namespace ShiftingWinds
         {
             controller = gameController;
             database = gameDatabase;
+            if (database != null && database.characterLibrary != null)
+                CharacterSpriteGenerator.DefaultLibrary = database.characterLibrary;
             bootstrap = gameBootstrap;
             layout = database.shipLayout;
 
