@@ -3,7 +3,7 @@
     <ui:VisualElement name="room-slot" class="room-slot">
         <ui:Button name="room-hit" text="" class="hit-area" />
         <ui:VisualElement name="room-badge" class="room-badge" picking-mode="Ignore">
-            <ui:Label name="room-badge-icon" class="room-badge-icon" text="🏠" picking-mode="Ignore" />
+            <ui:Label name="room-badge-icon" class="room-badge-icon hidden" text="" picking-mode="Ignore" />
             <ui:Label name="room-badge-name" class="room-badge-name" text="ROOM" picking-mode="Ignore" />
             <ui:Label name="room-badge-count" class="room-badge-count" text="0/2" picking-mode="Ignore" />
         </ui:VisualElement>

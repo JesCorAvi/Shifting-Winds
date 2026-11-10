@@ -19,7 +19,7 @@ MonoBehaviour:
     de materiales y chatarra.
   backgroundSky: {fileID: 0}
   groundLandscape: {fileID: 0}
-  mapPinIcon: {fileID: 0}
+  mapPinIcon: {fileID: 21300000, guid: bef5049fb50ffce42bedbe51da184b34, type: 3}
   ambientColor: {r: 0.4, g: 0.38, b: 0.42, a: 1}
   groundColor: {r: 0.22, g: 0.2, b: 0.24, a: 1}
   defaultFood: 2

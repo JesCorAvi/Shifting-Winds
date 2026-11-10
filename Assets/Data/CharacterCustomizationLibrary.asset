@@ -19,14 +19,14 @@ MonoBehaviour:
     fullBodySprite: {fileID: 21300000, guid: 6b9a87364c2083845966722ce25cdd52, type: 3}
     icon: {fileID: 0}
     proceduralVariant: 0
-    tintWithColor: 0
+    tintWithColor: 1
   - id: slender
     displayNameKey: custom.body.slender
-    portraitSprite: {fileID: 0}
-    fullBodySprite: {fileID: 0}
+    portraitSprite: {fileID: 21300000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f90, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f90, type: 3}
     icon: {fileID: 0}
     proceduralVariant: 1
-    tintWithColor: 0
+    tintWithColor: 1
   - id: muscular
     displayNameKey: custom.body.muscular
     portraitSprite: {fileID: 0}

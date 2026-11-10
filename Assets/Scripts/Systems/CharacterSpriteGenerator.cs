@@ -1658,25 +1658,39 @@ namespace ShiftingWinds
                 }
                 else
                 {
-                    float scale = Mathf.Min((float)destW / sw, (float)destH / sh);
-                    int drawW = Mathf.Max(1, Mathf.RoundToInt(sw * scale));
-                    int drawH = Mathf.Max(1, Mathf.RoundToInt(sh * scale));
+                    // Si el sprite es alto (cuerpo entero) y se está dibujando en un marco cuadrado (como un busto o retrato),
+                    // encuadrar la cabeza y el torso superior (los primeros ~55% superiores de la altura).
+                    bool isBustCropping = !alignBottom && destW == destH && sh > sw * 1.25f;
+
+                    float effectiveSw = sw;
+                    float effectiveSh = isBustCropping ? sh * 0.52f : sh;
+                    float vBase = isBustCropping ? sh * 0.48f : 0f;
+
+                    float scale = Mathf.Min((float)destW / effectiveSw, (float)destH / effectiveSh);
+                    if (alignBottom)
+                    {
+                        // Para token en nave: escalar al 88% de la altura para alinearse con la escala de la nave
+                        scale = Mathf.Min((float)destW * 0.90f / effectiveSw, (float)destH * 0.88f / effectiveSh);
+                    }
+
+                    int drawW = Mathf.Max(1, Mathf.RoundToInt(effectiveSw * scale));
+                    int drawH = Mathf.Max(1, Mathf.RoundToInt(effectiveSh * scale));
                     int offsetX = (destW - drawW) / 2;
-                    int offsetY = alignBottom ? 0 : (destH - drawH) / 2;
+                    int offsetY = alignBottom ? Mathf.RoundToInt(destH * 0.03f) : (destH - drawH) / 2;
 
                     for (int dy = 0; dy < drawH; dy++)
                     {
                         int y = offsetY + dy;
                         if (y < 0 || y >= destH) continue;
-                        float v0 = (float)dy / drawH * sh;
-                        float v1 = (float)(dy + 1) / drawH * sh;
+                        float v0 = vBase + (float)dy / drawH * effectiveSh;
+                        float v1 = vBase + (float)(dy + 1) / drawH * effectiveSh;
 
                         for (int dx = 0; dx < drawW; dx++)
                         {
                             int x = offsetX + dx;
                             if (x < 0 || x >= destW) continue;
-                            float u0 = (float)dx / drawW * sw;
-                            float u1 = (float)(dx + 1) / drawW * sw;
+                            float u0 = (float)dx / drawW * effectiveSw;
+                            float u1 = (float)(dx + 1) / drawW * effectiveSw;
 
                             Color c = SampleArea(srcPixels, sw, sh, u0, v0, u1, v1) * tint;
                             if (c.a > 0.005f)

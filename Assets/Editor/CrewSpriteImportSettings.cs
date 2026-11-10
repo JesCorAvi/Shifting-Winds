@@ -15,15 +15,19 @@ namespace ShiftingWinds.Editor
         {
             EditorApplication.delayCall += () =>
             {
-                string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Resources/Crew" });
+                string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Resources/Crew", "Assets/Sprites/PJ" });
                 foreach (string guid in guids)
                 {
                     string path = AssetDatabase.GUIDToAssetPath(guid);
                     TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
-                    if (importer == null || importer.textureType == TextureImporterType.Sprite)
+                    if (importer == null)
                         continue;
 
-                    ApplySettings(importer);
+                    bool isPJ = path.StartsWith("Assets/Sprites/PJ");
+                    if (importer.textureType == TextureImporterType.Sprite && importer.isReadable && (isPJ ? importer.filterMode == FilterMode.Bilinear : true))
+                        continue;
+
+                    ApplySettings(importer, isPJ);
                     importer.SaveAndReimport();
                 }
             };
@@ -31,20 +35,27 @@ namespace ShiftingWinds.Editor
 
         private void OnPreprocessTexture()
         {
-            if (!assetPath.StartsWith("Assets/Resources/Crew/"))
+            bool isCrew = assetPath.StartsWith("Assets/Resources/Crew/");
+            bool isPJ = assetPath.StartsWith("Assets/Sprites/PJ/");
+            if (!isCrew && !isPJ)
                 return;
 
-            ApplySettings((TextureImporter)assetImporter);
+            ApplySettings((TextureImporter)assetImporter, isPJ);
         }
 
-        private static void ApplySettings(TextureImporter importer)
+        private static void ApplySettings(TextureImporter importer, bool isPJ = false)
         {
             importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
+            if (importer.spriteImportMode != SpriteImportMode.Multiple)
+            {
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePivot = new Vector2(0.5f, 0f);
+            }
             importer.spritePixelsPerUnit = 100f;
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = false;
-            importer.filterMode = FilterMode.Point;
+            importer.isReadable = true;
+            importer.filterMode = isPJ ? FilterMode.Bilinear : FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
         }
     }

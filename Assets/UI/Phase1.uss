@@ -208,8 +208,9 @@
 }
 
 .room-badge-icon {
+    display: none;
     font-size: 11px;
-    margin-right: 4px;
+    margin-right: 0;
     padding: 0;
 }
 
@@ -252,7 +253,6 @@
     border-color: #ffd875;
     color: #1a1005;
     border-radius: 6px;
-    cursor: link;
     transition-property: background-color, scale;
     transition-duration: 0.15s;
 }
@@ -1293,8 +1293,8 @@
 }
 
 .map-node-icon {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
@@ -1364,8 +1364,18 @@
 }
 
 .map-tooltip-icon {
-    font-size: 26px;
+    display: none;
+}
+
+.map-tooltip-sprite {
+    width: 36px;
+    height: 36px;
     margin-right: 10px;
+    border-radius: 8px;
+    background-color: rgba(18, 26, 36, 0.9);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.25);
+    padding: 2px;
 }
 
 .map-tooltip-header-text {
@@ -2126,7 +2136,6 @@
     border-width: 1.5px;
     border-color: #1a2736;
     border-radius: 6px;
-    cursor: link;
 }
 
 .embark-crew-tab:hover {
@@ -2207,7 +2216,6 @@
     border-width: 1px;
     border-color: #1e2c3d;
     border-radius: 6px;
-    cursor: link;
     margin-right: 4px;
     margin-bottom: 4px;
 }
@@ -2364,21 +2372,6 @@
     border-color: #ffd770;
 }
 
-/* --- Haz de Escaneo Óptico X-Ray (Transición Profesional) --- */
-.xray-scan-beam {
-    position: absolute;
-    top: 331px;
-    height: 280px;
-    width: 36px;
-    background-color: rgba(135, 215, 255, 0.42);
-    border-left-width: 2px;
-    border-left-color: rgba(255, 255, 255, 0.95);
-    border-right-width: 2px;
-    border-right-color: rgba(90, 190, 255, 0.85);
-    border-radius: 4px;
-    opacity: 0;
-}
-
 /* --- Pill Notificadora de Modo de Vista --- */
 .view-mode-pill {
     position: absolute;
@@ -2414,7 +2407,6 @@
 
 /* --- Arrastre y Panning de Pantalla (Cámara) --- */
 .is-panning, .is-panning * {
-    cursor: pan;
 }
 
 /* --- Estaciones Exteriores (Timón, Mástil, Vigía) --- */
@@ -2434,7 +2426,6 @@
     border-width: 1px;
     border-color: rgba(212, 162, 54, 0.4);
     background-color: rgba(14, 20, 28, 0.25);
-    cursor: link;
     transition-property: border-color, background-color;
     transition-duration: 0.2s;
 }
@@ -2493,8 +2484,9 @@
 }
 
 .station-badge-icon {
+    display: none;
     font-size: 10px;
-    margin-right: 3px;
+    margin-right: 0;
     padding: 0;
 }
 
@@ -2521,3 +2513,599 @@
 .station-badge.full {
     border-color: #7ae890;
 }
+
+
+/* ==========================================================================
+   PANTALLA DE INICIO (MAIN MENU START SCREEN)
+   ========================================================================== */
+
+.in-main-menu .top-bar,
+.in-main-menu .bottom-bar,
+.in-main-menu .log-panel,
+.in-main-menu .zoom-controls,
+.in-main-menu .game-tooltip {
+    display: none;
+}
+
+.main-menu-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    transition-property: opacity;
+    transition-duration: 0.35s;
+}
+
+.main-menu-overlay.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.main-menu-backdrop-vignette {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(7, 12, 17, 0.45);
+}
+
+.main-menu-card {
+    position: absolute;
+    left: 70px;
+    top: 70px;
+    bottom: 70px;
+    width: 460px;
+    background-color: rgba(14, 21, 28, 0.92);
+    border-width: 1.5px;
+    border-color: rgba(240, 173, 78, 0.4);
+    border-radius: 12px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.main-menu-brand {
+    align-items: flex-start;
+}
+
+.main-menu-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    background-color: rgba(240, 173, 78, 0.15);
+    border-width: 1.5px;
+    border-color: var(--accent);
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.main-menu-icon {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: var(--accent);
+    letter-spacing: 2px;
+    -unity-text-align: middle-center;
+}
+
+.main-menu-title {
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(248, 240, 225);
+    letter-spacing: 3px;
+    margin-bottom: 2px;
+}
+
+.main-menu-subtitle {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 4px;
+    -unity-font-style: bold;
+    margin-bottom: 12px;
+}
+
+.main-menu-divider {
+    width: 100%;
+    height: 2px;
+    background-color: rgba(240, 173, 78, 0.3);
+    margin-top: 8px;
+    margin-bottom: 12px;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-menu-divider-diamond {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent);
+    rotate: 45deg;
+}
+
+.main-menu-tagline {
+    font-size: 12px;
+    color: var(--muted);
+    -unity-font-style: italic;
+    white-space: normal;
+}
+
+.main-menu-actions {
+    display: flex;
+    flex-direction: column;
+    margin-top: 14px;
+    margin-bottom: 14px;
+}
+
+.menu-action-btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(22, 33, 44, 0.85);
+    transition-property: background-color, border-color, scale;
+    transition-duration: 0.15s;
+}
+
+.menu-action-btn:hover {
+    background-color: rgba(35, 52, 70, 0.95);
+    border-color: var(--accent);
+    scale: 1.02;
+}
+
+.menu-action-btn:active {
+    scale: 0.98;
+}
+
+.menu-action-btn.primary {
+    border-color: rgba(240, 173, 78, 0.65);
+    background-color: rgba(56, 42, 22, 0.9);
+}
+
+.menu-action-btn.primary:hover {
+    border-color: var(--accent);
+    background-color: rgba(80, 58, 28, 0.95);
+}
+
+.menu-action-btn.danger:hover {
+    border-color: var(--danger);
+    background-color: rgba(60, 24, 24, 0.95);
+}
+
+.menu-action-btn:disabled {
+    opacity: 0.5;
+    border-color: rgba(255, 255, 255, 0.05);
+    background-color: rgba(18, 24, 30, 0.6);
+}
+
+.menu-btn-icon {
+    display: none;
+    font-size: 22px;
+    margin-right: 0;
+    -unity-text-align: middle-center;
+}
+
+.menu-btn-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.menu-btn-title {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: var(--text);
+    letter-spacing: 1.5px;
+}
+
+.menu-btn-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.main-menu-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-top-width: 1px;
+    border-top-color: rgba(255, 255, 255, 0.08);
+    padding-top: 14px;
+}
+
+.main-menu-version {
+    font-size: 11px;
+    color: rgba(154, 163, 170, 0.6);
+}
+
+.menu-quick-lang-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    border-radius: 4px;
+    border-color: rgba(240, 173, 78, 0.5);
+}
+
+/* ==========================================================================
+   MODAL DE AJUSTES (SETTINGS)
+   ========================================================================== */
+
+.settings-panel {
+    width: 580px;
+    max-height: 82%;
+    padding: 24px 28px;
+    background-color: var(--panel);
+    border-width: 1.5px;
+    border-color: var(--border);
+    border-radius: 10px;
+}
+
+.settings-body {
+    flex-grow: 1;
+    margin-top: 14px;
+    margin-bottom: 18px;
+}
+
+.settings-group {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.settings-group-label {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.settings-btn-group {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.settings-lang-btn {
+    flex-grow: 1;
+    height: 38px;
+    border-radius: 6px;
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+.settings-lang-btn.active {
+    background-color: var(--accent);
+    color: var(--accent-dark);
+    border-color: var(--accent);
+}
+
+.settings-slider-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.settings-slider {
+    flex-grow: 1;
+}
+
+.settings-slider-val {
+    width: 48px;
+    font-size: 12px;
+    color: var(--text);
+    -unity-text-align: middle-right;
+}
+
+.settings-toggle-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.settings-action-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-reset-btn {
+    font-size: 12px;
+    padding: 6px 14px;
+}
+
+.settings-feedback-label {
+    font-size: 12px;
+    color: var(--success);
+    -unity-font-style: bold;
+}
+
+/* ==========================================================================
+   MODAL DE PAUSA EN PARTIDA (IN-GAME PAUSE MODAL)
+   ========================================================================== */
+
+.pause-panel {
+    width: 440px;
+    padding: 30px 26px;
+    align-items: center;
+    background-color: rgba(15, 21, 27, 0.96);
+    border-width: 1.5px;
+    border-color: rgba(240, 173, 78, 0.5);
+    border-radius: 12px;
+}
+
+.pause-header {
+    align-items: center;
+    margin-bottom: 22px;
+    width: 100%;
+}
+
+.pause-title {
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+.pause-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.pause-toast {
+    font-size: 13px;
+    color: var(--success);
+    -unity-font-style: bold;
+    margin-top: 8px;
+    padding: 4px 12px;
+    background-color: rgba(95, 191, 122, 0.15);
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: rgba(95, 191, 122, 0.35);
+}
+
+.pause-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.pause-btn {
+    height: 44px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    letter-spacing: 1.2px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.menu-hud-btn {
+    height: 30px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    padding: 0 10px;
+    margin-left: 10px;
+    border-color: rgba(240, 173, 78, 0.4);
+    border-radius: 4px;
+}
+
+/* ========================================================================= */
+/* AUTO-SAVE TOAST & GESTIÓN DE 4 SLOTS DE GUARDADO                          */
+/* ========================================================================= */
+
+.autosave-toast {
+    position: absolute;
+    top: 52px;
+    right: 24px;
+    padding: 6px 14px;
+    background-color: rgba(18, 28, 42, 0.95);
+    border-radius: 16px;
+    border-width: 1.5px;
+    border-color: var(--accent);
+    align-items: center;
+    justify-content: center;
+    transition-property: opacity, scale;
+    transition-duration: 0.25s;
+}
+
+.autosave-text {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    padding: 0;
+    margin: 0;
+}
+
+.slots-panel {
+    width: 680px;
+    max-height: 85%;
+    padding: 24px;
+    background-color: rgba(16, 24, 34, 0.98);
+    border-radius: 12px;
+    border-width: 2px;
+    border-color: var(--accent);
+}
+
+.slots-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.slots-header-text {
+    flex-grow: 1;
+}
+
+.slots-active-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    background-color: rgba(240, 173, 78, 0.1);
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: rgba(240, 173, 78, 0.3);
+}
+
+.slots-active-label {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+}
+
+.slots-feedback-toast {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: var(--success);
+}
+
+.slots-scroll {
+    max-height: 440px;
+    margin-bottom: 16px;
+}
+
+.slot-card {
+    background-color: rgba(24, 34, 48, 0.75);
+    border-radius: 8px;
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.12);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    transition-property: background-color, border-color, scale;
+    transition-duration: 0.15s;
+}
+
+.slot-card:hover {
+    background-color: rgba(32, 46, 64, 0.9);
+    border-color: rgba(240, 173, 78, 0.4);
+}
+
+.slot-card.is-active {
+    border-color: var(--accent);
+    background-color: rgba(56, 42, 22, 0.75);
+}
+
+.slot-card.is-empty {
+    opacity: 0.75;
+    border-style: dashed;
+}
+
+.slot-card-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.slot-card-title {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: #ffd875;
+    letter-spacing: 1px;
+    margin-right: 8px;
+}
+
+.slot-badge {
+    font-size: 9px;
+    -unity-font-style: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: rgb(16, 24, 34);
+    letter-spacing: 0.5px;
+}
+
+.slot-card-date {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.slot-card-body {
+    margin-bottom: 10px;
+}
+
+.slot-ship-name {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(248, 240, 225);
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.slot-ship-name.empty {
+    color: var(--muted);
+    -unity-font-style: italic;
+}
+
+.slot-meta-text {
+    font-size: 12px;
+    color: #cfd8dc;
+    letter-spacing: 0.2px;
+}
+
+.slot-meta-text.empty {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.slot-card-actions {
+    flex-direction: row;
+    align-items: center;
+}
+
+.slot-btn-main {
+    flex-grow: 1;
+    height: 36px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    margin-right: 8px;
+}
+
+.slot-btn-delete {
+    width: 80px;
+    height: 36px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    letter-spacing: 0.8px;
+    border-radius: 6px;
+}
+
+.slots-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.slots-close-btn {
+    width: 140px;
+    height: 40px;
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+
+
+

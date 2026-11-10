@@ -18,7 +18,7 @@ MonoBehaviour:
   description: Tiendas y convoyes improvisados. Gran lugar para trueques y reclutamiento.
   backgroundSky: {fileID: 0}
   groundLandscape: {fileID: 0}
-  mapPinIcon: {fileID: 0}
+  mapPinIcon: {fileID: 21300000, guid: 4029c8bfd1d2333489598b8953ef5acb, type: 3}
   ambientColor: {r: 0.52, g: 0.44, b: 0.28, a: 1}
   groundColor: {r: 0.3, g: 0.24, b: 0.14, a: 1}
   defaultFood: 8

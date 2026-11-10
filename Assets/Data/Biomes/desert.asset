@@ -19,7 +19,7 @@ MonoBehaviour:
     restos de naves ca\xEDdas."
   backgroundSky: {fileID: 0}
   groundLandscape: {fileID: 0}
-  mapPinIcon: {fileID: 0}
+  mapPinIcon: {fileID: 21300000, guid: 9565598a07c197443a9afa6611ea5979, type: 3}
   ambientColor: {r: 0.58, g: 0.46, b: 0.25, a: 1}
   groundColor: {r: 0.36, g: 0.28, b: 0.12, a: 1}
   defaultFood: 0

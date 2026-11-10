@@ -36,11 +36,11 @@ namespace ShiftingWinds.Editor
         private int activeTab = 0;
         private readonly string[] tabLabels = new string[]
         {
-            "🗺 Canvas del Mapa (Drag & Drop)",
-            "🍃 Vientos y Rutas",
-            "🎨 Gestor Global de Assets",
-            "⚖ Economía y Balance",
-            "🌐 Traducciones (EN / ES)"
+            "Canvas del Mapa (Drag & Drop)",
+            "Vientos y Rutas",
+            "Gestor Global de Assets",
+            "Economía y Balance",
+            "Traducciones (EN / ES)"
         };
 
         // Cache de base de datos
@@ -69,13 +69,13 @@ namespace ShiftingWinds.Editor
         private int assetCategoryTab = 0;
         private readonly string[] assetCategoryLabels = new string[]
         {
-            "🚢 Nave y Fondos",
-            "👤 Partes de Personajes",
-            "🚪 Salas del Barco",
-            "🌲 Biomas y Paisajes",
-            "🗺 Nodos del Mapa",
-            "⚡ Eventos y Encuentros",
-            "🧬 Rasgos de Personajes"
+            "Nave y Fondos",
+            "Partes de Personajes",
+            "Salas del Barco",
+            "Biomas y Paisajes",
+            "Nodos del Mapa",
+            "Eventos y Encuentros",
+            "Rasgos de Personajes"
         };
         private Vector2 assetMasterScroll;
         private Vector2 assetDetailScroll;
@@ -93,12 +93,12 @@ namespace ShiftingWinds.Editor
         private int charCategoryTab = 0;
         private readonly string[] charCategoryLabels = new string[]
         {
-            "💇 Peinados",
-            "🧔 Vello Facial / Barbas",
-            "🩹 Cicatrices y Accesorios",
-            "🥋 Atuendos y Ropas",
-            "🧍 Tipos de Cuerpo",
-            "🎨 Paletas y Nombres"
+            "Peinados",
+            "Vello Facial / Barbas",
+            "Cicatrices y Accesorios",
+            "Atuendos y Ropas",
+            "Tipos de Cuerpo",
+            "Paletas y Nombres"
         };
         private Vector2 charScroll;
         private CrewAppearance editorPreviewApp = new CrewAppearance();
@@ -180,12 +180,12 @@ namespace ShiftingWinds.Editor
 
             GUILayout.FlexibleSpace();
 
-            if (GUILayout.Button("💾 Guardar Todo", EditorStyles.toolbarButton))
+            if (GUILayout.Button("Guardar Todo", EditorStyles.toolbarButton))
             {
                 SaveAll();
             }
 
-            if (GUILayout.Button("🔄 Recargar", EditorStyles.toolbarButton))
+            if (GUILayout.Button("Recargar", EditorStyles.toolbarButton))
             {
                 LoadAssets();
             }
@@ -217,7 +217,7 @@ private void DrawMapCanvasTab()
         {
             EditorGUILayout.BeginHorizontal(EditorStyles.helpBox);
 
-            GUILayout.Label("🍃 Patrón de viento visible:", EditorStyles.boldLabel, GUILayout.Width(170));
+            GUILayout.Label("Patrón de viento visible:", EditorStyles.boldLabel, GUILayout.Width(170));
             if (database.windPatterns != null && database.windPatterns.Count > 0)
             {
                 string[] patternNames = database.windPatterns
@@ -227,16 +227,16 @@ private void DrawMapCanvasTab()
             }
 
             GUILayout.Space(15);
-            snapToGrid = GUILayout.Toggle(snapToGrid, "📐 Ajustar a cuadrícula (10px)", GUILayout.Width(200));
+            snapToGrid = GUILayout.Toggle(snapToGrid, "Ajustar a cuadrícula (10px)", GUILayout.Width(200));
 
             GUILayout.FlexibleSpace();
 
-            if (GUILayout.Button("➕ Crear Nodo", GUILayout.Width(110)))
+            if (GUILayout.Button("+ Crear Nodo", GUILayout.Width(110)))
             {
                 CreateNewNode(Vector2.zero);
             }
 
-            if (GUILayout.Button("🎯 Centrar Nodos", GUILayout.Width(110)))
+            if (GUILayout.Button("Centrar Nodos", GUILayout.Width(110)))
             {
                 selectedNodeIndex = -1;
                 Repaint();
@@ -417,8 +417,8 @@ private void DrawMapCanvasTab()
                 Sprite icon = node.EffectiveIcon;
                 if (icon != null && icon.texture != null)
                 {
-                    Rect iconRect = new Rect(pos.x - 12f, pos.y - 12f, 24f, 24f);
-                    GUI.DrawTexture(iconRect, icon.texture, ScaleMode.ScaleToFit);
+                    Rect iconRect = new Rect(pos.x - 13f, pos.y - 13f, 26f, 26f);
+                    EditorGUI.DrawTextureTransparent(iconRect, icon.texture, ScaleMode.ScaleToFit);
                 }
                 else
                 {
@@ -530,17 +530,17 @@ private void DrawMapCanvasTab()
                             MapNodeDefinition targetNode = nodes[rightClickedNode];
                             menu.AddItem(new GUIContent($"Nodo #{rightClickedNode}: {targetNode.displayName}"), false, () => { });
                             menu.AddSeparator("");
-                            menu.AddItem(new GUIContent("🎯 Centrar posición a (0,0)"), false, () =>
+                            menu.AddItem(new GUIContent("Centrar posición a (0,0)"), false, () =>
                             {
                                 Undo.RecordObject(targetNode, "Centrar Nodo");
                                 targetNode.mapPosition = Vector2.zero;
                                 EditorUtility.SetDirty(targetNode);
                             });
-                            menu.AddItem(new GUIContent("🗑 Eliminar este nodo"), false, () => DeleteNode(rightClickedNode));
+                            menu.AddItem(new GUIContent("Eliminar este nodo"), false, () => DeleteNode(rightClickedNode));
                         }
                         else
                         {
-                            menu.AddItem(new GUIContent("➕ Crear nuevo nodo aquí"), false, () => CreateNewNode(worldMapCoord));
+                            menu.AddItem(new GUIContent("+ Crear nuevo nodo aquí"), false, () => CreateNewNode(worldMapCoord));
                         }
 
                         menu.ShowAsContext();
@@ -595,7 +595,7 @@ private void DrawMapCanvasTab()
             if (nodes == null || selectedNodeIndex < 0 || selectedNodeIndex >= nodes.Count)
             {
                 EditorGUILayout.HelpBox(
-                    "Selecciona un nodo en el canvas haciendo clic sobre él, o pulsa '➕ Crear Nodo'.\n\n" +
+                    "Selecciona un nodo en el canvas haciendo clic sobre él, o pulsa '+ Crear Nodo'.\n\n" +
                     "• Haz clic y arrastra con el ratón para mover cualquier nodo libremente.\n" +
                     "• Clic derecho en el canvas para abrir el menú contextual.",
                     MessageType.Info);
@@ -674,14 +674,14 @@ private void DrawMapCanvasTab()
             EditorGUILayout.Space(10);
 
             EditorGUILayout.BeginHorizontal();
-            if (GUILayout.Button("🔍 Ping Asset"))
+            if (GUILayout.Button("Ping Asset"))
             {
                 Selection.activeObject = node;
                 EditorGUIUtility.PingObject(node);
             }
 
             GUI.backgroundColor = new Color(1f, 0.4f, 0.4f);
-            if (GUILayout.Button("🗑 Eliminar Nodo"))
+            if (GUILayout.Button("Eliminar Nodo"))
             {
                 if (EditorUtility.DisplayDialog("Eliminar Nodo", $"¿Estás seguro de eliminar el nodo #{selectedNodeIndex} ({node.displayName})?", "Sí, eliminar", "Cancelar"))
                 {
@@ -718,7 +718,7 @@ private void DrawMapCanvasTab()
                 .ToArray();
             activePatternIndex = EditorGUILayout.Popup("Patrón de viento activo:", activePatternIndex, patternNames);
 
-            if (GUILayout.Button("➕ Nuevo Patrón", GUILayout.Width(130)))
+            if (GUILayout.Button("+ Nuevo Patrón", GUILayout.Width(130)))
             {
                 CreateNewWindPattern();
             }
@@ -744,7 +744,7 @@ private void DrawMapCanvasTab()
 
             // Herramienta de nueva conexión
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("➕ Añadir Conexión Direccional", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("+ Añadir Conexión Direccional", EditorStyles.boldLabel);
 
             List<MapNodeDefinition> nodes = database.mapNodes;
             if (nodes != null && nodes.Count > 1)
@@ -801,7 +801,7 @@ private void DrawMapCanvasTab()
 
                     EditorGUILayout.BeginHorizontal(EditorStyles.helpBox);
 
-                    string favSymbol = conn.isFavorable ? "⚡ [A Favor]" : (conn.turnsModifier > 0 ? "🌪 [Lento]" : "💨 [Normal]");
+                    string favSymbol = conn.isFavorable ? "[A Favor]" : (conn.turnsModifier > 0 ? "[Lento]" : "[Normal]");
                     EditorGUILayout.LabelField($"#{i + 1}:  {fromName}   ──▶   {toName}    {favSymbol}", EditorStyles.boldLabel);
 
                     if (GUILayout.Button("⇄ Invertir", GUILayout.Width(75)))
@@ -813,7 +813,7 @@ private void DrawMapCanvasTab()
                     }
 
                     GUI.backgroundColor = new Color(1f, 0.4f, 0.4f);
-                    if (GUILayout.Button("🗑 Quitar", GUILayout.Width(65)))
+                    if (GUILayout.Button("Quitar", GUILayout.Width(65)))
                     {
                         pattern.connections.RemoveAt(i);
                         EditorUtility.SetDirty(pattern);
@@ -843,7 +843,7 @@ private void DrawMapCanvasTab()
             EditorGUILayout.BeginVertical();
 
             EditorGUILayout.HelpBox(
-                "🎨 GESTOR GLOBAL DE ASSETS: Visualiza, sustituye y configura en un solo lugar TODOS los assets del juego.\n" +
+                "GESTOR GLOBAL DE ASSETS: Visualiza, sustituye y configura en un solo lugar TODOS los assets del juego.\n" +
                 "Arrastra sprites o audios directamente desde la ventana de proyecto a cada ranura. Pulsa 'Guardar Todo' para guardar los cambios en disco.",
                 MessageType.Info);
 
@@ -913,7 +913,7 @@ private void DrawMapCanvasTab()
             if (spriteRef != null)
             {
                 EditorGUILayout.LabelField($"Textura: {spriteRef.rect.width}x{spriteRef.rect.height} px | Formato: {spriteRef.texture.format}", EditorStyles.miniLabel);
-                if (GUILayout.Button("🔍 Seleccionar en Proyecto", GUILayout.Width(180)))
+                if (GUILayout.Button("Seleccionar en Proyecto", GUILayout.Width(180)))
                 {
                     Selection.activeObject = spriteRef;
                     EditorGUIUtility.PingObject(spriteRef);
@@ -938,7 +938,7 @@ private void DrawMapCanvasTab()
             assetMasterScroll = EditorGUILayout.BeginScrollView(assetMasterScroll);
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("🚢 Visuales Principales de la Nave y Entorno General", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Visuales Principales de la Nave y Entorno General", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox("Sustituye aquí el arte de la nave voladora, cielo, efectos visuales y fanfarrias de audio de todo el juego.", MessageType.None);
             EditorGUILayout.Space(4);
 
@@ -971,13 +971,13 @@ private void DrawMapCanvasTab()
 
             // 5. Audio de cambio de viento
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("🎵 Fanfarria de Audio (Cambio de Vientos):", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Fanfarria de Audio (Cambio de Vientos):", EditorStyles.boldLabel);
             database.windShiftAudio = (AudioClip)EditorGUILayout.ObjectField("Clip de Audio", database.windShiftAudio, typeof(AudioClip), false);
             EditorGUILayout.EndVertical();
 
             // 6. Configuración de salas físicas
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("📐 Disposición Física de Habitáculos (ShipLayout):", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Disposición Física de Habitáculos (ShipLayout):", EditorStyles.boldLabel);
             database.shipLayout = (ShipLayout)EditorGUILayout.ObjectField("Asset ShipLayout", database.shipLayout, typeof(ShipLayout), false);
             EditorGUILayout.EndVertical();
 
@@ -1010,7 +1010,7 @@ private void DrawMapCanvasTab()
             List<RoomDefinition> activeRoomList = (roomSubCategoryTab == 0) ? database.startingRooms : database.buildableRooms;
 
             EditorGUILayout.Space(2);
-            if (GUILayout.Button("➕ Añadir Nueva Sala", GUILayout.Height(28)))
+            if (GUILayout.Button("+ Añadir Nueva Sala", GUILayout.Height(28)))
             {
                 CreateNewRoomDefinition(roomSubCategoryTab == 1);
             }
@@ -1048,14 +1048,14 @@ private void DrawMapCanvasTab()
                 assetDetailScroll = EditorGUILayout.BeginScrollView(assetDetailScroll);
 
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField($"🚪 Sala: {room.displayName} ({room.type})", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField($"Sala: {room.displayName} ({room.type})", EditorStyles.boldLabel);
                 GUILayout.FlexibleSpace();
-                if (GUILayout.Button("🔍 Seleccionar en Proyecto", GUILayout.Width(170)))
+                if (GUILayout.Button("Seleccionar en Proyecto", GUILayout.Width(170)))
                 {
                     Selection.activeObject = room;
                     EditorGUIUtility.PingObject(room);
                 }
-                if (GUILayout.Button("🗑 Eliminar", GUILayout.Width(80)))
+                if (GUILayout.Button("Eliminar", GUILayout.Width(80)))
                 {
                     if (EditorUtility.DisplayDialog("Eliminar Sala", $"¿Eliminar {room.displayName} de esta lista?", "Sí, Eliminar", "Cancelar"))
                     {
@@ -1075,7 +1075,7 @@ private void DrawMapCanvasTab()
 
                 // Arte visual (Sprites)
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("🎨 Arte Sustituible de la Sala (Artistas):", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Arte Sustituible de la Sala (Artistas):", EditorStyles.boldLabel);
                 EditorGUILayout.BeginHorizontal();
 
                 // Fondo de sala
@@ -1106,7 +1106,7 @@ private void DrawMapCanvasTab()
 
                 // Identidad y Reglas
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("⚙ Parámetros de Juego y Reglas:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Parámetros de Juego y Reglas:", EditorStyles.boldLabel);
                 room.displayName = EditorGUILayout.TextField("Nombre Visible", room.displayName);
                 room.shortLabel = EditorGUILayout.TextField("Etiqueta Corta (1-2 letras)", room.shortLabel);
                 room.description = EditorGUILayout.TextField("Descripción", room.description);
@@ -1145,7 +1145,7 @@ private void DrawMapCanvasTab()
 
             // Columna Izquierda: Lista de Biomas
             EditorGUILayout.BeginVertical(GUILayout.Width(250));
-            if (GUILayout.Button("➕ Añadir Nuevo Bioma", GUILayout.Height(30)))
+            if (GUILayout.Button("+ Añadir Nuevo Bioma", GUILayout.Height(30)))
             {
                 CreateNewBiomeDefinition();
             }
@@ -1186,9 +1186,9 @@ private void DrawMapCanvasTab()
                 assetDetailScroll = EditorGUILayout.BeginScrollView(assetDetailScroll);
 
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField($"🌲 Bioma: {biome.displayName} ({biome.category})", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField($"Bioma: {biome.displayName} ({biome.category})", EditorStyles.boldLabel);
                 GUILayout.FlexibleSpace();
-                if (GUILayout.Button("🔍 Seleccionar en Proyecto", GUILayout.Width(170)))
+                if (GUILayout.Button("Seleccionar en Proyecto", GUILayout.Width(170)))
                 {
                     Selection.activeObject = biome;
                     EditorGUIUtility.PingObject(biome);
@@ -1199,7 +1199,7 @@ private void DrawMapCanvasTab()
 
                 // Arte visual (Sprites)
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("🎨 Arte Sustituible (Artistas):", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Arte Sustituible (Artistas):", EditorStyles.boldLabel);
                 EditorGUILayout.BeginHorizontal();
 
                 // Cielo
@@ -1217,10 +1217,11 @@ private void DrawMapCanvasTab()
                 EditorGUILayout.EndVertical();
 
                 // Pin mapa
-                EditorGUILayout.BeginVertical(GUILayout.Width(110));
+                EditorGUILayout.BeginVertical(GUILayout.Width(130));
                 EditorGUILayout.LabelField("Icono Pin Mapa:", EditorStyles.miniBoldLabel);
                 DrawSpriteThumbnail(biome.mapPinIcon, 48, 48);
-                biome.mapPinIcon = (Sprite)EditorGUILayout.ObjectField(biome.mapPinIcon, typeof(Sprite), false, GUILayout.Width(100));
+                biome.mapPinIcon = (Sprite)EditorGUILayout.ObjectField(biome.mapPinIcon, typeof(Sprite), false, GUILayout.Width(120));
+                EditorGUILayout.HelpBox("Sustituible por arte de artista.", MessageType.None);
                 EditorGUILayout.EndVertical();
 
                 // Colores atmósfera
@@ -1237,7 +1238,7 @@ private void DrawMapCanvasTab()
 
                 // Identidad
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("📋 Identidad y Textos:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Identidad y Textos:", EditorStyles.boldLabel);
                 biome.displayName = EditorGUILayout.TextField("Nombre Visible", biome.displayName);
                 biome.biomeId = EditorGUILayout.TextField("ID Interno", biome.biomeId);
                 biome.category = (BiomeCategory)EditorGUILayout.EnumPopup("Categoría", biome.category);
@@ -1248,7 +1249,7 @@ private void DrawMapCanvasTab()
 
                 // Balance y Botín
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("⚖ Balance y Botín Base (Diseñadores):", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Balance y Botín Base (Diseñadores):", EditorStyles.boldLabel);
                 biome.defaultFood = EditorGUILayout.IntSlider("Comida Base", biome.defaultFood, 0, 30);
                 biome.defaultMaterials = EditorGUILayout.IntSlider("Materiales Base", biome.defaultMaterials, 0, 30);
                 biome.defaultLootCharges = EditorGUILayout.IntSlider("Cargas de Botín", biome.defaultLootCharges, 0, 5);
@@ -1325,14 +1326,14 @@ private void DrawMapCanvasTab()
                 assetDetailScroll = EditorGUILayout.BeginScrollView(assetDetailScroll);
 
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField($"🗺 Nodo #{selectedNodeAssetIndex}: {node.displayName}", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField($"Nodo #{selectedNodeAssetIndex}: {node.displayName}", EditorStyles.boldLabel);
                 GUILayout.FlexibleSpace();
-                if (GUILayout.Button("📍 Centrar en Canvas", GUILayout.Width(140)))
+                if (GUILayout.Button("Centrar en Canvas", GUILayout.Width(140)))
                 {
                     selectedNodeIndex = selectedNodeAssetIndex;
                     activeTab = 0;
                 }
-                if (GUILayout.Button("🔍 Seleccionar en Proyecto", GUILayout.Width(170)))
+                if (GUILayout.Button("Seleccionar en Proyecto", GUILayout.Width(170)))
                 {
                     Selection.activeObject = node;
                     EditorGUIUtility.PingObject(node);
@@ -1343,15 +1344,15 @@ private void DrawMapCanvasTab()
 
                 // Arte visual (Sprites)
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("🎨 Arte Sustituible del Nodo (Artistas):", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Arte Sustituible del Nodo (Artistas):", EditorStyles.boldLabel);
                 EditorGUILayout.BeginHorizontal();
 
                 // Icono
                 EditorGUILayout.BeginVertical(GUILayout.Width(130));
                 EditorGUILayout.LabelField("Icono Exclusivo (Pin):", EditorStyles.miniBoldLabel);
-                DrawSpriteThumbnail(node.icon, 48, 48);
+                DrawSpriteThumbnail(node.EffectiveIcon, 48, 48);
                 node.icon = (Sprite)EditorGUILayout.ObjectField(node.icon, typeof(Sprite), false, GUILayout.Width(120));
-                EditorGUILayout.HelpBox("Si está vacío, usa el del bioma.", MessageType.None);
+                EditorGUILayout.HelpBox(node.icon != null ? "Usa icono exclusivo." : $"Hereda de bioma ({(node.biome != null ? node.biome.displayName : "Sin bioma")}).", MessageType.None);
                 EditorGUILayout.EndVertical();
 
                 // Arte exclusivo
@@ -1374,7 +1375,7 @@ private void DrawMapCanvasTab()
 
                 // Identidad y Bioma
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("📋 Identidad y Bioma:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Identidad y Bioma:", EditorStyles.boldLabel);
                 node.displayName = EditorGUILayout.TextField("Nombre Visible", node.displayName);
                 node.nodeId = EditorGUILayout.TextField("ID Nodo", node.nodeId);
                 node.description = EditorGUILayout.TextField("Descripción", node.description);
@@ -1386,7 +1387,7 @@ private void DrawMapCanvasTab()
 
                 // Botín
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("⚖ Botín Personalizado (0 = Usa el del Bioma):", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Botín Personalizado (0 = Usa el del Bioma):", EditorStyles.boldLabel);
                 node.lootFood = EditorGUILayout.IntSlider("Comida Override", node.lootFood, 0, 30);
                 node.lootMaterials = EditorGUILayout.IntSlider("Materiales Override", node.lootMaterials, 0, 30);
                 node.maxLootCharges = EditorGUILayout.IntSlider("Cargas Máximas", node.maxLootCharges, 0, 5);
@@ -1423,7 +1424,7 @@ private void DrawMapCanvasTab()
             EditorGUILayout.BeginVertical(GUILayout.Width(250));
             eventCategoryFilter = GUILayout.Toolbar(eventCategoryFilter, new string[] { "Todos", "Ship", "Loot", "Danger" });
 
-            if (GUILayout.Button("➕ Añadir Nuevo Evento", GUILayout.Height(28)))
+            if (GUILayout.Button("+ Añadir Nuevo Evento", GUILayout.Height(28)))
             {
                 CreateNewEventDefinition();
             }
@@ -1464,14 +1465,14 @@ private void DrawMapCanvasTab()
                 assetDetailScroll = EditorGUILayout.BeginScrollView(assetDetailScroll);
 
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField($"⚡ Evento: {evt.eventId} ({evt.category})", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField($"Evento: {evt.eventId} ({evt.category})", EditorStyles.boldLabel);
                 GUILayout.FlexibleSpace();
-                if (GUILayout.Button("🔍 Seleccionar en Proyecto", GUILayout.Width(170)))
+                if (GUILayout.Button("Seleccionar en Proyecto", GUILayout.Width(170)))
                 {
                     Selection.activeObject = evt;
                     EditorGUIUtility.PingObject(evt);
                 }
-                if (GUILayout.Button("🗑 Eliminar", GUILayout.Width(80)))
+                if (GUILayout.Button("Eliminar", GUILayout.Width(80)))
                 {
                     if (EditorUtility.DisplayDialog("Eliminar Evento", $"¿Eliminar evento {evt.eventId}?", "Sí, Eliminar", "Cancelar"))
                     {
@@ -1491,7 +1492,7 @@ private void DrawMapCanvasTab()
 
                 // Identidad
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("📋 Identidad y Claves de Localización:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Identidad y Claves de Localización:", EditorStyles.boldLabel);
                 evt.eventId = EditorGUILayout.TextField("ID Evento", evt.eventId);
                 evt.category = (EventCategory)EditorGUILayout.EnumPopup("Categoría", evt.category);
                 evt.titleKey = EditorGUILayout.TextField("Clave Título", evt.titleKey);
@@ -1502,7 +1503,7 @@ private void DrawMapCanvasTab()
 
                 // Reglas de Aparición
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("🎲 Condiciones de Aparición:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Condiciones de Aparición:", EditorStyles.boldLabel);
                 evt.minTurn = EditorGUILayout.IntSlider("Turno Mínimo", evt.minTurn, 1, 20);
                 evt.cooldownTurns = EditorGUILayout.IntSlider("Cooldown (Turnos)", evt.cooldownTurns, 0, 15);
                 evt.weight = EditorGUILayout.Slider("Peso / Probabilidad", evt.weight, 0.1f, 5f);
@@ -1520,7 +1521,7 @@ private void DrawMapCanvasTab()
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
                 EditorGUILayout.BeginHorizontal();
                 EditorGUILayout.LabelField($"Decisiones y Opciones ({evt.options.Count}):", EditorStyles.boldLabel);
-                if (GUILayout.Button("➕ Añadir Opción", GUILayout.Width(130)))
+                if (GUILayout.Button("+ Añadir Opción", GUILayout.Width(130)))
                 {
                     evt.options.Add(new EventOption { labelKey = $"event.{evt.eventId}.opt{evt.options.Count + 1}.label" });
                 }
@@ -1532,7 +1533,7 @@ private void DrawMapCanvasTab()
                     EditorGUILayout.BeginVertical(EditorStyles.helpBox);
                     EditorGUILayout.BeginHorizontal();
                     EditorGUILayout.LabelField($"Opción #{op + 1}: {opt.labelKey}", EditorStyles.boldLabel);
-                    if (GUILayout.Button("✕ Quitar", GUILayout.Width(65)))
+                    if (GUILayout.Button("Quitar", GUILayout.Width(65)))
                     {
                         evt.options.RemoveAt(op);
                         break;
@@ -1582,7 +1583,7 @@ private void DrawMapCanvasTab()
 
             // Columna Izquierda: Lista de Rasgos
             EditorGUILayout.BeginVertical(GUILayout.Width(250));
-            if (GUILayout.Button("➕ Añadir Nuevo Rasgo", GUILayout.Height(30)))
+            if (GUILayout.Button("+ Añadir Nuevo Rasgo", GUILayout.Height(30)))
             {
                 CreateNewTraitDefinition();
             }
@@ -1620,9 +1621,9 @@ private void DrawMapCanvasTab()
                 assetDetailScroll = EditorGUILayout.BeginScrollView(assetDetailScroll);
 
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField($"🧬 Rasgo: {trait.displayName}", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField($"Rasgo: {trait.displayName}", EditorStyles.boldLabel);
                 GUILayout.FlexibleSpace();
-                if (GUILayout.Button("🔍 Seleccionar en Proyecto", GUILayout.Width(170)))
+                if (GUILayout.Button("Seleccionar en Proyecto", GUILayout.Width(170)))
                 {
                     Selection.activeObject = trait;
                     EditorGUIUtility.PingObject(trait);
@@ -1633,7 +1634,7 @@ private void DrawMapCanvasTab()
 
                 // Arte visual (Sprites)
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("🎨 Arte Sustituible (Artistas):", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Arte Sustituible (Artistas):", EditorStyles.boldLabel);
                 EditorGUILayout.BeginHorizontal();
 
                 EditorGUILayout.BeginVertical(GUILayout.Width(140));
@@ -1655,7 +1656,7 @@ private void DrawMapCanvasTab()
 
                 // Identidad
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("📋 Identidad y Textos:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Identidad y Textos:", EditorStyles.boldLabel);
                 trait.displayName = EditorGUILayout.TextField("Nombre Visible", trait.displayName);
                 trait.id = (TraitId)EditorGUILayout.EnumPopup("Identificador de Rasgo", trait.id);
                 trait.description = EditorGUILayout.TextField("Descripción", trait.description);
@@ -1804,21 +1805,21 @@ private void DrawMapCanvasTab()
             }
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("👤 Catálogo de Arte Modular de Personajes", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Catálogo de Arte Modular de Personajes", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
                 "Diseñado para que los artistas sustituyan el arte procedural por sprites finales 2D sin tocar código.\n" +
                 "Arrastra los sprites directamente a los slots de 'Retrato' (128x128) y 'Cuerpo Completo' (64x76). Si un slot está vacío, el juego genera arte procedural estilizado.",
                 MessageType.Info);
 
             EditorGUILayout.BeginHorizontal();
-            if (GUILayout.Button("💾 Guardar Cambios en Asset", GUILayout.Height(30)))
+            if (GUILayout.Button("Guardar Cambios en Asset", GUILayout.Height(30)))
             {
                 EditorUtility.SetDirty(charLib);
                 AssetDatabase.SaveAssets();
                 CharacterSpriteGenerator.ClearCache();
                 ShowNotification(new GUIContent("¡Librería de personajes guardada!"));
             }
-            if (GUILayout.Button("🎲 Probar Aleatorización de Personaje", GUILayout.Height(30)))
+            if (GUILayout.Button("Probar Aleatorización de Personaje", GUILayout.Height(30)))
             {
                 editorPreviewApp.Randomize(charLib);
                 CharacterSpriteGenerator.ClearCache();
@@ -1878,7 +1879,32 @@ private void DrawMapCanvasTab()
             {
                 Rect r = GUILayoutUtility.GetRect(160, 160, GUILayout.ExpandWidth(false));
                 r.x += (260 - 160) * 0.5f;
-                EditorGUI.DrawTextureTransparent(r, previewSprite.texture, ScaleMode.ScaleToFit);
+
+                EditorGUI.DrawTextureTransparent(r, Texture2D.blackTexture, ScaleMode.StretchToFill);
+
+                Texture2D tex = previewSprite.texture;
+                Rect sprRect = previewSprite.rect;
+                Rect texCoords = new Rect(
+                    sprRect.x / Mathf.Max(1, tex.width),
+                    sprRect.y / Mathf.Max(1, tex.height),
+                    sprRect.width / Mathf.Max(1, tex.width),
+                    sprRect.height / Mathf.Max(1, tex.height)
+                );
+
+                float aspect = sprRect.width / Mathf.Max(1f, sprRect.height);
+                Rect drawRect = r;
+                if (aspect > 1f)
+                {
+                    float h = r.height / aspect;
+                    drawRect = new Rect(r.x, r.y + (r.height - h) * 0.5f, r.width, h);
+                }
+                else
+                {
+                    float w = r.width * aspect;
+                    drawRect = new Rect(r.x + (r.width - w) * 0.5f, r.y, w, r.height);
+                }
+
+                GUI.DrawTextureWithTexCoords(drawRect, tex, texCoords, true);
             }
 
             EditorGUILayout.Space(6);
@@ -1939,6 +1965,10 @@ private void DrawMapCanvasTab()
                 item.fullBodySprite = (Sprite)EditorGUILayout.ObjectField(item.fullBodySprite, typeof(Sprite), false);
                 EditorGUILayout.EndHorizontal();
 
+                EditorGUILayout.BeginHorizontal();
+                item.tintWithColor = EditorGUILayout.ToggleLeft("Teñir con paleta de color (Piel / Pelo / Ropa)", item.tintWithColor);
+                EditorGUILayout.EndHorizontal();
+
                 EditorGUILayout.EndVertical();
                 EditorGUILayout.Space(2);
             }
@@ -1977,7 +2007,7 @@ private void DrawEconomyTab()
             EditorGUILayout.HelpBox("Variables globales de economía, consumo, desgaste del casco y progresión de presión.", MessageType.Info);
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("🎲 Generación Procedural y Rejugabilidad", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Generación Procedural y Rejugabilidad", EditorStyles.boldLabel);
             config.randomizeNodesOnNewRun = EditorGUILayout.Toggle("Aleatorizar nodos en cada partida", config.randomizeNodesOnNewRun);
             config.randomizeStartingWind = EditorGUILayout.Toggle("Aleatorizar viento inicial al empezar", config.randomizeStartingWind);
             EditorGUILayout.EndVertical();
@@ -1985,7 +2015,7 @@ private void DrawEconomyTab()
             EditorGUILayout.Space(6);
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("📦 Recursos Iniciales", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Recursos Iniciales", EditorStyles.boldLabel);
             config.startingFood = EditorGUILayout.IntSlider("Comida inicial", config.startingFood, 0, 50);
             config.startingMaterials = EditorGUILayout.IntSlider("Materiales iniciales", config.startingMaterials, 0, 50);
             config.startingIntegrity = EditorGUILayout.Slider("Integridad inicial", config.startingIntegrity, 1f, 100f);
@@ -1998,7 +2028,7 @@ private void DrawEconomyTab()
             EditorGUILayout.Space(6);
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("📈 Progresión de Dificultad (Presión)", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Progresión de Dificultad (Presión)", EditorStyles.boldLabel);
             config.difficultyTierTurns = EditorGUILayout.IntSlider("Turnos por nivel de dificultad", config.difficultyTierTurns, 2, 20);
             config.difficultyMaxTier = EditorGUILayout.IntSlider("Nivel máximo de dificultad", config.difficultyMaxTier, 1, 10);
             config.difficultyHullWearPerTier = EditorGUILayout.Slider("Desgaste extra de casco por nivel", config.difficultyHullWearPerTier, 0f, 3f);
@@ -2008,7 +2038,7 @@ private void DrawEconomyTab()
             EditorGUILayout.Space(6);
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("💨 Vientos y Navegación", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Vientos y Navegación", EditorStyles.boldLabel);
             config.windCycleTurns = EditorGUILayout.IntSlider("Turnos base de rotación de viento", config.windCycleTurns, 1, 10);
             config.lootMaxParty = EditorGUILayout.IntSlider("Máximo tripulantes por expedición", config.lootMaxParty, 1, 5);
             config.landedDangerChance = EditorGUILayout.Slider("Peligro base al saquear", config.landedDangerChance, 0f, 1f);
@@ -2034,7 +2064,7 @@ private void DrawEconomyTab()
             Undo.RecordObject(localization, "Modificar Traducciones");
 
             EditorGUILayout.BeginHorizontal(EditorStyles.helpBox);
-            locSearchFilter = EditorGUILayout.TextField("🔍 Filtrar por clave o texto:", locSearchFilter);
+            locSearchFilter = EditorGUILayout.TextField("Filtrar por clave o texto:", locSearchFilter);
             if (GUILayout.Button("Limpiar", GUILayout.Width(70)))
                 locSearchFilter = "";
             EditorGUILayout.EndHorizontal();
@@ -2043,7 +2073,7 @@ private void DrawEconomyTab()
 
             // Añadir nueva clave
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("➕ Añadir Nueva Traducción", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("+ Añadir Nueva Traducción", EditorStyles.boldLabel);
             EditorGUILayout.BeginHorizontal();
             newLocKey = EditorGUILayout.TextField("Clave (key)", newLocKey);
             newLocEn = EditorGUILayout.TextField("Inglés (EN)", newLocEn);
@@ -2086,7 +2116,7 @@ private void DrawEconomyTab()
                 entry.spanish = EditorGUILayout.TextField(entry.spanish, GUILayout.MinWidth(200));
 
                 GUI.backgroundColor = new Color(1f, 0.4f, 0.4f);
-                if (GUILayout.Button("✕", GUILayout.Width(25)))
+                if (GUILayout.Button("X", GUILayout.Width(25)))
                 {
                     localization.entries.RemoveAt(i);
                     EditorUtility.SetDirty(localization);

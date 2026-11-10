@@ -19,7 +19,7 @@ MonoBehaviour:
     eleva la moral o despierta nostalgia.
   backgroundSky: {fileID: 0}
   groundLandscape: {fileID: 0}
-  mapPinIcon: {fileID: 0}
+  mapPinIcon: {fileID: 21300000, guid: a9fe3a8ddc113ed4bb4a9657a1ccb4cd, type: 3}
   ambientColor: {r: 0.48, g: 0.25, b: 0.42, a: 1}
   groundColor: {r: 0.28, g: 0.12, b: 0.24, a: 1}
   defaultFood: 4

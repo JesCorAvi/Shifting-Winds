@@ -176,6 +176,12 @@ namespace ShiftingWinds
             }
 
             NotifyStateChanged();
+
+            // Auto-guardado tras cada ronda en la ranura activa
+            if (!State.IsInitialEmbarkationPending && !State.IsGameOver)
+            {
+                SaveSystem.Save(State, SaveSystem.ActiveSlotIndex);
+            }
         }
 
         public bool ChooseEventOption(int optionIndex)
@@ -261,6 +267,12 @@ namespace ShiftingWinds
                 TryTriggerLootDanger();
 
             NotifyStateChanged();
+
+            // Auto-guardado tras resolver evento de la ronda
+            if (!State.IsInitialEmbarkationPending && !State.IsGameOver)
+            {
+                SaveSystem.Save(State, SaveSystem.ActiveSlotIndex);
+            }
         }
 
         public bool StartLoot(IReadOnlyList<CrewMember> looters)

@@ -144,6 +144,7 @@ namespace ShiftingWinds
 
         private VisualElement mapTooltip;
         private Label mapTooltipIcon;
+        private Image mapTooltipSprite;
         private Label mapTooltipName;
         private Label mapTooltipBiome;
         private Label mapTooltipDesc;
@@ -357,7 +358,6 @@ namespace ShiftingWinds
         private Button zoomResetBtn;
         private Button viewToggleBtn;
         private VisualElement shipExteriorCover;
-        private VisualElement xrayScanBeam;
         private VisualElement viewModePill;
         private Label viewModeLabel;
         private float exteriorHullOpacity = 0f;
@@ -426,6 +426,97 @@ namespace ShiftingWinds
             "Horizonte Infinito"
         };
 
+        // Pantalla de Inicio (Main Menu Start Screen)
+        private bool isMainMenuActive = true;
+        private VisualElement mainMenuOverlay;
+        private Label menuBrandIcon;
+        private Label menuTitle;
+        private Label menuSubtitle;
+        private Label menuTagline;
+        private Button menuBtnNewGame;
+        private Label menuBtnNewText;
+        private Label menuBtnNewSub;
+        private Button menuBtnContinue;
+        private Label menuBtnContinueText;
+        private Label menuBtnSaveMeta;
+        private Button menuBtnSettings;
+        private Label menuBtnSettingsText;
+        private Label menuBtnSettingsSub;
+        private Button menuBtnQuit;
+        private Label menuBtnQuitText;
+        private Label menuBtnQuitSub;
+        private Label menuVersion;
+        private Button menuBtnQuickLang;
+
+        // Modal de Ajustes (Settings)
+        private VisualElement settingsModal;
+        private Label settingsTitle;
+        private Button settingsClose;
+        private Button settingsCloseBottom;
+        private Label settingsLblLanguage;
+        private Button settingsLangEs;
+        private Button settingsLangEn;
+        private Label settingsLblMaster;
+        private Slider settingsSliderMaster;
+        private Label settingsValMaster;
+        private Label settingsLblMusic;
+        private Slider settingsSliderMusic;
+        private Label settingsValMusic;
+        private Label settingsLblSfx;
+        private Slider settingsSliderSfx;
+        private Label settingsValSfx;
+        private Label settingsLblFullscreen;
+        private Toggle settingsToggleFullscreen;
+        private Button settingsBtnResetTutorials;
+        private Label settingsResetFeedback;
+
+        // Modal de Pausa en Partida (In-Game Pause Modal)
+        private VisualElement pauseModal;
+        private Label pauseTitle;
+        private Label pauseSubtitle;
+        private Label pauseToast;
+        private Button pauseBtnResume;
+        private Button pauseBtnSave;
+        private Button pauseBtnLoad;
+        private Button pauseBtnSettings;
+        private Button pauseBtnMainMenu;
+        private Button pauseBtnQuit;
+        private Button menuHudBtn;
+        private float pauseToastTimer = 0f;
+
+        public enum SlotModalMode
+        {
+            Load,
+            Save,
+            ChooseNew
+        }
+
+        private SlotModalMode currentSlotMode = SlotModalMode.Load;
+
+        // Ranuras de Guardado (4 Slots)
+        private VisualElement slotsModal;
+        private Label slotsTitle;
+        private Label slotsSubtitle;
+        private Label slotsActiveLabel;
+        private Label slotsFeedbackToast;
+        private Button slotsBtnCloseX;
+        private Button slotsBtnCloseBottom;
+
+        private readonly VisualElement[] slotCards = new VisualElement[4];
+        private readonly Label[] slotTitles = new Label[4];
+        private readonly Label[] slotBadges = new Label[4];
+        private readonly Label[] slotDates = new Label[4];
+        private readonly Label[] slotShips = new Label[4];
+        private readonly Label[] slotMetas = new Label[4];
+        private readonly Button[] slotBtnsPrimary = new Button[4];
+        private readonly Button[] slotBtnsDelete = new Button[4];
+
+        // Auto-guardado Feedback
+        private VisualElement autosaveToast;
+        private Label autosaveText;
+        private float autosaveToastTimer = 0f;
+        private float slotsToastTimer = 0f;
+
         private VisualElement groundElement;
         private VisualElement windShiftModal;
         private Label windShiftEyebrow;
@@ -481,22 +572,27 @@ namespace ShiftingWinds
 
             controller.StateChanged += Refresh;
             Localization.LanguageChanged += OnLanguageChanged;
+            SaveSystem.OnGameSaved += OnGameSavedHandler;
             initialized = true;
+
+            // Iniciar en la Pantalla de Inicio cinemática con vista exterior de la nave y tripulación patrullando
+            isMainMenuActive = true;
+            root.AddToClassList("in-main-menu");
+            if (mainMenuOverlay != null)
+                mainMenuOverlay.RemoveFromClassList("hidden");
+
+            targetZoom = 0.70f;
+            currentZoom = 0.70f;
+            targetPanOffset = new Vector2(170f, 15f);
+            currentPanOffset = targetPanOffset;
+            exteriorHullOpacity = 0f;
+
             Refresh();
-            // Animaciones de entorno y tokens ahora se ejecutan en Update() a 60 FPS nativos
-            TryShowOnboarding();
+            RefreshMainMenu();
 
             if (controller != null && controller.State != null)
             {
                 controller.State.OnCrewRecruited += OnCrewRecruitedHandler;
-                if (controller.State.IsInitialEmbarkationPending)
-                {
-                    OpenEmbarkationModal();
-                }
-                else
-                {
-                    CheckPendingCustomization();
-                }
             }
         }
 
@@ -506,6 +602,7 @@ namespace ShiftingWinds
                 controller.StateChanged -= Refresh;
 
             Localization.LanguageChanged -= OnLanguageChanged;
+            SaveSystem.OnGameSaved -= OnGameSavedHandler;
             CloudSpriteGenerator.ClearCache();
         }
 
@@ -525,6 +622,46 @@ namespace ShiftingWinds
             float dt = Time.deltaTime;
             AnimateEnvironment(dt);
             AnimateTokens(dt);
+
+            if (pauseToastTimer > 0f)
+            {
+                pauseToastTimer -= dt;
+                if (pauseToastTimer <= 0f && pauseToast != null)
+                {
+                    pauseToast.AddToClassList("hidden");
+                }
+            }
+
+            if (autosaveToastTimer > 0f)
+            {
+                autosaveToastTimer -= dt;
+                if (autosaveToastTimer <= 0f && autosaveToast != null)
+                {
+                    autosaveToast.AddToClassList("hidden");
+                    autosaveToast.style.display = DisplayStyle.None;
+                }
+            }
+
+            if (slotsToastTimer > 0f)
+            {
+                slotsToastTimer -= dt;
+                if (slotsToastTimer <= 0f && slotsFeedbackToast != null)
+                {
+                    slotsFeedbackToast.AddToClassList("hidden");
+                }
+            }
+
+            if (isMainMenuActive)
+            {
+                if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                {
+                    if (IsOpen(slotsModal))
+                        HideSlotsModal();
+                    else if (IsOpen(settingsModal))
+                        HideSettingsModal();
+                }
+                return;
+            }
 
             if (Keyboard.current == null)
                 return;
@@ -575,7 +712,11 @@ namespace ShiftingWinds
 
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                if (IsOpen(helpModal))
+                if (IsOpen(settingsModal))
+                    HideSettingsModal();
+                else if (IsOpen(pauseModal))
+                    HidePauseMenu();
+                else if (IsOpen(helpModal))
                     HideHelp();
                 else if (IsOpen(lootModal))
                     CancelLoot();
@@ -593,6 +734,10 @@ namespace ShiftingWinds
                     SkipCustomPrompt();
                 else if (IsOpen(debugModal))
                     HideDebug();
+                else if (!IsOpen(embarkModal) && !IsOpen(gameOverModal))
+                {
+                    TogglePauseMenu();
+                }
             }
         }
 
@@ -659,7 +804,6 @@ namespace ShiftingWinds
             if (viewToggleBtn != null)
                 viewToggleBtn.clicked += ToggleViewMode;
 
-            xrayScanBeam = root.Q<VisualElement>("xray-scan-beam");
             viewModePill = root.Q<VisualElement>("view-mode-pill");
             viewModeLabel = root.Q<Label>("view-mode-label");
 
@@ -667,6 +811,7 @@ namespace ShiftingWinds
             if (gameTooltip != null)
             {
                 tooltipIcon = gameTooltip.Q<Label>("tooltip-icon");
+            if (tooltipIcon != null) tooltipIcon.style.display = DisplayStyle.None;
                 tooltipTitle = gameTooltip.Q<Label>("tooltip-title");
                 tooltipTag = gameTooltip.Q<Label>("tooltip-tag");
                 tooltipDesc = gameTooltip.Q<Label>("tooltip-desc");
@@ -806,6 +951,7 @@ namespace ShiftingWinds
 
             mapTooltip = root.Q<VisualElement>("map-tooltip");
             mapTooltipIcon = root.Q<Label>("map-tooltip-icon");
+            mapTooltipSprite = root.Q<Image>("map-tooltip-sprite");
             mapTooltipName = root.Q<Label>("map-tooltip-name");
             mapTooltipBiome = root.Q<Label>("map-tooltip-biome");
             mapTooltipDesc = root.Q<Label>("map-tooltip-desc");
@@ -1000,6 +1146,86 @@ namespace ShiftingWinds
             embarkCloth2 = root.Q<VisualElement>("embark-cloth2");
 
             embarkLaunchBtn = root.Q<Button>("embark-launch-btn");
+
+            // Main Menu
+            mainMenuOverlay = root.Q<VisualElement>("main-menu-overlay");
+            menuBrandIcon = root.Q<Label>("menu-brand-icon");
+            menuTitle = root.Q<Label>("menu-title");
+            menuSubtitle = root.Q<Label>("menu-subtitle");
+            menuTagline = root.Q<Label>("menu-tagline");
+            menuBtnNewGame = root.Q<Button>("menu-btn-new-game");
+            menuBtnNewText = root.Q<Label>("menu-btn-new-text");
+            menuBtnNewSub = root.Q<Label>("menu-btn-new-sub");
+            menuBtnContinue = root.Q<Button>("menu-btn-continue");
+            menuBtnContinueText = root.Q<Label>("menu-btn-continue-text");
+            menuBtnSaveMeta = root.Q<Label>("menu-btn-save-meta");
+            menuBtnSettings = root.Q<Button>("menu-btn-settings");
+            menuBtnSettingsText = root.Q<Label>("menu-btn-settings-text");
+            menuBtnSettingsSub = root.Q<Label>("menu-btn-settings-sub");
+            menuBtnQuit = root.Q<Button>("menu-btn-quit");
+            menuBtnQuitText = root.Q<Label>("menu-btn-quit-text");
+            menuBtnQuitSub = root.Q<Label>("menu-btn-quit-sub");
+            menuVersion = root.Q<Label>("menu-version");
+            menuBtnQuickLang = root.Q<Button>("menu-btn-quick-lang");
+
+            // Settings Modal
+            settingsModal = root.Q<VisualElement>("settings-modal");
+            settingsTitle = root.Q<Label>("settings-title");
+            settingsClose = root.Q<Button>("settings-close");
+            settingsCloseBottom = root.Q<Button>("settings-close-bottom");
+            settingsLblLanguage = root.Q<Label>("settings-lbl-language");
+            settingsLangEs = root.Q<Button>("settings-lang-es");
+            settingsLangEn = root.Q<Button>("settings-lang-en");
+            settingsLblMaster = root.Q<Label>("settings-lbl-master");
+            settingsSliderMaster = root.Q<Slider>("settings-slider-master");
+            settingsValMaster = root.Q<Label>("settings-val-master");
+            settingsLblMusic = root.Q<Label>("settings-lbl-music");
+            settingsSliderMusic = root.Q<Slider>("settings-slider-music");
+            settingsValMusic = root.Q<Label>("settings-val-music");
+            settingsLblSfx = root.Q<Label>("settings-lbl-sfx");
+            settingsSliderSfx = root.Q<Slider>("settings-slider-sfx");
+            settingsValSfx = root.Q<Label>("settings-val-sfx");
+            settingsLblFullscreen = root.Q<Label>("settings-lbl-fullscreen");
+            settingsToggleFullscreen = root.Q<Toggle>("settings-toggle-fullscreen");
+            settingsBtnResetTutorials = root.Q<Button>("settings-btn-reset-tutorials");
+            settingsResetFeedback = root.Q<Label>("settings-reset-feedback");
+
+            // Pause Modal & HUD
+            pauseModal = root.Q<VisualElement>("pause-modal");
+            pauseTitle = root.Q<Label>("pause-title");
+            pauseSubtitle = root.Q<Label>("pause-subtitle");
+            pauseToast = root.Q<Label>("pause-toast");
+            pauseBtnResume = root.Q<Button>("pause-btn-resume");
+            pauseBtnSave = root.Q<Button>("pause-btn-save");
+            pauseBtnLoad = root.Q<Button>("pause-btn-load");
+            pauseBtnSettings = root.Q<Button>("pause-btn-settings");
+            pauseBtnMainMenu = root.Q<Button>("pause-btn-main-menu");
+            pauseBtnQuit = root.Q<Button>("pause-btn-quit");
+            menuHudBtn = root.Q<Button>("menu-hud-btn");
+
+            // Slots Modal (4 Ranuras) & Autosave
+            slotsModal = root.Q<VisualElement>("slots-modal");
+            slotsTitle = root.Q<Label>("slots-title");
+            slotsSubtitle = root.Q<Label>("slots-subtitle");
+            slotsActiveLabel = root.Q<Label>("slots-active-label");
+            slotsFeedbackToast = root.Q<Label>("slots-feedback-toast");
+            slotsBtnCloseX = root.Q<Button>("slots-btn-close-x");
+            slotsBtnCloseBottom = root.Q<Button>("slots-btn-close-bottom");
+
+            for (int i = 0; i < 4; i++)
+            {
+                slotCards[i] = root.Q<VisualElement>($"slot-card-{i}");
+                slotTitles[i] = root.Q<Label>($"slot-title-{i}");
+                slotBadges[i] = root.Q<Label>($"slot-badge-{i}");
+                slotDates[i] = root.Q<Label>($"slot-date-{i}");
+                slotShips[i] = root.Q<Label>($"slot-ship-{i}");
+                slotMetas[i] = root.Q<Label>($"slot-meta-{i}");
+                slotBtnsPrimary[i] = root.Q<Button>($"slot-btn-primary-{i}");
+                slotBtnsDelete[i] = root.Q<Button>($"slot-btn-delete-{i}");
+            }
+
+            autosaveToast = root.Q<VisualElement>("autosave-toast");
+            autosaveText = root.Q<Label>("autosave-text");
         }
 
         private void BuildDynamicElements()
@@ -1253,6 +1479,89 @@ namespace ShiftingWinds
             if (zoomOutBtn != null) zoomOutBtn.clicked += () => AdjustZoom(-0.12f);
             if (zoomResetBtn != null) zoomResetBtn.clicked += ResetCameraView;
 
+            // Enlazar Botones de Pantalla de Inicio
+            if (menuBtnNewGame != null) menuBtnNewGame.clicked += () => OpenSlotsModal(SlotModalMode.ChooseNew);
+            if (menuBtnContinue != null) menuBtnContinue.clicked += () => OpenSlotsModal(SlotModalMode.Load);
+            if (menuBtnSettings != null) menuBtnSettings.clicked += OpenSettingsModal;
+            if (menuBtnQuit != null) menuBtnQuit.clicked += OnQuitClicked;
+            if (menuBtnQuickLang != null) menuBtnQuickLang.clicked += ToggleQuickLanguage;
+
+            // Enlazar Modal de Ajustes (Settings)
+            if (settingsClose != null) settingsClose.clicked += HideSettingsModal;
+            if (settingsCloseBottom != null) settingsCloseBottom.clicked += HideSettingsModal;
+            if (settingsLangEs != null) settingsLangEs.clicked += () => SetLanguage(GameLanguage.Spanish);
+            if (settingsLangEn != null) settingsLangEn.clicked += () => SetLanguage(GameLanguage.English);
+
+            if (settingsSliderMaster != null)
+            {
+                float masterVal = PlayerPrefs.GetFloat("Settings.Volume.Master", 0.8f);
+                settingsSliderMaster.value = masterVal;
+                if (settingsValMaster != null) settingsValMaster.text = $"{Mathf.RoundToInt(masterVal * 100f)}%";
+                AudioListener.volume = masterVal;
+                settingsSliderMaster.RegisterValueChangedCallback(evt =>
+                {
+                    AudioListener.volume = evt.newValue;
+                    PlayerPrefs.SetFloat("Settings.Volume.Master", evt.newValue);
+                    if (settingsValMaster != null) settingsValMaster.text = $"{Mathf.RoundToInt(evt.newValue * 100f)}%";
+                });
+            }
+
+            if (settingsSliderMusic != null)
+            {
+                float musicVal = PlayerPrefs.GetFloat("Settings.Volume.Music", 0.7f);
+                settingsSliderMusic.value = musicVal;
+                if (settingsValMusic != null) settingsValMusic.text = $"{Mathf.RoundToInt(musicVal * 100f)}%";
+                settingsSliderMusic.RegisterValueChangedCallback(evt =>
+                {
+                    PlayerPrefs.SetFloat("Settings.Volume.Music", evt.newValue);
+                    if (settingsValMusic != null) settingsValMusic.text = $"{Mathf.RoundToInt(evt.newValue * 100f)}%";
+                });
+            }
+
+            if (settingsSliderSfx != null)
+            {
+                float sfxVal = PlayerPrefs.GetFloat("Settings.Volume.SFX", 0.9f);
+                settingsSliderSfx.value = sfxVal;
+                if (settingsValSfx != null) settingsValSfx.text = $"{Mathf.RoundToInt(sfxVal * 100f)}%";
+                settingsSliderSfx.RegisterValueChangedCallback(evt =>
+                {
+                    PlayerPrefs.SetFloat("Settings.Volume.SFX", evt.newValue);
+                    if (settingsValSfx != null) settingsValSfx.text = $"{Mathf.RoundToInt(evt.newValue * 100f)}%";
+                });
+            }
+
+            if (settingsToggleFullscreen != null)
+            {
+                settingsToggleFullscreen.value = Screen.fullScreen;
+                settingsToggleFullscreen.RegisterValueChangedCallback(evt =>
+                {
+                    Screen.fullScreen = evt.newValue;
+                });
+            }
+
+            if (settingsBtnResetTutorials != null)
+                settingsBtnResetTutorials.clicked += ResetTutorials;
+
+            // Enlazar Modal de Pausa en Partida & HUD
+            if (menuHudBtn != null) menuHudBtn.clicked += TogglePauseMenu;
+            if (pauseBtnResume != null) pauseBtnResume.clicked += HidePauseMenu;
+            if (pauseBtnSave != null) pauseBtnSave.clicked += () => OpenSlotsModal(SlotModalMode.Save);
+            if (pauseBtnLoad != null) pauseBtnLoad.clicked += () => OpenSlotsModal(SlotModalMode.Load);
+
+            // Enlazar Modal de Ranuras de Guardado (4 Slots)
+            if (slotsBtnCloseX != null) slotsBtnCloseX.clicked += HideSlotsModal;
+            if (slotsBtnCloseBottom != null) slotsBtnCloseBottom.clicked += HideSlotsModal;
+
+            for (int i = 0; i < 4; i++)
+            {
+                int slotIdx = i;
+                if (slotBtnsPrimary[i] != null) slotBtnsPrimary[i].clicked += () => OnSlotPrimaryClicked(slotIdx);
+                if (slotBtnsDelete[i] != null) slotBtnsDelete[i].clicked += () => OnSlotDeleteClicked(slotIdx);
+            }
+            if (pauseBtnSettings != null) pauseBtnSettings.clicked += OpenSettingsModal;
+            if (pauseBtnMainMenu != null) pauseBtnMainMenu.clicked += ReturnToMainMenu;
+            if (pauseBtnQuit != null) pauseBtnQuit.clicked += OnQuitClicked;
+
             root.RegisterCallback<WheelEvent>(OnRootWheel);
             root.RegisterCallback<PointerDownEvent>(OnRootPointerDown);
             root.RegisterCallback<PointerMoveEvent>(OnRootPointerMove);
@@ -1262,7 +1571,7 @@ namespace ShiftingWinds
 
         private void OnRootWheel(WheelEvent evt)
         {
-            if (IsAnyModalOpen())
+            if (isMainMenuActive || IsAnyModalOpen())
                 return;
 
             if (evt.delta.y < -0.1f)
@@ -1302,7 +1611,7 @@ namespace ShiftingWinds
             if (zoomResetBtn != null)
                 zoomResetBtn.text = $"{Mathf.RoundToInt(targetZoom * 100f)}%";
             if (viewToggleBtn != null)
-                viewToggleBtn.text = (targetZoom < 0.70f) ? "👁" : "⛵";
+                viewToggleBtn.text = (targetZoom < 0.70f) ? "INT" : "EXT";
         }
 
         private void ShowViewModeNotification(bool exterior)
@@ -1311,8 +1620,8 @@ namespace ShiftingWinds
                 return;
 
             viewModeLabel.text = exterior
-                ? Localization.T("view.mode_exterior", "⛵ MODO NAVEGACIÓN EXTERIOR")
-                : Localization.T("view.mode_xray", "🔍 MODO INTERIOR: RAYOS X");
+                ? Localization.T("view.mode_exterior", "MODO NAVEGACIÓN EXTERIOR")
+                : Localization.T("view.mode_xray", "MODO INTERIOR (RAYOS X)");
 
             viewModePill.RemoveFromClassList("hidden");
             viewModePill.style.display = DisplayStyle.Flex;
@@ -1466,6 +1775,44 @@ namespace ShiftingWinds
             if (tooltipLblEffect != null) tooltipLblEffect.text = Localization.T("ui.tooltip.lbl_effect");
             if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_crew");
             if (viewModeLabel != null) viewModeLabel.text = isCurrentlyExteriorView ? Localization.T("view.mode_exterior") : Localization.T("view.mode_xray");
+            if (menuHudBtn != null) menuHudBtn.text = Localization.T("ui.menu_button");
+
+            // Localización del Menú Principal (Pantalla de Inicio)
+            RefreshMainMenu();
+
+            // Localización de Modal de Ajustes
+            if (settingsTitle != null) settingsTitle.text = Localization.T("settings.title");
+            if (settingsLblLanguage != null) settingsLblLanguage.text = Localization.T("settings.language");
+            if (settingsLblMaster != null) settingsLblMaster.text = Localization.T("settings.master_volume");
+            if (settingsLblMusic != null) settingsLblMusic.text = Localization.T("settings.music_volume");
+            if (settingsLblSfx != null) settingsLblSfx.text = Localization.T("settings.sfx_volume");
+            if (settingsLblFullscreen != null) settingsLblFullscreen.text = Localization.T("settings.fullscreen");
+            if (settingsBtnResetTutorials != null) settingsBtnResetTutorials.text = Localization.T("settings.reset_tutorials");
+            if (settingsCloseBottom != null) settingsCloseBottom.text = Localization.T("settings.close");
+
+            if (settingsLangEs != null)
+            {
+                if (Localization.CurrentLanguage == GameLanguage.Spanish)
+                    settingsLangEs.AddToClassList("active");
+                else
+                    settingsLangEs.RemoveFromClassList("active");
+            }
+            if (settingsLangEn != null)
+            {
+                if (Localization.CurrentLanguage == GameLanguage.English)
+                    settingsLangEn.AddToClassList("active");
+                else
+                    settingsLangEn.RemoveFromClassList("active");
+            }
+
+            // Localización de Modal de Pausa
+            if (pauseTitle != null) pauseTitle.text = Localization.T("pause.title");
+            if (pauseBtnResume != null) pauseBtnResume.text = Localization.T("pause.resume");
+            if (pauseBtnSave != null) pauseBtnSave.text = Localization.T("pause.save");
+            if (pauseBtnLoad != null) pauseBtnLoad.text = Localization.T("pause.load");
+            if (pauseBtnSettings != null) pauseBtnSettings.text = Localization.T("pause.settings");
+            if (pauseBtnMainMenu != null) pauseBtnMainMenu.text = Localization.T("pause.main_menu");
+            if (pauseBtnQuit != null) pauseBtnQuit.text = Localization.T("pause.quit");
         }
 
         private void SetButtonText(string elementName, string key)
@@ -1480,6 +1827,415 @@ namespace ShiftingWinds
             Localization.SetLanguage(Localization.CurrentLanguage == GameLanguage.English
                 ? GameLanguage.Spanish
                 : GameLanguage.English);
+        }
+
+        private void RefreshMainMenu()
+        {
+            if (menuTitle != null) menuTitle.text = Localization.T("menu.title");
+            if (menuSubtitle != null) menuSubtitle.text = Localization.T("menu.subtitle");
+            if (menuTagline != null) menuTagline.text = Localization.T("menu.tagline");
+
+            if (menuBtnNewText != null) menuBtnNewText.text = Localization.T("menu.new_game");
+            if (menuBtnContinueText != null) menuBtnContinueText.text = Localization.T("menu.continue");
+            if (menuBtnSettingsText != null) menuBtnSettingsText.text = Localization.T("menu.settings");
+            if (menuBtnQuitText != null) menuBtnQuitText.text = Localization.T("menu.quit");
+
+            if (menuVersion != null) menuVersion.text = Localization.T("menu.version");
+            if (menuBtnQuickLang != null)
+                menuBtnQuickLang.text = Localization.CurrentLanguage == GameLanguage.Spanish ? "ES" : "EN";
+
+            // Verificar si hay alguna partida guardada en cualquiera de las 4 ranuras
+            bool hasSave = SaveSystem.HasAnySave();
+            if (menuBtnContinue != null)
+            {
+                menuBtnContinue.SetEnabled(hasSave);
+                if (hasSave)
+                {
+                    int recentSlot = SaveSystem.GetMostRecentSlotIndex();
+                    SaveHeaderInfo header = SaveSystem.GetSaveHeader(recentSlot);
+                    if (menuBtnSaveMeta != null)
+                        menuBtnSaveMeta.text = $"Ranura {recentSlot + 1}: {header.FormattedSummary}";
+                }
+                else
+                {
+                    if (menuBtnSaveMeta != null)
+                        menuBtnSaveMeta.text = Localization.T("menu.no_save");
+                }
+            }
+        }
+
+        private void ToggleQuickLanguage()
+        {
+            SetLanguage(Localization.CurrentLanguage == GameLanguage.Spanish ? GameLanguage.English : GameLanguage.Spanish);
+        }
+
+        private void SetLanguage(GameLanguage lang)
+        {
+            Localization.SetLanguage(lang);
+            ApplyLocalization();
+        }
+
+        private void OnNewGameClicked()
+        {
+            OpenSlotsModal(SlotModalMode.ChooseNew);
+        }
+
+        private void OnContinueClicked()
+        {
+            OpenSlotsModal(SlotModalMode.Load);
+        }
+
+        private void OpenSettingsModal()
+        {
+            if (settingsModal == null)
+                return;
+
+            if (settingsResetFeedback != null)
+                settingsResetFeedback.AddToClassList("hidden");
+
+            settingsModal.RemoveFromClassList("hidden");
+            settingsModal.style.display = DisplayStyle.Flex;
+        }
+
+        private void HideSettingsModal()
+        {
+            if (settingsModal != null)
+            {
+                settingsModal.AddToClassList("hidden");
+                settingsModal.style.display = DisplayStyle.None;
+            }
+        }
+
+        private void ResetTutorials()
+        {
+            PlayerPrefs.DeleteKey(OnboardingPrefsKey);
+            if (settingsResetFeedback != null)
+            {
+                settingsResetFeedback.text = Localization.T("settings.reset_tutorials_done");
+                settingsResetFeedback.RemoveFromClassList("hidden");
+            }
+        }
+
+        private void TogglePauseMenu()
+        {
+            if (pauseModal == null)
+                return;
+
+            if (IsOpen(pauseModal))
+            {
+                HidePauseMenu();
+            }
+            else
+            {
+                if (pauseSubtitle != null && controller != null && controller.State != null)
+                {
+                    pauseSubtitle.text = $"{controller.State.ShipName} • {Localization.T("ui.turn", controller.State.Turn)}";
+                }
+
+                if (pauseToast != null)
+                    pauseToast.AddToClassList("hidden");
+
+                if (pauseBtnLoad != null)
+                    pauseBtnLoad.SetEnabled(SaveSystem.HasAnySave());
+
+                pauseModal.RemoveFromClassList("hidden");
+                pauseModal.style.display = DisplayStyle.Flex;
+            }
+        }
+
+        private void HidePauseMenu()
+        {
+            if (pauseModal != null)
+            {
+                pauseModal.AddToClassList("hidden");
+                pauseModal.style.display = DisplayStyle.None;
+            }
+        }
+
+        public void OpenSlotsModal(SlotModalMode mode)
+        {
+            currentSlotMode = mode;
+
+            if (slotsTitle != null)
+            {
+                switch (mode)
+                {
+                    case SlotModalMode.Load:
+                        slotsTitle.text = Localization.T("slots.title_load", "CARGAR PARTIDA");
+                        if (slotsSubtitle != null) slotsSubtitle.text = Localization.T("slots.subtitle_load", "Selecciona una ranura para reanudar tu travesía.");
+                        break;
+                    case SlotModalMode.Save:
+                        slotsTitle.text = Localization.T("slots.title_save", "GUARDAR PARTIDA");
+                        if (slotsSubtitle != null) slotsSubtitle.text = Localization.T("slots.subtitle_save", "Selecciona una ranura donde registrar tu progreso.");
+                        break;
+                    case SlotModalMode.ChooseNew:
+                        slotsTitle.text = Localization.T("slots.title_new", "ELEGIR RANURA DE PARTIDA");
+                        if (slotsSubtitle != null) slotsSubtitle.text = Localization.T("slots.subtitle_new", "Selecciona una ranura para comenzar tu nueva expedición.");
+                        break;
+                }
+            }
+
+            if (slotsActiveLabel != null)
+            {
+                slotsActiveLabel.text = Localization.T("slots.active_indicator", SaveSystem.ActiveSlotIndex + 1);
+            }
+
+            if (slotsFeedbackToast != null)
+                slotsFeedbackToast.AddToClassList("hidden");
+
+            PopulateSlots();
+
+            if (slotsModal != null)
+            {
+                slotsModal.RemoveFromClassList("hidden");
+                slotsModal.style.display = DisplayStyle.Flex;
+            }
+        }
+
+        public void HideSlotsModal()
+        {
+            if (slotsModal != null)
+            {
+                slotsModal.AddToClassList("hidden");
+                slotsModal.style.display = DisplayStyle.None;
+            }
+        }
+
+        private void PopulateSlots()
+        {
+            List<SaveHeaderInfo> headers = SaveSystem.GetAllSlotHeaders();
+            int activeSlot = SaveSystem.ActiveSlotIndex;
+
+            if (slotsActiveLabel != null)
+                slotsActiveLabel.text = Localization.T("slots.active_indicator", activeSlot + 1);
+
+            for (int i = 0; i < 4; i++)
+            {
+                SaveHeaderInfo h = headers[i];
+                VisualElement card = slotCards[i];
+                if (card == null) continue;
+
+                bool isActive = (i == activeSlot);
+                if (isActive)
+                    card.AddToClassList("is-active");
+                else
+                    card.RemoveFromClassList("is-active");
+
+                if (h.Exists)
+                    card.RemoveFromClassList("is-empty");
+                else
+                    card.AddToClassList("is-empty");
+
+                if (slotTitles[i] != null)
+                    slotTitles[i].text = Localization.T("slots.slot_header", i + 1);
+
+                if (slotBadges[i] != null)
+                {
+                    if (isActive)
+                    {
+                        slotBadges[i].RemoveFromClassList("hidden");
+                        slotBadges[i].text = Localization.T("slots.active_badge", "ACTIVA");
+                    }
+                    else
+                    {
+                        slotBadges[i].AddToClassList("hidden");
+                    }
+                }
+
+                if (slotDates[i] != null)
+                    slotDates[i].text = h.Exists ? h.SavedAt : string.Empty;
+
+                if (slotShips[i] != null)
+                    slotShips[i].text = h.Exists ? h.AirshipName : Localization.T("slots.empty", "Ranura Vacía");
+
+                if (slotMetas[i] != null)
+                {
+                    slotMetas[i].text = h.Exists
+                        ? Localization.T("slots.meta_format", h.TurnNumber, h.CrewCount, h.HullIntegrity, h.Food, h.Materials)
+                        : Localization.T("slots.empty_desc", "Sin expedición guardada.");
+                }
+
+                if (slotBtnsPrimary[i] != null)
+                {
+                    switch (currentSlotMode)
+                    {
+                        case SlotModalMode.Load:
+                            slotBtnsPrimary[i].text = Localization.T("slots.btn_load", "CARGAR");
+                            slotBtnsPrimary[i].SetEnabled(h.Exists);
+                            break;
+                        case SlotModalMode.Save:
+                            slotBtnsPrimary[i].text = h.Exists ? Localization.T("slots.btn_overwrite", "SOBRESCRIBIR") : Localization.T("slots.btn_save", "GUARDAR AQUÍ");
+                            slotBtnsPrimary[i].SetEnabled(true);
+                            break;
+                        case SlotModalMode.ChooseNew:
+                            slotBtnsPrimary[i].text = h.Exists ? Localization.T("slots.btn_overwrite", "SOBRESCRIBIR") : Localization.T("slots.btn_new", "NUEVA PARTIDA");
+                            slotBtnsPrimary[i].SetEnabled(true);
+                            break;
+                    }
+                }
+
+                if (slotBtnsDelete[i] != null)
+                {
+                    if (h.Exists)
+                    {
+                        slotBtnsDelete[i].RemoveFromClassList("hidden");
+                        slotBtnsDelete[i].text = Localization.T("slots.btn_delete", "BORRAR");
+                    }
+                    else
+                    {
+                        slotBtnsDelete[i].AddToClassList("hidden");
+                    }
+                }
+            }
+        }
+
+        private void OnSlotPrimaryClicked(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= 4) return;
+
+            switch (currentSlotMode)
+            {
+                case SlotModalMode.Save:
+                    if (controller != null && controller.State != null)
+                    {
+                        SaveSystem.ActiveSlotIndex = slotIndex;
+                        bool saved = SaveSystem.Save(controller.State, slotIndex);
+                        if (saved)
+                        {
+                            ShowSlotsToast(Localization.T("slots.toast_saved", slotIndex + 1));
+                            PopulateSlots();
+                            RefreshMainMenu();
+                        }
+                    }
+                    break;
+
+                case SlotModalMode.Load:
+                    if (SaveSystem.HasSave(slotIndex) && controller != null && controller.State != null)
+                    {
+                        SaveSystem.ActiveSlotIndex = slotIndex;
+                        bool loaded = SaveSystem.Load(controller.State, database, slotIndex);
+                        if (loaded)
+                        {
+                            HideSlotsModal();
+                            HidePauseMenu();
+                            isMainMenuActive = false;
+                            root.RemoveFromClassList("in-main-menu");
+                            if (mainMenuOverlay != null)
+                                mainMenuOverlay.AddToClassList("hidden");
+
+                            Hide(embarkModal);
+                            SetTargetZoom(1.0f);
+                            targetPanOffset = Vector2.zero;
+                            Refresh();
+                        }
+                    }
+                    break;
+
+                case SlotModalMode.ChooseNew:
+                    SaveSystem.ActiveSlotIndex = slotIndex;
+                    HideSlotsModal();
+                    isMainMenuActive = false;
+                    root.RemoveFromClassList("in-main-menu");
+                    if (mainMenuOverlay != null)
+                        mainMenuOverlay.AddToClassList("hidden");
+
+                    SetTargetZoom(1.0f);
+                    targetPanOffset = Vector2.zero;
+
+                    if (controller != null)
+                    {
+                        controller.Initialize(database);
+                        OpenEmbarkationModal();
+                        Refresh();
+                    }
+                    break;
+            }
+        }
+
+        private void OnSlotDeleteClicked(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= 4) return;
+            SaveSystem.DeleteSave(slotIndex);
+            ShowSlotsToast(Localization.T("slots.toast_deleted", slotIndex + 1));
+            PopulateSlots();
+            RefreshMainMenu();
+        }
+
+        private void ShowSlotsToast(string message)
+        {
+            if (slotsFeedbackToast != null)
+            {
+                slotsFeedbackToast.text = message;
+                slotsFeedbackToast.RemoveFromClassList("hidden");
+                slotsToastTimer = 2.5f;
+            }
+        }
+
+        private void OnGameSavedHandler(int slotIndex, int turn)
+        {
+            if (autosaveToast != null && autosaveText != null)
+            {
+                autosaveText.text = Localization.T("slots.toast_autosave", slotIndex + 1, turn);
+                autosaveToast.RemoveFromClassList("hidden");
+                autosaveToast.style.display = DisplayStyle.Flex;
+                autosaveToastTimer = 2.4f;
+            }
+        }
+
+        private void OnSaveGameClicked()
+        {
+            OpenSlotsModal(SlotModalMode.Save);
+        }
+
+        private void OnLoadGameClicked()
+        {
+            OpenSlotsModal(SlotModalMode.Load);
+        }
+
+        private void ShowPauseToast(string message)
+        {
+            if (pauseToast != null)
+            {
+                pauseToast.text = message;
+                pauseToast.RemoveFromClassList("hidden");
+                pauseToastTimer = 2.5f;
+            }
+        }
+
+        private void ReturnToMainMenu()
+        {
+            HidePauseMenu();
+            HideSettingsModal();
+            HideSlotsModal();
+            Hide(embarkModal);
+            HideCarnet();
+            HideMap();
+            HideRelations();
+            HideBuild();
+            HideDebug();
+
+            isMainMenuActive = true;
+            root.AddToClassList("in-main-menu");
+            if (mainMenuOverlay != null)
+            {
+                mainMenuOverlay.RemoveFromClassList("hidden");
+                mainMenuOverlay.style.display = DisplayStyle.Flex;
+            }
+
+            SetTargetZoom(0.70f);
+            targetPanOffset = new Vector2(170f, 15f);
+            exteriorHullOpacity = 0f;
+
+            RefreshMainMenu();
+        }
+
+        private void OnQuitClicked()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         private void ApplyBackgroundArt()
@@ -1946,10 +2702,20 @@ namespace ShiftingWinds
             shipElement.style.scale = new Scale(new Vector2(currentZoom, currentZoom));
             shipElement.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(55));
 
-            // Transición fluida y profesional entre Modo Rayos X (interior con salas) y Modo Navegación Exterior
-            // Curva Hermite Smoothstep cúbica entre 0.84f y 0.58f
-            float rawT = Mathf.InverseLerp(0.84f, 0.58f, currentZoom);
-            float targetExterior = rawT * rawT * (3f - 2f * rawT);
+            // Transición fluida entre Modo Rayos X (interior con salas) y Modo Navegación Exterior
+            // En pantalla de inicio, la nave muestra sus salas con nitidez total (targetExterior = 0)
+            float targetExterior;
+            if (isMainMenuActive)
+            {
+                targetExterior = 0f;
+            }
+            else
+            {
+                // Solo pasa a modo exterior cuando el zoom se aleja a <= 0.60f (ej. botón de vista exterior 0.50f)
+                float rawT = Mathf.InverseLerp(0.66f, 0.52f, currentZoom);
+                targetExterior = rawT * rawT * (3f - 2f * rawT);
+            }
+
             exteriorHullOpacity = Mathf.Lerp(exteriorHullOpacity, targetExterior, dt * 11f);
 
             if (shipExteriorCover != null)
@@ -1969,24 +2735,6 @@ namespace ShiftingWinds
                 roomLayer.pickingMode = exteriorHullOpacity > 0.40f ? PickingMode.Ignore : PickingMode.Position;
             }
 
-            // Haz de escaneo óptico / cierre estanco que barre el casco durante la transición
-            if (xrayScanBeam != null)
-            {
-                if (exteriorHullOpacity > 0.02f && exteriorHullOpacity < 0.98f)
-                {
-                    xrayScanBeam.style.display = DisplayStyle.Flex;
-                    float beamLeft = Mathf.Lerp(191f, 1254f, exteriorHullOpacity);
-                    xrayScanBeam.style.left = beamLeft;
-                    float beamAlpha = Mathf.Sin(exteriorHullOpacity * Mathf.PI) * 0.92f;
-                    xrayScanBeam.style.opacity = beamAlpha;
-                }
-                else
-                {
-                    xrayScanBeam.style.display = DisplayStyle.None;
-                    xrayScanBeam.style.opacity = 0f;
-                }
-            }
-
             // Detección de cambio de modo para notificación HUD elegante
             bool nowExterior = exteriorHullOpacity > 0.55f;
             if (nowExterior != isCurrentlyExteriorView)
@@ -1994,7 +2742,7 @@ namespace ShiftingWinds
                 isCurrentlyExteriorView = nowExterior;
                 ShowViewModeNotification(isCurrentlyExteriorView);
                 if (viewToggleBtn != null)
-                    viewToggleBtn.text = isCurrentlyExteriorView ? "👁" : "⛵";
+                    viewToggleBtn.text = isCurrentlyExteriorView ? "INT" : "EXT";
             }
 
             if (viewModePill != null && Time.time > viewPillHideTime && viewModePill.style.display == DisplayStyle.Flex)
@@ -2039,7 +2787,7 @@ namespace ShiftingWinds
                 if (token.Pressed)
                 {
                     token.Root.style.opacity = 1f;
-                    if (token.StatusIcon != null) token.StatusIcon.text = "✊";
+                    if (token.StatusIcon != null) token.StatusIcon.text = "";
                     token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(now * 9f) * 8f));
                     token.Character.style.scale = new Scale(new Vector2(1.12f, 1.12f));
                     continue;
@@ -2047,66 +2795,120 @@ namespace ShiftingWinds
 
                 Vector2 target;
                 bool isAssigned = token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.IsBuilt;
-                bool isExteriorStation = isAssigned && (token.Crew.AssignedRoom.Type == RoomType.ExteriorHelm 
-                                                    || token.Crew.AssignedRoom.Type == RoomType.Mast 
-                                                    || token.Crew.AssignedRoom.Type == RoomType.CrowNest);
-
-                // En modo navegación exterior, los tripulantes dentro de las salas quedan ocultos tras el casco,
-                // pero los que están en cubierta o estaciones exteriores permanecen siempre visibles.
-                if (isAssigned && !isExteriorStation)
+                if (isMainMenuActive)
                 {
-                    token.Root.style.opacity = Mathf.Clamp01(1f - exteriorHullOpacity);
+                    token.Root.style.opacity = 1f;
+                    Vector2 current = new Vector2(token.CurrentLeft, token.CurrentTop);
+                    Vector2 wanderTarget = new Vector2(token.TargetLeft, token.TargetTop);
+
+                    if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 4f)
+                    {
+                        // Repartir a la tripulación por la cubierta superior escénica
+                        // 0: Timón exterior (372, 226)
+                        // 1: Cubierta media (590, 228)
+                        // 2: Mástil (830, 226)
+                        // 3: Proa hacia el viento (980, 226)
+                        // 4: Vigía alto (848, 52)
+                        int spot = (i + UnityEngine.Random.Range(0, 4)) % 5;
+                        switch (spot)
+                        {
+                            case 0:
+                                token.TargetLeft = 372f + UnityEngine.Random.Range(-15f, 15f);
+                                token.TargetTop = 226f;
+                                break;
+                            case 1:
+                                token.TargetLeft = 590f + UnityEngine.Random.Range(-35f, 35f);
+                                token.TargetTop = 228f;
+                                break;
+                            case 2:
+                                token.TargetLeft = 830f + UnityEngine.Random.Range(-20f, 20f);
+                                token.TargetTop = 226f;
+                                break;
+                            case 3:
+                                token.TargetLeft = 980f + UnityEngine.Random.Range(-15f, 15f);
+                                token.TargetTop = 226f;
+                                break;
+                            case 4:
+                                if (i == 2)
+                                {
+                                    token.TargetLeft = 848f;
+                                    token.TargetTop = 52f;
+                                }
+                                else
+                                {
+                                    token.TargetLeft = 700f + UnityEngine.Random.Range(-25f, 25f);
+                                    token.TargetTop = 228f;
+                                }
+                                break;
+                        }
+                        token.NextWanderTime = now + UnityEngine.Random.Range(4f, 8f);
+                    }
+                    target = new Vector2(token.TargetLeft, token.TargetTop);
                 }
                 else
                 {
-                    token.Root.style.opacity = 1f;
-                }
+                    isAssigned = token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.IsBuilt;
+                    bool isExteriorStation = isAssigned && (token.Crew.AssignedRoom.Type == RoomType.ExteriorHelm 
+                                                        || token.Crew.AssignedRoom.Type == RoomType.Mast 
+                                                        || token.Crew.AssignedRoom.Type == RoomType.CrowNest);
 
-                if (isAssigned)
-                {
-                    RoomState room = token.Crew.AssignedRoom;
-                    int workerIndex = room.Workers.IndexOf(token.Crew);
-                    if (workerIndex < 0)
-                        workerIndex = 0;
-
-                    if (room.Type == RoomType.ExteriorHelm)
+                    // En modo navegación exterior, los tripulantes dentro de las salas quedan ocultos tras el casco,
+                    // pero los que están en cubierta o estaciones exteriores permanecen siempre visibles.
+                    if (isAssigned && !isExteriorStation)
                     {
-                        // Puesto 0: Timón en cubierta
-                        target = new Vector2(372f, 226f);
-                    }
-                    else if (room.Type == RoomType.Mast)
-                    {
-                        // Puesto 1: Mástil en cubierta (hasta 2 marineros)
-                        float mastOffset = (workerIndex == 0 ? -20f : 24f);
-                        target = new Vector2(850f + mastOffset, 226f);
-                    }
-                    else if (room.Type == RoomType.CrowNest)
-                    {
-                        // Puesto 2: Vigía en la cofia alta del mástil
-                        target = new Vector2(848f, 52f);
+                        token.Root.style.opacity = Mathf.Clamp01(1f - exteriorHullOpacity);
                     }
                     else
                     {
-                        Vector2 roomCenter = CanvasToShipUi(GetSlotCanvasPosition(room.SlotIndex));
-                        float offsetX = (workerIndex - (room.Workers.Count - 1) * 0.5f) * 26f;
-                        float centerX = roomCenter.x + offsetX;
-                        float targetY = roomCenter.y + RoomSize.y * 0.5f - tokenSize.y - 4f;
-                        target = new Vector2(centerX - tokenSize.x * 0.5f, targetY);
-                    }
-                }
-                else
-                {
-                    Vector2 current = new Vector2(token.CurrentLeft, token.CurrentTop);
-                    Vector2 wanderTarget = new Vector2(token.TargetLeft, token.TargetTop);
-                    float deckFloorY = 320f;
-                    if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 2f)
-                    {
-                        token.TargetLeft = UnityEngine.Random.Range(380f, 1020f) - tokenSize.x * 0.5f;
-                        token.TargetTop = deckFloorY - tokenSize.y + UnityEngine.Random.Range(-2f, 2f);
-                        token.NextWanderTime = now + UnityEngine.Random.Range(2.5f, 5f);
+                        token.Root.style.opacity = 1f;
                     }
 
-                    target = new Vector2(token.TargetLeft, token.TargetTop);
+                    if (isAssigned)
+                    {
+                        RoomState room = token.Crew.AssignedRoom;
+                        int workerIndex = room.Workers.IndexOf(token.Crew);
+                        if (workerIndex < 0)
+                            workerIndex = 0;
+
+                        if (room.Type == RoomType.ExteriorHelm)
+                        {
+                            // Puesto 0: Timón en cubierta
+                            target = new Vector2(372f, 226f);
+                        }
+                        else if (room.Type == RoomType.Mast)
+                        {
+                            // Puesto 1: Mástil en cubierta (hasta 2 marineros)
+                            float mastOffset = (workerIndex == 0 ? -20f : 24f);
+                            target = new Vector2(850f + mastOffset, 226f);
+                        }
+                        else if (room.Type == RoomType.CrowNest)
+                        {
+                            // Puesto 2: Vigía en la cofia alta del mástil
+                            target = new Vector2(848f, 52f);
+                        }
+                        else
+                        {
+                            Vector2 roomCenter = CanvasToShipUi(GetSlotCanvasPosition(room.SlotIndex));
+                            float offsetX = (workerIndex - (room.Workers.Count - 1) * 0.5f) * 26f;
+                            float centerX = roomCenter.x + offsetX;
+                            float targetY = roomCenter.y + RoomSize.y * 0.5f - tokenSize.y - 4f;
+                            target = new Vector2(centerX - tokenSize.x * 0.5f, targetY);
+                        }
+                    }
+                    else
+                    {
+                        Vector2 current = new Vector2(token.CurrentLeft, token.CurrentTop);
+                        Vector2 wanderTarget = new Vector2(token.TargetLeft, token.TargetTop);
+                        float deckFloorY = 320f;
+                        if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 2f)
+                        {
+                            token.TargetLeft = UnityEngine.Random.Range(380f, 1020f) - tokenSize.x * 0.5f;
+                            token.TargetTop = deckFloorY - tokenSize.y + UnityEngine.Random.Range(-2f, 2f);
+                            token.NextWanderTime = now + UnityEngine.Random.Range(2.5f, 5f);
+                        }
+
+                        target = new Vector2(token.TargetLeft, token.TargetTop);
+                    }
                 }
 
                 Vector2 from = new Vector2(token.CurrentLeft, token.CurrentTop);
@@ -2132,8 +2934,17 @@ namespace ShiftingWinds
                 }
                 else
                 {
-                    // Personaje quieto o trabajando según su sala
-                    if (isAssigned)
+                    // En pantalla de inicio, la tripulación respira y contempla el horizonte sobre la cubierta
+                    if (isMainMenuActive)
+                    {
+                        float breathe = Mathf.Sin(now * 3f + i * 1.6f) * 1.2f;
+                        token.Root.style.left = token.CurrentLeft;
+                        token.Root.style.top = token.CurrentTop + breathe;
+                        token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
+                        token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                        if (token.StatusIcon != null) token.StatusIcon.text = "";
+                    }
+                    else if (isAssigned)
                     {
                         RoomType type = token.Crew.AssignedRoom.Definition.type;
                         switch (type)
@@ -2141,7 +2952,7 @@ namespace ShiftingWinds
                             case RoomType.Beds:
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "💤";
+                                    token.StatusIcon.text = "";
                                     token.StatusIcon.style.top = -18f + Mathf.Sin(now * 2.2f + i) * 3f;
                                 }
                                 float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
@@ -2156,7 +2967,7 @@ namespace ShiftingWinds
                                 float chopTilt = Mathf.Sin(now * 7f + i) * 3f;
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "🍳";
+                                    token.StatusIcon.text = "";
                                     token.StatusIcon.style.top = -16f - chopHop;
                                 }
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
@@ -2171,7 +2982,7 @@ namespace ShiftingWinds
                                 float strikeTilt = cycle < 0.7f ? -cycle * 4.5f : (cycle - 0.7f) * 6f;
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "🔨";
+                                    token.StatusIcon.text = "";
                                     token.StatusIcon.style.top = -16f + (cycle >= 0.7f ? 2f : 0f);
                                 }
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
@@ -2183,7 +2994,7 @@ namespace ShiftingWinds
                             case RoomType.Helm:
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "🧭";
+                                    token.StatusIcon.text = "";
                                     token.StatusIcon.style.top = -16f;
                                 }
                                 float helmSway = Mathf.Sin(now * 1.8f) * 3.5f;
@@ -2198,7 +3009,7 @@ namespace ShiftingWinds
                                 float recTilt = Mathf.Sin(now * 2.5f + i) * 3.5f;
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "☕";
+                                    token.StatusIcon.text = "";
                                     token.StatusIcon.style.top = -16f - recHop;
                                 }
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
@@ -2210,7 +3021,7 @@ namespace ShiftingWinds
                             case RoomType.ExteriorHelm:
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "⛵";
+                                    token.StatusIcon.text = "";
                                     token.StatusIcon.style.top = -16f;
                                 }
                                 float extHelmSway = Mathf.Sin(now * 1.8f) * 4f;
@@ -2223,7 +3034,7 @@ namespace ShiftingWinds
                             case RoomType.Mast:
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "⚓";
+                                    token.StatusIcon.text = "";
                                     token.StatusIcon.style.top = -16f;
                                 }
                                 float pullCycle = Mathf.Sin(now * 3.4f + i * 1.6f);
@@ -2239,7 +3050,7 @@ namespace ShiftingWinds
                             case RoomType.CrowNest:
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "🔭";
+                                    token.StatusIcon.text = "";
                                     token.StatusIcon.style.top = -16f;
                                 }
                                 float scanCycle = Mathf.Sin(now * 1.1f);
@@ -2790,36 +3601,7 @@ namespace ShiftingWinds
 
         public static string GetBiomeSymbol(BiomeDefinition biome)
         {
-            if (biome == null)
-                return "\u25CF";
-
-            switch (biome.category)
-            {
-                case BiomeCategory.CentralHub:
-                    return "\u2693"; // ⚓ Anchor
-                case BiomeCategory.Forest:
-                    return "\U0001F332"; // 🌲 Evergreen
-                case BiomeCategory.DenseForest:
-                    return "\U0001F33F"; // 🌿 Herb
-                case BiomeCategory.RuinedCity:
-                    return "\U0001F3D9"; // 🏙 Cityscape
-                case BiomeCategory.SmallTown:
-                    return "\U0001F3D8"; // 🏘 Houses
-                case BiomeCategory.NomadSettlement:
-                    return "\u26FA"; // ⛺ Tent
-                case BiomeCategory.Desert:
-                    return "\U0001F3DC"; // 🏜 Desert
-                case BiomeCategory.Ocean:
-                    return "\U0001F30A"; // 🌊 Water wave
-                case BiomeCategory.Farm:
-                    return "\U0001F33E"; // 🌾 Grain
-                case BiomeCategory.ThemePark:
-                    return "\U0001F3A1"; // 🎡 Ferris wheel
-                case BiomeCategory.AbandonedChurch:
-                    return "\u26EA"; // ⛪ Church
-                default:
-                    return "\u25CF";
-            }
+            return string.Empty;
         }
 
         private void AddMapNode(GameState state, int index)
@@ -2942,7 +3724,21 @@ namespace ShiftingWinds
                 return;
 
             if (mapTooltipIcon != null)
-                mapTooltipIcon.text = GetBiomeSymbol(definition.biome);
+                mapTooltipIcon.text = string.Empty;
+
+            if (mapTooltipSprite != null)
+            {
+                Sprite pinSprite = definition.EffectiveIcon;
+                if (pinSprite != null)
+                {
+                    mapTooltipSprite.sprite = pinSprite;
+                    mapTooltipSprite.style.display = DisplayStyle.Flex;
+                }
+                else
+                {
+                    mapTooltipSprite.style.display = DisplayStyle.None;
+                }
+            }
 
             if (mapTooltipName != null)
                 mapTooltipName.text = Localization.MapNodeName(definition);
@@ -3797,7 +4593,10 @@ namespace ShiftingWinds
                 || IsOpen(eventModal)
                 || IsOpen(gameOverModal)
                 || IsOpen(customPromptModal)
-                || IsOpen(windShiftModal);
+                || IsOpen(windShiftModal)
+                || IsOpen(settingsModal)
+                || IsOpen(pauseModal)
+                || IsOpen(slotsModal);
         }
 
         private bool IsInteractiveElement(VisualElement el)
@@ -3821,7 +4620,7 @@ namespace ShiftingWinds
 
         private void OnRootPointerDown(PointerDownEvent evt)
         {
-            if (IsAnyModalOpen() || isPanningCamera)
+            if (isMainMenuActive || IsAnyModalOpen() || isPanningCamera)
                 return;
 
             // Admitir arrastre con clic izquierdo (0), clic derecho (1) o botón central (2)
@@ -4151,17 +4950,7 @@ namespace ShiftingWinds
 
         private static string GetRoomIcon(RoomType type)
         {
-            switch (type)
-            {
-                case RoomType.Beds: return "🛏️";
-                case RoomType.Kitchen: return "🍳";
-                case RoomType.Workshop: return "🔨";
-                case RoomType.Recreation: return "☕";
-                case RoomType.ExteriorHelm: return "⛵";
-                case RoomType.Mast: return "⚓";
-                case RoomType.CrowNest: return "🔭";
-                default: return "🏠";
-            }
+            return string.Empty;
         }
 
         private void ShowRoomTooltip(PointerEnterEvent evt, RoomSlotUI roomSlot)
@@ -4174,7 +4963,7 @@ namespace ShiftingWinds
 
             if (room == null || !room.IsBuilt)
             {
-                if (tooltipIcon != null) tooltipIcon.text = "📐";
+                if (tooltipIcon != null) tooltipIcon.text = string.Empty;
                 if (tooltipTitle != null) tooltipTitle.text = Localization.T("ui.room.empty_title");
                 if (tooltipTag != null) tooltipTag.text = Localization.T("ui.tooltip.tag.bay");
                 if (tooltipDesc != null) tooltipDesc.text = Localization.T("ui.tooltip.bay_desc");
@@ -5378,6 +6167,9 @@ namespace ShiftingWinds
 
             state.IsInitialEmbarkationPending = false;
             controller.AddLog(Localization.T("log.embark_success", state.ShipName));
+
+            // Guardar automáticamente la nueva expedición en la ranura activa
+            SaveSystem.Save(state, SaveSystem.ActiveSlotIndex);
 
             Hide(embarkModal);
             Refresh();
