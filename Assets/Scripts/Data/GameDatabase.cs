@@ -44,6 +44,8 @@ namespace ShiftingWinds
 
         [Header("Arte de fondo y casco (sustituible)")]
         public Sprite shipHullSprite;
+        [Tooltip("Cubierta exterior del casco que cubre las salas al alejarse del todo (vista de navegación exterior).")]
+        public Sprite shipExteriorCoverSprite;
         [Tooltip("Sprite del barco posado en tierra (tren de aterrizaje, anclas desplegadas).")]
         public Sprite shipLandedSprite;
         public Sprite skySprite;

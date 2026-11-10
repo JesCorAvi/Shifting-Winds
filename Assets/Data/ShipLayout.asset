@@ -16,22 +16,22 @@ MonoBehaviour:
   canvasScale: 0.01
   hullWorldSize: {x: 22, y: 11}
   shipUiSize: {x: 1500, y: 750}
-  roomUiSize: {x: 260, y: 130}
-  crewTokenUiSize: {x: 84, y: 100}
+  roomUiSize: {x: 250, y: 128}
+  crewTokenUiSize: {x: 64, y: 94}
   panelScale: 1
   slotPositions:
-  - {x: -707, y: -22}
-  - {x: -312, y: -22}
-  - {x: 95, y: -22}
-  - {x: 500, y: -22}
-  - {x: -670, y: -245}
-  - {x: -257, y: -245}
-  - {x: 112, y: -245}
-  - {x: 482, y: -245}
+  - {x: -623, y: -40}
+  - {x: -235, y: -40}
+  - {x: 154, y: -40}
+  - {x: 543, y: -40}
+  - {x: -623, y: -242}
+  - {x: -235, y: -242}
+  - {x: 154, y: -242}
+  - {x: 543, y: -242}
   crewDeckPositions:
-  - {x: -196, y: 145}
-  - {x: -98, y: 145}
-  - {x: 0, y: 145}
-  - {x: 98, y: 145}
-  - {x: 196, y: 145}
+  - {x: -484, y: 150}
+  - {x: -279, y: 150}
+  - {x: -73, y: 150}
+  - {x: 132, y: 150}
+  - {x: 337, y: 150}
   crewTokenScale: 1

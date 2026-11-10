@@ -4,6 +4,7 @@
     <ui:VisualElement name="app" class="app">
         <ui:VisualElement name="sky" class="sky" />
         <ui:VisualElement name="ground" class="ground" />
+        <ui:VisualElement name="clouds-container" class="clouds-container" picking-mode="Ignore" />
 
         <ui:VisualElement name="top-bar" class="top-bar">
             <ui:Label name="turn-label" text="Turn 1" class="turn" />
@@ -41,9 +42,24 @@
             <ui:Label name="phase-label" text="ENDLESS FLIGHT" class="phase-label" />
         </ui:VisualElement>
 
+        <ui:VisualElement name="view-mode-pill" class="view-mode-pill hidden" picking-mode="Ignore">
+            <ui:Label name="view-mode-label" text="⛵ MODO NAVEGACIÓN EXTERIOR" class="view-mode-label" />
+        </ui:VisualElement>
+
         <ui:VisualElement name="ship" class="ship">
+            <ui:VisualElement name="ship-propeller" class="ship-propeller" picking-mode="Ignore" />
             <ui:VisualElement name="room-layer" class="layer" />
+            <ui:VisualElement name="ship-exterior-cover" class="ship-exterior-cover" picking-mode="Ignore" />
+            <ui:VisualElement name="xray-scan-beam" class="xray-scan-beam" picking-mode="Ignore" />
             <ui:VisualElement name="crew-deck" class="layer" />
+        </ui:VisualElement>
+        <ui:VisualElement name="fore-wind-container" class="fore-wind-container" picking-mode="Ignore" />
+
+        <ui:VisualElement name="zoom-controls" class="zoom-controls">
+            <ui:Button name="zoom-in-btn" text="+" class="zoom-btn" />
+            <ui:Button name="zoom-reset-btn" text="100%" class="zoom-btn zoom-reset-btn" />
+            <ui:Button name="zoom-out-btn" text="−" class="zoom-btn" />
+            <ui:Button name="view-toggle-btn" text="⛵" class="zoom-btn view-toggle-btn" />
         </ui:VisualElement>
 
         <ui:VisualElement name="log-panel" class="log-panel">

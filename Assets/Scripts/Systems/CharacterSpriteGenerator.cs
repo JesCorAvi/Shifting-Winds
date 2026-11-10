@@ -101,7 +101,7 @@ namespace ShiftingWinds
         /// <summary>
         /// Genera o recupera de caché el sprite de cuerpo completo para la nave (64x96).
         /// </summary>
-        public static Sprite GenerateCharacterToken(CrewAppearance appearance, CharacterCustomizationLibrary library, int width = 64, int height = 96)
+        public static Sprite GenerateCharacterToken(CrewAppearance appearance, CharacterCustomizationLibrary library, int width = 64, int height = 76)
         {
             if (appearance == null)
                 appearance = new CrewAppearance();
@@ -793,7 +793,7 @@ namespace ShiftingWinds
         }
 
         // =========================================================================
-        // PERSONAJE COMPLETO EN LA NAVE (64x96)
+        // PERSONAJE COMPLETO EN LA NAVE (64x76) - ESTILO PIXEL ART CHIBI 16-BIT
         // =========================================================================
 
         private static void DrawFullBodyToken(Color32[] px, int w, int h, CrewAppearance app, CharacterCustomizationLibrary lib)
@@ -808,361 +808,484 @@ namespace ShiftingWinds
             int cx = w / 2; // 32
             Color32 skin = app.skinColor;
             Color32 skinShadow = MultiplyColor(skin, 0.82f);
+            Color32 hair = app.hairColor;
+            Color32 hairShadow = MultiplyColor(hair, 0.72f);
+            Color32 hairHigh = LerpColor(hair, new Color32(255, 255, 255, 255), 0.35f);
+
             Color32 clothPrimary = app.outfitPrimaryColor;
             Color32 clothSecondary = app.outfitSecondaryColor;
-            Color32 bootsColor = new Color32(32, 26, 22, 255);
-            Color32 beltColor = new Color32(45, 36, 28, 255);
-            Color32 buckleColor = new Color32(200, 160, 50, 255);
-            Color32 hair = app.hairColor;
-            Color32 eyeColor = new Color32(30, 25, 25, 255);
+            Color32 clothPrimaryShadow = MultiplyColor(clothPrimary, 0.78f);
+            Color32 clothSecondaryShadow = MultiplyColor(clothSecondary, 0.78f);
 
-            // Parámetros morfológicos según Tipo de Cuerpo para el muñeco en la nave:
-            int legInnerSpacing = 4;
-            int legWidth = 8;
-            int waistHalfWidth = 12;
-            int shoulderHalfWidth = 13;
-            int armWidth = 4;
-            int neckHalfWidth = 4;
+            Color32 bootsColor = new Color32(28, 34, 45, 255);
+            Color32 bootsHighlight = new Color32(48, 58, 78, 255);
+            Color32 bootsSole = new Color32(16, 20, 28, 255);
+            Color32 pantsColor = new Color32(45, 52, 62, 255);
+            Color32 pantsShadow = new Color32(30, 36, 44, 255);
+            Color32 beltColor = new Color32(24, 24, 28, 255);
+            Color32 buckleColor = new Color32(235, 185, 55, 255);
+            Color32 brassColor = new Color32(235, 185, 55, 255);
+            Color32 steelColor = new Color32(140, 150, 160, 255);
+            Color32 whiteColor = new Color32(245, 245, 250, 255);
+            Color32 darkBlack = new Color32(18, 18, 22, 255);
+
+            // Proporciones morfológicas según Tipo de Cuerpo
+            int legWidth = 6;
+            int legSpacing = 3;
+            int waistHalfWidth = 9;
+            int shoulderHalfWidth = 12;
+            int armWidth = 3;
             int headRadiusX = 9;
+            int headRadiusY = 8;
 
-            if (app.bodyTypeId == "slender")
+            string bodyTypeId = app.bodyTypeId ?? "normal";
+            if (bodyTypeId == "slender")
             {
-                legInnerSpacing = 4;
-                legWidth = 6;              // Piernas más delgadas
-                waistHalfWidth = 9;         // Torso estrecho
-                shoulderHalfWidth = 11;
-                armWidth = 3;              // Brazos delgados
-                neckHalfWidth = 3;
-                headRadiusX = 8;           // Cabeza más fina
+                legWidth = 5;
+                waistHalfWidth = 8;
+                shoulderHalfWidth = 10;
+                armWidth = 3;
+                headRadiusX = 8;
             }
-            else if (app.bodyTypeId == "muscular")
+            else if (bodyTypeId == "muscular")
             {
-                legInnerSpacing = 4;
-                legWidth = 8;
-                waistHalfWidth = 11;        // Cintura ceñida
-                shoulderHalfWidth = 17;    // Hombros anchos en V pronunciada
-                armWidth = 5;              // Brazos fuertes y definidos
-                neckHalfWidth = 5;
+                legWidth = 7;
+                waistHalfWidth = 9;
+                shoulderHalfWidth = 14;
+                armWidth = 4;
                 headRadiusX = 9;
             }
-            else if (app.bodyTypeId == "heavy")
+            else if (bodyTypeId == "heavy")
             {
-                legInnerSpacing = 3;
-                legWidth = 11;             // Piernas gruesas
-                waistHalfWidth = 16;        // Torso y cintura macizos y anchos
-                shoulderHalfWidth = 17;
-                armWidth = 5;
-                neckHalfWidth = 7;
-                headRadiusX = 11;          // Cabeza más ancha
+                legWidth = 8;
+                legSpacing = 2;
+                waistHalfWidth = 12;
+                shoulderHalfWidth = 14;
+                armWidth = 4;
+                headRadiusX = 10;
             }
 
-            // 1. Botas / Pies (y: 2 a 14)
-            for (int y = 2; y <= 14; y++)
+            // 1. Botas / Pies (y: 1 a 10)
+            // Bota izquierda
+            SetPixelSafe(px, w, h, cx - legSpacing - legWidth - 1, 1, bootsSole);
+            for (int x = cx - legSpacing - legWidth; x <= cx - legSpacing; x++) SetPixelSafe(px, w, h, x, 1, bootsSole);
+            for (int y = 2; y <= 5; y++)
             {
-                for (int x = cx - legInnerSpacing - legWidth - 1; x <= cx - legInnerSpacing; x++) SetPixelSafe(px, w, h, x, y, bootsColor);
-                for (int x = cx + legInnerSpacing; x <= cx + legInnerSpacing + legWidth + 1; x++) SetPixelSafe(px, w, h, x, y, bootsColor);
+                for (int x = cx - legSpacing - legWidth - 1; x <= cx - legSpacing; x++) SetPixelSafe(px, w, h, x, y, bootsColor);
+            }
+            for (int y = 2; y <= 4; y++)
+            {
+                SetPixelSafe(px, w, h, cx - legSpacing - legWidth - 2, y, bootsColor);
+            }
+            for (int y = 6; y <= 10; y++)
+            {
+                for (int x = cx - legSpacing - legWidth; x <= cx - legSpacing; x++) SetPixelSafe(px, w, h, x, y, bootsColor);
+                SetPixelSafe(px, w, h, cx - legSpacing - legWidth, y, bootsHighlight);
             }
 
-            // 2. Piernas / Pantalones (y: 15 a 38)
-            for (int y = 15; y <= 38; y++)
+            // Bota derecha
+            for (int x = cx + legSpacing; x <= cx + legSpacing + legWidth; x++) SetPixelSafe(px, w, h, x, 1, bootsSole);
+            SetPixelSafe(px, w, h, cx + legSpacing + legWidth + 1, 1, bootsSole);
+            for (int y = 2; y <= 5; y++)
             {
-                for (int x = cx - legInnerSpacing - legWidth; x <= cx - legInnerSpacing; x++)
+                for (int x = cx + legSpacing; x <= cx + legSpacing + legWidth + 1; x++) SetPixelSafe(px, w, h, x, y, bootsColor);
+            }
+            for (int y = 2; y <= 4; y++)
+            {
+                SetPixelSafe(px, w, h, cx + legSpacing + legWidth + 2, y, bootsColor);
+            }
+            for (int y = 6; y <= 10; y++)
+            {
+                for (int x = cx + legSpacing; x <= cx + legSpacing + legWidth; x++) SetPixelSafe(px, w, h, x, y, bootsColor);
+                SetPixelSafe(px, w, h, cx + legSpacing + 1, y, bootsHighlight);
+            }
+
+            // 2. Piernas / Pantalones (y: 11 a 26)
+            for (int y = 11; y <= 26; y++)
+            {
+                for (int x = cx - legSpacing - legWidth; x <= cx - legSpacing; x++)
                 {
-                    Color32 c = (x == cx - legInnerSpacing || x == cx - legInnerSpacing - legWidth) ? MultiplyColor(clothSecondary, 0.8f) : clothSecondary;
+                    Color32 c = (x >= cx - legSpacing - 1) ? pantsShadow : pantsColor;
                     SetPixelSafe(px, w, h, x, y, c);
                 }
-                for (int x = cx + legInnerSpacing; x <= cx + legInnerSpacing + legWidth; x++)
+                for (int x = cx + legSpacing; x <= cx + legSpacing + legWidth; x++)
                 {
-                    Color32 c = (x == cx + legInnerSpacing || x == cx + legInnerSpacing + legWidth) ? MultiplyColor(clothSecondary, 0.8f) : clothSecondary;
+                    Color32 c = (x <= cx + legSpacing + 1) ? pantsShadow : pantsColor;
                     SetPixelSafe(px, w, h, x, y, c);
                 }
             }
-
-            // 3. Cinturón y Hebilla (y: 39 a 43)
-            for (int y = 39; y <= 43; y++)
+            for (int y = 24; y <= 26; y++)
             {
-                for (int x = cx - waistHalfWidth; x <= cx + waistHalfWidth; x++)
-                {
-                    SetPixelSafe(px, w, h, x, y, beltColor);
-                }
-                for (int x = cx - 2; x <= cx + 2; x++)
-                {
-                    SetPixelSafe(px, w, h, x, y, buckleColor);
-                }
+                for (int x = cx - legSpacing; x <= cx + legSpacing; x++) SetPixelSafe(px, w, h, x, y, pantsShadow);
             }
 
-            string tokenOutfitId = app.outfitId ?? "pilot_tunic";
-            Color32 brassToken = new Color32(230, 185, 60, 255);
-            Color32 steelToken = new Color32(115, 122, 132, 255);
-            Color32 rivetToken = new Color32(230, 235, 245, 255);
+            string outfitId = app.outfitId ?? "pilot_tunic";
 
-            // Extensiones inferiores específicas de ciertos atuendos (Faldas nómadas / Faldones de abrigo):
-            if (tokenOutfitId == "nomad_robes")
+            // Faldones de abrigo o túnica nómada
+            if (outfitId == "nomad_robes")
             {
-                // Ropajes Nómadas: Falda/túnica larga que baja cubriendo los muslos hasta y = 26
-                for (int y = 26; y <= 43; y++)
+                for (int y = 16; y <= 26; y++)
                 {
                     for (int x = cx - waistHalfWidth - 1; x <= cx + waistHalfWidth + 1; x++)
                     {
-                        Color32 c = (y == 26 || Mathf.Abs(x - cx) > waistHalfWidth) ? MultiplyColor(clothPrimary, 0.82f) : clothPrimary;
+                        Color32 c = (Mathf.Abs(x - cx) >= waistHalfWidth) ? clothSecondary : clothPrimary;
                         SetPixelSafe(px, w, h, x, y, c);
                     }
                 }
             }
-            else if (tokenOutfitId == "sailor_coat")
+            else if (outfitId == "sailor_coat")
             {
-                // Capote Marinero: Faldones laterales largos del abrigo que caen hasta las rodillas (y = 20)
-                for (int y = 20; y <= 43; y++)
+                for (int y = 14; y <= 26; y++)
                 {
-                    for (int x = cx - waistHalfWidth - 2; x <= cx - legInnerSpacing - 3; x++)
-                        SetPixelSafe(px, w, h, x, y, clothPrimary);
-                    for (int x = cx + legInnerSpacing + 3; x <= cx + waistHalfWidth + 2; x++)
-                        SetPixelSafe(px, w, h, x, y, clothPrimary);
+                    for (int x = cx - waistHalfWidth - 2; x <= cx - legSpacing - 1; x++) SetPixelSafe(px, w, h, x, y, clothPrimary);
+                    for (int x = cx + legSpacing + 1; x <= cx + waistHalfWidth + 2; x++) SetPixelSafe(px, w, h, x, y, clothPrimary);
                 }
             }
 
-            // 4. Torso / Atuendo (y: 44 a 65)
-            for (int y = 44; y <= 65; y++)
+            // 3. Cinturón y Hebilla (y: 27 a 30)
+            for (int y = 27; y <= 30; y++)
             {
-                float t = (float)(y - 44) / (65 - 44);
-                int currentTorsoHalfWidth = (int)Mathf.Lerp(waistHalfWidth, shoulderHalfWidth, t);
+                for (int x = cx - waistHalfWidth; x <= cx + waistHalfWidth; x++) SetPixelSafe(px, w, h, x, y, beltColor);
+                for (int x = cx - 2; x <= cx + 2; x++) SetPixelSafe(px, w, h, x, y, buckleColor);
+            }
+            SetPixelSafe(px, w, h, cx, 28, darkBlack);
+            SetPixelSafe(px, w, h, cx, 29, darkBlack);
 
-                for (int x = cx - currentTorsoHalfWidth; x <= cx + currentTorsoHalfWidth; x++)
+            // 4. Torso / Atuendo (y: 31 a 48)
+            for (int y = 31; y <= 48; y++)
+            {
+                float t = (float)(y - 31) / 17f;
+                int hw = (int)Mathf.Lerp(waistHalfWidth, shoulderHalfWidth, t);
+
+                for (int x = cx - hw; x <= cx + hw; x++)
                 {
                     Color32 c = clothPrimary;
-
-                    if (tokenOutfitId == "mechanic_overalls")
-                    {
-                        // Tirantes verticales sobre camiseta
-                        bool isStrap = Mathf.Abs(Mathf.Abs(x - cx) - 6) <= 1;
-                        c = isStrap ? clothSecondary : new Color32(45, 50, 58, 255);
-                    }
-                    else if (tokenOutfitId == "wanderer_vest")
-                    {
-                        // Chaleco abierto: centro en color secundario, laterales en color principal
-                        c = (Mathf.Abs(x - cx) <= 4) ? clothSecondary : clothPrimary;
-                    }
-                    else
-                    {
-                        // Solapa central estándar
-                        if (Mathf.Abs(x - cx) <= 2) c = clothSecondary;
-                    }
-
+                    if (x <= cx - hw + 1 || x >= cx + hw - 1)
+                        c = clothPrimaryShadow;
                     SetPixelSafe(px, w, h, x, y, c);
                 }
             }
 
-            // Detalles superpuestos en el torso del muñeco:
-            if (tokenOutfitId == "pilot_tunic")
+            // Detalles según Atuendo
+            if (outfitId == "pilot_tunic")
             {
-                // Hombreras / Galones en hombros y botones dorados
-                for (int x = cx - shoulderHalfWidth; x <= cx - shoulderHalfWidth + 4; x++)
-                    SetPixelSafe(px, w, h, x, 65, clothSecondary);
-                for (int x = cx + shoulderHalfWidth - 4; x <= cx + shoulderHalfWidth; x++)
-                    SetPixelSafe(px, w, h, x, 65, clothSecondary);
-
-                SetPixelSafe(px, w, h, cx + 2, 50, brassToken);
-                SetPixelSafe(px, w, h, cx + 2, 56, brassToken);
-                SetPixelSafe(px, w, h, cx + 2, 62, brassToken);
-            }
-            else if (tokenOutfitId == "nomad_robes")
-            {
-                // Bufanda envolvente alrededor del cuello y pecho
-                for (int y = 63; y <= 70; y++)
+                for (int y = 31; y <= 47; y++) SetPixelSafe(px, w, h, cx, y, clothPrimaryShadow);
+                int[] buttonY = new int[] { 34, 38, 42, 46 };
+                foreach (int by in buttonY)
                 {
-                    for (int x = cx - 11; x <= cx + 11; x++)
-                        SetPixelSafe(px, w, h, x, y, clothSecondary);
-                }
-            }
-            else if (tokenOutfitId == "scrap_armor")
-            {
-                // Hombrera metálica masiva en hombro izquierdo
-                for (int y = 57; y <= 66; y++)
-                {
-                    for (int x = cx - shoulderHalfWidth - armWidth - 2; x <= cx - shoulderHalfWidth + 2; x++)
-                        SetPixelSafe(px, w, h, x, y, steelToken);
-                }
-                SetPixelSafe(px, w, h, cx - shoulderHalfWidth - armWidth - 1, 65, rivetToken);
-                SetPixelSafe(px, w, h, cx - shoulderHalfWidth + 1, 65, rivetToken);
-
-                // Peto de chatarra en el pecho
-                for (int y = 49; y <= 60; y++)
-                {
-                    for (int x = cx - 7; x <= cx + 7; x++)
-                        SetPixelSafe(px, w, h, x, y, steelToken);
-                }
-                SetPixelSafe(px, w, h, cx - 5, 58, rivetToken);
-                SetPixelSafe(px, w, h, cx + 5, 58, rivetToken);
-            }
-            else if (tokenOutfitId == "wanderer_vest")
-            {
-                // Bandolera diagonal cruzada en el pecho
-                for (int y = 44; y <= 65; y++)
-                {
-                    int bx = cx + (int)((55 - y) * 0.7f);
-                    SetPixelSafe(px, w, h, bx, y, new Color32(40, 32, 24, 255));
-                    SetPixelSafe(px, w, h, bx + 1, y, new Color32(40, 32, 24, 255));
-                    if (y % 4 == 0) SetPixelSafe(px, w, h, bx, y, brassToken);
-                }
-            }
-
-            // 5. Brazos y Manos (y: 42 a 63)
-            for (int y = 42; y <= 63; y++)
-            {
-                float t = (float)(Mathf.Clamp(y, 44, 65) - 44) / (65 - 44);
-                int currentTorsoHalfWidth = (int)Mathf.Lerp(waistHalfWidth, shoulderHalfWidth, t);
-
-                // Mecánicos y vagabundos tienen mangas arremangadas (piel visible en antebrazos)
-                Color32 armCol = clothPrimary;
-                if (y <= 46) armCol = skin;
-                else if ((tokenOutfitId == "mechanic_overalls" || tokenOutfitId == "wanderer_vest") && y <= 54)
-                    armCol = skin;
-
-                for (int x = cx - currentTorsoHalfWidth - armWidth; x <= cx - currentTorsoHalfWidth - 1; x++)
-                    SetPixelSafe(px, w, h, x, y, armCol);
-                for (int x = cx + currentTorsoHalfWidth + 1; x <= cx + currentTorsoHalfWidth + armWidth; x++)
-                    SetPixelSafe(px, w, h, x, y, armCol);
-            }
-
-            // 6. Cuello (y: 66 a 69)
-            for (int y = 66; y <= 69; y++)
-            {
-                for (int x = cx - neckHalfWidth; x <= cx + neckHalfWidth; x++)
-                {
-                    SetPixelSafe(px, w, h, x, y, skin);
-                }
-            }
-
-            // 7. Cabeza y Cara (y: 70 a 86)
-            headRadiusX = (int)(headRadiusX * app.bodyScale);
-            int headRadiusY = (int)(8 * app.bodyScale);
-            int headCenterY = 78;
-
-            for (int y = headCenterY - headRadiusY; y <= headCenterY + headRadiusY; y++)
-            {
-                for (int x = cx - headRadiusX; x <= cx + headRadiusX; x++)
-                {
-                    float dx = (float)(x - cx) / headRadiusX;
-                    float dy = (float)(y - headCenterY) / headRadiusY;
-                    if (dx * dx + dy * dy <= 1.0f)
+                    for (int bx = cx - 1; bx <= cx + 1; bx++)
                     {
-                        Color32 c = (Mathf.Abs(dx) > 0.85f || dy < -0.7f) ? skinShadow : skin;
+                        SetPixelSafe(px, w, h, bx, by, brassColor);
+                        SetPixelSafe(px, w, h, bx, by + 1, brassColor);
+                    }
+                }
+                for (int x = cx - shoulderHalfWidth; x <= cx - shoulderHalfWidth + 2; x++)
+                {
+                    SetPixelSafe(px, w, h, x, 47, brassColor);
+                    SetPixelSafe(px, w, h, x, 48, brassColor);
+                }
+                for (int x = cx + shoulderHalfWidth - 2; x <= cx + shoulderHalfWidth; x++)
+                {
+                    SetPixelSafe(px, w, h, x, 47, brassColor);
+                    SetPixelSafe(px, w, h, x, 48, brassColor);
+                }
+            }
+            else if (outfitId == "mechanic_overalls")
+            {
+                for (int y = 31; y <= 48; y++)
+                {
+                    for (int bx = cx - 5; bx <= cx - 3; bx++) SetPixelSafe(px, w, h, bx, y, clothSecondary);
+                    for (int bx = cx + 3; bx <= cx + 5; bx++) SetPixelSafe(px, w, h, bx, y, clothSecondary);
+                }
+                for (int y = 40; y <= 48; y++)
+                {
+                    for (int bx = cx - 2; bx <= cx + 2; bx++) SetPixelSafe(px, w, h, bx, y, new Color32(160, 155, 145, 255));
+                }
+                for (int y = 35; y <= 38; y++)
+                {
+                    for (int bx = cx - 6; bx <= cx - 3; bx++) SetPixelSafe(px, w, h, bx, y, new Color32(35, 45, 55, 255));
+                }
+            }
+            else if (outfitId == "scrap_armor")
+            {
+                for (int y = 38; y <= 46; y++)
+                {
+                    for (int bx = cx - 6; bx <= cx + 6; bx++) SetPixelSafe(px, w, h, bx, y, steelColor);
+                }
+                SetPixelSafe(px, w, h, cx - 4, 44, buckleColor);
+                SetPixelSafe(px, w, h, cx + 4, 44, buckleColor);
+                for (int y = 44; y <= 49; y++)
+                {
+                    for (int bx = cx - shoulderHalfWidth - armWidth - 1; bx <= cx - shoulderHalfWidth + 2; bx++)
+                        SetPixelSafe(px, w, h, bx, y, steelColor);
+                }
+                SetPixelSafe(px, w, h, cx - shoulderHalfWidth - armWidth, 48, buckleColor);
+            }
+            else if (outfitId == "wanderer_vest")
+            {
+                for (int y = 31; y <= 48; y++)
+                {
+                    int bx = cx + (int)((40 - y) * 0.5f);
+                    SetPixelSafe(px, w, h, bx, y, new Color32(30, 35, 45, 255));
+                    SetPixelSafe(px, w, h, bx + 1, y, new Color32(30, 35, 45, 255));
+                    if (y % 4 == 0) SetPixelSafe(px, w, h, bx, y, brassColor);
+                }
+            }
+            else if (outfitId == "nomad_robes")
+            {
+                for (int y = 46; y <= 51; y++)
+                {
+                    for (int bx = cx - 8; bx <= cx + 8; bx++) SetPixelSafe(px, w, h, bx, y, clothSecondary);
+                }
+            }
+
+            // 5. Brazos y Manos (y: 27 a 47)
+            for (int y = 27; y <= 47; y++)
+            {
+                float t = (float)(Mathf.Clamp(y, 31, 48) - 31) / 17f;
+                int hw = (int)Mathf.Lerp(waistHalfWidth, shoulderHalfWidth, t);
+                int axL = cx - hw - armWidth;
+                int axR = cx + hw + 1;
+
+                if (y < 31)
+                {
+                    for (int bx = axL + 1; bx <= axL + armWidth; bx++) SetPixelSafe(px, w, h, bx, y, skin);
+                    for (int bx = axR; bx <= axR + armWidth - 1; bx++) SetPixelSafe(px, w, h, bx, y, skin);
+                }
+                else
+                {
+                    Color32 armCol = (outfitId == "mechanic_overalls" && y <= 38) ? skin : clothPrimary;
+                    for (int bx = axL; bx <= axL + armWidth - 1; bx++) SetPixelSafe(px, w, h, bx, y, armCol);
+                    for (int bx = axR; bx <= axR + armWidth - 1; bx++) SetPixelSafe(px, w, h, bx, y, armCol);
+                    if (y == 31)
+                    {
+                        for (int bx = axL; bx <= axL + armWidth - 1; bx++) SetPixelSafe(px, w, h, bx, y, clothSecondary);
+                        for (int bx = axR; bx <= axR + armWidth - 1; bx++) SetPixelSafe(px, w, h, bx, y, clothSecondary);
+                    }
+                }
+            }
+
+            // 6. Cuello y Cuello de camisa (y: 48 a 52)
+            for (int bx = cx - 4; bx <= cx + 4; bx++)
+            {
+                SetPixelSafe(px, w, h, bx, 48, whiteColor);
+                SetPixelSafe(px, w, h, bx, 49, whiteColor);
+            }
+            for (int y = 50; y <= 52; y++)
+            {
+                for (int bx = cx - 3; bx <= cx + 3; bx++)
+                {
+                    Color32 c = (Mathf.Abs(bx - cx) >= 2 || y == 50) ? skinShadow : skin;
+                    SetPixelSafe(px, w, h, bx, y, c);
+                }
+            }
+
+            // 7. Cabeza y Rostro (y: 53 a 68)
+            int headCenterY = 60;
+            for (int y = 53; y <= 68; y++)
+            {
+                float dy = (float)(y - headCenterY) / headRadiusY;
+                if (Mathf.Abs(dy) <= 1.0f)
+                {
+                    int hw = (int)(Mathf.Sqrt(Mathf.Max(0f, 1.0f - dy * dy)) * headRadiusX);
+                    for (int x = cx - hw; x <= cx + hw; x++)
+                    {
+                        Color32 c = skin;
+                        if (x <= cx - hw + 1 || x >= cx + hw - 1 || dy < -0.4f)
+                            c = skinShadow;
                         SetPixelSafe(px, w, h, x, y, c);
                     }
                 }
             }
 
-            // 8. Ojos (y: 77 a 78)
-            SetPixelSafe(px, w, h, cx - 4, 78, eyeColor);
-            SetPixelSafe(px, w, h, cx - 4, 77, eyeColor);
-            SetPixelSafe(px, w, h, cx + 4, 78, eyeColor);
-            SetPixelSafe(px, w, h, cx + 4, 77, eyeColor);
-
-            // 9. Vello Facial / Barba en Token (y: 70 a 75)
-            string beardId = app.facialHairId ?? "none";
-            if (beardId != "none")
+            // Orejas
+            for (int y = 58; y <= 61; y++)
             {
-                for (int y = 70; y <= 74; y++)
-                {
-                    int bw = (beardId == "goatee") ? 3 : 7;
-                    for (int x = cx - bw; x <= cx + bw; x++)
-                    {
-                        if (x != cx || y < 73)
-                            SetPixelSafe(px, w, h, x, y, hair);
-                    }
-                }
+                SetPixelSafe(px, w, h, cx - headRadiusX - 1, y, skinShadow);
+                SetPixelSafe(px, w, h, cx - headRadiusX, y, skinShadow);
+                SetPixelSafe(px, w, h, cx + headRadiusX, y, skinShadow);
+                SetPixelSafe(px, w, h, cx + headRadiusX + 1, y, skinShadow);
             }
 
-            // 10. Detalles Faciales en Token (Cicatrices, Parches, Gafas)
+            // 8. Ojos Expresivos y Vivos Estilo Pixel Chibi (y: 58 a 61)
             string detailId = app.faceDetailId ?? "none";
+            Color32 irisColor = new Color32(90, 60, 40, 255);
+
             if (detailId == "eyepatch")
             {
-                // Parche negro en ojo izquierdo
-                for (int y = 76; y <= 79; y++)
+                for (int y = 58; y <= 61; y++)
                 {
-                    for (int x = cx - 6; x <= cx - 3; x++)
-                    {
-                        SetPixelSafe(px, w, h, x, y, new Color32(20, 20, 25, 255));
-                    }
+                    for (int x = cx - 6; x <= cx - 2; x++) SetPixelSafe(px, w, h, x, y, darkBlack);
                 }
+                SetPixelSafe(px, w, h, cx - 7, 61, darkBlack);
+                SetPixelSafe(px, w, h, cx - 1, 60, darkBlack);
             }
-            else if (detailId == "eye_scar" || detailId == "cross_scar")
+            else
             {
-                Color32 scarCol = new Color32(190, 70, 70, 240);
-                for (int y = 74; y <= 82; y++)
+                for (int y = 58; y <= 61; y++)
                 {
-                    SetPixelSafe(px, w, h, cx + 4, y, scarCol);
+                    for (int x = cx - 6; x <= cx - 2; x++) SetPixelSafe(px, w, h, x, y, whiteColor);
                 }
+                for (int y = 58; y <= 60; y++)
+                {
+                    SetPixelSafe(px, w, h, cx - 5, y, irisColor);
+                    SetPixelSafe(px, w, h, cx - 4, y, irisColor);
+                }
+                SetPixelSafe(px, w, h, cx - 4, 60, whiteColor);
+                for (int x = cx - 6; x <= cx - 2; x++) SetPixelSafe(px, w, h, x, 61, darkBlack);
             }
-            else if (detailId == "pilot_goggles")
+
+            // Ojo derecho
+            for (int y = 58; y <= 61; y++)
             {
-                // Gafas levantadas sobre la frente
-                Color32 goggleBrass = new Color32(200, 160, 50, 255);
-                Color32 goggleGlass = new Color32(80, 180, 220, 255);
-                for (int x = cx - 8; x <= cx + 8; x++) SetPixelSafe(px, w, h, x, 84, goggleBrass);
-                SetPixelSafe(px, w, h, cx - 4, 84, goggleGlass);
-                SetPixelSafe(px, w, h, cx - 3, 84, goggleGlass);
-                SetPixelSafe(px, w, h, cx + 3, 84, goggleGlass);
-                SetPixelSafe(px, w, h, cx + 4, 84, goggleGlass);
+                for (int x = cx + 2; x <= cx + 6; x++) SetPixelSafe(px, w, h, x, y, whiteColor);
+            }
+            for (int y = 58; y <= 60; y++)
+            {
+                SetPixelSafe(px, w, h, cx + 3, y, irisColor);
+                SetPixelSafe(px, w, h, cx + 4, y, irisColor);
+            }
+            SetPixelSafe(px, w, h, cx + 4, 60, whiteColor);
+            for (int x = cx + 2; x <= cx + 6; x++) SetPixelSafe(px, w, h, x, 61, darkBlack);
+
+            // Cejas (y: 63)
+            for (int x = cx - 6; x <= cx - 2; x++) SetPixelSafe(px, w, h, x, 63, hairShadow);
+            for (int x = cx + 2; x <= cx + 6; x++) SetPixelSafe(px, w, h, x, 63, hairShadow);
+
+            // Nariz y Boca
+            SetPixelSafe(px, w, h, cx, 56, skinShadow);
+            SetPixelSafe(px, w, h, cx - 1, 54, new Color32(160, 125, 125, 255));
+            SetPixelSafe(px, w, h, cx, 54, new Color32(160, 125, 125, 255));
+            SetPixelSafe(px, w, h, cx + 1, 54, new Color32(160, 125, 125, 255));
+
+            // Cicatrices o Pintura de Guerra
+            if (detailId == "eye_scar" || detailId == "cross_scar")
+            {
+                Color32 scarCol = new Color32(185, 65, 65, 240);
+                for (int y = 56; y <= 64; y++) SetPixelSafe(px, w, h, cx + 4, y, scarCol);
+                if (detailId == "cross_scar")
+                {
+                    for (int x = cx + 2; x <= cx + 6; x++) SetPixelSafe(px, w, h, x, 60, scarCol);
+                }
             }
             else if (detailId == "war_paint")
             {
-                Color32 paintCol = new Color32(180, 40, 30, 220);
-                for (int x = cx - 7; x <= cx - 2; x++) SetPixelSafe(px, w, h, x, 75, paintCol);
-                for (int x = cx + 2; x <= cx + 7; x++) SetPixelSafe(px, w, h, x, 75, paintCol);
+                Color32 paintCol = new Color32(195, 45, 35, 240);
+                for (int x = cx - 7; x <= cx - 2; x++) SetPixelSafe(px, w, h, x, 57, paintCol);
+                for (int x = cx + 2; x <= cx + 7; x++) SetPixelSafe(px, w, h, x, 57, paintCol);
             }
 
-            // 11. Cabello en Token (y: 80 a 92)
-            string hairId = app.hairStyleId ?? "short_01";
+            // 9. Vello Facial / Barba (y: 52 a 57)
+            string beardId = app.facialHairId ?? "none";
+            if (beardId == "full_beard")
+            {
+                for (int y = 52; y <= 57; y++)
+                {
+                    for (int bx = cx - 6; bx <= cx + 6; bx++) SetPixelSafe(px, w, h, bx, y, hair);
+                }
+                for (int bx = cx - 4; bx <= cx + 4; bx++) SetPixelSafe(px, w, h, bx, 57, hairShadow);
+            }
+            else if (beardId == "stubble")
+            {
+                for (int y = 53; y <= 56; y++)
+                {
+                    for (int bx = cx - 5; bx <= cx + 5; bx++)
+                    {
+                        if ((bx + y) % 2 == 0) SetPixelSafe(px, w, h, bx, y, hairShadow);
+                    }
+                }
+            }
+            else if (beardId == "goatee")
+            {
+                for (int y = 52; y <= 55; y++)
+                {
+                    for (int bx = cx - 2; bx <= cx + 2; bx++) SetPixelSafe(px, w, h, bx, y, hair);
+                }
+            }
+            else if (beardId == "handlebar")
+            {
+                for (int bx = cx - 4; bx <= cx + 4; bx++) SetPixelSafe(px, w, h, bx, 55, hair);
+            }
+
+            // 10. Cabello y Peinados (y: 61 a 75)
+            string hairId = app.hairStyleId ?? "short_parted";
             if (hairId != "bald")
             {
-                int hairTop = 88;
-                if (hairId == "mohawk" || hairId == "topknot") hairTop = 93;
-
-                // Casquete superior de pelo
-                for (int y = 80; y <= hairTop; y++)
+                for (int y = 63; y <= 74; y++)
                 {
-                    int hw = (hairId == "mohawk") ? 3 : 9;
-                    if (y >= 86) hw -= (y - 85);
-                    if (hw < 2) hw = 2;
-
-                    for (int x = cx - hw; x <= cx + hw; x++)
+                    float dy = (float)(y - 66) / 8.0f;
+                    if (Mathf.Abs(dy) <= 1.0f)
                     {
-                        SetPixelSafe(px, w, h, x, y, hair);
+                        int hw = (int)(Mathf.Sqrt(Mathf.Max(0f, 1.0f - dy * dy)) * (headRadiusX + 1));
+                        for (int x = cx - hw; x <= cx + hw; x++) SetPixelSafe(px, w, h, x, y, hair);
+                        if (y >= 68)
+                        {
+                            for (int x = cx - hw + 2; x <= cx - hw + 4; x++) SetPixelSafe(px, w, h, x, y, hairHigh);
+                        }
                     }
                 }
 
-                // Flequillo o lados
-                if (hairId == "short_01" || hairId == "messy")
+                if (hairId == "short_parted")
                 {
-                    for (int x = cx - 8; x <= cx + 8; x++)
+                    for (int y = 61; y <= 66; y++)
                     {
-                        SetPixelSafe(px, w, h, x, 81, hair);
+                        for (int x = cx - headRadiusX - 1; x <= cx - headRadiusX + 2; x++) SetPixelSafe(px, w, h, x, y, hair);
+                        for (int x = cx + headRadiusX - 2; x <= cx + headRadiusX + 1; x++) SetPixelSafe(px, w, h, x, y, hair);
+                    }
+                    for (int x = cx - 4; x <= cx + 3; x++)
+                    {
+                        SetPixelSafe(px, w, h, x, 63, hair);
+                        SetPixelSafe(px, w, h, x, 64, hair);
+                    }
+                }
+                else if (hairId == "messy")
+                {
+                    for (int y = 64; y <= 75; y++)
+                    {
+                        for (int x = cx - headRadiusX - 2; x <= cx - headRadiusX + 1; x++) SetPixelSafe(px, w, h, x, y, hair);
+                        for (int x = cx + headRadiusX; x <= cx + headRadiusX + 3; x++) SetPixelSafe(px, w, h, x, y, hair);
+                    }
+                    for (int x = cx - 3; x <= cx + 2; x++)
+                    {
+                        SetPixelSafe(px, w, h, x, 74, hairHigh);
+                        SetPixelSafe(px, w, h, x, 75, hairHigh);
                     }
                 }
                 else if (hairId == "ponytail")
                 {
-                    // Coleta cayendo por el lado derecho
-                    for (int y = 72; y <= 84; y++)
+                    for (int y = 61; y <= 66; y++)
                     {
-                        for (int x = cx + 8; x <= cx + 11; x++)
-                        {
-                            SetPixelSafe(px, w, h, x, y, hair);
-                        }
+                        for (int x = cx - headRadiusX - 1; x <= cx - headRadiusX + 1; x++) SetPixelSafe(px, w, h, x, y, hair);
+                    }
+                    for (int y = 54; y <= 68; y++)
+                    {
+                        for (int x = cx + headRadiusX; x <= cx + headRadiusX + 4; x++) SetPixelSafe(px, w, h, x, y, hair);
                     }
                 }
-                else if (hairId == "braids" || hairId == "dreadlocks" || hairId == "long_wild")
+                else if (hairId == "braids" || hairId == "long_wavy")
                 {
-                    // Pelo largo / rastas bajando hacia los hombros
-                    for (int y = 68; y <= 82; y++)
+                    for (int y = 50; y <= 68; y++)
                     {
-                        for (int x = cx - 11; x <= cx - 8; x++) SetPixelSafe(px, w, h, x, y, hair);
-                        for (int x = cx + 8; x <= cx + 11; x++) SetPixelSafe(px, w, h, x, y, hair);
+                        for (int x = cx - headRadiusX - 2; x <= cx - headRadiusX + 1; x++) SetPixelSafe(px, w, h, x, y, hair);
+                        for (int x = cx + headRadiusX - 1; x <= cx + headRadiusX + 2; x++) SetPixelSafe(px, w, h, x, y, hair);
                     }
                 }
             }
-        }
 
+            // Gafas de aviador sobre la frente
+            if (detailId == "pilot_goggles")
+            {
+                Color32 goggleGlass = new Color32(230, 245, 255, 255);
+                for (int y = 65; y <= 67; y++)
+                {
+                    for (int x = cx - 7; x <= cx - 2; x++) SetPixelSafe(px, w, h, x, y, brassColor);
+                    for (int x = cx + 2; x <= cx + 7; x++) SetPixelSafe(px, w, h, x, y, brassColor);
+                }
+                for (int x = cx - 6; x <= cx - 3; x++) SetPixelSafe(px, w, h, x, 66, goggleGlass);
+                for (int x = cx + 3; x <= cx + 6; x++) SetPixelSafe(px, w, h, x, 66, goggleGlass);
+                for (int x = cx - 2; x <= cx + 2; x++) SetPixelSafe(px, w, h, x, 66, darkBlack);
+            }
+        }
         // =========================================================================
         // UTILIDADES DE PÍXELES Y BLITTING
         // =========================================================================
@@ -1202,6 +1325,16 @@ namespace ShiftingWinds
                 (byte)Mathf.Clamp(c.g * factor, 0f, 255f),
                 (byte)Mathf.Clamp(c.b * factor, 0f, 255f),
                 c.a
+            );
+        }
+
+        private static Color32 LerpColor(Color32 a, Color32 b, float t)
+        {
+            return new Color32(
+                (byte)Mathf.Clamp(Mathf.Lerp(a.r, b.r, t), 0f, 255f),
+                (byte)Mathf.Clamp(Mathf.Lerp(a.g, b.g, t), 0f, 255f),
+                (byte)Mathf.Clamp(Mathf.Lerp(a.b, b.b, t), 0f, 255f),
+                (byte)Mathf.Clamp(Mathf.Lerp(a.a, b.a, t), 0f, 255f)
             );
         }
 

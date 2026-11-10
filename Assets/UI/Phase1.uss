@@ -158,14 +158,24 @@
     bottom: 0;
 }
 
+.ship-exterior-cover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: stretch-to-fill;
+    opacity: 0;
+}
+
 .room-slot {
     position: absolute;
-    width: 260px;
-    height: 130px;
-    padding-left: 9px;
-    padding-right: 9px;
-    padding-top: 7px;
-    padding-bottom: 7px;
+    width: 250px;
+    height: 128px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 6px;
+    padding-bottom: 6px;
     background-color: var(--panel);
     border-radius: 8px;
     border-width: 1px;
@@ -474,7 +484,7 @@
 .crew-token {
     position: absolute;
     width: 64px;
-    height: 120px;
+    height: 94px;
     padding: 0;
     background-color: rgba(0, 0, 0, 0.001);
     border-width: 0;
@@ -488,7 +498,7 @@
 
 .token-character {
     width: 64px;
-    height: 96px;
+    height: 76px;
     border-width: 0;
     border-color: transparent;
     border-radius: 4px;
@@ -2165,4 +2175,159 @@
 
 .embark-launch-btn:hover {
     background-color: #ea9136;
+}
+
+
+/* --- Capas de Ambiente, Nubes y Viento --- */
+.clouds-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.fore-wind-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.cloud-element {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* --- Indicadores de Estado y Animación de Personajes --- */
+.token-status-icon {
+    position: absolute;
+    top: -16px;
+    font-size: 14px;
+    -unity-text-align: middle-center;
+    opacity: 0.95;
+}
+
+/* --- Hélice Giratoria de Nave --- */
+.ship-propeller {
+    position: absolute;
+    left: -19px;
+    top: 405px;
+    width: 140px;
+    height: 140px;
+    -unity-background-scale-mode: scale-to-fit;
+    transform-origin: 50% 50%;
+}
+
+/* --- Controles Flotantes de Zoom de Nave --- */
+.zoom-controls {
+    position: absolute;
+    right: 18px;
+    bottom: 120px;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(18, 22, 28, 0.85);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.zoom-btn {
+    width: 38px;
+    height: 32px;
+    background-color: #2b3644;
+    color: #e6edf3;
+    border-width: 1px;
+    border-color: #405064;
+    border-radius: 5px;
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+    margin-bottom: 4px;
+}
+
+.zoom-btn:hover {
+    background-color: #3b4a5d;
+    border-color: var(--selection);
+}
+
+.zoom-btn:active {
+    background-color: #232c38;
+}
+
+.zoom-reset-btn {
+    font-size: 10px;
+    letter-spacing: 0;
+    margin-bottom: 4px;
+}
+
+.view-toggle-btn {
+    font-size: 14px;
+    margin-bottom: 0;
+    background-color: #384252;
+    border-color: #556880;
+}
+
+.view-toggle-btn:hover {
+    background-color: #4a5a70;
+    border-color: #ffd770;
+}
+
+/* --- Haz de Escaneo Óptico X-Ray (Transición Profesional) --- */
+.xray-scan-beam {
+    position: absolute;
+    top: 331px;
+    height: 280px;
+    width: 36px;
+    background-color: rgba(135, 215, 255, 0.42);
+    border-left-width: 2px;
+    border-left-color: rgba(255, 255, 255, 0.95);
+    border-right-width: 2px;
+    border-right-color: rgba(90, 190, 255, 0.85);
+    border-radius: 4px;
+    opacity: 0;
+}
+
+/* --- Pill Notificadora de Modo de Vista --- */
+.view-mode-pill {
+    position: absolute;
+    top: 56px;
+    left: 40%;
+    right: 40%;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(14, 20, 28, 0.94);
+    border-width: 1.5px;
+    border-color: #d4a236;
+    border-radius: 16px;
+    padding: 6px 16px;
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.35s;
+}
+
+.view-mode-pill.hidden {
+    opacity: 0;
+    display: none;
+}
+
+.view-mode-label {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: #ffd875;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- Arrastre y Panning de Pantalla (Cámara) --- */
+.is-panning, .is-panning * {
+    cursor: pan;
 }

@@ -96,6 +96,7 @@ MonoBehaviour:
   shipLayout: {fileID: 11400000, guid: 38cbdd7a58609d646a88806b03f4c93d, type: 2}
   localization: {fileID: 11400000, guid: 0bcad8b503d4cfd47a52e4061f2806a0, type: 2}
   shipHullSprite: {fileID: 21300000, guid: e247621dcf5e938469c1e8bd90459f01, type: 3}
+  shipExteriorCoverSprite: {fileID: 21300000, guid: b3947450f82d18144b47b4e16e7a2909, type: 3}
   shipLandedSprite: {fileID: 0}
   skySprite: {fileID: 21300000, guid: dc06169ef31dc5b4286e8e0778186fbe, type: 3}
   windShiftBannerSprite: {fileID: 0}

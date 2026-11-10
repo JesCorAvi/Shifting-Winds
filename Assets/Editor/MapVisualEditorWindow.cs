@@ -948,6 +948,11 @@ private void DrawMapCanvasTab()
                 "Sprite principal de la nave cuando surca los cielos y los tripulantes caminan por su cubierta.",
                 ref database.shipHullSprite, 180, 80);
 
+            // 1b. Cubierta exterior de navegación (Modo exterior sin rayos X)
+            DrawAssetCard("Casco Exterior de Navegación (Modo Exterior sin Rayos X)",
+                "Sprite del casco exterior completo con ojos de buey y madera que cubre las salas cuando el jugador aleja la cámara para ver la nave navegando por el cielo.",
+                ref database.shipExteriorCoverSprite, 180, 80);
+
             // 2. Barco volador (Aterrizado / Fondeado)
             DrawAssetCard("Casco del Barco Aterrizado (En Tierra / Fondeado)",
                 "Sprite del barco posado en el suelo con anclas y apoyos desplegados cuando llega a un asentamiento o ruina.",
@@ -1801,7 +1806,7 @@ private void DrawMapCanvasTab()
             EditorGUILayout.LabelField("👤 Catálogo de Arte Modular de Personajes", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
                 "Diseñado para que los artistas sustituyan el arte procedural por sprites finales 2D sin tocar código.\n" +
-                "Arrastra los sprites directamente a los slots de 'Retrato' (128x128) y 'Cuerpo Completo' (64x96). Si un slot está vacío, el juego genera arte procedural estilizado.",
+                "Arrastra los sprites directamente a los slots de 'Retrato' (128x128) y 'Cuerpo Completo' (64x76). Si un slot está vacío, el juego genera arte procedural estilizado.",
                 MessageType.Info);
 
             EditorGUILayout.BeginHorizontal();

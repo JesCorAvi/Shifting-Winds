@@ -193,6 +193,8 @@ namespace ShiftingWinds
             {
                 E("ui.turn", "Turn {0}", "Turno {0}"),
                 E("ui.food", "FOOD", "COMIDA"),
+                E("view.mode_exterior", "⛵ EXTERIOR FLIGHT MODE", "⛵ MODO NAVEGACIÓN EXTERIOR"),
+                E("view.mode_xray", "🔍 INTERIOR X-RAY MODE", "🔍 MODO INTERIOR (RAYOS X)"),
                 E("ui.material", "MATERIAL", "MATERIAL"),
                 E("ui.people", "PEOPLE", "PERSONAS"),
                 E("ui.morale", "MORALE", "MORAL"),

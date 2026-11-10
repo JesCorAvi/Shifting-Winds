@@ -322,6 +322,58 @@ namespace ShiftingWinds
         private Button embarkLaunchBtn;
         private Label shipNameLabel;
 
+        // Capas y elementos de Ambiente, Nubes y Viento
+        private class CloudItem
+        {
+            public VisualElement Element;
+            public float X;
+            public float Y;
+            public float BaseSpeed;
+            public float WavePhase;
+            public float WaveAmp;
+            public float Width;
+            public float Height;
+            public bool IsWindStreak;
+            public bool IsForeground;
+        }
+
+        private VisualElement cloudsContainer;
+        private VisualElement foreWindContainer;
+        private readonly List<CloudItem> cloudItems = new List<CloudItem>();
+        private VisualElement shipPropeller;
+        private float propellerAngle = 0f;
+        private float currentShipFloatingTop = 80f;
+        private float currentShipTilt = 0f;
+
+        // Sistema de Zoom de Cámara / Nave
+        private float currentZoom = 1.0f;
+        private float targetZoom = 1.0f;
+        private const float MinZoom = 0.50f;
+        private const float MaxZoom = 1.45f;
+        private VisualElement zoomControls;
+        private Button zoomInBtn;
+        private Button zoomOutBtn;
+        private Button zoomResetBtn;
+        private Button viewToggleBtn;
+        private VisualElement shipExteriorCover;
+        private VisualElement xrayScanBeam;
+        private VisualElement viewModePill;
+        private Label viewModeLabel;
+        private float exteriorHullOpacity = 0f;
+        private float viewPillHideTime = 0f;
+        private bool isCurrentlyExteriorView = false;
+
+        // Panning y navegación de cámara
+        private Vector2 currentPanOffset = Vector2.zero;
+        private Vector2 targetPanOffset = Vector2.zero;
+        private bool isPanningCamera = false;
+        private bool hasMovedPan = false;
+        private int panPointerId = -1;
+        private Vector2 panPointerStart = Vector2.zero;
+        private Vector2 panOffsetStart = Vector2.zero;
+        private const float MaxPanX = 750f;
+        private const float MaxPanY = 400f;
+
         // Estado de la Expedición Inicial
         private int currentEmbarkIndex = 0;
         private CrewAppearance[] embarkAppearances = new CrewAppearance[3];
@@ -400,7 +452,7 @@ namespace ShiftingWinds
             Localization.LanguageChanged += OnLanguageChanged;
             initialized = true;
             Refresh();
-            root.schedule.Execute(AnimateTokens).Every(50);
+            // Animaciones de entorno y tokens ahora se ejecutan en Update() a 60 FPS nativos
             TryShowOnboarding();
 
             if (controller != null && controller.State != null)
@@ -423,6 +475,7 @@ namespace ShiftingWinds
                 controller.StateChanged -= Refresh;
 
             Localization.LanguageChanged -= OnLanguageChanged;
+            CloudSpriteGenerator.ClearCache();
         }
 
         private void OnLanguageChanged()
@@ -435,7 +488,14 @@ namespace ShiftingWinds
 
         private void Update()
         {
-            if (!initialized || Keyboard.current == null)
+            if (!initialized)
+                return;
+
+            float dt = Time.deltaTime;
+            AnimateEnvironment(dt);
+            AnimateTokens(dt);
+
+            if (Keyboard.current == null)
                 return;
 
             // Mientras hay un evento pendiente, el modal manda: no se abren
@@ -447,6 +507,39 @@ namespace ShiftingWinds
             {
                 if (controller.State != null && !controller.State.IsGameOver)
                     ToggleDebug();
+            }
+
+            bool isTyping = root != null && root.focusController != null && root.focusController.focusedElement is TextField;
+
+            if (!IsAnyModalOpen() && !isTyping)
+            {
+                if (Keyboard.current.numpadPlusKey.wasPressedThisFrame || Keyboard.current.pageUpKey.wasPressedThisFrame)
+                    AdjustZoom(0.12f);
+                else if (Keyboard.current.numpadMinusKey.wasPressedThisFrame || Keyboard.current.pageDownKey.wasPressedThisFrame)
+                    AdjustZoom(-0.12f);
+                else if (Keyboard.current.numpad0Key.wasPressedThisFrame || Keyboard.current.digit0Key.wasPressedThisFrame)
+                    ResetCameraView();
+                else if (Keyboard.current.xKey.wasPressedThisFrame)
+                    ToggleViewMode();
+
+                // Panning con teclado (WASD o Flechas de dirección)
+                Vector2 keyPan = Vector2.zero;
+                if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+                    keyPan.x += 1f;
+                if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+                    keyPan.x -= 1f;
+                if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
+                    keyPan.y += 1f;
+                if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
+                    keyPan.y -= 1f;
+
+                if (keyPan.sqrMagnitude > 0.001f)
+                {
+                    float panSpeed = 650f * dt / Mathf.Max(0.5f, currentZoom);
+                    targetPanOffset += keyPan * panSpeed;
+                    targetPanOffset.x = Mathf.Clamp(targetPanOffset.x, -MaxPanX, MaxPanX);
+                    targetPanOffset.y = Mathf.Clamp(targetPanOffset.y, -MaxPanY, MaxPanY);
+                }
             }
 
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -504,8 +597,40 @@ namespace ShiftingWinds
             helpButton = root.Q<Button>("help-button");
 
             shipElement = root.Q<VisualElement>("ship");
+            shipPropeller = root.Q<VisualElement>("ship-propeller");
+            if (shipPropeller != null)
+            {
+                shipPropeller.pickingMode = PickingMode.Ignore;
+                shipPropeller.style.backgroundImage = new StyleBackground(CloudSpriteGenerator.Propeller);
+            }
             roomLayer = root.Q<VisualElement>("room-layer");
+            shipExteriorCover = root.Q<VisualElement>("ship-exterior-cover");
+            if (shipExteriorCover != null)
+            {
+                shipExteriorCover.pickingMode = PickingMode.Ignore;
+                Sprite coverSprite = database != null ? database.shipExteriorCoverSprite : null;
+                if (coverSprite != null)
+                    shipExteriorCover.style.backgroundImage = new StyleBackground(coverSprite);
+            }
             crewDeck = root.Q<VisualElement>("crew-deck");
+
+            cloudsContainer = root.Q<VisualElement>("clouds-container");
+            foreWindContainer = root.Q<VisualElement>("fore-wind-container");
+            if (cloudsContainer != null) cloudsContainer.pickingMode = PickingMode.Ignore;
+            if (foreWindContainer != null) foreWindContainer.pickingMode = PickingMode.Ignore;
+            InitCloudEnvironment();
+
+            zoomControls = root.Q<VisualElement>("zoom-controls");
+            zoomInBtn = root.Q<Button>("zoom-in-btn");
+            zoomOutBtn = root.Q<Button>("zoom-out-btn");
+            zoomResetBtn = root.Q<Button>("zoom-reset-btn");
+            viewToggleBtn = root.Q<Button>("view-toggle-btn");
+            if (viewToggleBtn != null)
+                viewToggleBtn.clicked += ToggleViewMode;
+
+            xrayScanBeam = root.Q<VisualElement>("xray-scan-beam");
+            viewModePill = root.Q<VisualElement>("view-mode-pill");
+            viewModeLabel = root.Q<Label>("view-mode-label");
             if (crewDeck != null)
                 crewDeck.pickingMode = PickingMode.Ignore;
             crewCardsContainer = root.Q<VisualElement>("crew-cards");
@@ -1004,6 +1129,7 @@ namespace ShiftingWinds
 
             restartButton.clicked += () =>
             {
+                ResetCameraView();
                 HideBuild();
                 HideCarnet();
                 HideDebug();
@@ -1026,6 +1152,76 @@ namespace ShiftingWinds
             root.Q<Button>("debug-event").clicked += controller.TriggerEventDebug;
             if (debugLanguageButton != null)
                 debugLanguageButton.clicked += ToggleLanguage;
+
+            if (zoomInBtn != null) zoomInBtn.clicked += () => AdjustZoom(0.12f);
+            if (zoomOutBtn != null) zoomOutBtn.clicked += () => AdjustZoom(-0.12f);
+            if (zoomResetBtn != null) zoomResetBtn.clicked += ResetCameraView;
+
+            root.RegisterCallback<WheelEvent>(OnRootWheel);
+            root.RegisterCallback<PointerDownEvent>(OnRootPointerDown);
+            root.RegisterCallback<PointerMoveEvent>(OnRootPointerMove);
+            root.RegisterCallback<PointerUpEvent>(OnRootPointerUp);
+            root.RegisterCallback<PointerCaptureOutEvent>(OnRootPointerCaptureOut);
+        }
+
+        private void OnRootWheel(WheelEvent evt)
+        {
+            if (IsAnyModalOpen())
+                return;
+
+            if (evt.delta.y < -0.1f)
+                AdjustZoom(0.08f);
+            else if (evt.delta.y > 0.1f)
+                AdjustZoom(-0.08f);
+
+            evt.StopPropagation();
+        }
+
+        private void AdjustZoom(float delta)
+        {
+            SetTargetZoom(targetZoom + delta);
+        }
+
+        private void ResetCameraView()
+        {
+            SetTargetZoom(1.0f);
+            targetPanOffset = Vector2.zero;
+        }
+
+        private void ToggleViewMode()
+        {
+            if (targetZoom < 0.70f)
+            {
+                SetTargetZoom(1.0f);
+            }
+            else
+            {
+                SetTargetZoom(0.50f);
+            }
+        }
+
+        private void SetTargetZoom(float zoom)
+        {
+            targetZoom = Mathf.Clamp(zoom, MinZoom, MaxZoom);
+            if (zoomResetBtn != null)
+                zoomResetBtn.text = $"{Mathf.RoundToInt(targetZoom * 100f)}%";
+            if (viewToggleBtn != null)
+                viewToggleBtn.text = (targetZoom < 0.70f) ? "👁" : "⛵";
+        }
+
+        private void ShowViewModeNotification(bool exterior)
+        {
+            if (viewModePill == null || viewModeLabel == null)
+                return;
+
+            viewModeLabel.text = exterior
+                ? Localization.T("view.mode_exterior", "⛵ MODO NAVEGACIÓN EXTERIOR")
+                : Localization.T("view.mode_xray", "🔍 MODO INTERIOR: RAYOS X");
+
+            viewModePill.RemoveFromClassList("hidden");
+            viewModePill.style.display = DisplayStyle.Flex;
+            viewModePill.style.opacity = 1f;
+            viewPillHideTime = Time.time + 1.8f;
         }
 
         private void ApplyLocalization()
@@ -1202,10 +1398,13 @@ namespace ShiftingWinds
             shipElement.style.width = shipSize.x;
             shipElement.style.height = shipSize.y;
             shipElement.style.left = (ReferenceWidth - shipSize.x) * 0.5f;
-            shipElement.style.top = 80f;
+            // shipElement.style.top gestionado fluidamente por AnimateEnvironment
 
             if (database.shipHullSprite != null)
                 shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
+
+            if (shipExteriorCover != null && database != null && database.shipExteriorCoverSprite != null)
+                shipExteriorCover.style.backgroundImage = new StyleBackground(database.shipExteriorCoverSprite);
         }
 
         private void UpdateEnvironment(GameState state)
@@ -1213,6 +1412,9 @@ namespace ShiftingWinds
             VisualElement sky = root.Q<VisualElement>("sky");
             if (sky == null || shipElement == null)
                 return;
+
+            if (shipExteriorCover != null && database != null && database.shipExteriorCoverSprite != null)
+                shipExteriorCover.style.backgroundImage = new StyleBackground(database.shipExteriorCoverSprite);
 
             Vector2 shipSize = ShipSize;
             shipElement.style.width = shipSize.x;
@@ -1222,7 +1424,7 @@ namespace ShiftingWinds
             bool isLanded = state != null && state.Map != null && state.Map.IsLanded && state.Map.Travel == null;
             if (isLanded)
             {
-                shipElement.style.top = 145f;
+                // shipElement.style.top gestionado fluidamente por AnimateEnvironment
                 if (database.shipLandedSprite != null)
                     shipElement.style.backgroundImage = new StyleBackground(database.shipLandedSprite);
                 else if (database.shipHullSprite != null)
@@ -1419,7 +1621,279 @@ namespace ShiftingWinds
             }
         }
 
-        private void AnimateTokens()
+        #region Animaciones de Ambiente y Personajes
+
+        private void InitCloudEnvironment()
+        {
+            if (cloudsContainer == null) return;
+            cloudsContainer.Clear();
+            if (foreWindContainer != null) foreWindContainer.Clear();
+            cloudItems.Clear();
+
+            // 1. Capa de Nubes Lejanas (fondos altos, lentas)
+            for (int i = 0; i < 5; i++)
+            {
+                VisualElement el = new VisualElement();
+                el.AddToClassList("cloud-element");
+                el.pickingMode = PickingMode.Ignore;
+                Sprite sp = (i % 2 == 0) ? CloudSpriteGenerator.WispyCloud : CloudSpriteGenerator.PuffyCloud;
+                el.style.backgroundImage = new StyleBackground(sp);
+                float w = sp.rect.width * UnityEngine.Random.Range(0.85f, 1.25f);
+                float h = sp.rect.height * (w / sp.rect.width);
+                el.style.width = w;
+                el.style.height = h;
+                el.style.opacity = UnityEngine.Random.Range(0.6f, 0.8f);
+
+                float startX = (ReferenceWidth / 5f) * i + UnityEngine.Random.Range(-50f, 50f);
+                float startY = UnityEngine.Random.Range(20f, 160f);
+
+                cloudsContainer.Add(el);
+                cloudItems.Add(new CloudItem
+                {
+                    Element = el,
+                    X = startX,
+                    Y = startY,
+                    Width = w,
+                    Height = h,
+                    BaseSpeed = UnityEngine.Random.Range(18f, 32f),
+                    WavePhase = UnityEngine.Random.Range(0f, Mathf.PI * 2f),
+                    WaveAmp = UnityEngine.Random.Range(3f, 8f),
+                    IsWindStreak = false,
+                    IsForeground = false
+                });
+            }
+
+            // 2. Capa de Nubes Medias (altitud de la nave y por debajo)
+            for (int i = 0; i < 6; i++)
+            {
+                VisualElement el = new VisualElement();
+                el.AddToClassList("cloud-element");
+                el.pickingMode = PickingMode.Ignore;
+                Sprite sp;
+                int type = i % 3;
+                if (type == 0) sp = CloudSpriteGenerator.LargeCloud;
+                else if (type == 1) sp = CloudSpriteGenerator.StratusCloud;
+                else sp = CloudSpriteGenerator.PuffyCloud;
+
+                el.style.backgroundImage = new StyleBackground(sp);
+                float w = sp.rect.width * UnityEngine.Random.Range(0.9f, 1.35f);
+                float h = sp.rect.height * (w / sp.rect.width);
+                el.style.width = w;
+                el.style.height = h;
+                el.style.opacity = UnityEngine.Random.Range(0.75f, 0.95f);
+
+                float startX = (ReferenceWidth / 6f) * i + UnityEngine.Random.Range(-70f, 70f);
+                float startY = UnityEngine.Random.Range(150f, 620f);
+
+                cloudsContainer.Add(el);
+                cloudItems.Add(new CloudItem
+                {
+                    Element = el,
+                    X = startX,
+                    Y = startY,
+                    Width = w,
+                    Height = h,
+                    BaseSpeed = UnityEngine.Random.Range(45f, 75f),
+                    WavePhase = UnityEngine.Random.Range(0f, Mathf.PI * 2f),
+                    WaveAmp = UnityEngine.Random.Range(5f, 12f),
+                    IsWindStreak = false,
+                    IsForeground = false
+                });
+            }
+
+            // 3. Estelas de Viento en Primer Plano (sensación de velocidad atmosférica)
+            if (foreWindContainer != null)
+            {
+                for (int i = 0; i < 5; i++)
+                {
+                    VisualElement el = new VisualElement();
+                    el.AddToClassList("cloud-element");
+                    el.pickingMode = PickingMode.Ignore;
+                    Sprite sp = CloudSpriteGenerator.WindStreak;
+                    el.style.backgroundImage = new StyleBackground(sp);
+                    float w = sp.rect.width * UnityEngine.Random.Range(1.0f, 1.8f);
+                    float h = sp.rect.height * UnityEngine.Random.Range(1.0f, 1.5f);
+                    el.style.width = w;
+                    el.style.height = h;
+                    el.style.opacity = UnityEngine.Random.Range(0.5f, 0.75f);
+
+                    float startX = (ReferenceWidth / 5f) * i + UnityEngine.Random.Range(-60f, 60f);
+                    float startY = UnityEngine.Random.Range(100f, 700f);
+
+                    foreWindContainer.Add(el);
+                    cloudItems.Add(new CloudItem
+                    {
+                        Element = el,
+                        X = startX,
+                        Y = startY,
+                        Width = w,
+                        Height = h,
+                        BaseSpeed = UnityEngine.Random.Range(130f, 210f),
+                        WavePhase = UnityEngine.Random.Range(0f, Mathf.PI * 2f),
+                        WaveAmp = UnityEngine.Random.Range(2f, 5f),
+                        IsWindStreak = true,
+                        IsForeground = true
+                    });
+                }
+            }
+        }
+
+        private void AnimateEnvironment(float dt)
+        {
+            if (shipElement == null || controller == null || controller.State == null)
+                return;
+
+            GameState state = controller.State;
+            bool isLanded = state.Map != null && state.Map.IsLanded && state.Map.Travel == null;
+            bool isTraveling = state.Map != null && state.Map.Travel != null;
+
+            float speedMult = isTraveling ? 2.6f : (isLanded ? 0.25f : 1.0f);
+            float now = Time.time;
+
+            // Suavizado dinámico del paneo de cámara
+            currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, dt * 14f);
+
+            // Actualizar nubes y corrientes de viento con efecto parallax al panear
+            for (int i = 0; i < cloudItems.Count; i++)
+            {
+                CloudItem item = cloudItems[i];
+                item.X -= item.BaseSpeed * speedMult * dt;
+                float wave = Mathf.Sin(now * 0.9f + item.WavePhase) * item.WaveAmp;
+
+                if (isLanded && item.IsWindStreak)
+                {
+                    item.Element.style.opacity = Mathf.Lerp(item.Element.resolvedStyle.opacity, 0f, dt * 4f);
+                }
+                else
+                {
+                    float targetOp = item.IsForeground ? 0.65f : 0.85f;
+                    item.Element.style.opacity = Mathf.Lerp(item.Element.resolvedStyle.opacity, targetOp, dt * 4f);
+                }
+
+                if (item.X < -item.Width - 60f)
+                {
+                    item.X = ReferenceWidth + UnityEngine.Random.Range(30f, 160f);
+                    if (item.IsWindStreak)
+                        item.Y = UnityEngine.Random.Range(100f, 700f);
+                    else if (item.BaseSpeed < 40f)
+                        item.Y = UnityEngine.Random.Range(20f, 160f);
+                    else
+                        item.Y = UnityEngine.Random.Range(150f, 620f);
+                }
+
+                float parallaxMult = item.IsForeground ? 0.45f : 0.20f;
+                item.Element.style.left = item.X + currentPanOffset.x * parallaxMult;
+                item.Element.style.top = item.Y + wave + currentPanOffset.y * parallaxMult;
+            }
+
+            // Física y flotación suave del barco volador
+            float targetTop;
+            float targetTilt;
+
+            if (isLanded)
+            {
+                targetTop = 145f;
+                targetTilt = 0f;
+            }
+            else
+            {
+                float heave = Mathf.Sin(now * 1.3f) * 6.5f;
+                float pitch = Mathf.Sin(now * 0.85f) * 0.75f;
+
+                if (isTraveling)
+                {
+                    float engineVibe = Mathf.Sin(now * 32f) * 1.2f;
+                    targetTop = 80f + heave + engineVibe;
+                    targetTilt = pitch - 1.2f; // Inclinación aerodinámica hacia adelante al navegar rápido
+                }
+                else
+                {
+                    float windBob = Mathf.Sin(now * 2.7f) * 1.8f;
+                    targetTop = 80f + heave + windBob;
+                    targetTilt = pitch;
+                }
+            }
+
+            currentShipFloatingTop = Mathf.Lerp(currentShipFloatingTop, targetTop, dt * 8f);
+            currentShipTilt = Mathf.Lerp(currentShipTilt, targetTilt, dt * 8f);
+
+            float baseLeft = (ReferenceWidth - ShipSize.x) * 0.5f;
+            shipElement.style.left = baseLeft + currentPanOffset.x;
+            shipElement.style.top = currentShipFloatingTop + currentPanOffset.y;
+            shipElement.style.rotate = new Rotate(Angle.Degrees(currentShipTilt));
+
+            // Suavizado dinámico del zoom de cámara / nave
+            currentZoom = Mathf.Lerp(currentZoom, targetZoom, dt * 10f);
+            shipElement.style.scale = new Scale(new Vector2(currentZoom, currentZoom));
+            shipElement.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(55));
+
+            // Transición fluida y profesional entre Modo Rayos X (interior con salas) y Modo Navegación Exterior
+            // Curva Hermite Smoothstep cúbica entre 0.84f y 0.58f
+            float rawT = Mathf.InverseLerp(0.84f, 0.58f, currentZoom);
+            float targetExterior = rawT * rawT * (3f - 2f * rawT);
+            exteriorHullOpacity = Mathf.Lerp(exteriorHullOpacity, targetExterior, dt * 11f);
+
+            if (shipExteriorCover != null)
+            {
+                shipExteriorCover.style.opacity = exteriorHullOpacity;
+                float extScale = Mathf.Lerp(1.018f, 1.0f, exteriorHullOpacity);
+                shipExteriorCover.style.scale = new Scale(new Vector2(extScale, extScale));
+            }
+
+            if (roomLayer != null)
+            {
+                roomLayer.style.opacity = 1f - exteriorHullOpacity;
+                // Efecto de profundidad: las salas interiores se hunden sutilmente (0.965x)
+                float roomDepth = Mathf.Lerp(1.0f, 0.965f, exteriorHullOpacity);
+                roomLayer.style.scale = new Scale(new Vector2(roomDepth, roomDepth));
+                roomLayer.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(60));
+                roomLayer.pickingMode = exteriorHullOpacity > 0.40f ? PickingMode.Ignore : PickingMode.Position;
+            }
+
+            // Haz de escaneo óptico / cierre estanco que barre el casco durante la transición
+            if (xrayScanBeam != null)
+            {
+                if (exteriorHullOpacity > 0.02f && exteriorHullOpacity < 0.98f)
+                {
+                    xrayScanBeam.style.display = DisplayStyle.Flex;
+                    float beamLeft = Mathf.Lerp(191f, 1254f, exteriorHullOpacity);
+                    xrayScanBeam.style.left = beamLeft;
+                    float beamAlpha = Mathf.Sin(exteriorHullOpacity * Mathf.PI) * 0.92f;
+                    xrayScanBeam.style.opacity = beamAlpha;
+                }
+                else
+                {
+                    xrayScanBeam.style.display = DisplayStyle.None;
+                    xrayScanBeam.style.opacity = 0f;
+                }
+            }
+
+            // Detección de cambio de modo para notificación HUD elegante
+            bool nowExterior = exteriorHullOpacity > 0.55f;
+            if (nowExterior != isCurrentlyExteriorView)
+            {
+                isCurrentlyExteriorView = nowExterior;
+                ShowViewModeNotification(isCurrentlyExteriorView);
+                if (viewToggleBtn != null)
+                    viewToggleBtn.text = isCurrentlyExteriorView ? "👁" : "⛵";
+            }
+
+            if (viewModePill != null && Time.time > viewPillHideTime && viewModePill.style.display == DisplayStyle.Flex)
+            {
+                viewModePill.AddToClassList("hidden");
+                viewModePill.style.display = DisplayStyle.None;
+            }
+
+            // Rotación suave continua de la hélice según la velocidad de propulsión
+            if (shipPropeller != null)
+            {
+                float spinSpeed = isTraveling ? 2800f : (isLanded ? 100f : 1400f);
+                propellerAngle = (propellerAngle + spinSpeed * dt) % 360f;
+                shipPropeller.style.rotate = new Rotate(Angle.Degrees(propellerAngle));
+            }
+        }
+
+        private void AnimateTokens(float dt)
         {
             if (!initialized || controller == null || controller.State == null
                 || controller.State.IsGameOver || controller.HasPendingEvent)
@@ -1435,11 +1909,37 @@ namespace ShiftingWinds
             for (int i = 0; i < crewTokens.Count; i++)
             {
                 CrewTokenUI token = crewTokens[i];
-                if (token.Crew == null || token.Crew.IsOnExpedition || token.Pressed)
+                if (token.Crew == null || token.Crew.IsOnExpedition)
+                {
+                    token.Root.style.display = DisplayStyle.None;
                     continue;
+                }
+
+                token.Root.style.display = DisplayStyle.Flex;
+
+                if (token.Pressed)
+                {
+                    token.Root.style.opacity = 1f;
+                    if (token.StatusIcon != null) token.StatusIcon.text = "✊";
+                    token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(now * 9f) * 8f));
+                    token.Character.style.scale = new Scale(new Vector2(1.12f, 1.12f));
+                    continue;
+                }
 
                 Vector2 target;
-                if (token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.IsBuilt)
+                bool isAssigned = token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.IsBuilt;
+
+                // En modo navegación exterior, los tripulantes dentro de las salas quedan ocultos tras el casco
+                if (isAssigned)
+                {
+                    token.Root.style.opacity = Mathf.Clamp01(1f - exteriorHullOpacity);
+                }
+                else
+                {
+                    token.Root.style.opacity = 1f;
+                }
+
+                if (isAssigned)
                 {
                     RoomState room = token.Crew.AssignedRoom;
                     int workerIndex = room.Workers.IndexOf(token.Crew);
@@ -1447,19 +1947,20 @@ namespace ShiftingWinds
                         workerIndex = 0;
 
                     Vector2 roomCenter = CanvasToShipUi(GetSlotCanvasPosition(room.SlotIndex));
-                    float offsetX = (workerIndex - (room.Workers.Count - 1) * 0.5f) * 24f;
+                    float offsetX = (workerIndex - (room.Workers.Count - 1) * 0.5f) * 26f;
                     float centerX = roomCenter.x + offsetX;
-                    float centerY = roomCenter.y + RoomSize.y * 0.5f - 14f;
-                    target = new Vector2(centerX - tokenSize.x * 0.5f, centerY - tokenSize.y * 0.5f);
+                    float targetY = roomCenter.y + RoomSize.y * 0.5f - tokenSize.y - 4f;
+                    target = new Vector2(centerX - tokenSize.x * 0.5f, targetY);
                 }
                 else
                 {
                     Vector2 current = new Vector2(token.CurrentLeft, token.CurrentTop);
                     Vector2 wanderTarget = new Vector2(token.TargetLeft, token.TargetTop);
+                    float deckFloorY = 320f;
                     if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 2f)
                     {
-                        token.TargetLeft = UnityEngine.Random.Range(shipCenter - 320f, shipCenter + 320f) - tokenSize.x * 0.5f;
-                        token.TargetTop = deckY - tokenSize.y * 0.5f + UnityEngine.Random.Range(-6f, 6f);
+                        token.TargetLeft = UnityEngine.Random.Range(380f, 1020f) - tokenSize.x * 0.5f;
+                        token.TargetTop = deckFloorY - tokenSize.y + UnityEngine.Random.Range(-2f, 2f);
                         token.NextWanderTime = now + UnityEngine.Random.Range(2.5f, 5f);
                     }
 
@@ -1467,16 +1968,128 @@ namespace ShiftingWinds
                 }
 
                 Vector2 from = new Vector2(token.CurrentLeft, token.CurrentTop);
-                Vector2 next = Vector2.MoveTowards(from, target, 70f * 0.05f);
+                Vector2 next = Vector2.MoveTowards(from, target, 110f * dt);
                 bool moving = (next - from).sqrMagnitude > 0.0001f;
                 token.CurrentLeft = next.x;
                 token.CurrentTop = next.y;
 
-                float bob = moving ? Mathf.Sin(now * 11f) * 2f : 0f;
-                token.Root.style.left = token.CurrentLeft;
-                token.Root.style.top = token.CurrentTop + bob;
+                if (moving)
+                {
+                    float diffX = next.x - from.x;
+                    if (Mathf.Abs(diffX) > 0.01f)
+                        token.FacingDirection = Mathf.Sign(diffX);
+
+                    if (token.StatusIcon != null) token.StatusIcon.text = "";
+                    float walkBob = Mathf.Sin(now * 12f) * 2.8f;
+                    float walkTilt = Mathf.Sin(now * 12f) * 3.5f * token.FacingDirection;
+
+                    token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                    token.Character.style.rotate = new Rotate(Angle.Degrees(walkTilt));
+                    token.Root.style.left = token.CurrentLeft;
+                    token.Root.style.top = token.CurrentTop + walkBob;
+                }
+                else
+                {
+                    // Personaje quieto o trabajando según su sala
+                    if (isAssigned)
+                    {
+                        RoomType type = token.Crew.AssignedRoom.Definition.type;
+                        switch (type)
+                        {
+                            case RoomType.Beds:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "💤";
+                                    token.StatusIcon.style.top = -18f + Mathf.Sin(now * 2.2f + i) * 3f;
+                                }
+                                float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
+                                token.Character.style.scale = new Scale(new Vector2(1f, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(-82f));
+                                token.Root.style.left = token.CurrentLeft + 8f;
+                                token.Root.style.top = token.CurrentTop + 18f + breath;
+                                break;
+
+                            case RoomType.Kitchen:
+                                float chopHop = Mathf.Abs(Mathf.Sin(now * 7f + i)) * 2.8f;
+                                float chopTilt = Mathf.Sin(now * 7f + i) * 3f;
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "🍳";
+                                    token.StatusIcon.style.top = -16f - chopHop;
+                                }
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(chopTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop - chopHop;
+                                break;
+
+                            case RoomType.Workshop:
+                                float cycle = (now * 2.2f + i * 0.4f) % 1f;
+                                float strikeBob = cycle < 0.7f ? -cycle * 3f : (cycle - 0.7f) * 8f;
+                                float strikeTilt = cycle < 0.7f ? -cycle * 4.5f : (cycle - 0.7f) * 6f;
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "🔨";
+                                    token.StatusIcon.style.top = -16f + (cycle >= 0.7f ? 2f : 0f);
+                                }
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(strikeTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + strikeBob;
+                                break;
+
+                            case RoomType.Helm:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "🧭";
+                                    token.StatusIcon.style.top = -16f;
+                                }
+                                float helmSway = Mathf.Sin(now * 1.8f) * 3.5f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(helmSway));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + Mathf.Sin(now * 1.8f) * 1.2f;
+                                break;
+
+                            case RoomType.Recreation:
+                                float recHop = Mathf.Max(0f, Mathf.Sin(now * 3f + i)) * 2.5f;
+                                float recTilt = Mathf.Sin(now * 2.5f + i) * 3.5f;
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "☕";
+                                    token.StatusIcon.style.top = -16f - recHop;
+                                }
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(recTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop - recHop;
+                                break;
+
+                            default:
+                                if (token.StatusIcon != null) token.StatusIcon.text = "";
+                                float idleB = Mathf.Sin(now * 2.2f + i * 1.3f) * 1.2f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + idleB;
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        // En cubierta / paseando (idle)
+                        if (token.StatusIcon != null) token.StatusIcon.text = "";
+                        float idleB = Mathf.Sin(now * 2.2f + i * 1.3f) * 1.2f;
+                        token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                        token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
+                        token.Root.style.left = token.CurrentLeft;
+                        token.Root.style.top = token.CurrentTop + idleB;
+                    }
+                }
             }
         }
+
+        #endregion
 
         private void UpdateLog()
         {
@@ -2875,7 +3488,7 @@ namespace ShiftingWinds
                 return;
 
             Vector2 pointer = evt.position;
-            Vector2 delta = pointer - token.StartPointer;
+            Vector2 delta = (pointer - token.StartPointer) / (currentZoom > 0.05f ? currentZoom : 1f);
             if (!token.Moved && delta.sqrMagnitude < 36f)
                 return;
 
@@ -2949,6 +3562,110 @@ namespace ShiftingWinds
             token.Root.style.top = token.CurrentTop;
         }
 
+        #region Screen Drag & Camera Panning
+
+        private bool IsAnyModalOpen()
+        {
+            return IsOpen(embarkModal)
+                || IsOpen(carnetModal)
+                || IsOpen(characterEditorModal)
+                || IsOpen(helpModal)
+                || IsOpen(mapModal)
+                || IsOpen(lootModal)
+                || IsOpen(relationsModal)
+                || IsOpen(buildModal)
+                || IsOpen(debugModal)
+                || IsOpen(eventModal)
+                || IsOpen(gameOverModal)
+                || IsOpen(customPromptModal)
+                || IsOpen(windShiftModal);
+        }
+
+        private bool IsInteractiveElement(VisualElement el)
+        {
+            while (el != null && el != root)
+            {
+                if (el is Button || el is TextField || el is Slider || el is Toggle || el is ScrollView)
+                    return true;
+
+                if (el.ClassListContains("top-bar") || el.ClassListContains("bottom-bar") ||
+                    el.ClassListContains("zoom-controls") || el.ClassListContains("log-panel") ||
+                    el.ClassListContains("modal") || el.ClassListContains("crew-token"))
+                {
+                    return true;
+                }
+
+                el = el.parent;
+            }
+            return false;
+        }
+
+        private void OnRootPointerDown(PointerDownEvent evt)
+        {
+            if (IsAnyModalOpen() || isPanningCamera)
+                return;
+
+            // Admitir arrastre con clic izquierdo (0), clic derecho (1) o botón central (2)
+            if (evt.button != 0 && evt.button != 1 && evt.button != 2)
+                return;
+
+            // Si es clic izquierdo, evitar arrastrar si se hizo clic en un control interactivo (botones, inputs, barras fijas)
+            if (evt.button == 0 && IsInteractiveElement(evt.target as VisualElement))
+                return;
+
+            isPanningCamera = true;
+            panPointerId = evt.pointerId;
+            panPointerStart = (Vector2)evt.position;
+            panOffsetStart = targetPanOffset;
+            hasMovedPan = false;
+            root.CapturePointer(evt.pointerId);
+            root.AddToClassList("is-panning");
+        }
+
+        private void OnRootPointerMove(PointerMoveEvent evt)
+        {
+            if (!isPanningCamera || evt.pointerId != panPointerId || !root.HasPointerCapture(panPointerId))
+                return;
+
+            Vector2 pointer = evt.position;
+            Vector2 delta = pointer - panPointerStart;
+            if (!hasMovedPan && delta.sqrMagnitude < 9f)
+                return;
+
+            hasMovedPan = true;
+            targetPanOffset = new Vector2(
+                Mathf.Clamp(panOffsetStart.x + delta.x, -MaxPanX, MaxPanX),
+                Mathf.Clamp(panOffsetStart.y + delta.y, -MaxPanY, MaxPanY)
+            );
+            evt.StopPropagation();
+        }
+
+        private void OnRootPointerUp(PointerUpEvent evt)
+        {
+            if (isPanningCamera && evt.pointerId == panPointerId)
+            {
+                isPanningCamera = false;
+                panPointerId = -1;
+                if (root.HasPointerCapture(evt.pointerId))
+                    root.ReleasePointer(evt.pointerId);
+                root.RemoveFromClassList("is-panning");
+                if (hasMovedPan)
+                    evt.StopPropagation();
+            }
+        }
+
+        private void OnRootPointerCaptureOut(PointerCaptureOutEvent evt)
+        {
+            if (isPanningCamera && evt.pointerId == panPointerId)
+            {
+                isPanningCamera = false;
+                panPointerId = -1;
+                root.RemoveFromClassList("is-panning");
+            }
+        }
+
+        #endregion
+
         private int FindRoomSlotUnder(Vector2 panelPosition)
         {
             if (root == null || root.panel == null)
@@ -2986,20 +3703,27 @@ namespace ShiftingWinds
         {
             switch (index)
             {
-                case 0: return new Vector2(-707f, -22f);
-                case 1: return new Vector2(-312f, -22f);
-                case 2: return new Vector2(95f, -22f);
-                case 3: return new Vector2(500f, -22f);
-                case 4: return new Vector2(-670f, -245f);
-                case 5: return new Vector2(-257f, -245f);
-                case 6: return new Vector2(112f, -245f);
-                default: return new Vector2(482f, -245f);
+                case 0: return new Vector2(-623f, -40f);
+                case 1: return new Vector2(-235f, -40f);
+                case 2: return new Vector2(154f, -40f);
+                case 3: return new Vector2(543f, -40f);
+                case 4: return new Vector2(-623f, -242f);
+                case 5: return new Vector2(-235f, -242f);
+                case 6: return new Vector2(154f, -242f);
+                default: return new Vector2(543f, -242f);
             }
         }
 
         private static Vector2 FallbackDeckPosition(int index)
         {
-            return new Vector2(-200f + index * 100f, 140f);
+            switch (index)
+            {
+                case 0: return new Vector2(-484f, 150f);
+                case 1: return new Vector2(-279f, 150f);
+                case 2: return new Vector2(-73f, 150f);
+                case 3: return new Vector2(132f, 150f);
+                default: return new Vector2(337f, 150f);
+            }
         }
 
         private Vector2 CanvasToShipUi(Vector2 canvasPosition)
@@ -3023,11 +3747,11 @@ namespace ShiftingWinds
 
         private Vector2 RoomSize => layout != null && layout.roomUiSize.x > 1f && layout.roomUiSize.y > 1f
             ? layout.roomUiSize
-            : new Vector2(260f, 130f);
+            : new Vector2(250f, 128f);
 
         private Vector2 TokenSize => layout != null && layout.crewTokenUiSize.x > 1f && layout.crewTokenUiSize.y > 1f
             ? layout.crewTokenUiSize
-            : new Vector2(64f, 112f);
+            : new Vector2(64f, 94f);
 
         private static VisualElement InstantiateRoot(VisualTreeAsset asset, string expectedClass)
         {
@@ -3364,8 +4088,10 @@ namespace ShiftingWinds
             public readonly VisualElement Root;
             public readonly Image Character;
             public readonly Label Name;
+            public readonly Label StatusIcon;
             public CrewMember Crew { get; private set; }
 
+            public float FacingDirection = 1f;
             public float DeckLeft;
             public float DeckTop;
             public float CurrentLeft;
@@ -3386,7 +4112,15 @@ namespace ShiftingWinds
                 Root = root;
                 Character = root.Q<Image>("token-character");
                 Name = root.Q<Label>("token-name");
+                StatusIcon = root.Q<Label>("token-status-icon");
+
                 Character.scaleMode = ScaleMode.ScaleToFit;
+                Character.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(100));
+                Root.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(100));
+
+                if (StatusIcon != null)
+                    StatusIcon.pickingMode = PickingMode.Ignore;
+
                 SetChildrenPickingIgnore(root);
                 root.pickingMode = PickingMode.Position;
             }
@@ -3857,12 +4591,20 @@ namespace ShiftingWinds
                 else
                     embarkAppearances[i] = CrewAppearance.CreateRandom(lib);
 
-                embarkFirstNames[i] = c.FirstName;
-                embarkSurnames[i] = c.Surname;
+                var generatedName = lib != null ? lib.GenerateRandomName() : (firstName: "Tripulante", surname: "");
+                string fName = !string.IsNullOrWhiteSpace(c.CustomFirstName) && c.CustomFirstName != "Tripulante"
+                    ? c.CustomFirstName
+                    : (!string.IsNullOrWhiteSpace(c.Definition != null ? c.Definition.crewName : null) ? c.Definition.crewName : generatedName.firstName);
+                string sName = !string.IsNullOrWhiteSpace(c.CustomSurname)
+                    ? c.CustomSurname
+                    : (!string.IsNullOrWhiteSpace(c.Definition != null ? c.Definition.surname : null) ? c.Definition.surname : generatedName.surname);
+
+                embarkFirstNames[i] = fName;
+                embarkSurnames[i] = sName;
                 embarkTraits[i] = new List<TraitDefinition>(c.Traits);
             }
 
-            currentEmbarkIndex = 0;
+            currentEmbarkIndex = -1;
             SwitchEmbarkTab(0);
             Show(embarkModal);
         }
@@ -4286,7 +5028,14 @@ namespace ShiftingWinds
                 string fn = embarkFirstNames[i];
                 string sn = embarkSurnames[i];
 
-                crew.CustomFirstName = string.IsNullOrWhiteSpace(fn) ? $"{Localization.T("embark.tab_prefix")} {i + 1}" : fn.Trim();
+                if (string.IsNullOrWhiteSpace(fn))
+                {
+                    var fallbackNames = lib != null ? lib.GenerateRandomName() : (firstName: "Tripulante", surname: "");
+                    fn = fallbackNames.firstName;
+                    if (string.IsNullOrWhiteSpace(sn)) sn = fallbackNames.surname;
+                }
+
+                crew.CustomFirstName = fn.Trim();
                 crew.CustomSurname = sn != null ? sn.Trim() : "";
 
                 if (crew.Appearance == null)

@@ -68,6 +68,7 @@ namespace ShiftingWinds.Editor
                 Check(database.biomes.Count >= 10, "10+ biomes registered");
 
                 // Timonel y bono de navegación
+                state.Crew[0].BaseIntelligence = 5;
                 Check(state.TryAssign(state.Crew[0], state.Rooms[0], out string assignMessage), "assign crew to helm");
                 int helmsmanBonus = WindSystem.CalculateHelmsmanBonus(state);
                 Check(helmsmanBonus >= 1, "helmsman bonus active for skilled pilot");
