@@ -410,7 +410,7 @@ namespace ShiftingWinds
         private string[] embarkSurnames = new string[3];
         private List<TraitDefinition>[] embarkTraits = new List<TraitDefinition>[3];
 
-        private static readonly string[] RandomShipNames = new string[]
+        private static readonly string[] RandomShipNamesEs = new string[]
         {
             "Céfiro Errante",
             "Halcón del Viento",
@@ -425,6 +425,25 @@ namespace ShiftingWinds
             "Tempestad Errante",
             "Horizonte Infinito"
         };
+
+        private static readonly string[] RandomShipNamesEn = new string[]
+        {
+            "Wandering Zephyr",
+            "Wind Falcon",
+            "Celestial Aurora",
+            "Southern Spirit",
+            "Shadow Sail",
+            "Silver Lark",
+            "Golden Mist",
+            "Sky Voyager",
+            "Thunderbolt",
+            "Dawn Seagull",
+            "Roaming Tempest",
+            "Infinite Horizon"
+        };
+
+        private static string[] RandomShipNames =>
+            Localization.CurrentLanguage == GameLanguage.English ? RandomShipNamesEn : RandomShipNamesEs;
 
         // Pantalla de Inicio (Main Menu Start Screen)
         private bool isMainMenuActive = true;
@@ -1657,6 +1676,13 @@ namespace ShiftingWinds
             if (carnetUnassignButton != null) carnetUnassignButton.text = Localization.T("ui.carnet.unassign");
             if (carnetCustomizeButton != null) carnetCustomizeButton.text = Localization.T("custom.prompt.edit");
             if (customPromptTitle != null) customPromptTitle.text = Localization.T("custom.prompt.title");
+            if (customPromptSubtitle != null)
+            {
+                if (currentPromptCrew != null)
+                    customPromptSubtitle.text = Localization.T("custom.prompt.subtitle", currentPromptCrew.FirstName);
+                else
+                    customPromptSubtitle.text = Localization.T("custom.prompt.subtitle");
+            }
             if (customPromptSkip != null) customPromptSkip.text = Localization.T("custom.prompt.skip");
             if (customPromptEdit != null) customPromptEdit.text = Localization.T("custom.prompt.edit");
             if (charEditorTitle != null) charEditorTitle.text = Localization.T("custom.editor.title");
@@ -1813,6 +1839,17 @@ namespace ShiftingWinds
             if (pauseBtnSettings != null) pauseBtnSettings.text = Localization.T("pause.settings");
             if (pauseBtnMainMenu != null) pauseBtnMainMenu.text = Localization.T("pause.main_menu");
             if (pauseBtnQuit != null) pauseBtnQuit.text = Localization.T("pause.quit");
+
+            // Localización de Modal de Ranuras de Guardado
+            if (slotsBtnCloseBottom != null) slotsBtnCloseBottom.text = Localization.T("slots.close");
+            if (slotsActiveLabel != null) slotsActiveLabel.text = Localization.T("slots.active_indicator", SaveSystem.ActiveSlotIndex + 1);
+            if (IsOpen(slotsModal)) PopulateSlots();
+
+            Label charEditorPreviewRole = root != null ? root.Q<Label>("char-editor-preview-role") : null;
+            if (charEditorPreviewRole != null) charEditorPreviewRole.text = Localization.T("custom.editor.role_default");
+
+            Button embarkRandomBtn = root != null ? root.Q<Button>("embark-ship-random") : null;
+            if (embarkRandomBtn != null) embarkRandomBtn.text = Localization.T("embark.random");
         }
 
         private void SetButtonText(string elementName, string key)
@@ -1836,9 +1873,12 @@ namespace ShiftingWinds
             if (menuTagline != null) menuTagline.text = Localization.T("menu.tagline");
 
             if (menuBtnNewText != null) menuBtnNewText.text = Localization.T("menu.new_game");
+            if (menuBtnNewSub != null) menuBtnNewSub.text = Localization.T("menu.new_game_sub");
             if (menuBtnContinueText != null) menuBtnContinueText.text = Localization.T("menu.continue");
             if (menuBtnSettingsText != null) menuBtnSettingsText.text = Localization.T("menu.settings");
+            if (menuBtnSettingsSub != null) menuBtnSettingsSub.text = Localization.T("menu.settings_sub");
             if (menuBtnQuitText != null) menuBtnQuitText.text = Localization.T("menu.quit");
+            if (menuBtnQuitSub != null) menuBtnQuitSub.text = Localization.T("menu.quit_sub");
 
             if (menuVersion != null) menuVersion.text = Localization.T("menu.version");
             if (menuBtnQuickLang != null)
@@ -1854,7 +1894,7 @@ namespace ShiftingWinds
                     int recentSlot = SaveSystem.GetMostRecentSlotIndex();
                     SaveHeaderInfo header = SaveSystem.GetSaveHeader(recentSlot);
                     if (menuBtnSaveMeta != null)
-                        menuBtnSaveMeta.text = $"Ranura {recentSlot + 1}: {header.FormattedSummary}";
+                        menuBtnSaveMeta.text = Localization.T("slots.slot_format", recentSlot + 1, header.FormattedSummary);
                 }
                 else
                 {

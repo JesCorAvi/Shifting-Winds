@@ -1660,11 +1660,11 @@ namespace ShiftingWinds
                 {
                     // Si el sprite es alto (cuerpo entero) y se está dibujando en un marco cuadrado (como un busto o retrato),
                     // encuadrar la cabeza y el torso superior (los primeros ~55% superiores de la altura).
-                    bool isBustCropping = !alignBottom && destW == destH && sh > sw * 1.25f;
+                    bool isBustCropping = !alignBottom && destW == destH && sh > sw * 1.12f;
 
                     float effectiveSw = sw;
-                    float effectiveSh = isBustCropping ? sh * 0.52f : sh;
-                    float vBase = isBustCropping ? sh * 0.48f : 0f;
+                    float effectiveSh = isBustCropping ? sh * 0.55f : sh;
+                    float vBase = isBustCropping ? sh * 0.45f : 0f;
 
                     float scale = Mathf.Min((float)destW / effectiveSw, (float)destH / effectiveSh);
                     if (alignBottom)

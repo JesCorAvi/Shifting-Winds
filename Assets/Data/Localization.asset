@@ -1978,3 +1978,308 @@ MonoBehaviour:
     english: The airship {0} sets sail into the shifting winds with its initial crew!
     spanish: "\xA1La nave {0} zarpa hacia los vientos cambiantes con su tripulaci\xF3n
       inicial!"
+  - key: menu.title
+    english: SHIFTING WINDS
+    spanish: SHIFTING WINDS
+  - key: menu.subtitle
+    english: EXPEDITION ACROSS THE SKIES
+    spanish: "EXPEDICI\xD3N EN LOS CIELOS"
+  - key: menu.new_game
+    english: START EXPEDITION
+    spanish: INICIAR PARTIDA
+  - key: menu.new_game_sub
+    english: Begin a new voyage across the skies
+    spanish: "Comienza una nueva traves\xEDa celeste"
+  - key: menu.continue
+    english: LOAD EXPEDITION
+    spanish: CARGAR PARTIDA
+  - key: menu.settings
+    english: SETTINGS
+    spanish: AJUSTES
+  - key: menu.settings_sub
+    english: Language, audio and preferences
+    spanish: Idioma, sonido y preferencias
+  - key: menu.quit
+    english: QUIT GAME
+    spanish: SALIR
+  - key: menu.quit_sub
+    english: Close the game
+    spanish: Cerrar el juego
+  - key: menu.no_save
+    english: NO SAVED GAME
+    spanish: SIN PARTIDA GUARDADA
+  - key: menu.save_info
+    english: "{0} \u2022 Turn {1} \u2022 {2} crew"
+    spanish: "{0} \u2022 Turno {1} \u2022 {2} tripulantes"
+  - key: menu.version
+    english: "v0.9.4 Prototype \u2022 Antigravity Engine"
+    spanish: "v0.9.4 Prototipo \u2022 Antigravity Engine"
+  - key: menu.tagline
+    english: Sail the skies, guide your crew, and endure the shifting currents.
+    spanish: "Surca los cielos, gu\xEDa a tu tripulaci\xF3n y sobrevive a las corrientes
+      cambiantes."
+  - key: menu.quick_lang
+    english: ES / EN
+    spanish: ES / EN
+  - key: settings.title
+    english: SETTINGS
+    spanish: AJUSTES
+  - key: settings.language
+    english: Language
+    spanish: Idioma
+  - key: settings.master_volume
+    english: Master Volume
+    spanish: Volumen Maestro
+  - key: settings.music_volume
+    english: Music Volume
+    spanish: "Volumen de M\xFAsica"
+  - key: settings.sfx_volume
+    english: Effects Volume
+    spanish: Volumen de Efectos
+  - key: settings.fullscreen
+    english: Fullscreen Mode
+    spanish: Pantalla Completa
+  - key: settings.reset_tutorials
+    english: Reset Tips & Tutorial
+    spanish: Reiniciar Consejos de Ayuda
+  - key: settings.reset_tutorials_done
+    english: Tutorial hints reset!
+    spanish: "\xA1Consejos reiniciados!"
+  - key: settings.close
+    english: BACK
+    spanish: VOLVER
+  - key: pause.title
+    english: EXPEDITION PAUSED
+    spanish: "EXPEDICI\xD3N EN PAUSA"
+  - key: pause.resume
+    english: RESUME EXPEDITION
+    spanish: "CONTINUAR EXPEDICI\xD3N"
+  - key: pause.save
+    english: SAVE EXPEDITION
+    spanish: GUARDAR PARTIDA
+  - key: pause.load
+    english: LOAD EXPEDITION
+    spanish: CARGAR PARTIDA
+  - key: pause.settings
+    english: SETTINGS
+    spanish: AJUSTES
+  - key: pause.main_menu
+    english: RETURN TO MAIN MENU
+    spanish: "MEN\xDA PRINCIPAL"
+  - key: pause.quit
+    english: QUIT TO DESKTOP
+    spanish: SALIR AL ESCRITORIO
+  - key: pause.saved_toast
+    english: Expedition saved successfully!
+    spanish: "\xA1Partida guardada con \xE9xito!"
+  - key: pause.loaded_toast
+    english: Expedition loaded successfully!
+    spanish: "\xA1Partida cargada con \xE9xito!"
+  - key: pause.return_confirm
+    english: Any unsaved changes will be lost. Return to Main Menu?
+    spanish: "\xBFVolver al men\xFA principal? Se perder\xE1 el progreso no guardado."
+  - key: ui.menu_button
+    english: MENU (ESC)
+    spanish: "MEN\xDA (ESC)"
+  - key: slots.title_manage
+    english: SAVE SLOTS
+    spanish: RANURAS DE GUARDADO
+  - key: slots.title_load
+    english: LOAD EXPEDITION
+    spanish: CARGAR PARTIDA
+  - key: slots.title_save
+    english: SAVE EXPEDITION
+    spanish: GUARDAR PARTIDA
+  - key: slots.title_new
+    english: CHOOSE SAVE SLOT
+    spanish: ELEGIR RANURA DE PARTIDA
+  - key: slots.subtitle_load
+    english: Select a slot to continue your voyage.
+    spanish: "Selecciona una ranura para continuar tu expedici\xF3n."
+  - key: slots.subtitle_save
+    english: Choose a slot to save your current progress.
+    spanish: Elige una ranura donde guardar tu progreso actual.
+  - key: slots.subtitle_new
+    english: Choose which slot to start your new voyage in.
+    spanish: "Elige en qu\xE9 ranura deseas iniciar tu nueva traves\xEDa."
+  - key: slots.active_indicator
+    english: 'Active: Slot {0}'
+    spanish: 'Ranura Activa en Juego: Ranura {0}'
+  - key: slots.slot_header
+    english: SLOT {0}
+    spanish: RANURA {0}
+  - key: slots.active_badge
+    english: ACTIVE
+    spanish: ACTIVA
+  - key: slots.empty
+    english: EMPTY SLOT
+    spanish: "RANURA VAC\xCDA"
+  - key: slots.empty_desc
+    english: No voyage saved. Ready for a new expedition.
+    spanish: "Sin expedici\xF3n guardada. Lista para una nueva traves\xEDa."
+  - key: slots.btn_load
+    english: LOAD
+    spanish: CARGAR
+  - key: slots.btn_save
+    english: SAVE HERE
+    spanish: "GUARDAR AQU\xCD"
+  - key: slots.btn_overwrite
+    english: OVERWRITE
+    spanish: SOBRESCRIBIR
+  - key: slots.btn_new
+    english: NEW VOYAGE
+    spanish: NUEVA PARTIDA
+  - key: slots.btn_delete
+    english: DELETE
+    spanish: BORRAR
+  - key: slots.close
+    english: BACK
+    spanish: VOLVER
+  - key: slots.active_prefix
+    english: 'ACTIVE SLOT: '
+    spanish: 'RANURA ACTIVA: '
+  - key: slots.autosave_toast
+    english: "Auto-saved \u2022 Slot {0}"
+    spanish: "Auto-guardado \u2022 Ranura {0}"
+  - key: slots.slot_format
+    english: 'Slot {0}: {1}'
+    spanish: 'Ranura {0}: {1}'
+  - key: slots.meta_format
+    english: "Turn {0} \u2022 {1} Crew \u2022 Integrity {2}% \u2022 {3} Food \u2022
+      {4} Mat."
+    spanish: "Turno {0} \u2022 {1} Tripulantes \u2022 Casco {2}% \u2022 {3} Comida
+      \u2022 {4} Mat."
+  - key: slots.toast_saved
+    english: Game saved to Slot {0}!
+    spanish: "\xA1Partida guardada en la Ranura {0}!"
+  - key: slots.toast_loaded
+    english: Slot {0} loaded successfully!
+    spanish: "\xA1Ranura {0} cargada con \xE9xito!"
+  - key: slots.toast_deleted
+    english: Slot {0} deleted.
+    spanish: Ranura {0} eliminada.
+  - key: slots.toast_autosave
+    english: Auto-saved to Slot {0} (Turn {1})
+    spanish: Auto-guardado en Ranura {0} (Turno {1})
+  - key: view.mode_exterior
+    english: EXTERIOR FLIGHT MODE
+    spanish: "MODO NAVEGACI\xD3N EXTERIOR"
+  - key: view.mode_xray
+    english: INTERIOR X-RAY MODE
+    spanish: MODO INTERIOR (RAYOS X)
+  - key: ui.tooltip.tag.interior
+    english: INTERIOR ROOM
+    spanish: SALA INTERIOR
+  - key: ui.tooltip.tag.deck
+    english: DECK STATION
+    spanish: "ESTACI\xD3N DE CUBIERTA"
+  - key: ui.tooltip.tag.bay
+    english: AVAILABLE BAY
+    spanish: "BAH\xCDA DISPONIBLE"
+  - key: ui.tooltip.bay_desc
+    english: Structural hull frame space ready to construct a new room with Materials.
+    spanish: "Espacio en el armaz\xF3n del casco preparado para construir una nueva
+      sala con Materiales."
+  - key: ui.tooltip.bay_effect
+    english: '{0} Materials in cargo'
+    spanish: "{0} Materiales en almac\xE9n"
+  - key: ui.tooltip.bay_crew
+    english: No room built
+    spanish: Sin sala construida
+  - key: ui.tooltip.bay_hint
+    english: Click [+ BUILD] to select a room to construct.
+    spanish: Pulsa en [+ CONSTRUIR] para elegir la sala a edificar.
+  - key: ui.tooltip.lbl_effect
+    english: 'Effect:'
+    spanish: 'Efecto:'
+  - key: ui.tooltip.lbl_crew
+    english: 'Crew:'
+    spanish: "Dotaci\xF3n:"
+  - key: ui.tooltip.crew_empty
+    english: 0/{0} (No crew assigned)
+    spanish: "0/{0} (Sin tripulaci\xF3n)"
+  - key: ui.tooltip.crew_count
+    english: '{0}/{1} ({2})'
+    spanish: '{0}/{1} ({2})'
+  - key: ui.tooltip.hint_room
+    english: Drag a crew member to assign or click to manage.
+    spanish: Arrastra un tripulante para asignar o pulsa para gestionar.
+  - key: ui.tooltip.hint_station
+    english: Drag a crew member here to assign to this deck station.
+    spanish: "Arrastra un tripulante aqu\xED para asignar a esta estaci\xF3n exterior."
+  - key: ui.tooltip.helm_effect_on
+    english: "Hull wear -{0}% \xB7 Helmsman bonus active"
+    spanish: "Desgaste del casco -{0}% \xB7 Bono Timonel activo"
+  - key: ui.tooltip.helm_effect_off
+    english: "No helmsman \xB7 Hull suffers double wear"
+    spanish: "Sin timonel \xB7 El casco sufre el doble de desgaste"
+  - key: ui.tooltip.mast_effect_full
+    english: 'Trimmed sails: -1 travel turn on long routes'
+    spanish: "Velas optimizadas: -1 turno de traves\xEDa en rutas largas"
+  - key: ui.tooltip.mast_effect_partial
+    english: "1 sailor at the rigging \xB7 Need 2 for full bonus"
+    spanish: "1 marinero en el velamen \xB7 Se necesitan 2 para bono completo"
+  - key: ui.tooltip.mast_effect_off
+    english: No sailors at the mast
+    spanish: "Sin marineros en el m\xE1stil"
+  - key: ui.tooltip.crows_effect_on
+    english: 'Lookout on watch: +25% loot at salvage nodes'
+    spanish: "Vig\xEDa en guardia: +25% bot\xEDn en nodos de saqueo"
+  - key: ui.tooltip.crows_effect_off
+    english: "No lookout \xB7 No early salvage spotting"
+    spanish: "Sin vig\xEDa \xB7 No hay anticipaci\xF3n de recursos"
+  - key: station.helm
+    english: HELM
+    spanish: "TIM\xD3N"
+  - key: station.mast
+    english: MAST
+    spanish: "M\xC1STIL"
+  - key: station.crow_nest
+    english: LOOKOUT
+    spanish: "VIG\xCDA"
+  - key: room.exterior_helm.name
+    english: Helm (Deck)
+    spanish: "Tim\xF3n (Cubierta)"
+  - key: room.exterior_helm.desc
+    english: Deck helm. A helmsman reduces hull wear and navigates shifting winds.
+    spanish: "Tim\xF3n en cubierta. Un piloto reduce el desgaste del casco y sortea
+      las corrientes."
+  - key: room.mast.name
+    english: Mast
+    spanish: "M\xE1stil"
+  - key: room.mast.desc
+    english: Mast and rigging. Up to 2 sailors handle sails and speed up travel.
+    spanish: "M\xE1stil y aparejos. Hasta 2 marineros operan el velamen y aceleran
+      la navegaci\xF3n."
+  - key: room.crow_nest.name
+    english: Crow's Nest
+    spanish: "Vig\xEDa"
+  - key: room.crow_nest.desc
+    english: Lookout aloft. Scans the skies, warns of hazards, and spots valuable
+      loot.
+    spanish: "Puesto de vig\xEDa en lo alto. Otea el horizonte, anticipa peligros
+      y descubre mejor bot\xEDn."
+  - key: log.lookout_bonus
+    english: The lookout spots hidden supplies (+{0} Food, +{1} Materials).
+    spanish: "El vig\xEDa avista suministros ocultos (+{0} Comida, +{1} Materiales)."
+  - key: log.mast_boost
+    english: Trimmed sails at the mast shorten travel by 1 turn.
+    spanish: "Las velas desplegadas en el m\xE1stil acortan el viaje en 1 turno."
+  - key: map.node.oceano_este.name
+    english: Eastern Ocean
+    spanish: "Oc\xE9ano Este"
+  - key: map.node.oceano_este.desc
+    english: Cliffs lined with the wreckage of lost airships.
+    spanish: "Acantilados con restos de barcos n\xE1ufragos."
+  - key: embark.random
+    english: RANDOM
+    spanish: AZAR
+  - key: embark.no_traits
+    english: No traits
+    spanish: Sin rasgos
+  - key: embark.crew_member
+    english: Crew Member {0}
+    spanish: Tripulante {0}
+  - key: custom.editor.role_default
+    english: Skyfarer
+    spanish: Tripulante del Viento

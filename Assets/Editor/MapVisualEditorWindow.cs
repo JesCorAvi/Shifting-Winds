@@ -889,8 +889,14 @@ private void DrawMapCanvasTab()
             {
                 Texture2D tex = sprite.texture;
                 Rect tr = sprite.rect;
-                Rect uv = new Rect(tr.x / tex.width, tr.y / tex.height, tr.width / tex.width, tr.height / tex.height);
-                GUI.DrawTextureWithTexCoords(r, tex, uv);
+                // En el sistema de coordenadas de GUI de Unity, Y=0 está arriba, mientras que en texturas Y=0 está abajo
+                Rect uv = new Rect(
+                    tr.x / Mathf.Max(1f, tex.width),
+                    (tex.height - tr.y - tr.height) / Mathf.Max(1f, tex.height),
+                    tr.width / Mathf.Max(1f, tex.width),
+                    tr.height / Mathf.Max(1f, tex.height)
+                );
+                GUI.DrawTextureWithTexCoords(r, tex, uv, true);
             }
             else
             {
@@ -1883,28 +1889,7 @@ private void DrawMapCanvasTab()
                 EditorGUI.DrawTextureTransparent(r, Texture2D.blackTexture, ScaleMode.StretchToFill);
 
                 Texture2D tex = previewSprite.texture;
-                Rect sprRect = previewSprite.rect;
-                Rect texCoords = new Rect(
-                    sprRect.x / Mathf.Max(1, tex.width),
-                    sprRect.y / Mathf.Max(1, tex.height),
-                    sprRect.width / Mathf.Max(1, tex.width),
-                    sprRect.height / Mathf.Max(1, tex.height)
-                );
-
-                float aspect = sprRect.width / Mathf.Max(1f, sprRect.height);
-                Rect drawRect = r;
-                if (aspect > 1f)
-                {
-                    float h = r.height / aspect;
-                    drawRect = new Rect(r.x, r.y + (r.height - h) * 0.5f, r.width, h);
-                }
-                else
-                {
-                    float w = r.width * aspect;
-                    drawRect = new Rect(r.x + (r.width - w) * 0.5f, r.y, w, r.height);
-                }
-
-                GUI.DrawTextureWithTexCoords(drawRect, tex, texCoords, true);
+                EditorGUI.DrawTextureTransparent(r, tex, ScaleMode.ScaleToFit);
             }
 
             EditorGUILayout.Space(6);
