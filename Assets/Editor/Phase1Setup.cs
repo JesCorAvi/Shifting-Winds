@@ -142,6 +142,13 @@ namespace ShiftingWinds.Editor
                 charLib.randomSurnames = defaults.randomSurnames;
                 EditorUtility.SetDirty(charLib);
             }
+            TraitCompatibilityMatrix traitMatrix = CreateOrLoad<TraitCompatibilityMatrix>($"{DataRoot}/TraitCompatibilityMatrix.asset");
+            if (traitMatrix.Entries == null || traitMatrix.Entries.Count == 0)
+            {
+                traitMatrix.SetDefaultCompatibilities();
+                EditorUtility.SetDirty(traitMatrix);
+            }
+            database.traitCompatibility = traitMatrix;
             database.characterLibrary = charLib;
             database.startingRooms = new List<RoomDefinition> { helmStart, bedsStart, kitchenStart, workshopStart };
             database.buildableRooms = new List<RoomDefinition> { bedsExtra, kitchen, workshop, recreation };

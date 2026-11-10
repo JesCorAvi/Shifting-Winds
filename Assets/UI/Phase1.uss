@@ -1108,16 +1108,128 @@
     color: var(--muted);
 }
 
-.relation-status.is-friends {
-    color: var(--success);
+.relation-status.is-love {
+    color: #26c6da;
+    -unity-font-style: bold;
 }
 
-.relation-status.is-rivals {
-    color: var(--danger);
+.relation-status.is-friends {
+    color: #42a5f5;
 }
 
 .relation-status.is-neutral {
     color: var(--muted);
+}
+
+.relation-status.is-rivals {
+    color: #fb8c00;
+}
+
+.relation-status.is-enemies {
+    color: #e53935;
+    -unity-font-style: bold;
+}
+
+.relation-value.is-love {
+    color: #26c6da;
+}
+
+.relation-value.is-friends {
+    color: #42a5f5;
+}
+
+.relation-value.is-neutral {
+    color: var(--text);
+}
+
+.relation-value.is-rivals {
+    color: #fb8c00;
+}
+
+.relation-value.is-enemies {
+    color: #e53935;
+}
+
+/* Barra bipolar estilo medidor de Karma/Honor de Red Dead Redemption 2 */
+.relation-bar-bipolar {
+    height: 12px;
+    margin-top: 6px;
+    background-color: rgba(12, 16, 22, 0.85);
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: visible;
+}
+
+.relation-center-mark {
+    position: absolute;
+    left: 50%;
+    top: -2px;
+    bottom: -2px;
+    width: 2px;
+    background-color: rgba(255, 255, 255, 0.45);
+    margin-left: -1px;
+}
+
+.relation-fill-bipolar {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    border-radius: 4px;
+}
+
+.relation-fill-bipolar.positive-friend {
+    background-color: #1e88e5; /* Azul RDR2 */
+}
+
+.relation-fill-bipolar.positive-love {
+    background-color: #00bcd4; /* Azul cian brillante */
+}
+
+.relation-fill-bipolar.negative-rival {
+    background-color: #e65100; /* Naranja rojizo */
+}
+
+.relation-fill-bipolar.negative-enemy {
+    background-color: #c62828; /* Rojo carmesí intenso */
+}
+
+.relation-indicator {
+    position: absolute;
+    top: -4px;
+    width: 10px;
+    height: 18px;
+    margin-left: -5px;
+    border-radius: 2px;
+    border-width: 1.5px;
+    border-color: #ffffff;
+    background-color: #eceff1;
+}
+
+.relation-indicator.indicator-love {
+    background-color: #00e5ff;
+    border-color: #ffffff;
+}
+
+.relation-indicator.indicator-friend {
+    background-color: #42a5f5;
+    border-color: #ffffff;
+}
+
+.relation-indicator.indicator-neutral {
+    background-color: #b0bec5;
+    border-color: #ffffff;
+}
+
+.relation-indicator.indicator-rival {
+    background-color: #ff9800;
+    border-color: #ffffff;
+}
+
+.relation-indicator.indicator-enemy {
+    background-color: #d32f2f;
+    border-color: #ffffff;
 }
 
 .relation-bar {

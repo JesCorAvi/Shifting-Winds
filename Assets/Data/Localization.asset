@@ -2283,3 +2283,24 @@ MonoBehaviour:
   - key: custom.editor.role_default
     english: Skyfarer
     spanish: Tripulante del Viento
+  - key: ui.relations.enemies
+    english: ENEMIES
+    spanish: ENEMIGOS
+  - key: ui.relations.love
+    english: LOVE
+    spanish: AMOR
+  - key: log.relations.love
+    english: '{0} and {1} have fallen deeply in love!'
+    spanish: "\xA1{0} y {1} se han enamorado!"
+  - key: log.relations.friends
+    english: '{0} and {1} have forged a true friendship.'
+    spanish: '{0} y {1} se han hecho amigos.'
+  - key: log.relations.rivals
+    english: '{0} and {1} have become bitter rivals.'
+    spanish: '{0} y {1} se han vuelto rivales.'
+  - key: log.relations.enemies
+    english: '{0} and {1} are now sworn enemies!'
+    spanish: "\xA1{0} y {1} ahora son enemigos ac\xE9rrimos!"
+  - key: log.relations.neutral
+    english: '{0} and {1} are now on neutral terms.'
+    spanish: "La relaci\xF3n entre {0} y {1} es ahora neutral."

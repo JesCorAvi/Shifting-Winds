@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7061c65328b139b409561ede27a1cce4, type: 3}
+  m_Name: TraitCompatibilityMatrix
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.TraitCompatibilityMatrix
+  entries:
+  - traitA: 7
+    traitB: 7
+    affinity: 1
+  - traitA: 7
+    traitB: 6
+    affinity: -1
+  - traitA: 6
+    traitB: 6
+    affinity: 0.8
+  - traitA: 2
+    traitB: 3
+    affinity: -1.2
+  - traitA: 2
+    traitB: 2
+    affinity: 1
+  - traitA: 3
+    traitB: 3
+    affinity: 0.5
+  - traitA: 1
+    traitB: 1
+    affinity: 1.2
+  - traitA: 1
+    traitB: 0
+    affinity: 0.8
+  - traitA: 0
+    traitB: 0
+    affinity: 0.8
+  - traitA: 4
+    traitB: 6
+    affinity: -0.8
+  - traitA: 4
+    traitB: 7
+    affinity: 0.8
+  - traitA: 4
+    traitB: 2
+    affinity: 0.6
+  - traitA: 5
+    traitB: 5
+    affinity: 1
+  - traitA: 5
+    traitB: 1
+    affinity: 0.4
+  - traitA: 5
+    traitB: 3
+    affinity: -0.4

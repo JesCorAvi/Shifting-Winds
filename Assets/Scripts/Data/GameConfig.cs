@@ -73,19 +73,54 @@ namespace ShiftingWinds
         [Min(1)] public int firstEventTurn = 2;
         [Min(0)] public int eventMinGapTurns = 2;
 
-        [Header("Afinidad (Fase 2)")]
-        [Tooltip("Afinidad base por turno al compartir sala.")]
+        [Header("Afinidad y Estados Bipolares (Estilo RDR2)")]
+        [Tooltip("Puntos requeridos para alcanzar Amor (muy bueno, derecha extrema).")]
+        [Range(0f, 100f)] public float loveThreshold = 50f;
+        [Tooltip("Puntos requeridos para alcanzar Amistad (bueno, derecha).")]
+        [Range(0f, 100f)] public float friendThreshold = 15f;
+        [Tooltip("Puntos para caer en Rivalidad (malo, izquierda).")]
+        [Range(-100f, 0f)] public float rivalThreshold = -15f;
+        [Tooltip("Puntos para caer en Enemigos (muy malo, izquierda extrema).")]
+        [Range(-100f, 0f)] public float enemyThreshold = -50f;
+
+        [Header("Buffs y Debuffs de Producción")]
+        [Tooltip("Multiplicador positivo de producción al trabajar en Amor (+25%).")]
+        [Range(0f, 1f)] public float loveWorkBonus = 0.25f;
+        [Tooltip("Multiplicador positivo de producción al trabajar en Amistad (+15%).")]
+        [Range(0f, 1f)] public float friendWorkBonus = 0.15f;
+        [Tooltip("Penalización de producción al trabajar en Rivalidad (-15%).")]
+        [Range(0f, 1f)] public float rivalWorkPenalty = 0.15f;
+        [Tooltip("Penalización de producción al trabajar con Enemigos (-30%).")]
+        [Range(0f, 1f)] public float enemyWorkPenalty = 0.30f;
+        [Tooltip("Modulación general legado de afinidad media.")]
+        [Range(0f, 1f)] public float affinityWorkBonus = 0.15f;
+
+        [Header("Impacto en Moral")]
+        public float loveMoraleBonus = 4f;
+        public float friendMoraleBonus = 2f;
+        public float rivalMoralePenalty = 2f;
+        public float enemyMoralePenalty = 4f;
+
+        [Header("Tiradas de Azar Ponderado y Convivencia")]
+        [Tooltip("Probabilidad base de tirada positiva al compartir sala (0.5 = 50%).")]
+        [Range(0f, 1f)] public float basePositiveInteractionChance = 0.50f;
+        [Tooltip("Modificador porcentual por cada punto de compatibilidad de rasgos (0.10 = ±10%).")]
+        public float traitSynergyWeight = 0.10f;
+        [Tooltip("Ganancia mínima en tirada positiva.")]
+        public float minInteractionGain = 2f;
+        [Tooltip("Ganancia máxima en tirada positiva.")]
+        public float maxInteractionGain = 6f;
+        [Tooltip("Pérdida mínima en tirada negativa.")]
+        public float minInteractionLoss = 2f;
+        [Tooltip("Pérdida máxima en tirada negativa.")]
+        public float maxInteractionLoss = 6f;
+
+        [Header("Afinidad legado")]
         public float affinityShareGain = 3f;
         public float affinityExtrovertBonus = 2f;
         public float affinityIntrovertPenalty = 1f;
         public float affinityOptimistBonus = 1f;
         public float affinityPessimistPenalty = 1f;
-        [Range(0f, 100f)] public float friendThreshold = 25f;
-        [Range(-100f, 0f)] public float rivalThreshold = -25f;
-        public float friendMoraleBonus = 2f;
-        public float rivalMoralePenalty = 2f;
-        [Tooltip("Cuánto modula la afinidad media con los compañeros de sala la producción (0.15 = ±15%).")]
-        [Range(0f, 1f)] public float affinityWorkBonus = 0.15f;
 
         [Header("Vientos, viajes y saqueo (Fase 3)")]
         [Min(1)] public int windCycleTurns = 3;

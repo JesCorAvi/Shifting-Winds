@@ -4194,6 +4194,9 @@ namespace ShiftingWinds
                                    && a.AssignedRoom == b.AssignedRoom
                                    && a.AssignedRoom.IsBuilt;
 
+                    CrewRelationship rel = RelationshipSystem.Find(controller.State, a, b);
+                    RelationshipTier tier = rel != null ? rel.GetTier(controller.State.Config) : RelationshipTier.Neutral;
+
                     VisualElement row = new VisualElement();
                     row.AddToClassList("relation-row");
 
@@ -4203,56 +4206,159 @@ namespace ShiftingWinds
                     Label names = new Label($"{a.FirstName} — {b.FirstName}");
                     names.AddToClassList("relation-names");
 
-                    Label status = new Label(RelationshipStatusText(affinity, sharing));
+                    Label status = new Label(RelationshipStatusText(tier, sharing, a.AssignedRoom));
                     status.AddToClassList("relation-status");
-                    status.AddToClassList(RelationshipStatusClass(affinity));
+                    status.AddToClassList(RelationshipStatusClass(tier));
 
                     Label value = new Label(affinity.ToString("+0;-0;0"));
                     value.AddToClassList("relation-value");
+                    value.AddToClassList(RelationshipStatusClass(tier));
 
                     head.Add(names);
                     head.Add(status);
                     head.Add(value);
 
-                    VisualElement bar = new VisualElement();
-                    bar.AddToClassList("relation-bar");
+                    // Barra bipolar inspirada en Red Dead Redemption 2
+                    VisualElement barContainer = new VisualElement();
+                    barContainer.AddToClassList("relation-bar-bipolar");
 
+                    // Relleno desde el centro (50%) hacia la izquierda o derecha
                     VisualElement fill = new VisualElement();
-                    fill.AddToClassList("relation-fill");
-                    fill.AddToClassList(affinity >= 0f ? "positive" : "negative");
-                    fill.style.width = Length.Percent(Mathf.Abs(affinity));
-                    bar.Add(fill);
+                    fill.AddToClassList("relation-fill-bipolar");
+
+                    float absAffinity = Mathf.Clamp(Mathf.Abs(affinity), 0f, 100f);
+                    float fillWidth = absAffinity / 2f; // De 0% a 50% de la barra total
+
+                    if (affinity > 0.01f)
+                    {
+                        fill.style.left = Length.Percent(50f);
+                        fill.style.width = Length.Percent(fillWidth);
+                        fill.AddToClassList(tier == RelationshipTier.Love ? "positive-love" : "positive-friend");
+                    }
+                    else if (affinity < -0.01f)
+                    {
+                        fill.style.left = Length.Percent(50f - fillWidth);
+                        fill.style.width = Length.Percent(fillWidth);
+                        fill.AddToClassList(tier == RelationshipTier.Enemies ? "negative-enemy" : "negative-rival");
+                    }
+                    else
+                    {
+                        fill.style.left = Length.Percent(50f);
+                        fill.style.width = Length.Percent(0f);
+                    }
+
+                    // Marca central neutral (0)
+                    VisualElement centerMark = new VisualElement();
+                    centerMark.AddToClassList("relation-center-mark");
+
+                    // Aguja / rombo indicador al estilo medidor de Karma/Honor de RDR2
+                    VisualElement indicator = new VisualElement();
+                    indicator.AddToClassList("relation-indicator");
+                    float indicatorPos = Mathf.Clamp((affinity + 100f) / 200f * 100f, 0f, 100f);
+                    indicator.style.left = Length.Percent(indicatorPos);
+                    indicator.AddToClassList(RelationshipIndicatorClass(tier));
+
+                    barContainer.Add(fill);
+                    barContainer.Add(centerMark);
+                    barContainer.Add(indicator);
 
                     row.Add(head);
-                    row.Add(bar);
+                    row.Add(barContainer);
                     relationsRows.Add(row);
                 }
             }
         }
 
-        private string RelationshipStatusText(float affinity, bool sharing)
+        private string RelationshipStatusText(RelationshipTier tier, bool sharing, RoomState room)
         {
             string status;
-            if (affinity >= controller.State.Config.friendThreshold)
-                status = Localization.T("ui.relations.friends");
-            else if (affinity <= controller.State.Config.rivalThreshold)
-                status = Localization.T("ui.relations.rivals");
-            else
-                status = Localization.T("ui.relations.neutral");
+            switch (tier)
+            {
+                case RelationshipTier.Love:
+                    status = Localization.T("ui.relations.love");
+                    break;
+                case RelationshipTier.Friendship:
+                    status = Localization.T("ui.relations.friends");
+                    break;
+                case RelationshipTier.Rivalry:
+                    status = Localization.T("ui.relations.rivals");
+                    break;
+                case RelationshipTier.Enemies:
+                    status = Localization.T("ui.relations.enemies");
+                    break;
+                case RelationshipTier.Neutral:
+                default:
+                    status = Localization.T("ui.relations.neutral");
+                    break;
+            }
 
             if (sharing)
+            {
                 status += Localization.T("ui.relations.sharing");
+                if (room != null && (room.Definition.type == RoomType.Kitchen || room.Definition.type == RoomType.Workshop))
+                {
+                    if (tier == RelationshipTier.Love)
+                        status += " (+25% prod.)";
+                    else if (tier == RelationshipTier.Friendship)
+                        status += " (+15% prod.)";
+                    else if (tier == RelationshipTier.Rivalry)
+                        status += " (-15% prod.)";
+                    else if (tier == RelationshipTier.Enemies)
+                        status += " (-30% prod.)";
+                }
+            }
 
             return status;
         }
 
+        private string RelationshipStatusClass(RelationshipTier tier)
+        {
+            switch (tier)
+            {
+                case RelationshipTier.Love:
+                    return "is-love";
+                case RelationshipTier.Friendship:
+                    return "is-friends";
+                case RelationshipTier.Rivalry:
+                    return "is-rivals";
+                case RelationshipTier.Enemies:
+                    return "is-enemies";
+                case RelationshipTier.Neutral:
+                default:
+                    return "is-neutral";
+            }
+        }
+
+        private string RelationshipIndicatorClass(RelationshipTier tier)
+        {
+            switch (tier)
+            {
+                case RelationshipTier.Love:
+                    return "indicator-love";
+                case RelationshipTier.Friendship:
+                    return "indicator-friend";
+                case RelationshipTier.Rivalry:
+                    return "indicator-rival";
+                case RelationshipTier.Enemies:
+                    return "indicator-enemy";
+                case RelationshipTier.Neutral:
+                default:
+                    return "indicator-neutral";
+            }
+        }
+
+        private string RelationshipStatusText(float affinity, bool sharing)
+        {
+            CrewRelationship dummy = new CrewRelationship(null, null) { Affinity = affinity };
+            RelationshipTier tier = dummy.GetTier(controller.State != null ? controller.State.Config : null);
+            return RelationshipStatusText(tier, sharing, null);
+        }
+
         private string RelationshipStatusClass(float affinity)
         {
-            if (affinity >= controller.State.Config.friendThreshold)
-                return "is-friends";
-            if (affinity <= controller.State.Config.rivalThreshold)
-                return "is-rivals";
-            return "is-neutral";
+            CrewRelationship dummy = new CrewRelationship(null, null) { Affinity = affinity };
+            RelationshipTier tier = dummy.GetTier(controller.State != null ? controller.State.Config : null);
+            return RelationshipStatusClass(tier);
         }
 
         private string BuildBondSummary(CrewMember crew)

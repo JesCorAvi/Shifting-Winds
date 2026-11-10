@@ -4,14 +4,15 @@ using UnityEngine;
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Afinidad simple entre tripulantes. Compartir sala acerca o separa a la
-    /// pareja según sus rasgos; los amigos suben la moral y los rivales la bajan.
-    /// También modula la eficiencia de quien trabaja acompañado.
+    /// Sistema dinámico de relaciones personales y química de convivencia.
+    /// La convivencia en una misma sala desencadena interacciones con azar ponderado
+    /// según la matriz interna de afinidad entre rasgos.
+    /// Modula la producción (buffs/debuffs) y la moral de la tripulación en base a 5 estados.
     /// </summary>
     public static class RelationshipSystem
     {
-        private const float MinAffinity = -100f;
-        private const float MaxAffinity = 100f;
+        public const float MinAffinity = -100f;
+        public const float MaxAffinity = 100f;
 
         public static CrewRelationship GetOrCreate(GameState state, CrewMember a, CrewMember b)
         {
@@ -49,25 +50,46 @@ namespace ShiftingWinds
             return null;
         }
 
+        public static RelationshipTier GetTier(GameState state, CrewMember a, CrewMember b)
+        {
+            CrewRelationship relationship = Find(state, a, b);
+            return relationship != null ? relationship.GetTier(state != null ? state.Config : null) : RelationshipTier.Neutral;
+        }
+
         public static void Adjust(GameState state, CrewMember a, CrewMember b, float delta, List<string> log = null)
         {
             CrewRelationship relationship = GetOrCreate(state, a, b);
             if (relationship == null || Mathf.Approximately(delta, 0f))
                 return;
 
+            GameConfig config = state != null ? state.Config : null;
+            RelationshipTier beforeTier = relationship.GetTier(config);
             float before = relationship.Affinity;
-            relationship.Affinity = Mathf.Clamp(before + delta, MinAffinity, MaxAffinity);
 
-            if (log == null || Mathf.Approximately(before, relationship.Affinity))
+            relationship.Affinity = Mathf.Clamp(before + delta, MinAffinity, MaxAffinity);
+            RelationshipTier afterTier = relationship.GetTier(config);
+
+            if (log == null || beforeTier == afterTier)
                 return;
 
-            float friendThreshold = state.Config.friendThreshold;
-            float rivalThreshold = state.Config.rivalThreshold;
-
-            if (before < friendThreshold && relationship.Affinity >= friendThreshold)
-                log.Add(Localization.T("log.friends", a.FirstName, b.FirstName));
-            else if (before > rivalThreshold && relationship.Affinity <= rivalThreshold)
-                log.Add(Localization.T("log.rivals", a.FirstName, b.FirstName));
+            switch (afterTier)
+            {
+                case RelationshipTier.Love:
+                    log.Add(Localization.T("log.relations.love", a.FirstName, b.FirstName));
+                    break;
+                case RelationshipTier.Friendship:
+                    log.Add(Localization.T("log.relations.friends", a.FirstName, b.FirstName));
+                    break;
+                case RelationshipTier.Rivalry:
+                    log.Add(Localization.T("log.relations.rivals", a.FirstName, b.FirstName));
+                    break;
+                case RelationshipTier.Enemies:
+                    log.Add(Localization.T("log.relations.enemies", a.FirstName, b.FirstName));
+                    break;
+                case RelationshipTier.Neutral:
+                    log.Add(Localization.T("log.relations.neutral", a.FirstName, b.FirstName));
+                    break;
+            }
         }
 
         /// <summary>
@@ -110,8 +132,10 @@ namespace ShiftingWinds
             Prune(state);
 
             List<CrewMember> living = LivingCrew(state);
+            GameConfig config = state != null ? state.Config : null;
+            TraitCompatibilityMatrix matrix = (state != null && state.Database != null) ? state.Database.traitCompatibility : null;
 
-            // 1. La convivencia cambia los vínculos.
+            // 1. La convivencia en una sala compartida desencadena interacción con azar ponderado
             for (int i = 0; i < living.Count; i++)
             {
                 for (int j = i + 1; j < living.Count; j++)
@@ -121,15 +145,42 @@ namespace ShiftingWinds
                     if (!ShareRoom(a, b))
                         continue;
 
-                    float delta = state.Config.affinityShareGain
-                                  + TraitAffinityDelta(state.Config, a)
-                                  + TraitAffinityDelta(state.Config, b);
+                    float synergy = 0f;
+                    if (matrix != null)
+                    {
+                        synergy = matrix.EvaluateSynergy(a, b);
+                    }
+                    else
+                    {
+                        // Fallback heurístico si no hay asset de matriz asignado
+                        synergy = TraitAffinityDelta(config, a) + TraitAffinityDelta(config, b);
+                    }
+
+                    float baseChance = config != null ? config.basePositiveInteractionChance : 0.50f;
+                    float weight = config != null ? config.traitSynergyWeight : 0.10f;
+                    float positiveChance = Mathf.Clamp(baseChance + (synergy * weight), 0.05f, 0.95f);
+
+                    float roll = Random.value;
+                    float delta;
+
+                    if (roll < positiveChance)
+                    {
+                        float minGain = config != null ? config.minInteractionGain : 2f;
+                        float maxGain = config != null ? config.maxInteractionGain : 6f;
+                        delta = Random.Range(minGain, maxGain);
+                    }
+                    else
+                    {
+                        float minLoss = config != null ? config.minInteractionLoss : 2f;
+                        float maxLoss = config != null ? config.maxInteractionLoss : 6f;
+                        delta = -Random.Range(minLoss, maxLoss);
+                    }
 
                     Adjust(state, a, b, delta, log);
                 }
             }
 
-            // 2. Los vínculos actuales afectan a la moral del turno siguiente.
+            // 2. Los vínculos actuales afectan a la moral del turno siguiente según el estado de la relación
             foreach (CrewMember crew in living)
             {
                 if (crew.AssignedRoom == null || !crew.AssignedRoom.IsBuilt)
@@ -140,11 +191,30 @@ namespace ShiftingWinds
                     if (roommate == null || roommate == crew || !roommate.IsAlive)
                         continue;
 
-                    float affinity = GetAffinity(state, crew, roommate);
-                    if (affinity >= state.Config.friendThreshold)
-                        crew.Morale += state.Config.friendMoraleBonus;
-                    else if (affinity <= state.Config.rivalThreshold)
-                        crew.Morale -= state.Config.rivalMoralePenalty;
+                    CrewRelationship rel = Find(state, crew, roommate);
+                    RelationshipTier tier = rel != null ? rel.GetTier(config) : RelationshipTier.Neutral;
+
+                    if (config != null)
+                    {
+                        switch (tier)
+                        {
+                            case RelationshipTier.Love:
+                                crew.Morale += config.loveMoraleBonus;
+                                break;
+                            case RelationshipTier.Friendship:
+                                crew.Morale += config.friendMoraleBonus;
+                                break;
+                            case RelationshipTier.Rivalry:
+                                crew.Morale -= config.rivalMoralePenalty;
+                                break;
+                            case RelationshipTier.Enemies:
+                                crew.Morale -= config.enemyMoralePenalty;
+                                break;
+                            case RelationshipTier.Neutral:
+                            default:
+                                break;
+                        }
+                    }
                 }
 
                 crew.ClampValues();
@@ -152,8 +222,11 @@ namespace ShiftingWinds
         }
 
         /// <summary>
-        /// Multiplicador de trabajo por llevarse bien (o mal) con los compañeros
-        /// de la misma sala. Sin compañeros devuelve 1.
+        /// Multiplicador de trabajo por llevarse bien (o mal) con los compañeros de la misma sala:
+        /// - Amistad / Amor: Reciben buff (multiplicador positivo).
+        /// - Rivalidad / Enemigos: Reciben debuff (penalización).
+        /// - Neutral: La producción no se ve afectada (1.0f).
+        /// Si no tiene compañeros devuelve 1.0f.
         /// </summary>
         public static float TeamworkMultiplier(GameState state, CrewMember worker)
         {
@@ -164,7 +237,8 @@ namespace ShiftingWinds
             if (room.Workers.Count < 2)
                 return 1f;
 
-            float total = 0f;
+            GameConfig config = state.Config;
+            float totalMultiplier = 0f;
             int count = 0;
 
             foreach (CrewMember roommate in room.Workers)
@@ -172,15 +246,38 @@ namespace ShiftingWinds
                 if (roommate == null || roommate == worker || !roommate.IsAlive)
                     continue;
 
-                total += GetAffinity(state, worker, roommate);
+                CrewRelationship rel = Find(state, worker, roommate);
+                RelationshipTier tier = rel != null ? rel.GetTier(config) : RelationshipTier.Neutral;
+
+                float pairMult = 1f;
+                switch (tier)
+                {
+                    case RelationshipTier.Love:
+                        pairMult = 1f + (config != null ? config.loveWorkBonus : 0.25f);
+                        break;
+                    case RelationshipTier.Friendship:
+                        pairMult = 1f + (config != null ? config.friendWorkBonus : 0.15f);
+                        break;
+                    case RelationshipTier.Neutral:
+                        pairMult = 1f; // En estado Neutral, la producción no se ve afectada
+                        break;
+                    case RelationshipTier.Rivalry:
+                        pairMult = 1f - (config != null ? config.rivalWorkPenalty : 0.15f);
+                        break;
+                    case RelationshipTier.Enemies:
+                        pairMult = 1f - (config != null ? config.enemyWorkPenalty : 0.30f);
+                        break;
+                }
+
+                totalMultiplier += pairMult;
                 count++;
             }
 
             if (count == 0)
                 return 1f;
 
-            float average = total / count / MaxAffinity;
-            return Mathf.Clamp(1f + state.Config.affinityWorkBonus * average, 0.5f, 1.5f);
+            float average = totalMultiplier / count;
+            return Mathf.Clamp(average, 0.4f, 1.8f);
         }
 
         public static void Prune(GameState state)
@@ -223,8 +320,10 @@ namespace ShiftingWinds
 
         private static float TraitAffinityDelta(GameConfig config, CrewMember crew)
         {
-            float delta = 0f;
+            if (config == null || crew == null)
+                return 0f;
 
+            float delta = 0f;
             if (crew.HasTrait(TraitId.Extrovertido))
                 delta += config.affinityExtrovertBonus;
             if (crew.HasTrait(TraitId.Introvertido))

@@ -1589,9 +1589,13 @@ private void DrawMapCanvasTab()
 
             // Columna Izquierda: Lista de Rasgos
             EditorGUILayout.BeginVertical(GUILayout.Width(250));
-            if (GUILayout.Button("+ Añadir Nuevo Rasgo", GUILayout.Height(30)))
+            if (GUILayout.Button("+ Añadir Nuevo Rasgo", GUILayout.Height(26)))
             {
                 CreateNewTraitDefinition();
+            }
+            if (GUILayout.Button("⚖️ Matriz de Afinidad de Rasgos", GUILayout.Height(26)))
+            {
+                TraitAffinityEditorWindow.Open();
             }
 
             EditorGUILayout.Space(2);

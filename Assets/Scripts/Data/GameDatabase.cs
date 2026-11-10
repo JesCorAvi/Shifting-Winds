@@ -21,6 +21,8 @@ namespace ShiftingWinds
         [Header("Personas")]
         public List<CrewDefinition> crew = new List<CrewDefinition>();
         public List<TraitDefinition> traits = new List<TraitDefinition>();
+        [Header("Afinidad y Compatibilidad de Rasgos")]
+        public TraitCompatibilityMatrix traitCompatibility;
         [Header("Personalización Modular de Personajes ")]
         public CharacterCustomizationLibrary characterLibrary;
 

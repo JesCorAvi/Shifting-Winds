@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.GameDatabase
   config: {fileID: 11400000, guid: a8b6afc9bcb56b2418ebd637b1cd2c87, type: 2}
   startingRooms:
-  - {fileID: 11400000, guid: 443762458a2f3ce4daa2612d6b347594, type: 2}
+  - {fileID: 11400000, guid: 1a1bf275db8046544a0daef6a8b71965, type: 2}
   - {fileID: 11400000, guid: b8814423b043cdf4c8d5a3bb0e9e9f59, type: 2}
   - {fileID: 11400000, guid: 879babe4eddb1f04ba3e34001dab985b, type: 2}
+  - {fileID: 11400000, guid: 443762458a2f3ce4daa2612d6b347594, type: 2}
   buildableRooms:
   - {fileID: 11400000, guid: 13afe7176be6ebb46a7f46e6834c2387, type: 2}
   - {fileID: 11400000, guid: f75eda8f59588a344842039785e74488, type: 2}
@@ -37,6 +38,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0f4c506d0471ff245b64e4367693d95f, type: 2}
   - {fileID: 11400000, guid: 699cd1111058db44b889077e95f70dfb, type: 2}
   - {fileID: 11400000, guid: 3f4198304ca1f924897efd14f76f7d6c, type: 2}
+  traitCompatibility: {fileID: 11400000, guid: ff383ddff12b5634698f81b0b1c3c8bc, type: 2}
   characterLibrary: {fileID: 11400000, guid: f431bd2103630a94fb3fb32853e44ce1, type: 2}
   events:
   - {fileID: 11400000, guid: be273720603418343bb3a989a44c2fd4, type: 2}

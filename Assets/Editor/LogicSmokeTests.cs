@@ -20,6 +20,7 @@ namespace ShiftingWinds.Editor
 
             GameConfig config = ScriptableObject.CreateInstance<GameConfig>();
             GameDatabase database = ScriptableObject.CreateInstance<GameDatabase>();
+            TraitCompatibilityMatrix traitMatrix = ScriptableObject.CreateInstance<TraitCompatibilityMatrix>();
             List<RoomDefinition> rooms = new List<RoomDefinition>();
             List<CrewDefinition> crewDefinitions = new List<CrewDefinition>();
             List<BiomeDefinition> biomes = MapLibrary.CreateDefaultBiomes();
@@ -48,6 +49,8 @@ namespace ShiftingWinds.Editor
                 CrewDefinition second = MakeCrew("Marco", "Eng");
                 crewDefinitions.AddRange(new[] { first, second });
 
+                traitMatrix.SetDefaultCompatibilities();
+                database.traitCompatibility = traitMatrix;
                 database.config = config;
                 database.startingRooms = new List<RoomDefinition> { workshop, beds, kitchen };
                 database.buildableRooms = new List<RoomDefinition>();
@@ -94,6 +97,39 @@ namespace ShiftingWinds.Editor
                 Check(state.TryAssign(state.Crew[1], state.Rooms[2], out assignMessage), "reassign second crew to kitchen");
                 float food = RoomSystem.EstimateFoodProduction(state.Rooms[2], state);
                 Check(food > 0f, "kitchen production");
+
+                // Sistema de relaciones: escala bipolar, 5 estados y buffs/debuffs
+                CrewMember workerA = state.Crew[0];
+                CrewMember workerB = state.Crew[1];
+                Check(state.TryAssign(workerA, state.Rooms[2], out assignMessage), "assign workerA also to kitchen");
+                CrewRelationship rel = RelationshipSystem.GetOrCreate(state, workerA, workerB);
+
+                // Neutral (0f): multiplicador 1.0f exacto (sin alteración)
+                rel.Affinity = 0f;
+                Check(rel.GetTier(config) == RelationshipTier.Neutral, "tier neutral at 0");
+                Check(Mathf.Approximately(RelationshipSystem.TeamworkMultiplier(state, workerA), 1f), "neutral teamwork multiplier 1.0");
+
+                // Amistad y Amor: Buffs positivos
+                rel.Affinity = 25f;
+                Check(rel.GetTier(config) == RelationshipTier.Friendship, "tier friendship at 25");
+                Check(RelationshipSystem.TeamworkMultiplier(state, workerA) > 1.0f, "friendship gives production buff");
+
+                rel.Affinity = 60f;
+                Check(rel.GetTier(config) == RelationshipTier.Love, "tier love at 60");
+                Check(RelationshipSystem.TeamworkMultiplier(state, workerA) > 1.2f, "love gives strong production buff");
+
+                // Rivalidad y Enemigos: Debuffs negativos
+                rel.Affinity = -25f;
+                Check(rel.GetTier(config) == RelationshipTier.Rivalry, "tier rivalry at -25");
+                Check(RelationshipSystem.TeamworkMultiplier(state, workerA) < 1.0f, "rivalry gives production debuff");
+
+                rel.Affinity = -60f;
+                Check(rel.GetTier(config) == RelationshipTier.Enemies, "tier enemies at -60");
+                Check(RelationshipSystem.TeamworkMultiplier(state, workerA) < 0.8f, "enemies gives severe production debuff");
+
+                // Matriz de afinidad y sinergia oculta
+                Check(traitMatrix.GetCompatibility(TraitId.Extrovertido, TraitId.Extrovertido) > 0f, "extrovert positive synergy");
+                Check(traitMatrix.GetCompatibility(TraitId.Optimista, TraitId.Pesimista) < 0f, "optimist-pessimist negative clash");
 
                 // Vientos y patrones
                 List<WindRoute> routes = WindSystem.GetActiveRoutes(state);
@@ -175,6 +211,7 @@ namespace ShiftingWinds.Editor
 
                 Object.DestroyImmediate(config);
                 Object.DestroyImmediate(database);
+                Object.DestroyImmediate(traitMatrix);
             }
 
             if (failures == 0)
