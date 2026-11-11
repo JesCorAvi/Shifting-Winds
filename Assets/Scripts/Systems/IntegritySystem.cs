@@ -12,8 +12,7 @@ namespace ShiftingWinds
     {
         public static void Resolve(GameState state, List<string> log)
         {
-            bool hasPilot = (state.GetFirstBuiltRoom(RoomType.ExteriorHelm) != null && state.GetFirstBuiltRoom(RoomType.ExteriorHelm).Workers.Any(c => c.IsAlive))
-                         || (state.GetFirstBuiltRoom(RoomType.Helm) != null && state.GetFirstBuiltRoom(RoomType.Helm).Workers.Any(c => c.IsAlive));
+            bool hasPilot = state.ExteriorHelm != null && state.ExteriorHelm.Workers.Any(c => c.IsAlive);
 
             float wear = state.Config.integrityWearPerTurn + DifficultySystem.GetExtraHullWear(state);
             if (hasPilot)

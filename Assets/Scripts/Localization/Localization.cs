@@ -1120,7 +1120,6 @@ namespace ShiftingWinds
         {
             switch (type)
             {
-                case RoomType.Helm: return "helm";
                 case RoomType.Beds: return "beds";
                 case RoomType.Kitchen: return "kitchen";
                 case RoomType.Workshop: return "workshop";
@@ -1128,7 +1127,7 @@ namespace ShiftingWinds
                 case RoomType.ExteriorHelm: return "exterior_helm";
                 case RoomType.Mast: return "mast";
                 case RoomType.CrowNest: return "crow_nest";
-                default: return "helm";
+                default: return "workshop";
             }
         }
     }

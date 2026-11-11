@@ -24,7 +24,7 @@ namespace ShiftingWinds
         [Header("Paneles")]
         [Range(0.25f, 2f)] public float panelScale = 1f;
 
-        [Tooltip("Orden: 0 Timón, 1 Camarotes, 2 Cocina, 3 hueco superior derecho, 4 Taller, 5-7 huecos inferiores.")]
+        [Tooltip("Orden: 0 Taller, 1 Camarotes, 2 Cocina, 3 hueco superior derecho, 4-7 huecos restantes.")]
         public List<Vector2> slotPositions = new List<Vector2>
         {
             new Vector2(-707f, -22f),

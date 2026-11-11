@@ -19,7 +19,7 @@ namespace ShiftingWinds
 
         public bool IsBuilt => Definition != null;
 
-        public RoomType Type => Definition != null ? Definition.type : RoomType.Helm;
+        public RoomType Type => Definition != null ? Definition.type : RoomType.Workshop;
 
         public int Capacity
         {

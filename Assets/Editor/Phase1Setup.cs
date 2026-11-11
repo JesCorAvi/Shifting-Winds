@@ -75,11 +75,6 @@ namespace ShiftingWinds.Editor
                 manitas, gymrat, optimista, pesimista, impulsivo, naturalista, introvertido, extrovertido
             };
 
-            RoomDefinition helmStart = CreateRoom(
-                "Helm_Start", RoomType.Helm, "Timón", "T",
-                "Navegación. Un piloto reduce el desgaste del casco.",
-                new Color(0.17f, 0.25f, 0.35f), 2, 0, 0, false, true);
-
             RoomDefinition bedsStart = CreateRoom(
                 "Beds_Start", RoomType.Beds, "Camarotes", "C",
                 "Camas y descanso. Marca el tope de tripulación.",
@@ -150,7 +145,7 @@ namespace ShiftingWinds.Editor
             }
             database.traitCompatibility = traitMatrix;
             database.characterLibrary = charLib;
-            database.startingRooms = new List<RoomDefinition> { helmStart, bedsStart, kitchenStart, workshopStart };
+            database.startingRooms = new List<RoomDefinition> { workshopStart, bedsStart, kitchenStart };
             database.buildableRooms = new List<RoomDefinition> { bedsExtra, kitchen, workshop, recreation };
             database.crew = new List<CrewDefinition> { elena, marco, nadia, tomas, lucia };
             database.traits = allTraits;
@@ -159,6 +154,13 @@ namespace ShiftingWinds.Editor
             database.mapNodes = CreateMapNodeAssets(database.biomes);
             database.windPatterns = CreateWindPatternAssets(database.mapNodes.Count);
             database.shipHullSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/FlyingShip.png");
+            database.shipPerspectiveHullSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipPerspectiveHull.png");
+            database.shipPerspectiveMastsSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipPerspectiveMasts.png");
+            database.flightGroundAerialSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/FlightGroundAerial.png");
+            database.shipGroundShadowSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipGroundShadow.png");
+            database.shipBalloonSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipBalloon.png");
+            database.shipInteriorHullSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipInteriorHull.png");
+            database.shipExteriorCoverSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipExteriorCover.png");
             database.skySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/SkyBackground.png");
             EditorUtility.SetDirty(database);
 

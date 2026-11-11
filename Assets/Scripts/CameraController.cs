@@ -31,6 +31,28 @@ public class CameraController : MonoBehaviour
     [Tooltip("Velocidad de suavizado del zoom (Lerp). Un valor más alto hace la transición más rápida.")]
     public float zoomSmoothSpeed = 10f;
 
+    [Header("Transición de Vista Exterior (Elevación de Cámara)")]
+    [Tooltip("Umbral de zoom ortográfico a partir del cual se inicia la transición al modo exterior cerrado.")]
+    public float exteriorZoomThreshold = 5.4f;
+
+    [Tooltip("Factor de transición normalizado (0 = interior jugable con salas, 1 = exterior cerrado con cubierta ovalada).")]
+    [Range(0f, 1f)]
+    public float exteriorTransition = 0f;
+
+    [Tooltip("Desplazamiento vertical hacia arriba (+Y) de la cámara al elevarse. Hace que la nave descienda suavemente en el encuadre sin alejarla.")]
+    public float cameraElevationYOffset = 2.0f;
+
+    [Tooltip("SpriteRenderer opcional de la nave interior en corte.")]
+    public SpriteRenderer interiorShipRenderer;
+
+    [Tooltip("SpriteRenderer opcional del casco exterior cerrado en perspectiva.")]
+    public SpriteRenderer exteriorHullRenderer;
+
+    [Tooltip("SpriteRenderer opcional de los mástiles y soportes en perspectiva.")]
+    public SpriteRenderer exteriorMastsRenderer;
+
+    public System.Action<float> OnExteriorTransition;
+
     [Header("Opciones de Control")]
     [Tooltip("Si está activo, previene el arrastre de la cámara si el cursor está sobre la interfaz de usuario (UI). Solo se aplica cuando se arrastra con el botón izquierdo.")]
     public bool ignoreUI = true;
@@ -94,6 +116,46 @@ public class CameraController : MonoBehaviour
         {
             dragOriginWorld = GetMouseWorldPosition();
         }
+
+        // 5. Actualizar la transición exterior por umbral de zoom
+        UpdateExteriorTransition();
+    }
+
+    /// <summary>
+    /// Calcula el progreso de transición suave entre vista interior y vista exterior
+    /// al alcanzar el zoom máximo (alejamiento extremo) y cross-fadea los renderers asignados.
+    /// </summary>
+    private void UpdateExteriorTransition()
+    {
+        float effectiveMax = GetMaxAllowedZoom();
+        float threshold = Mathf.Min(exteriorZoomThreshold, effectiveMax - 0.2f);
+        
+        float rawT = Mathf.InverseLerp(threshold, effectiveMax, cam.orthographicSize);
+        // Suavizado cúbico
+        exteriorTransition = rawT * rawT * (3f - 2f * rawT);
+
+        if (interiorShipRenderer != null)
+        {
+            Color c = interiorShipRenderer.color;
+            c.a = 1f - exteriorTransition;
+            interiorShipRenderer.color = c;
+        }
+
+        if (exteriorHullRenderer != null)
+        {
+            Color c = exteriorHullRenderer.color;
+            c.a = exteriorTransition;
+            exteriorHullRenderer.color = c;
+        }
+
+        if (exteriorMastsRenderer != null)
+        {
+            Color c = exteriorMastsRenderer.color;
+            c.a = exteriorTransition;
+            exteriorMastsRenderer.color = c;
+        }
+
+        OnExteriorTransition?.Invoke(exteriorTransition);
     }
 
     /// <summary>
@@ -184,9 +246,13 @@ public class CameraController : MonoBehaviour
 
         Vector3 pos = transform.position;
 
+        // Elevación vertical de la cámara para la vista exterior elevada (hace descender la nave en el encuadre)
+        float elevationOffset = exteriorTransition * cameraElevationYOffset;
+
         // Si la cámara ocupa el ancho/alto completo o superior, centramos en dicho eje
         pos.x = (minX >= maxX) ? bounds.center.x : Mathf.Clamp(pos.x, minX, maxX);
         pos.y = (minY >= maxY) ? bounds.center.y : Mathf.Clamp(pos.y, minY, maxY);
+        pos.y += elevationOffset;
 
         // Conservamos la coordenada Z original de la cámara (habitualmente -10 en 2D)
         transform.position = pos;

@@ -39,6 +39,50 @@
     transition-duration: 0.5s;
 }
 
+/* --- Capa de Suelo en Vuelo Exterior (Aerial Scrolling Ground & Shadow) --- */
+.flight-ground-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 1080px;
+    height: 900px;
+    overflow: hidden;
+    opacity: 1;
+}
+
+.flight-ground-track {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4096px;
+    height: 100%;
+    flex-direction: row;
+}
+
+.flight-ground-tile {
+    width: 2048px;
+    height: 100%;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.ship-ground-shadow {
+    position: absolute;
+    width: 580px;
+    height: 290px;
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0;
+    transform-origin: 50% 50%;
+}
+
+.low-clouds-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
 .ground {
     position: absolute;
     left: 0;
@@ -159,7 +203,35 @@
     bottom: 0;
 }
 
+.ship-balloon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.ship-interior-hull {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
 .ship-exterior-cover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: stretch-to-fill;
+    opacity: 0;
+}
+
+.ship-perspective-masts {
     position: absolute;
     left: 0;
     top: 0;

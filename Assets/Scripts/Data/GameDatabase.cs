@@ -48,6 +48,18 @@ namespace ShiftingWinds
         public Sprite shipHullSprite;
         [Tooltip("Cubierta exterior del casco que cubre las salas al alejarse del todo (vista de navegación exterior).")]
         public Sprite shipExteriorCoverSprite;
+        [Tooltip("Sprite del casco exterior cerrado visto en ligera perspectiva con la cubierta superior ovalada visible (según boceto).")]
+        public Sprite shipPerspectiveHullSprite;
+        [Tooltip("Sprite de los soportes/mástiles en perspectiva que conectan la cubierta superior ovalada con el globo superior.")]
+        public Sprite shipPerspectiveMastsSprite;
+        [Tooltip("Capa de terreno vista desde gran altitud en vuelo exterior (scrolling horizontal continuo).")]
+        public Sprite flightGroundAerialSprite;
+        [Tooltip("Sombra difusa del dirigible proyectada sobre el suelo.")]
+        public Sprite shipGroundShadowSprite;
+        [Tooltip("Sprite del globo superior del dirigible (permite ajuste de perspectiva independiente).")]
+        public Sprite shipBalloonSprite;
+        [Tooltip("Sprite del corte interior del casco.")]
+        public Sprite shipInteriorHullSprite;
         [Tooltip("Sprite del barco posado en tierra (tren de aterrizaje, anclas desplegadas).")]
         public Sprite shipLandedSprite;
         public Sprite skySprite;

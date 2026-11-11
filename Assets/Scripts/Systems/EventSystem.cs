@@ -741,7 +741,7 @@ namespace ShiftingWinds
             // Daño a salas del barco
             if (outcome.damageRandomRoom)
             {
-                List<RoomState> built = state.Rooms.FindAll(r => r != null && r.IsBuilt && r.Definition.type != RoomType.Helm && r.Definition.type != RoomType.Beds);
+                List<RoomState> built = state.Rooms.FindAll(r => r != null && r.IsBuilt && r.Definition.type != RoomType.Beds);
                 if (built.Count > 0)
                 {
                     RoomState target = built[Random.Range(0, built.Count)];

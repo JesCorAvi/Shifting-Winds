@@ -950,15 +950,43 @@ private void DrawMapCanvasTab()
 
             Undo.RecordObject(database, "Modificar Assets de Nave y Entorno");
 
-            // 1. Barco volador (En vuelo)
-            DrawAssetCard("Casco del Barco Volador (En Vuelo)",
-                "Sprite principal de la nave cuando surca los cielos y los tripulantes caminan por su cubierta.",
+            // 1. Barco volador (En vuelo - Corte Interior)
+            DrawAssetCard("Casco del Barco Volador (Corte Interior / En Vuelo)",
+                "Sprite principal de la nave cuando surca los cielos y los tripulantes caminan por sus salas interiores.",
                 ref database.shipHullSprite, 180, 80);
 
-            // 1b. Cubierta exterior de navegación (Modo exterior sin rayos X)
-            DrawAssetCard("Casco Exterior de Navegación (Modo Exterior sin Rayos X)",
-                "Sprite del casco exterior completo con ojos de buey y madera que cubre las salas cuando el jugador aleja la cámara para ver la nave navegando por el cielo.",
+            // 1b. Casco exterior en perspectiva con cubierta ovalada (Zoom Máximo)
+            DrawAssetCard("Casco Exterior con Cubierta Ovalada (Zoom Máximo / Perspectiva)",
+                "Sprite del casco exterior cerrado visto en perspectiva mostrando la cubierta superior plana ovalada (según boceto de zoom alejado).",
+                ref database.shipPerspectiveHullSprite, 180, 80);
+
+            // 1c. Mástiles y soportes en perspectiva (Zoom Máximo)
+            DrawAssetCard("Mástiles y Soportes en Perspectiva (Zoom Máximo)",
+                "Sprite de los soportes y mástiles en perspectiva que conectan la cubierta ovalada con la estructura superior.",
+                ref database.shipPerspectiveMastsSprite, 180, 80);
+
+            // 1d. Cubierta exterior clásica de navegación (Modo exterior sin rayos X)
+            DrawAssetCard("Casco Exterior Clásico (Modo Lateral Plano)",
+                "Sprite alternativo del casco exterior plano con ojos de buey que cubre las salas cuando el jugador aleja la cámara.",
                 ref database.shipExteriorCoverSprite, 180, 80);
+
+            // 1e. Capas de perspectiva 2.5D desacopladas (Globo y Casco Interior)
+            DrawAssetCard("Globo Superior del Dirigible (Ajuste de Perspectiva)",
+                "Sprite del globo superior aislado para permitir el descenso en perspectiva picada (tilt down) al ver la cubierta.",
+                ref database.shipBalloonSprite, 180, 80);
+
+            DrawAssetCard("Casco Interior en Corte (Compresión 3D)",
+                "Sprite del corte interior que se comprime verticalmente simulando giro tridimensional antes de ocultarse.",
+                ref database.shipInteriorHullSprite, 180, 80);
+
+            // 1f. Suelo en Vuelo Exterior y Sombra a Gran Altitud
+            DrawAssetCard("Terreno Aéreo en Vuelo (Scrolling Ground)",
+                "Textura panorámica de suelo vista desde las alturas que entra desde abajo con movimiento continuo en Exterior Flight Mode.",
+                ref database.flightGroundAerialSprite, 180, 80);
+
+            DrawAssetCard("Sombra Proyectada del Dirigible en Tierra",
+                "Sombra suave y difusa del dirigible proyectada sobre el suelo en movimiento, con balanceo según altitud.",
+                ref database.shipGroundShadowSprite, 180, 80);
 
             // 2. Barco volador (Aterrizado / Fondeado)
             DrawAssetCard("Casco del Barco Aterrizado (En Tierra / Fondeado)",

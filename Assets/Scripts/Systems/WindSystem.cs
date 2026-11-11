@@ -228,11 +228,7 @@ namespace ShiftingWinds
             if (state == null)
                 return 0;
 
-            RoomState helmRoom = state.GetFirstBuiltRoom(RoomType.ExteriorHelm);
-            if (helmRoom == null || helmRoom.Workers == null || helmRoom.Workers.Count == 0 || !helmRoom.Workers[0].IsAlive)
-            {
-                helmRoom = state.GetFirstBuiltRoom(RoomType.Helm);
-            }
+            RoomState helmRoom = state.ExteriorHelm ?? state.GetFirstBuiltRoom(RoomType.ExteriorHelm);
 
             if (helmRoom == null || helmRoom.Workers == null || helmRoom.Workers.Count == 0)
                 return 0;

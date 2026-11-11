@@ -3,6 +3,14 @@
     <Style src="Phase1.uss" />
     <ui:VisualElement name="app" class="app">
         <ui:VisualElement name="sky" class="sky" />
+        <ui:VisualElement name="flight-ground-layer" class="flight-ground-layer" picking-mode="Ignore">
+            <ui:VisualElement name="flight-ground-track" class="flight-ground-track" picking-mode="Ignore">
+                <ui:VisualElement name="flight-ground-tile-0" class="flight-ground-tile" picking-mode="Ignore" />
+                <ui:VisualElement name="flight-ground-tile-1" class="flight-ground-tile" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="ship-ground-shadow" class="ship-ground-shadow" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="low-clouds-container" class="low-clouds-container" picking-mode="Ignore" />
         <ui:VisualElement name="ground" class="ground" />
         <ui:VisualElement name="clouds-container" class="clouds-container" picking-mode="Ignore" />
 
@@ -53,8 +61,11 @@
 
         <ui:VisualElement name="ship" class="ship">
             <ui:VisualElement name="ship-propeller" class="ship-propeller" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-balloon" class="ship-balloon" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-interior-hull" class="ship-interior-hull" picking-mode="Ignore" />
             <ui:VisualElement name="room-layer" class="layer" />
             <ui:VisualElement name="ship-exterior-cover" class="ship-exterior-cover" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-perspective-masts" class="ship-perspective-masts" picking-mode="Ignore" />
             <ui:VisualElement name="exterior-stations-layer" class="layer" picking-mode="Ignore">
                 <ui:VisualElement name="prop-mast" class="ship-prop-mast" picking-mode="Ignore" />
                 <ui:VisualElement name="station-helm" class="exterior-station station-helm">

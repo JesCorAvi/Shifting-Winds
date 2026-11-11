@@ -4,14 +4,13 @@ namespace ShiftingWinds
 {
     public enum RoomType
     {
-        Helm,
-        Beds,
-        Kitchen,
-        Workshop,
-        Recreation,
-        ExteriorHelm,
-        Mast,
-        CrowNest
+        Beds = 1,
+        Kitchen = 2,
+        Workshop = 3,
+        Recreation = 4,
+        ExteriorHelm = 5,
+        Mast = 6,
+        CrowNest = 7
     }
 
     /// <summary>
