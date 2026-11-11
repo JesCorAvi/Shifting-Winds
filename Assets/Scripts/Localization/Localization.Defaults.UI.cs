@@ -1,0 +1,377 @@
+using System.Collections.Generic;
+
+namespace ShiftingWinds
+{
+    public static partial class Localization
+    {
+        private static void AddDefaultUIEntries(List<LocalizationEntry> list)
+        {
+            // Menú Principal (Start Screen)
+            list.Add(E("menu.title", "SHIFTING WINDS", "SHIFTING WINDS"));
+            list.Add(E("menu.subtitle", "EXPEDITION ACROSS THE SKIES", "EXPEDICIÓN EN LOS CIELOS"));
+            list.Add(E("menu.new_game", "START EXPEDITION", "INICIAR PARTIDA"));
+            list.Add(E("menu.new_game_sub", "Begin a new voyage across the skies", "Comienza una nueva travesía celeste"));
+            list.Add(E("menu.continue", "LOAD EXPEDITION", "CARGAR PARTIDA"));
+            list.Add(E("menu.settings", "SETTINGS", "AJUSTES"));
+            list.Add(E("menu.settings_sub", "Language, audio and preferences", "Idioma, sonido y preferencias"));
+            list.Add(E("menu.quit", "QUIT GAME", "SALIR"));
+            list.Add(E("menu.quit_sub", "Close the game", "Cerrar el juego"));
+            list.Add(E("menu.no_save", "NO SAVED GAME", "SIN PARTIDA GUARDADA"));
+            list.Add(E("menu.save_info", "{0} • Turn {1} • {2} crew", "{0} • Turno {1} • {2} tripulantes"));
+            list.Add(E("menu.version", "v0.9.4 Prototype • Antigravity Engine", "v0.9.4 Prototipo • Antigravity Engine"));
+            list.Add(E("menu.tagline", "Sail the skies, guide your crew, and endure the shifting currents.", "Surca los cielos, guía a tu tripulación y sobrevive a las corrientes cambiantes."));
+            list.Add(E("menu.quick_lang", "ES / EN", "ES / EN"));
+
+            // Ajustes (Settings Modal)
+            list.Add(E("settings.title", "SETTINGS", "AJUSTES"));
+            list.Add(E("settings.language", "Language", "Idioma"));
+            list.Add(E("settings.master_volume", "Master Volume", "Volumen Maestro"));
+            list.Add(E("settings.music_volume", "Music Volume", "Volumen de Música"));
+            list.Add(E("settings.sfx_volume", "Effects Volume", "Volumen de Efectos"));
+            list.Add(E("settings.fullscreen", "Fullscreen Mode", "Pantalla Completa"));
+            list.Add(E("settings.reset_tutorials", "Reset Tips & Tutorial", "Reiniciar Consejos de Ayuda"));
+            list.Add(E("settings.reset_tutorials_done", "Tutorial hints reset!", "¡Consejos reiniciados!"));
+            list.Add(E("settings.close", "BACK", "VOLVER"));
+
+            // Pausa en Partida (In-Game Pause Modal)
+            list.Add(E("pause.title", "EXPEDITION PAUSED", "EXPEDICIÓN EN PAUSA"));
+            list.Add(E("pause.resume", "RESUME EXPEDITION", "CONTINUAR EXPEDICIÓN"));
+            list.Add(E("pause.save", "SAVE EXPEDITION", "GUARDAR PARTIDA"));
+            list.Add(E("pause.load", "LOAD EXPEDITION", "CARGAR PARTIDA"));
+            list.Add(E("pause.settings", "SETTINGS", "AJUSTES"));
+            list.Add(E("pause.main_menu", "RETURN TO MAIN MENU", "MENÚ PRINCIPAL"));
+            list.Add(E("pause.quit", "QUIT TO DESKTOP", "SALIR AL ESCRITORIO"));
+            list.Add(E("pause.saved_toast", "Expedition saved successfully!", "¡Partida guardada con éxito!"));
+            list.Add(E("pause.loaded_toast", "Expedition loaded successfully!", "¡Partida cargada con éxito!"));
+            list.Add(E("pause.return_confirm", "Any unsaved changes will be lost. Return to Main Menu?", "¿Volver al menú principal? Se perderá el progreso no guardado."));
+            list.Add(E("ui.menu_button", "MENU (ESC)", "MENÚ (ESC)"));
+
+            // Ranuras de Guardado (4 Slots System)
+            list.Add(E("slots.title_manage", "SAVE SLOTS", "RANURAS DE GUARDADO"));
+            list.Add(E("slots.title_load", "LOAD EXPEDITION", "CARGAR PARTIDA"));
+            list.Add(E("slots.title_save", "SAVE EXPEDITION", "GUARDAR PARTIDA"));
+            list.Add(E("slots.title_new", "CHOOSE SAVE SLOT", "ELEGIR RANURA DE PARTIDA"));
+            list.Add(E("slots.subtitle_load", "Select a slot to continue your voyage.", "Selecciona una ranura para continuar tu expedición."));
+            list.Add(E("slots.subtitle_save", "Choose a slot to save your current progress.", "Elige una ranura donde guardar tu progreso actual."));
+            list.Add(E("slots.subtitle_new", "Choose which slot to start your new voyage in.", "Elige en qué ranura deseas iniciar tu nueva travesía."));
+            list.Add(E("slots.active_indicator", "Active: Slot {0}", "Ranura Activa en Juego: Ranura {0}"));
+            list.Add(E("slots.slot_header", "SLOT {0}", "RANURA {0}"));
+            list.Add(E("slots.active_badge", "ACTIVE", "ACTIVA"));
+            list.Add(E("slots.empty", "EMPTY SLOT", "RANURA VACÍA"));
+            list.Add(E("slots.empty_desc", "No voyage saved. Ready for a new expedition.", "Sin expedición guardada. Lista para una nueva travesía."));
+            list.Add(E("slots.btn_load", "LOAD", "CARGAR"));
+            list.Add(E("slots.btn_save", "SAVE HERE", "GUARDAR AQUÍ"));
+            list.Add(E("slots.btn_overwrite", "OVERWRITE", "SOBRESCRIBIR"));
+            list.Add(E("slots.btn_new", "NEW VOYAGE", "NUEVA PARTIDA"));
+            list.Add(E("slots.btn_delete", "DELETE", "BORRAR"));
+            list.Add(E("slots.close", "BACK", "VOLVER"));
+            list.Add(E("slots.active_prefix", "ACTIVE SLOT: ", "RANURA ACTIVA: "));
+            list.Add(E("slots.autosave_toast", "Auto-saved • Slot {0}", "Auto-guardado • Ranura {0}"));
+            list.Add(E("slots.slot_format", "Slot {0}: {1}", "Ranura {0}: {1}"));
+            list.Add(E("slots.meta_format", "Turn {0} • {1} Crew • Integrity {2}% • {3} Food • {4} Mat.", "Turno {0} • {1} Tripulantes • Casco {2}% • {3} Comida • {4} Mat."));
+            list.Add(E("slots.toast_saved", "Game saved to Slot {0}!", "¡Partida guardada en la Ranura {0}!"));
+            list.Add(E("slots.toast_loaded", "Slot {0} loaded successfully!", "¡Ranura {0} cargada con éxito!"));
+            list.Add(E("slots.toast_deleted", "Slot {0} deleted.", "Ranura {0} eliminada."));
+            list.Add(E("slots.toast_autosave", "Auto-saved to Slot {0} (Turn {1})", "Auto-guardado en Ranura {0} (Turno {1})"));
+
+            // HUD y Recursos
+            list.Add(E("ui.turn", "Turn {0}", "Turno {0}"));
+            list.Add(E("ui.food", "FOOD", "COMIDA"));
+            list.Add(E("ui.food.abbr", "FOD", "COM"));
+            list.Add(E("view.mode_exterior", "EXTERIOR FLIGHT MODE", "MODO NAVEGACIÓN EXTERIOR"));
+            list.Add(E("view.mode_xray", "INTERIOR X-RAY MODE", "MODO INTERIOR (RAYOS X)"));
+            list.Add(E("ui.material", "MATERIAL", "MATERIAL"));
+            list.Add(E("ui.material.abbr", "MAT", "MAT"));
+            list.Add(E("ui.people", "PEOPLE", "PERSONAS"));
+            list.Add(E("ui.people.abbr", "POP", "POB"));
+            list.Add(E("ui.morale", "MORALE", "MORAL"));
+            list.Add(E("ui.morale.abbr", "MOR", "MOR"));
+            list.Add(E("ui.integrity", "INTEGRITY", "INTEGRIDAD"));
+            list.Add(E("ui.integrity.abbr", "INT", "INT"));
+            list.Add(E("ui.phase", "ENDLESS FLIGHT", "VUELO SIN FIN"));
+            list.Add(E("ui.log", "LOG", "REGISTRO"));
+            list.Add(E("ui.log.history", "LOG", "HISTORIAL"));
+            list.Add(E("ui.log.history_title", "FLIGHT LOG", "REGISTRO DE VUELO"));
+            list.Add(E("ui.inspector.title", "CREW INSPECTOR", "INSPECTOR DE TRIPULANTE"));
+            list.Add(E("ui.inspector.close", "CLOSE", "CERRAR"));
+            list.Add(E("ui.log.empty", "No news yet.", "Sin novedades."));
+            list.Add(E("ui.advance", "ADVANCE TURN", "AVANZAR TURNO"));
+            list.Add(E("ui.rest", "REST", "DESCANSAR"));
+            list.Add(E("ui.unassign", "UNASSIGN", "QUITAR DE SALA"));
+            list.Add(E("ui.debug", "DEBUG (F1)", "DEBUG (F1)"));
+            list.Add(E("ui.carnet", "VIEW ID CARD", "VER CARNET"));
+            list.Add(E("ui.help", "Click or drag a crew token to a room.\nOpen MAP & WINDS to sail, land and loot nodes.\nCurrents shift every 3 turns; a route commits when you set sail.\nWhile landed, loot with 1-3 crew and take off before danger finds you.", "Clica o arrastra una ficha a una sala.\nAbre MAPA Y VIENTOS para navegar, aterrizar y saquear nodos.\nLas corrientes cambian cada 3 turnos; la ruta se compromete al zarpar.\nEn tierra, saquea con 1-3 tripulantes y despega antes de que llegue el peligro."));
+            list.Add(E("ui.help.button", "HOW TO PLAY", "CÓMO JUGAR"));
+            list.Add(E("ui.help.title", "HOW TO FLY", "CÓMO VOLAR"));
+            list.Add(E("ui.help.subtitle", "Keep the airship in the air for as long as you can.", "Mantén el dirigible en el aire todo lo que puedas."));
+            list.Add(E("ui.help.body", "Keep the airship flying. Assign crew to rooms, produce food, repair the hull and sail the winds for salvage.\n\nCrew who share a room build bonds. Friends lift morale and work better together.\n\nOpen MAP & WINDS to choose a route. Travel takes 2-4 turns and cannot be changed once you set sail.\n\nWhen you land, send 1-3 crew to loot. Traits change the outcome; danger may follow.\n\nPressure rises every {0} turns. Survive as long as you can and beat your best score.", "Mantén el dirigible volando. Asigna tripulantes a las salas, produce comida, repara el casco y navega los vientos en busca de botín.\n\nLos que comparten sala crean vínculos. Los amigos suben la moral y trabajan mejor juntos.\n\nAbre MAPA Y VIENTOS para elegir ruta. El viaje dura 2-4 turnos y no se puede cambiar al zarpar.\n\nAl aterrizar, envía a 1-3 tripulantes a saquear. Los rasgos cambian el desenlace; puede llegar el peligro.\n\nLa presión sube cada {0} turnos. Sobrevive todo lo que puedas y supera tu mejor marca."));
+            list.Add(E("ui.help.close", "GOT IT", "ENTENDIDO"));
+            list.Add(E("ui.threat", "PRESSURE", "PRESIÓN"));
+            list.Add(E("ui.threat.0", "CALM", "CALMA"));
+            list.Add(E("ui.threat.1", "STRAINED", "TENSA"));
+            list.Add(E("ui.threat.2", "HARSH", "DURA"));
+            list.Add(E("ui.threat.3", "SEVERE", "SEVERA"));
+            list.Add(E("ui.threat.4", "CRITICAL", "CRÍTICA"));
+
+            // Construcción y Gestión de Salas
+            list.Add(E("ui.room.empty_title", "EMPTY SLOT", "HUECO VACÍO"));
+            list.Add(E("ui.room.empty_hint", "Click to build a room.", "Pulsa para construir una sala."));
+            list.Add(E("ui.room.available", "{0} rooms available.", "{0} salas disponibles."));
+            list.Add(E("ui.room.build", "BUILD", "CONSTRUIR"));
+            list.Add(E("ui.room.unassigned", "Unassigned · click or drag", "Sin asignar · clic o arrastra"));
+            list.Add(E("ui.room.beds_free", "Free beds · click or drag", "Camas libres · clic o arrastra"));
+            list.Add(E("ui.room.assigned", "Assigned: {0}", "Asignados: {0}"));
+            list.Add(E("ui.room.resting", "Resting: {0}", "Descansando: {0}"));
+            list.Add(E("ui.room.beds_status", "Beds {0}/{1} · rest +{2} energy", "Camas {0}/{1} · descanso +{2} energía"));
+            list.Add(E("ui.room.food_status", "Food +{0} / turn", "Comida +{0} / turno"));
+            list.Add(E("ui.room.no_cook", "No cook. Assign someone to produce.", "Sin cocinero. Asigna a alguien para producir."));
+            list.Add(E("ui.room.repair_status", "Hull repair +{0} / turn", "Reparación +{0} integridad / turno"));
+            list.Add(E("ui.room.no_mechanic", "No mechanic. Assign someone to repair.", "Sin mecánico. Asigna a alguien para reparar."));
+            list.Add(E("ui.room.recreation_status", "Morale +{0} · trauma -{1} / turn to assigned crew", "Ánimo +{0} · trauma -{1} / turno a los asignados"));
+            list.Add(E("ui.room.no_staff", "No staff. Assign someone to lift spirits.", "Sin personal. Asigna a alguien para animar al grupo."));
+            list.Add(E("ui.room.helm_pilot", "Pilot aboard · hull wear -{0}%", "Piloto a bordo · desgaste del casco -{0}%"));
+            list.Add(E("ui.room.no_pilot", "No pilot. The hull wears twice as fast.", "Sin piloto. El casco se desgasta el doble."));
+            list.Add(E("ui.room.repair_button", "REPAIR · {0}M", "REPARAR · {0}M"));
+            list.Add(E("ui.build.title", "BUILD ROOM", "CONSTRUIR SALA"));
+            list.Add(E("ui.build.subtitle", "Slot {0} · Materials available: {1}", "Hueco {0} · Material disponible: {1}"));
+            list.Add(E("ui.build.button", "BUILD", "CONSTRUIR"));
+            list.Add(E("ui.build.no_materials", "NOT ENOUGH MATERIAL", "FALTA MATERIAL"));
+            list.Add(E("ui.cost", "{0} MATERIAL", "{0} MATERIAL"));
+
+            // Tooltips universales y estaciones de cubierta
+            list.Add(E("ui.tooltip.tag.interior", "INTERIOR ROOM", "SALA INTERIOR"));
+            list.Add(E("ui.tooltip.tag.deck", "DECK STATION", "ESTACIÓN DE CUBIERTA"));
+            list.Add(E("ui.tooltip.tag.bay", "AVAILABLE BAY", "BAHÍA DISPONIBLE"));
+            list.Add(E("ui.tooltip.bay_desc", "Structural hull frame space ready to construct a new room with Materials.", "Espacio en el armazón del casco preparado para construir una nueva sala con Materiales."));
+            list.Add(E("ui.tooltip.bay_effect", "{0} Materials in cargo", "{0} Materiales en almacén"));
+            list.Add(E("ui.tooltip.bay_crew", "No room built", "Sin sala construida"));
+            list.Add(E("ui.tooltip.bay_hint", "Click [+ BUILD] to select a room to construct.", "Pulsa en [+ CONSTRUIR] para elegir la sala a edificar."));
+            list.Add(E("ui.tooltip.lbl_effect", "Effect:", "Efecto:"));
+            list.Add(E("ui.tooltip.lbl_crew", "Crew:", "Dotación:"));
+            list.Add(E("ui.tooltip.crew_empty", "0/{0} (No crew assigned)", "0/{0} (Sin tripulación)"));
+            list.Add(E("ui.tooltip.crew_count", "{0}/{1} ({2})", "{0}/{1} ({2})"));
+            list.Add(E("ui.tooltip.hint_room", "Drag a crew member to assign or click to manage.", "Arrastra un tripulante para asignar o pulsa para gestionar."));
+            list.Add(E("ui.tooltip.hint_station", "Drag a crew member here to assign to this deck station.", "Arrastra un tripulante aquí para asignar a esta estación exterior."));
+            list.Add(E("ui.tooltip.helm_effect_on", "Hull wear -{0}% · Helmsman bonus active", "Desgaste del casco -{0}% · Bono Timonel activo"));
+            list.Add(E("ui.tooltip.helm_effect_off", "No helmsman · Hull suffers double wear", "Sin timonel · El casco sufre el doble de desgaste"));
+            list.Add(E("ui.tooltip.mast_effect_full", "Trimmed sails: -1 travel turn on long routes", "Velas optimizadas: -1 turno de travesía en rutas largas"));
+            list.Add(E("ui.tooltip.mast_effect_partial", "1 sailor at the rigging · Need 2 for full bonus", "1 marinero en el velamen · Se necesitan 2 para bono completo"));
+            list.Add(E("ui.tooltip.mast_effect_off", "No sailors at the mast", "Sin marineros en el mástil"));
+            list.Add(E("ui.tooltip.crows_effect_on", "Lookout on watch: +25% loot at salvage nodes", "Vigía en guardia: +25% botín en nodos de saqueo"));
+            list.Add(E("ui.tooltip.crows_effect_off", "No lookout · No early salvage spotting", "Sin vigía · No hay anticipación de recursos"));
+            list.Add(E("station.helm", "HELM", "TIMÓN"));
+            list.Add(E("station.mast", "MAST", "MÁSTIL"));
+            list.Add(E("station.crow_nest", "LOOKOUT", "VIGÍA"));
+
+            // Carnet y Debug
+            list.Add(E("ui.carnet.title", "CREW ID CARD", "CARNET DE TRIPULANTE"));
+            list.Add(E("ui.carnet.assignment", "Assignment: {0}", "Asignación: {0}"));
+            list.Add(E("ui.carnet.traits", "TRAITS\n{0}", "RASGOS\n{0}"));
+            list.Add(E("ui.carnet.no_traits", "No traits", "Sin rasgos"));
+            list.Add(E("ui.carnet.relations", "BONDS\n{0}", "VÍNCULOS\n{0}"));
+            list.Add(E("ui.carnet.no_bonds", "No strong bonds yet.", "Aún no hay vínculos fuertes."));
+            list.Add(E("ui.carnet.hunger", "HUNGER", "HAMBRE"));
+            list.Add(E("ui.carnet.energy", "ENERGY", "ENERGÍA"));
+            list.Add(E("ui.carnet.morale", "MORALE", "ÁNIMO"));
+            list.Add(E("ui.carnet.health", "HEALTH", "SALUD"));
+            list.Add(E("ui.carnet.rest", "REST", "DESCANSAR"));
+            list.Add(E("ui.carnet.unassign", "UNASSIGN", "QUITAR DE SALA"));
+            list.Add(E("ui.carnet.close", "CLOSE", "CERRAR"));
+            list.Add(E("ui.debug.title", "DEBUG · TOOLS", "DEBUG · HERRAMIENTAS"));
+            list.Add(E("ui.debug.food", "+10 FOOD", "+10 COMIDA"));
+            list.Add(E("ui.debug.material", "+20 MATERIAL", "+20 MATERIAL"));
+            list.Add(E("ui.debug.recruit", "RECRUIT", "RECLUTAR"));
+            list.Add(E("ui.debug.heal", "HEAL ALL", "CURAR A TODOS"));
+            list.Add(E("ui.debug.damage", "DAMAGE HULL -20", "DAÑAR CASCO -20"));
+            list.Add(E("ui.debug.repair", "REPAIR HULL +20", "REPARAR CASCO +20"));
+            list.Add(E("ui.debug.kill", "KILL SELECTED", "MATAR SELECCIONADO"));
+            list.Add(E("ui.debug.defeat", "FORCE DEFEAT", "FORZAR DERROTA"));
+            list.Add(E("ui.debug.note", "Test shortcuts. F1 or ESC to close.", "Atajos de prueba. F1 o ESC para cerrar."));
+            list.Add(E("ui.debug.language", "LANGUAGE: {0}", "IDIOMA: {0}"));
+            list.Add(E("ui.debug.event", "TRIGGER EVENT", "LANZAR EVENTO"));
+
+            // Mapa y Navegación
+            list.Add(E("ui.map", "MAP & WINDS", "MAPA Y VIENTOS"));
+            list.Add(E("ui.map.traveling", "TRAVELING · {0}", "VIAJANDO · {0}"));
+            list.Add(E("ui.map.landed", "LANDED · LOOT", "ATERRIZADO · SAQUEAR"));
+            list.Add(E("ui.map.title", "WINDS & ROUTES", "VIENTOS Y RUTAS"));
+            list.Add(E("ui.map.subtitle", "Currents shift every {0} turns. A route is committed once you set sail.", "Las corrientes cambian cada {0} turnos. La ruta se compromete al zarpar."));
+            list.Add(E("ui.map.status.anchored", "Anchored at {0}. Currents shift in {1} turns.", "Anclados en {0}. Las corrientes cambian en {1} turnos."));
+            list.Add(E("ui.map.status.traveling", "Under way to {0} · {1} turns left.", "En camino a {0} · quedan {1} turnos."));
+            list.Add(E("ui.map.status.landed", "Landed at {0}. The ship is exposed.", "Aterrizados en {0}. La nave está expuesta."));
+            list.Add(E("ui.map.routes", "ACTIVE CURRENTS", "CORRIENTES ACTIVAS"));
+            list.Add(E("ui.map.route", "{0} · {1} turns", "{0} · {1} turnos"));
+            list.Add(E("ui.map.sail", "SET SAIL", "ZARPAR"));
+            list.Add(E("ui.map.loot", "LOOT", "SAQUEAR"));
+            list.Add(E("ui.map.takeoff", "TAKE OFF", "DESPEGAR"));
+            list.Add(E("ui.map.close", "CLOSE", "CERRAR"));
+            list.Add(E("ui.map.no_route", "No active current to this node.", "No hay corriente activa a este nodo."));
+            list.Add(E("ui.map.current", "CURRENT", "ACTUAL"));
+            list.Add(E("ui.map.charges", "{0}/{1} salvage", "{0}/{1} saqueo"));
+            list.Add(E("ui.map.no_salvage", "NO SALVAGE", "SIN SAQUEO"));
+            list.Add(E("ui.map.node_travel", "Travel: {0} turns", "Viaje: {0} turnos"));
+            list.Add(E("ui.map.node_loot", "Base haul: Food {0} · Material {1}", "Botín base: Comida {0} · Material {1}"));
+            list.Add(E("ui.map.node_info", "{0}/{1} salvage · Base haul: Food {2} · Material {3}", "{0}/{1} saqueo · Botín base: Comida {2} · Material {3}"));
+            list.Add(E("ui.map.landed_hint", "Take off before setting sail.", "Despega antes de zarpar."));
+            list.Add(E("ui.map.traveling_hint", "The route is committed. Finish the journey first.", "La ruta está comprometida. Termina el viaje primero."));
+            list.Add(E("ui.location", "LOCATION", "UBICACIÓN"));
+            list.Add(E("ui.location.traveling", "{0} · {1} turns", "{0} · {1} turnos"));
+            list.Add(E("ui.location.landed", "{0} · LANDED", "{0} · ATERRIZADO"));
+
+            // Expedición / Saqueo
+            list.Add(E("ui.loot.title", "LOOTING PARTY", "PARTIDA DE SAQUEO"));
+            list.Add(E("ui.loot.node", "Salvaging: {0}", "Saqueando: {0}"));
+            list.Add(E("ui.loot.info", "Salvage left: {0}/{1} · Base haul: Food {2} · Material {3}", "Saqueo restante: {0}/{1} · Botín base: Comida {2} · Material {3}"));
+            list.Add(E("ui.loot.hint", "Select 1-{0} crew. Traits change the outcome; injuries are possible.", "Selecciona 1-{0} tripulantes. Los rasgos cambian el desenlace; puede haber heridos."));
+            list.Add(E("ui.loot.selected", "{0}/{1} selected", "{0}/{1} seleccionados"));
+            list.Add(E("ui.loot.confirm", "SEND THE PARTY", "ENVIAR LA PARTIDA"));
+            list.Add(E("ui.loot.cancel", "CANCEL", "CANCELAR"));
+            list.Add(E("ui.loot.close", "CLOSE", "CERRAR"));
+            list.Add(E("ui.loot.no_charges", "This node has no salvage left.", "Este nodo no tiene saqueo."));
+            list.Add(E("ui.loot.row_meta", "{0} · Health {1}", "{0} · Salud {1}"));
+
+            // Categorías y Opciones de Eventos
+            list.Add(E("ui.event.category.ship", "SHIP EVENT", "EVENTO DE LA NAVE"));
+            list.Add(E("ui.event.category.loot", "LOOTING", "SAQUEO"));
+            list.Add(E("ui.event.category.danger", "DANGER", "PELIGRO"));
+            list.Add(E("ui.event.category.relationship", "RELATIONSHIP DRAMA", "GIRO DE RELACIÓN"));
+            list.Add(E("ui.event.category.production", "PRODUCTION", "PRODUCCIÓN"));
+            list.Add(E("ui.event.category.world", "WORLD EVENT", "EVENTO DEL MUNDO"));
+            list.Add(E("ui.event.hint", "Choose how the crew responds. A matching trait changes the outcome.", "Elige cómo responde la tripulación. Un rasgo compatible cambia el desenlace."));
+            list.Add(E("ui.event.continue", "CONTINUE", "CONTINUAR"));
+            list.Add(E("ui.event.trait_ready", "TRAIT · {0} — {1}", "RASGO · {0} — {1}"));
+            list.Add(E("ui.event.trait_missing", "TRAIT · {0} — no crew aboard", "RASGO · {0} — nadie a bordo"));
+            list.Add(E("ui.event.trait_missing_party", "TRAIT · {0} — not in the party", "RASGO · {0} — no está en la partida"));
+            list.Add(E("ui.event.plain", "NO TRAIT CHECK", "SIN CONTROL DE RASGO"));
+            list.Add(E("ui.event.no_bed", "NO FREE BUNK", "SIN LITERA LIBRE"));
+            list.Add(E("ui.event.no_survivors", "NO SURVIVORS LEFT", "NO QUEDAN SUPERVIVIENTES"));
+            list.Add(E("ui.event.no_food", "NOT ENOUGH FOOD", "COMIDA INSUFICIENTE"));
+            list.Add(E("ui.event.no_materials", "NOT ENOUGH MATERIALS", "MATERIALES INSUFICIENTES"));
+            list.Add(E("ui.event.no_stat", "{0} {1}+ REQUIRED", "REQUIERE {0} {1}+"));
+            list.Add(E("ui.event.outcome", "OUTCOME", "DESENLACE"));
+            list.Add(E("ui.event.effects", "EFFECTS", "EFECTOS"));
+
+            // Relaciones Interpersonales
+            list.Add(E("ui.relations", "RELATIONS", "RELACIONES"));
+            list.Add(E("ui.relations.title", "CREW RELATIONS", "RELACIONES DE LA TRIPULACIÓN"));
+            list.Add(E("ui.relations.subtitle", "Crew who share a room grow closer or further apart. Friends lift morale; rivals drag it down.", "Los tripulantes que comparten sala se acercan o se distancian. Los amigos suben la moral; los rivales la hunden."));
+            list.Add(E("ui.relations.empty", "Not enough crew to compare.", "No hay suficientes tripulantes para comparar."));
+            list.Add(E("ui.relations.enemies", "ENEMIES", "ENEMIGOS"));
+            list.Add(E("ui.relations.rivals", "RIVALS", "RIVALES"));
+            list.Add(E("ui.relations.neutral", "NEUTRAL", "NEUTRAL"));
+            list.Add(E("ui.relations.friends", "FRIENDS", "AMIGOS"));
+            list.Add(E("ui.relations.love", "LOVE", "AMOR"));
+            list.Add(E("ui.relations.sharing", " · sharing a room", " · comparten sala"));
+            list.Add(E("ui.relations.close", "CLOSE", "CERRAR"));
+
+            // Game Over
+            list.Add(E("ui.gameover.title", "RUN OVER", "FIN DE LA PARTIDA"));
+            list.Add(E("ui.gameover.turns", "Turns survived: {0}", "Turnos sobrevividos: {0}"));
+            list.Add(E("ui.gameover.summary", "RUN SUMMARY", "RESUMEN DE LA PARTIDA"));
+            list.Add(E("ui.gameover.stats", "Nodes: {0} · Events: {1} · Loot runs: {2}\nRecruited: {3} · Lost: {4} · Pressure: {5}", "Nodos: {0} · Eventos: {1} · Saqueos: {2}\nReclutados: {3} · Perdidos: {4} · Presión: {5}"));
+            list.Add(E("ui.gameover.score", "Score: {0}", "Puntuación: {0}"));
+            list.Add(E("ui.gameover.best", "Best: {0}", "Mejor: {0}"));
+            list.Add(E("ui.gameover.new_best", "NEW BEST · {0}", "¡NUEVO RÉCORD! · {0}"));
+            list.Add(E("ui.gameover.restart", "RESTART", "REINICIAR"));
+            list.Add(E("ui.gameover.crew_dead", "The whole crew is dead.", "Toda la tripulación ha muerto."));
+            list.Add(E("ui.gameover.hull_broken", "The hull gave way and the airship went down.", "El casco se ha partido y el dirigible ha caído."));
+            list.Add(E("ui.gameover.ended", "The run is over.", "Fin de la partida."));
+
+            // Tooltips del Mapa
+            list.Add(E("ui.map.turn", "turn", "turno"));
+            list.Add(E("ui.map.turns", "turns", "turnos"));
+            list.Add(E("wind.favorable", "Favorable wind", "Viento favorable"));
+            list.Add(E("wind.unfavorable", "Unfavorable wind", "Viento desfavorable"));
+            list.Add(E("ui.map.tooltip.loot", "Salvage: {0}/{1} charges (+{2} food, +{3} mat.) · {4}t expedition", "Botín: {0}/{1} cargas (+{2} com., +{3} mat.) · {4}t de expedición"));
+            list.Add(E("ui.map.tooltip.no_loot", "Shelter Zone · No salvageable loot", "Zona de Refugio · Sin botín de saqueo"));
+            list.Add(E("ui.map.tooltip.here_landed", "Your ship is here (Landed)", "Tu nave está aquí (Aterrizada)"));
+            list.Add(E("ui.map.tooltip.here_anchored", "Your ship is here (Anchored)", "Tu nave está aquí (Anclada)"));
+            list.Add(E("ui.map.tooltip.in_flight", "In flight to {0} ({1}t left)", "En vuelo hacia {0} ({1}t restantes)"));
+            list.Add(E("ui.map.tooltip.route", "Accessible route: {0} {1} ({2})", "Rumbo accesible: {0} {1} ({2})"));
+            list.Add(E("ui.map.tooltip.no_current", "No direct current (wait for wind shift)", "Sin corriente directa (espera cambio de vientos)"));
+            list.Add(E("ui.map.expedition_active", "Expedition in progress ({0} turns left).", "Expedición en curso ({0} turnos restantes)."));
+            list.Add(E("ui.map.status.expedition", "{0} · EXPEDITION ({1} turns left)", "{0} · EXPEDICIÓN ({1} turnos restantes)"));
+            list.Add(E("ui.button.expedition", "EXPEDITION · {0}", "EXPEDICIÓN · {0}"));
+
+            // Personalización de Personajes y Embarque
+            list.Add(E("embark.title", "NEW EXPEDITION: PREPARE SHIP", "NUEVA EXPEDICIÓN: PREPARAR NAVE"));
+            list.Add(E("embark.subtitle", "Customize your airship and select your starting crew before setting sail.", "Personaliza tu navío volador y selecciona la tripulación inicial antes de zarpar."));
+            list.Add(E("embark.ship_label", "Airship Name:", "Nombre de la Nave:"));
+            list.Add(E("embark.random", "RANDOM", "AZAR"));
+            list.Add(E("embark.no_traits", "No traits", "Sin rasgos"));
+            list.Add(E("embark.crew_member", "Crew Member {0}", "Tripulante {0}"));
+            list.Add(E("embark.tab_prefix", "Crew Member", "Tripulante"));
+            list.Add(E("embark.traits_section", "PERSONALITY TRAITS (CHOOSE UP TO 2)", "RASGOS DE PERSONALIDAD (ELIGE HASTA 2)"));
+            list.Add(E("embark.traits_hint", "Select initial traits for this crew member.", "Selecciona los rasgos iniciales para este tripulante."));
+            list.Add(E("embark.traits_none", "No traits selected", "Sin rasgos seleccionados"));
+            list.Add(E("embark.launch", "SET SAIL: EMBARK", "ZARPAR: INICIAR EXPEDICIÓN"));
+            list.Add(E("log.embark_success", "The airship {0} sets sail into the shifting winds with its initial crew!", "¡La nave {0} zarpa hacia los vientos cambiantes con su tripulación inicial!"));
+            list.Add(E("custom.prompt.title", "NEW CREW MEMBER", "NUEVO TRIPULANTE"));
+            list.Add(E("custom.prompt.subtitle", "{0} has joined the crew. Would you like to customize their appearance, name, and style?", "¡{0} se ha unido a la nave! ¿Deseas personalizar su nombre y apariencia?"));
+            list.Add(E("custom.prompt.skip", "KEEP APPEARANCE", "MANTENER ASPECTO"));
+            list.Add(E("custom.prompt.edit", "CUSTOMIZE", "PERSONALIZAR"));
+            list.Add(E("custom.editor.role_default", "Skyfarer", "Tripulante del Viento"));
+            list.Add(E("custom.editor.token_hint", "In-Ship Appearance", "Aspecto en Nave"));
+            list.Add(E("custom.editor.title", "CUSTOMIZE CREW MEMBER", "PERSONALIZAR TRIPULANTE"));
+            list.Add(E("custom.editor.save", "SAVE CREW MEMBER", "GUARDAR TRIPULANTE"));
+            list.Add(E("custom.editor.cancel", "CANCEL", "CANCELAR"));
+            list.Add(E("custom.editor.random_all", "RANDOMIZE ALL", "ALEATORIO COMPLETO"));
+            list.Add(E("custom.editor.random_name", "RANDOM NAME", "GENERAR NOMBRE"));
+            list.Add(E("custom.editor.reset", "RESET", "RESTABLECER"));
+            list.Add(E("custom.editor.identity", "IDENTITY", "IDENTIDAD"));
+            list.Add(E("custom.editor.firstname", "First Name:", "Nombre:"));
+            list.Add(E("custom.editor.surname", "Surname:", "Apellido:"));
+            list.Add(E("custom.editor.body_section", "PHYSIQUE & SKIN", "FISIONOMÍA Y PIEL"));
+            list.Add(E("custom.editor.body_type", "Body Type:", "Tipo de Cuerpo:"));
+            list.Add(E("custom.editor.skin_tone", "Skin Tone:", "Tono de Piel:"));
+            list.Add(E("custom.editor.hair_section", "HAIR & FACIAL HAIR", "CABELLO Y VELLO FACIAL"));
+            list.Add(E("custom.editor.hair_style", "Hairstyle:", "Estilo de Pelo:"));
+            list.Add(E("custom.editor.hair_color", "Hair Color:", "Color de Pelo:"));
+            list.Add(E("custom.editor.facial_hair", "Facial Hair:", "Barba / Vello:"));
+            list.Add(E("custom.editor.face_section", "FACE & ACCESSORIES", "ROSTRO Y ACCESORIOS"));
+            list.Add(E("custom.editor.face_detail", "Facial Detail:", "Detalle Facial:"));
+            list.Add(E("custom.editor.outfit_section", "OUTFIT & CLOTHING", "ATUENDO Y VESTIMENTA"));
+            list.Add(E("custom.editor.outfit", "Outfit / Clothes:", "Ropa / Uniforme:"));
+            list.Add(E("custom.editor.cloth_primary", "Primary Color:", "Color Principal:"));
+            list.Add(E("custom.editor.cloth_secondary", "Secondary Color:", "Color Secundario:"));
+
+            list.Add(E("custom.body.standard", "Standard", "Estándar"));
+            list.Add(E("custom.body.slender", "Slender", "Delgado"));
+            list.Add(E("custom.body.muscular", "Athletic", "Atlético"));
+            list.Add(E("custom.body.heavy", "Heavy", "Robusto"));
+
+            list.Add(E("custom.hair.bald", "Bald", "Calvo"));
+            list.Add(E("custom.hair.short", "Short Crop", "Corto"));
+            list.Add(E("custom.hair.messy", "Messy Tufts", "Despeinado"));
+            list.Add(E("custom.hair.ponytail", "Ponytail", "Coleta"));
+            list.Add(E("custom.hair.shaved", "Undercut", "Rapado Lateral"));
+            list.Add(E("custom.hair.braids", "Warrior Braids", "Trenzas"));
+            list.Add(E("custom.hair.long", "Wild Mane", "Melena Salvaje"));
+            list.Add(E("custom.hair.mohawk", "Wasteland Mohawk", "Cresta Mohawk"));
+            list.Add(E("custom.hair.topknot", "High Topknot", "Moño Alto"));
+            list.Add(E("custom.hair.dreads", "Desert Dreads", "Rastas"));
+
+            list.Add(E("custom.facial.none", "Clean Shaven", "Sin Barba"));
+            list.Add(E("custom.facial.stubble", "Five O'Clock Shadow", "Barba Corta"));
+            list.Add(E("custom.facial.full_beard", "Full Bushy Beard", "Barba Espesa"));
+            list.Add(E("custom.facial.goatee", "Pointed Goatee", "Perilla"));
+            list.Add(E("custom.facial.mustache", "Grown Mustache", "Bigote"));
+            list.Add(E("custom.facial.braided", "Braided Beard", "Barba Trenzada"));
+
+            list.Add(E("custom.detail.none", "Clean Face", "Sin Detalles"));
+            list.Add(E("custom.detail.eyepatch", "Leather Eyepatch", "Parche de Ojo"));
+            list.Add(E("custom.detail.eye_scar", "Eye Slash Scar", "Cicatriz en Ojo"));
+            list.Add(E("custom.detail.cross_scar", "Crossed Battle Scar", "Cicatriz en Cruz"));
+            list.Add(E("custom.detail.goggles", "Forehead Goggles", "Gafas de Piloto"));
+            list.Add(E("custom.detail.war_paint", "Rust War Paint", "Pintura de Guerra"));
+            list.Add(E("custom.detail.dust_mask", "Filter Dust Mask", "Máscara de Polvo"));
+
+            list.Add(E("custom.outfit.pilot", "Flight Pilot Tunic", "Túnica de Piloto"));
+            list.Add(E("custom.outfit.mechanic", "Mechanic Overalls", "Mono de Mecánico"));
+            list.Add(E("custom.outfit.nomad", "Nomad Wanderer Robes", "Ropajes Nómadas"));
+            list.Add(E("custom.outfit.sailor", "Heavy Sailor Coat", "Capote Marinero"));
+            list.Add(E("custom.outfit.scrap", "Riveted Scrap Armor", "Armadura de Chatarra"));
+            list.Add(E("custom.outfit.wanderer", "Rugged Scavenger Vest", "Chaleco de Vagabundo"));
+        }
+    }
+}

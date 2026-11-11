@@ -1,0 +1,504 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace ShiftingWinds
+{
+    public partial class Phase1UIController
+    {
+        #region Main Menu, Settings, Pause & Slots Fields
+
+        // Pantalla de Inicio (Main Menu Start Screen)
+        private bool isMainMenuActive = true;
+        private VisualElement mainMenuOverlay;
+        private Label menuBrandIcon;
+        private Label menuTitle;
+        private Label menuSubtitle;
+        private Label menuTagline;
+        private Button menuBtnNewGame;
+        private Label menuBtnNewText;
+        private Label menuBtnNewSub;
+        private Button menuBtnContinue;
+        private Label menuBtnContinueText;
+        private Label menuBtnSaveMeta;
+        private Button menuBtnSettings;
+        private Label menuBtnSettingsText;
+        private Label menuBtnSettingsSub;
+        private Button menuBtnQuit;
+        private Label menuBtnQuitText;
+        private Label menuBtnQuitSub;
+        private Label menuVersion;
+        private Button menuBtnQuickLang;
+
+        // Modal de Ajustes (Settings)
+        private VisualElement settingsModal;
+        private Label settingsTitle;
+        private Button settingsClose;
+        private Button settingsCloseBottom;
+        private Label settingsLblLanguage;
+        private Button settingsLangEs;
+        private Button settingsLangEn;
+        private Label settingsLblMaster;
+        private Slider settingsSliderMaster;
+        private Label settingsValMaster;
+        private Label settingsLblMusic;
+        private Slider settingsSliderMusic;
+        private Label settingsValMusic;
+        private Label settingsLblSfx;
+        private Slider settingsSliderSfx;
+        private Label settingsValSfx;
+        private Label settingsLblFullscreen;
+        private Toggle settingsToggleFullscreen;
+        private Button settingsBtnResetTutorials;
+        private Label settingsResetFeedback;
+
+        // Modal de Pausa en Partida (In-Game Pause Modal)
+        private VisualElement pauseModal;
+        private Label pauseTitle;
+        private Label pauseSubtitle;
+        private Label pauseToast;
+        private Button pauseBtnResume;
+        private Button pauseBtnSave;
+        private Button pauseBtnLoad;
+        private Button pauseBtnSettings;
+        private Button pauseBtnMainMenu;
+        private Button pauseBtnQuit;
+        private Button menuHudBtn;
+        private float pauseToastTimer = 0f;
+
+        private SlotModalMode currentSlotMode = SlotModalMode.Load;
+
+        // Ranuras de Guardado (4 Slots)
+        private VisualElement slotsModal;
+        private Label slotsTitle;
+        private Label slotsSubtitle;
+        private Label slotsActiveLabel;
+        private Label slotsFeedbackToast;
+        private Button slotsBtnCloseX;
+        private Button slotsBtnCloseBottom;
+
+        private readonly VisualElement[] slotCards = new VisualElement[4];
+        private readonly Label[] slotTitles = new Label[4];
+        private readonly Label[] slotBadges = new Label[4];
+        private readonly Label[] slotDates = new Label[4];
+        private readonly Label[] slotShips = new Label[4];
+        private readonly Label[] slotMetas = new Label[4];
+        private readonly Button[] slotBtnsPrimary = new Button[4];
+        private readonly Button[] slotBtnsDelete = new Button[4];
+
+        // Auto-guardado Feedback
+        private VisualElement autosaveToast;
+        private Label autosaveText;
+        private float autosaveToastTimer = 0f;
+        private float slotsToastTimer = 0f;
+
+        #endregion
+
+        #region Main Menu, Settings, Pause & Slots Logic
+
+        private void RefreshMainMenu()
+        {
+            if (menuTitle != null) menuTitle.text = Localization.T("menu.title");
+            if (menuSubtitle != null) menuSubtitle.text = Localization.T("menu.subtitle");
+            if (menuTagline != null) menuTagline.text = Localization.T("menu.tagline");
+
+            if (menuBtnNewText != null) menuBtnNewText.text = Localization.T("menu.new_game");
+            if (menuBtnNewSub != null) menuBtnNewSub.text = Localization.T("menu.new_game_sub");
+            if (menuBtnContinueText != null) menuBtnContinueText.text = Localization.T("menu.continue");
+            if (menuBtnSettingsText != null) menuBtnSettingsText.text = Localization.T("menu.settings");
+            if (menuBtnSettingsSub != null) menuBtnSettingsSub.text = Localization.T("menu.settings_sub");
+            if (menuBtnQuitText != null) menuBtnQuitText.text = Localization.T("menu.quit");
+            if (menuBtnQuitSub != null) menuBtnQuitSub.text = Localization.T("menu.quit_sub");
+
+            if (menuVersion != null) menuVersion.text = Localization.T("menu.version");
+            if (menuBtnQuickLang != null)
+                menuBtnQuickLang.text = Localization.CurrentLanguage == GameLanguage.Spanish ? "ES" : "EN";
+
+            // Verificar si hay alguna partida guardada en cualquiera de las 4 ranuras
+            bool hasSave = SaveSystem.HasAnySave();
+            if (menuBtnContinue != null)
+            {
+                menuBtnContinue.SetEnabled(hasSave);
+                if (hasSave)
+                {
+                    int recentSlot = SaveSystem.GetMostRecentSlotIndex();
+                    SaveHeaderInfo header = SaveSystem.GetSaveHeader(recentSlot);
+                    if (menuBtnSaveMeta != null)
+                        menuBtnSaveMeta.text = Localization.T("slots.slot_format", recentSlot + 1, header.FormattedSummary);
+                }
+                else
+                {
+                    if (menuBtnSaveMeta != null)
+                        menuBtnSaveMeta.text = Localization.T("menu.no_save");
+                }
+            }
+        }
+
+        private void OnNewGameClicked()
+        {
+            OpenSlotsModal(SlotModalMode.ChooseNew);
+        }
+
+        private void OnContinueClicked()
+        {
+            OpenSlotsModal(SlotModalMode.Load);
+        }
+
+        private void OpenSettingsModal()
+        {
+            if (settingsModal == null)
+                return;
+
+            if (settingsResetFeedback != null)
+                settingsResetFeedback.AddToClassList("hidden");
+
+            settingsModal.RemoveFromClassList("hidden");
+            settingsModal.style.display = DisplayStyle.Flex;
+        }
+
+        private void HideSettingsModal()
+        {
+            if (settingsModal != null)
+            {
+                settingsModal.AddToClassList("hidden");
+                settingsModal.style.display = DisplayStyle.None;
+            }
+        }
+
+        private void ResetTutorials()
+        {
+            PlayerPrefs.DeleteKey(OnboardingPrefsKey);
+            if (settingsResetFeedback != null)
+            {
+                settingsResetFeedback.text = Localization.T("settings.reset_tutorials_done");
+                settingsResetFeedback.RemoveFromClassList("hidden");
+            }
+        }
+
+        private void TogglePauseMenu()
+        {
+            if (pauseModal == null)
+                return;
+
+            if (IsOpen(pauseModal))
+            {
+                HidePauseMenu();
+            }
+            else
+            {
+                if (pauseSubtitle != null && controller != null && controller.State != null)
+                {
+                    pauseSubtitle.text = $"{controller.State.ShipName} • {Localization.T("ui.turn", controller.State.Turn)}";
+                }
+
+                if (pauseToast != null)
+                    pauseToast.AddToClassList("hidden");
+
+                if (pauseBtnLoad != null)
+                    pauseBtnLoad.SetEnabled(SaveSystem.HasAnySave());
+
+                pauseModal.RemoveFromClassList("hidden");
+                pauseModal.style.display = DisplayStyle.Flex;
+            }
+        }
+
+        private void HidePauseMenu()
+        {
+            if (pauseModal != null)
+            {
+                pauseModal.AddToClassList("hidden");
+                pauseModal.style.display = DisplayStyle.None;
+            }
+        }
+
+        public void OpenSlotsModal(SlotModalMode mode)
+        {
+            currentSlotMode = mode;
+
+            if (slotsTitle != null)
+            {
+                switch (mode)
+                {
+                    case SlotModalMode.Load:
+                        slotsTitle.text = Localization.T("slots.title_load", "CARGAR PARTIDA");
+                        if (slotsSubtitle != null) slotsSubtitle.text = Localization.T("slots.subtitle_load", "Selecciona una ranura para reanudar tu travesía.");
+                        break;
+                    case SlotModalMode.Save:
+                        slotsTitle.text = Localization.T("slots.title_save", "GUARDAR PARTIDA");
+                        if (slotsSubtitle != null) slotsSubtitle.text = Localization.T("slots.subtitle_save", "Selecciona una ranura donde registrar tu progreso.");
+                        break;
+                    case SlotModalMode.ChooseNew:
+                        slotsTitle.text = Localization.T("slots.title_new", "ELEGIR RANURA DE PARTIDA");
+                        if (slotsSubtitle != null) slotsSubtitle.text = Localization.T("slots.subtitle_new", "Selecciona una ranura para comenzar tu nueva expedición.");
+                        break;
+                }
+            }
+
+            if (slotsActiveLabel != null)
+            {
+                slotsActiveLabel.text = Localization.T("slots.active_indicator", SaveSystem.ActiveSlotIndex + 1);
+            }
+
+            if (slotsFeedbackToast != null)
+                slotsFeedbackToast.AddToClassList("hidden");
+
+            PopulateSlots();
+
+            if (slotsModal != null)
+            {
+                slotsModal.RemoveFromClassList("hidden");
+                slotsModal.style.display = DisplayStyle.Flex;
+            }
+        }
+
+        public void HideSlotsModal()
+        {
+            if (slotsModal != null)
+            {
+                slotsModal.AddToClassList("hidden");
+                slotsModal.style.display = DisplayStyle.None;
+            }
+        }
+
+        private void PopulateSlots()
+        {
+            List<SaveHeaderInfo> headers = SaveSystem.GetAllSlotHeaders();
+            int activeSlot = SaveSystem.ActiveSlotIndex;
+
+            if (slotsActiveLabel != null)
+                slotsActiveLabel.text = Localization.T("slots.active_indicator", activeSlot + 1);
+
+            for (int i = 0; i < 4; i++)
+            {
+                SaveHeaderInfo h = headers[i];
+                VisualElement card = slotCards[i];
+                if (card == null) continue;
+
+                bool isActive = (i == activeSlot);
+                if (isActive)
+                    card.AddToClassList("is-active");
+                else
+                    card.RemoveFromClassList("is-active");
+
+                if (h.Exists)
+                    card.RemoveFromClassList("is-empty");
+                else
+                    card.AddToClassList("is-empty");
+
+                if (slotTitles[i] != null)
+                    slotTitles[i].text = Localization.T("slots.slot_header", i + 1);
+
+                if (slotBadges[i] != null)
+                {
+                    if (isActive)
+                    {
+                        slotBadges[i].RemoveFromClassList("hidden");
+                        slotBadges[i].text = Localization.T("slots.active_badge", "ACTIVA");
+                    }
+                    else
+                    {
+                        slotBadges[i].AddToClassList("hidden");
+                    }
+                }
+
+                if (slotDates[i] != null)
+                    slotDates[i].text = h.Exists ? h.SavedAt : string.Empty;
+
+                if (slotShips[i] != null)
+                    slotShips[i].text = h.Exists ? h.AirshipName : Localization.T("slots.empty", "Ranura Vacía");
+
+                if (slotMetas[i] != null)
+                {
+                    slotMetas[i].text = h.Exists
+                        ? Localization.T("slots.meta_format", h.TurnNumber, h.CrewCount, h.HullIntegrity, h.Food, h.Materials)
+                        : Localization.T("slots.empty_desc", "Sin expedición guardada.");
+                }
+
+                if (slotBtnsPrimary[i] != null)
+                {
+                    switch (currentSlotMode)
+                    {
+                        case SlotModalMode.Load:
+                            slotBtnsPrimary[i].text = Localization.T("slots.btn_load", "CARGAR");
+                            slotBtnsPrimary[i].SetEnabled(h.Exists);
+                            break;
+                        case SlotModalMode.Save:
+                            slotBtnsPrimary[i].text = h.Exists ? Localization.T("slots.btn_overwrite", "SOBRESCRIBIR") : Localization.T("slots.btn_save", "GUARDAR AQUÍ");
+                            slotBtnsPrimary[i].SetEnabled(true);
+                            break;
+                        case SlotModalMode.ChooseNew:
+                            slotBtnsPrimary[i].text = h.Exists ? Localization.T("slots.btn_overwrite", "SOBRESCRIBIR") : Localization.T("slots.btn_new", "NUEVA PARTIDA");
+                            slotBtnsPrimary[i].SetEnabled(true);
+                            break;
+                    }
+                }
+
+                if (slotBtnsDelete[i] != null)
+                {
+                    if (h.Exists)
+                    {
+                        slotBtnsDelete[i].RemoveFromClassList("hidden");
+                        slotBtnsDelete[i].text = Localization.T("slots.btn_delete", "BORRAR");
+                    }
+                    else
+                    {
+                        slotBtnsDelete[i].AddToClassList("hidden");
+                    }
+                }
+            }
+        }
+
+        private void OnSlotPrimaryClicked(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= 4) return;
+
+            switch (currentSlotMode)
+            {
+                case SlotModalMode.Save:
+                    if (controller != null && controller.State != null)
+                    {
+                        SaveSystem.ActiveSlotIndex = slotIndex;
+                        bool saved = SaveSystem.Save(controller.State, slotIndex);
+                        if (saved)
+                        {
+                            ShowSlotsToast(Localization.T("slots.toast_saved", slotIndex + 1));
+                            PopulateSlots();
+                            RefreshMainMenu();
+                        }
+                    }
+                    break;
+
+                case SlotModalMode.Load:
+                    if (SaveSystem.HasSave(slotIndex) && controller != null && controller.State != null)
+                    {
+                        SaveSystem.ActiveSlotIndex = slotIndex;
+                        bool loaded = SaveSystem.Load(controller.State, database, slotIndex);
+                        if (loaded)
+                        {
+                            HideSlotsModal();
+                            HidePauseMenu();
+                            isMainMenuActive = false;
+                            root.RemoveFromClassList("in-main-menu");
+                            if (mainMenuOverlay != null)
+                                mainMenuOverlay.AddToClassList("hidden");
+
+                            Hide(embarkModal);
+                            SetTargetZoom(1.0f);
+                            targetPanOffset = Vector2.zero;
+                            Refresh();
+                        }
+                    }
+                    break;
+
+                case SlotModalMode.ChooseNew:
+                    SaveSystem.ActiveSlotIndex = slotIndex;
+                    HideSlotsModal();
+                    isMainMenuActive = false;
+                    root.RemoveFromClassList("in-main-menu");
+                    if (mainMenuOverlay != null)
+                        mainMenuOverlay.AddToClassList("hidden");
+
+                    SetTargetZoom(1.0f);
+                    targetPanOffset = Vector2.zero;
+
+                    if (controller != null)
+                    {
+                        controller.Initialize(database);
+                        OpenEmbarkationModal();
+                        Refresh();
+                    }
+                    break;
+            }
+        }
+
+        private void OnSlotDeleteClicked(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= 4) return;
+            SaveSystem.DeleteSave(slotIndex);
+            ShowSlotsToast(Localization.T("slots.toast_deleted", slotIndex + 1));
+            PopulateSlots();
+            RefreshMainMenu();
+        }
+
+        private void ShowSlotsToast(string message)
+        {
+            if (slotsFeedbackToast != null)
+            {
+                slotsFeedbackToast.text = message;
+                slotsFeedbackToast.RemoveFromClassList("hidden");
+                slotsToastTimer = 2.5f;
+            }
+        }
+
+        private void OnGameSavedHandler(int slotIndex, int turn)
+        {
+            if (autosaveToast != null && autosaveText != null)
+            {
+                autosaveText.text = Localization.T("slots.toast_autosave", slotIndex + 1, turn);
+                autosaveToast.RemoveFromClassList("hidden");
+                autosaveToast.style.display = DisplayStyle.Flex;
+                autosaveToastTimer = 2.4f;
+            }
+        }
+
+        private void OnSaveGameClicked()
+        {
+            OpenSlotsModal(SlotModalMode.Save);
+        }
+
+        private void OnLoadGameClicked()
+        {
+            OpenSlotsModal(SlotModalMode.Load);
+        }
+
+        private void ShowPauseToast(string message)
+        {
+            if (pauseToast != null)
+            {
+                pauseToast.text = message;
+                pauseToast.RemoveFromClassList("hidden");
+                pauseToastTimer = 2.5f;
+            }
+        }
+
+        private void ReturnToMainMenu()
+        {
+            HidePauseMenu();
+            HideSettingsModal();
+            HideSlotsModal();
+            Hide(embarkModal);
+            HideCarnet();
+            HideMap();
+            HideRelations();
+            HideBuild();
+            HideDebug();
+
+            isMainMenuActive = true;
+            root.AddToClassList("in-main-menu");
+            if (mainMenuOverlay != null)
+            {
+                mainMenuOverlay.RemoveFromClassList("hidden");
+                mainMenuOverlay.style.display = DisplayStyle.Flex;
+            }
+
+            SetTargetZoom(0.85f);
+            targetElevation = 0f;
+            cameraElevation = 0f;
+            targetPanOffset = new Vector2(170f, 15f);
+            exteriorHullOpacity = 0f;
+
+            RefreshMainMenu();
+        }
+
+        private void OnQuitClicked()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        #endregion
+    }
+}

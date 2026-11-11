@@ -1,0 +1,363 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace ShiftingWinds
+{
+    public partial class Phase1UIController
+    {
+        #region Dynamic Collections Fields
+
+        private readonly List<RoomSlotUI> roomSlots = new List<RoomSlotUI>();
+        private readonly List<CrewCardUI> crewCards = new List<CrewCardUI>();
+        private readonly List<CrewTokenUI> crewTokens = new List<CrewTokenUI>();
+        private readonly List<BuildRowUI> buildRows = new List<BuildRowUI>();
+
+        #endregion
+
+        #region Dynamic Elements & Callbacks
+
+        private void BuildDynamicElements()
+        {
+            roomLayer.Clear();
+            for (int i = 0; i < RoomCount; i++)
+            {
+                VisualElement element = InstantiateRoot(roomSlotTemplate, "room-slot");
+                element.name = $"room-slot-{i}";
+                element.userData = i;
+                roomLayer.Add(element);
+
+                RoomSlotUI room = new RoomSlotUI(element, i);
+                roomSlots.Add(room);
+                LayoutRoom(room);
+            }
+
+            crewCardsContainer.Clear();
+            for (int i = 0; i < CrewCardCount; i++)
+            {
+                VisualElement element = InstantiateRoot(crewCardTemplate, "crew-card");
+                element.name = $"crew-card-{i}";
+                crewCardsContainer.Add(element);
+                CrewCardUI card = new CrewCardUI(element);
+                crewCards.Add(card);
+            }
+
+            crewDeck.Clear();
+            for (int i = 0; i < CrewCardCount; i++)
+            {
+                VisualElement element = InstantiateRoot(crewTokenTemplate, "crew-token");
+                element.name = $"crew-token-{i}";
+                crewDeck.Add(element);
+                CrewTokenUI token = new CrewTokenUI(element);
+                token.Root.style.width = TokenSize.x;
+                token.Root.style.height = TokenSize.y;
+                crewTokens.Add(token);
+            }
+
+            buildRowsContainer.Clear();
+            for (int i = 0; i < BuildRoomCount; i++)
+            {
+                VisualElement element = InstantiateRoot(buildRowTemplate, "build-row");
+                element.name = $"build-row-{i}";
+                buildRowsContainer.Add(element);
+                BuildRowUI row = new BuildRowUI(element);
+                buildRows.Add(row);
+            }
+
+            RegisterDynamicCallbacks();
+        }
+
+        private void RegisterDynamicCallbacks()
+        {
+            foreach (RoomSlotUI room in roomSlots)
+            {
+                int slotIndex = room.SlotIndex;
+                room.Hit.focusable = false;
+                room.Hit.clicked += () => OnRoomClicked(slotIndex);
+                room.Action.clicked += () => OnRoomAction(slotIndex);
+                room.Hit.RegisterCallback<PointerEnterEvent>(evt => ShowRoomTooltip(evt, room));
+                room.Hit.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                room.Hit.RegisterCallback<PointerLeaveEvent>(evt => HideTooltip());
+                room.Action.RegisterCallback<PointerEnterEvent>(evt => ShowRoomTooltip(evt, room));
+                room.Action.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                room.Action.RegisterCallback<PointerLeaveEvent>(evt => HideTooltip());
+            }
+
+            foreach (CrewCardUI card in crewCards)
+            {
+                card.Hit.focusable = false;
+                card.Hit.clicked += () =>
+                {
+                    if (card.Crew != null)
+                        controller.SelectCrew(card.Crew);
+                };
+            }
+
+            foreach (CrewTokenUI token in crewTokens)
+            {
+                token.Root.focusable = false;
+                token.Root.RegisterCallback<PointerDownEvent>(evt => OnTokenPointerDown(evt, token));
+                token.Root.RegisterCallback<PointerMoveEvent>(evt => OnTokenPointerMove(evt, token));
+                token.Root.RegisterCallback<PointerUpEvent>(evt => OnTokenPointerUp(evt, token));
+                token.Root.RegisterCallback<PointerCaptureOutEvent>(evt => OnTokenCaptureOut(evt, token));
+            }
+
+            foreach (BuildRowUI row in buildRows)
+            {
+                row.BuildButton.clicked += () => TryBuild(row.Definition);
+            }
+        }
+
+        private void RegisterStaticCallbacks()
+        {
+            advanceButton.clicked += controller.AdvanceTurn;
+            restButton.clicked += () => controller.RestSelectedCrew();
+            unassignButton.clicked += () => controller.UnassignSelectedCrew();
+            debugButton.clicked += ToggleDebug;
+            carnetButton.clicked += () =>
+            {
+                if (controller.SelectedCrew != null)
+                    OpenCarnet(controller.SelectedCrew);
+            };
+            relationsButton.clicked += ToggleRelations;
+            mapButton.clicked += ToggleMap;
+            helpButton.clicked += ToggleHelp;
+
+            buildClose.clicked += HideBuild;
+            carnetClose.clicked += HideCarnet;
+            carnetCloseBottom.clicked += HideCarnet;
+            carnetRestButton.clicked += () => controller.RestSelectedCrew();
+            carnetUnassignButton.clicked += () => controller.UnassignSelectedCrew();
+            if (carnetCustomizeButton != null)
+                carnetCustomizeButton.clicked += () => { if (inspectedCrew != null) OpenCharacterEditor(inspectedCrew, false); };
+
+            if (customPromptSkip != null)
+                customPromptSkip.clicked += SkipCustomPrompt;
+            if (customPromptEdit != null)
+                customPromptEdit.clicked += AcceptCustomPrompt;
+
+            if (charEditorClose != null)
+                charEditorClose.clicked += CancelCharacterEditor;
+            if (charEditorCancel != null)
+                charEditorCancel.clicked += CancelCharacterEditor;
+            if (charEditorSave != null)
+                charEditorSave.clicked += SaveCharacterEditor;
+
+            if (charEditorRandomAll != null)
+                charEditorRandomAll.clicked += RandomizeAllInEditor;
+            if (charEditorRandomName != null)
+                charEditorRandomName.clicked += RandomizeNameInEditor;
+            if (charEditorReset != null)
+                charEditorReset.clicked += ResetEditorValues;
+
+            if (charEditorFirstName != null)
+                charEditorFirstName.RegisterValueChangedCallback(evt => UpdateEditorPreviewText());
+            if (charEditorSurname != null)
+                charEditorSurname.RegisterValueChangedCallback(evt => UpdateEditorPreviewText());
+
+            // Steppers
+            if (charEditorBodyPrev != null) charEditorBodyPrev.clicked += () => StepOption(ref workingAppearance.bodyTypeId, -1, GetBodyOptions());
+            if (charEditorBodyNext != null) charEditorBodyNext.clicked += () => StepOption(ref workingAppearance.bodyTypeId, 1, GetBodyOptions());
+
+            if (charEditorHairPrev != null) charEditorHairPrev.clicked += () => StepOptionIndex(ref workingAppearance.hairStyleIndex, -1, GetHairOptions());
+            if (charEditorHairNext != null) charEditorHairNext.clicked += () => StepOptionIndex(ref workingAppearance.hairStyleIndex, 1, GetHairOptions());
+
+            if (charEditorBeardPrev != null) charEditorBeardPrev.clicked += () => StepOptionIndex(ref workingAppearance.facialHairIndex, -1, GetBeardOptions());
+            if (charEditorBeardNext != null) charEditorBeardNext.clicked += () => StepOptionIndex(ref workingAppearance.facialHairIndex, 1, GetBeardOptions());
+
+            if (charEditorDetailPrev != null) charEditorDetailPrev.clicked += () => StepOptionIndex(ref workingAppearance.faceDetailIndex, -1, GetDetailOptions());
+            if (charEditorDetailNext != null) charEditorDetailNext.clicked += () => StepOptionIndex(ref workingAppearance.faceDetailIndex, 1, GetDetailOptions());
+
+            if (charEditorOutfitPrev != null) charEditorOutfitPrev.clicked += () => StepOptionIndex(ref workingAppearance.outfitIndex, -1, GetOutfitOptions());
+            if (charEditorOutfitNext != null) charEditorOutfitNext.clicked += () => StepOptionIndex(ref workingAppearance.outfitIndex, 1, GetOutfitOptions());
+
+            if (embarkShipRandom != null)
+                embarkShipRandom.clicked += RandomizeShipName;
+
+            if (embarkShipName != null)
+            {
+                embarkShipName.RegisterValueChangedCallback(evt =>
+                {
+                    if (controller != null && controller.State != null)
+                    {
+                        controller.State.ShipName = evt.newValue;
+                        if (shipNameLabel != null) shipNameLabel.text = evt.newValue;
+                    }
+                });
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                int tabIdx = i;
+                if (embarkTabs[i] != null)
+                    embarkTabs[i].clicked += () => SwitchEmbarkTab(tabIdx);
+            }
+
+            if (embarkLaunchBtn != null)
+                embarkLaunchBtn.clicked += LaunchEmbarkation;
+
+            if (embarkRandomAll != null)
+                embarkRandomAll.clicked += RandomizeEmbarkCurrentCharacter;
+            if (embarkRandomName != null)
+                embarkRandomName.clicked += RandomizeEmbarkCurrentName;
+
+            if (embarkFirstName != null)
+                embarkFirstName.RegisterValueChangedCallback(evt => OnEmbarkNameInputChanged());
+            if (embarkSurname != null)
+                embarkSurname.RegisterValueChangedCallback(evt => OnEmbarkNameInputChanged());
+
+            if (embarkBodyPrev != null) embarkBodyPrev.clicked += () => StepEmbarkBody(-1);
+            if (embarkBodyNext != null) embarkBodyNext.clicked += () => StepEmbarkBody(1);
+
+            if (embarkHairPrev != null) embarkHairPrev.clicked += () => StepEmbarkHair(-1);
+            if (embarkHairNext != null) embarkHairNext.clicked += () => StepEmbarkHair(1);
+
+            if (embarkBeardPrev != null) embarkBeardPrev.clicked += () => StepEmbarkBeard(-1);
+            if (embarkBeardNext != null) embarkBeardNext.clicked += () => StepEmbarkBeard(1);
+
+            if (embarkDetailPrev != null) embarkDetailPrev.clicked += () => StepEmbarkDetail(-1);
+            if (embarkDetailNext != null) embarkDetailNext.clicked += () => StepEmbarkDetail(1);
+
+            if (embarkOutfitPrev != null) embarkOutfitPrev.clicked += () => StepEmbarkOutfit(-1);
+            if (embarkOutfitNext != null) embarkOutfitNext.clicked += () => StepEmbarkOutfit(1);
+            debugClose.clicked += HideDebug;
+            eventContinue.clicked += controller.DismissEvent;
+            relationsClose.clicked += HideRelations;
+            relationsCloseBottom.clicked += HideRelations;
+
+            mapClose.clicked += HideMap;
+            mapCloseBottom.clicked += HideMap;
+            mapSail.clicked += OnSetSailClicked;
+            mapLoot.clicked += OpenLoot;
+            mapTakeoff.clicked += OnTakeOffClicked;
+
+            lootClose.clicked += CancelLoot;
+            lootCancel.clicked += CancelLoot;
+            lootConfirm.clicked += OnConfirmLoot;
+
+            helpClose.clicked += HideHelp;
+            helpCloseBottom.clicked += HideHelp;
+
+            restartButton.clicked += () =>
+            {
+                ResetCameraView();
+                HideBuild();
+                HideCarnet();
+                HideDebug();
+                HideRelations();
+                HideMap();
+                HideLoot();
+                HideHelp();
+                Hide(eventModal);
+                bootstrap.RestartGame();
+            };
+
+            root.Q<Button>("debug-food").clicked += () => controller.AddFoodDebug(10);
+            root.Q<Button>("debug-material").clicked += () => controller.AddMaterialsDebug(20);
+            root.Q<Button>("debug-recruit").clicked += controller.RecruitDebug;
+            root.Q<Button>("debug-heal").clicked += controller.HealAllDebug;
+            root.Q<Button>("debug-damage").clicked += () => controller.DamageHullDebug(20f);
+            root.Q<Button>("debug-repair").clicked += () => controller.RepairHullDebug(20f);
+            root.Q<Button>("debug-kill").clicked += controller.KillSelectedDebug;
+            root.Q<Button>("debug-defeat").clicked += controller.ForceDefeatDebug;
+            root.Q<Button>("debug-event").clicked += controller.TriggerEventDebug;
+            if (debugLanguageButton != null)
+                debugLanguageButton.clicked += ToggleLanguage;
+
+            if (zoomInBtn != null) zoomInBtn.clicked += () => AdjustZoom(0.12f);
+            if (zoomOutBtn != null) zoomOutBtn.clicked += () => AdjustZoom(-0.12f);
+            if (zoomResetBtn != null) zoomResetBtn.clicked += ResetCameraView;
+
+            // Enlazar Botones de Pantalla de Inicio
+            if (menuBtnNewGame != null) menuBtnNewGame.clicked += () => OpenSlotsModal(SlotModalMode.ChooseNew);
+            if (menuBtnContinue != null) menuBtnContinue.clicked += () => OpenSlotsModal(SlotModalMode.Load);
+            if (menuBtnSettings != null) menuBtnSettings.clicked += OpenSettingsModal;
+            if (menuBtnQuit != null) menuBtnQuit.clicked += OnQuitClicked;
+            if (menuBtnQuickLang != null) menuBtnQuickLang.clicked += ToggleQuickLanguage;
+
+            // Enlazar Modal de Ajustes (Settings)
+            if (settingsClose != null) settingsClose.clicked += HideSettingsModal;
+            if (settingsCloseBottom != null) settingsCloseBottom.clicked += HideSettingsModal;
+            if (settingsLangEs != null) settingsLangEs.clicked += () => SetLanguage(GameLanguage.Spanish);
+            if (settingsLangEn != null) settingsLangEn.clicked += () => SetLanguage(GameLanguage.English);
+
+            if (settingsSliderMaster != null)
+            {
+                float masterVal = PlayerPrefs.GetFloat("Settings.Volume.Master", 0.8f);
+                settingsSliderMaster.value = masterVal;
+                if (settingsValMaster != null) settingsValMaster.text = $"{Mathf.RoundToInt(masterVal * 100f)}%";
+                AudioListener.volume = masterVal;
+                settingsSliderMaster.RegisterValueChangedCallback(evt =>
+                {
+                    AudioListener.volume = evt.newValue;
+                    PlayerPrefs.SetFloat("Settings.Volume.Master", evt.newValue);
+                    if (settingsValMaster != null) settingsValMaster.text = $"{Mathf.RoundToInt(evt.newValue * 100f)}%";
+                });
+            }
+
+            if (settingsSliderMusic != null)
+            {
+                float musicVal = PlayerPrefs.GetFloat("Settings.Volume.Music", 0.7f);
+                settingsSliderMusic.value = musicVal;
+                if (settingsValMusic != null) settingsValMusic.text = $"{Mathf.RoundToInt(musicVal * 100f)}%";
+                settingsSliderMusic.RegisterValueChangedCallback(evt =>
+                {
+                    PlayerPrefs.SetFloat("Settings.Volume.Music", evt.newValue);
+                    if (settingsValMusic != null) settingsValMusic.text = $"{Mathf.RoundToInt(evt.newValue * 100f)}%";
+                });
+            }
+
+            if (settingsSliderSfx != null)
+            {
+                float sfxVal = PlayerPrefs.GetFloat("Settings.Volume.SFX", 0.9f);
+                settingsSliderSfx.value = sfxVal;
+                if (settingsValSfx != null) settingsValSfx.text = $"{Mathf.RoundToInt(sfxVal * 100f)}%";
+                settingsSliderSfx.RegisterValueChangedCallback(evt =>
+                {
+                    PlayerPrefs.SetFloat("Settings.Volume.SFX", evt.newValue);
+                    if (settingsValSfx != null) settingsValSfx.text = $"{Mathf.RoundToInt(evt.newValue * 100f)}%";
+                });
+            }
+
+            if (settingsToggleFullscreen != null)
+            {
+                settingsToggleFullscreen.value = Screen.fullScreen;
+                settingsToggleFullscreen.RegisterValueChangedCallback(evt =>
+                {
+                    Screen.fullScreen = evt.newValue;
+                });
+            }
+
+            if (settingsBtnResetTutorials != null)
+                settingsBtnResetTutorials.clicked += ResetTutorials;
+
+            // Enlazar Modal de Pausa en Partida & HUD
+            if (menuHudBtn != null) menuHudBtn.clicked += TogglePauseMenu;
+            if (pauseBtnResume != null) pauseBtnResume.clicked += HidePauseMenu;
+            if (pauseBtnSave != null) pauseBtnSave.clicked += () => OpenSlotsModal(SlotModalMode.Save);
+            if (pauseBtnLoad != null) pauseBtnLoad.clicked += () => OpenSlotsModal(SlotModalMode.Load);
+
+            // Enlazar Modal de Ranuras de Guardado (4 Slots)
+            if (slotsBtnCloseX != null) slotsBtnCloseX.clicked += HideSlotsModal;
+            if (slotsBtnCloseBottom != null) slotsBtnCloseBottom.clicked += HideSlotsModal;
+
+            for (int i = 0; i < 4; i++)
+            {
+                int slotIdx = i;
+                if (slotBtnsPrimary[i] != null) slotBtnsPrimary[i].clicked += () => OnSlotPrimaryClicked(slotIdx);
+                if (slotBtnsDelete[i] != null) slotBtnsDelete[i].clicked += () => OnSlotDeleteClicked(slotIdx);
+            }
+            if (pauseBtnSettings != null) pauseBtnSettings.clicked += OpenSettingsModal;
+            if (pauseBtnMainMenu != null) pauseBtnMainMenu.clicked += ReturnToMainMenu;
+            if (pauseBtnQuit != null) pauseBtnQuit.clicked += OnQuitClicked;
+
+            root.RegisterCallback<WheelEvent>(OnRootWheel);
+            root.RegisterCallback<PointerDownEvent>(OnRootPointerDown);
+            root.RegisterCallback<PointerMoveEvent>(OnRootPointerMove);
+            root.RegisterCallback<PointerUpEvent>(OnRootPointerUp);
+            root.RegisterCallback<PointerCaptureOutEvent>(OnRootPointerCaptureOut);
+        }
+
+        #endregion
+    }
+}

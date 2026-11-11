@@ -1,0 +1,482 @@
+using System;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace ShiftingWinds
+{
+    public partial class Phase1UIController
+    {
+        private void UpdateCrewTokens(GameState state)
+        {
+            int crewCount = Mathf.Min(state.Crew.Count, crewTokens.Count);
+            Vector2 tokenSize = TokenSize;
+            Vector2[] centers = new Vector2[crewTokens.Count];
+            float centerX = 0f;
+
+            for (int i = 0; i < crewTokens.Count; i++)
+            {
+                centers[i] = CanvasToShipUi(GetDeckCanvasPosition(i));
+                if (i < crewCount)
+                    centerX += centers[i].x;
+            }
+
+            if (crewCount > 0)
+                centerX /= crewCount;
+
+            float shipCenterX = ShipSize.x * 0.5f;
+            for (int i = 0; i < crewTokens.Count; i++)
+            {
+                CrewMember crew = i < state.Crew.Count ? state.Crew[i] : null;
+                CrewTokenUI token = crewTokens[i];
+                float left = centers[i].x - centerX + shipCenterX - tokenSize.x * 0.5f;
+                float top = centers[i].y - tokenSize.y * 0.5f;
+                token.DeckLeft = left;
+                token.DeckTop = top;
+
+                if (!token.MotionInitialized)
+                {
+                    token.MotionInitialized = true;
+                    token.CurrentLeft = left;
+                    token.CurrentTop = top;
+                    token.TargetLeft = left;
+                    token.TargetTop = top;
+                    token.NextWanderTime = Time.time + UnityEngine.Random.Range(0.4f, 2f) + i * 0.25f;
+                    token.Root.style.left = left;
+                    token.Root.style.top = top;
+                }
+
+                token.SetCrew(crew, crew != null && crew == controller.SelectedCrew);
+            }
+        }
+
+        private void AnimateTokens(float dt)
+        {
+            if (!initialized || controller == null || controller.State == null
+                || controller.State.IsGameOver || controller.HasPendingEvent)
+            {
+                return;
+            }
+
+            float now = Time.time;
+            Vector2 tokenSize = TokenSize;
+            float shipCenter = ShipSize.x * 0.5f;
+            float deckY = CanvasToShipUi(GetDeckCanvasPosition(0)).y;
+            float smoothElevation = cameraElevation * cameraElevation * (3f - 2f * cameraElevation);
+            float deckElevationShift = Mathf.Lerp(0f, 48f, smoothElevation);
+
+            for (int i = 0; i < crewTokens.Count; i++)
+            {
+                CrewTokenUI token = crewTokens[i];
+                if (token.Crew == null || token.Crew.IsOnExpedition)
+                {
+                    token.Root.style.display = DisplayStyle.None;
+                    continue;
+                }
+
+                token.Root.style.display = DisplayStyle.Flex;
+
+                if (token.Pressed)
+                {
+                    token.Root.style.opacity = 1f;
+                    if (token.StatusIcon != null) token.StatusIcon.text = "";
+                    token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(now * 9f) * 8f));
+                    token.Character.style.scale = new Scale(new Vector2(1.12f, 1.12f));
+                    continue;
+                }
+
+                Vector2 target;
+                bool isAssigned = token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.IsBuilt;
+                bool isExteriorStation = isAssigned && (token.Crew.AssignedRoom.Type == RoomType.ExteriorHelm 
+                                                    || token.Crew.AssignedRoom.Type == RoomType.Mast 
+                                                    || token.Crew.AssignedRoom.Type == RoomType.CrowNest);
+
+                if (isMainMenuActive)
+                {
+                    token.Root.style.opacity = 1f;
+                    Vector2 current = new Vector2(token.CurrentLeft, token.CurrentTop);
+                    Vector2 wanderTarget = new Vector2(token.TargetLeft, token.TargetTop);
+
+                    if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 4f)
+                    {
+                        // Repartir a la tripulación por la amplia cubierta superior en ángulo 45º
+                        // 0: Timón exterior (372, 226 + 48)
+                        // 1: Cubierta media con profundidad (590, 226 + 48 +- 18)
+                        // 2: Mástil con profundidad (830, 226 + 48 +- 14)
+                        // 3: Proa hacia el viento (980, 226 + 48)
+                        // 4: Vigía alto en cofa (848, 52 + 22)
+                        int spot = (i + UnityEngine.Random.Range(0, 4)) % 5;
+                        switch (spot)
+                        {
+                            case 0:
+                                token.TargetLeft = 372f + UnityEngine.Random.Range(-15f, 15f);
+                                token.TargetTop = 226f;
+                                break;
+                            case 1:
+                                token.TargetLeft = 590f + UnityEngine.Random.Range(-35f, 35f);
+                                token.TargetTop = 226f + (i % 2 == 0 ? -18f : 18f);
+                                break;
+                            case 2:
+                                token.TargetLeft = 830f + UnityEngine.Random.Range(-20f, 20f);
+                                token.TargetTop = 226f + (i % 2 == 0 ? -14f : 14f);
+                                break;
+                            case 3:
+                                token.TargetLeft = 980f + UnityEngine.Random.Range(-15f, 15f);
+                                token.TargetTop = 226f;
+                                break;
+                            case 4:
+                                if (i == 2)
+                                {
+                                    token.TargetLeft = 848f;
+                                    token.TargetTop = 52f;
+                                }
+                                else
+                                {
+                                    token.TargetLeft = 700f + UnityEngine.Random.Range(-25f, 25f);
+                                    token.TargetTop = 226f + (i % 2 == 0 ? -16f : 16f);
+                                }
+                                break;
+                        }
+                        token.NextWanderTime = now + UnityEngine.Random.Range(4f, 8f);
+                    }
+                    float spotShift = (token.TargetTop <= 60f) ? (deckElevationShift * 0.45f) : deckElevationShift;
+                    target = new Vector2(token.TargetLeft, token.TargetTop + spotShift);
+                }
+                else
+                {
+                    // En modo navegación exterior, los tripulantes dentro de las salas quedan ocultos tras el casco,
+                    // pero los que están en cubierta o estaciones exteriores permanecen siempre visibles.
+                    if (isAssigned && !isExteriorStation)
+                    {
+                        token.Root.style.opacity = Mathf.Clamp01(1f - exteriorHullOpacity);
+                    }
+                    else
+                    {
+                        token.Root.style.opacity = 1f;
+                    }
+
+                    if (isAssigned)
+                    {
+                        RoomState room = token.Crew.AssignedRoom;
+                        int workerIndex = room.Workers.IndexOf(token.Crew);
+                        if (workerIndex < 0)
+                            workerIndex = 0;
+
+                        if (room.Type == RoomType.ExteriorHelm)
+                        {
+                            // Puesto 0: Timón en cubierta (centrado en el eje de la amplia cubierta 45º)
+                            target = new Vector2(372f, 226f + deckElevationShift + 2f);
+                        }
+                        else if (room.Type == RoomType.Mast)
+                        {
+                            // Puesto 1: Mástil en cubierta (distribución 2.5D con profundidad alrededor del mástil)
+                            float mastX = (workerIndex == 0 ? 836f : 872f);
+                            float mastY = (workerIndex == 0 ? 226f + deckElevationShift - 12f : 226f + deckElevationShift + 16f);
+                            target = new Vector2(mastX, mastY);
+                        }
+                        else if (room.Type == RoomType.CrowNest)
+                        {
+                            // Puesto 2: Vigía en la cofia alta del mástil
+                            target = new Vector2(848f, 52f + deckElevationShift * 0.45f);
+                        }
+                        else
+                        {
+                            Vector2 roomCenter = CanvasToShipUi(GetSlotCanvasPosition(room.SlotIndex));
+                            float offsetX = (workerIndex - (room.Workers.Count - 1) * 0.5f) * 26f;
+                            float centerX = roomCenter.x + offsetX;
+                            float targetY = roomCenter.y + RoomSize.y * 0.5f - tokenSize.y - 4f;
+                            target = new Vector2(centerX - tokenSize.x * 0.5f, targetY);
+                        }
+                    }
+                    else
+                    {
+                        Vector2 current = new Vector2(token.CurrentLeft, token.CurrentTop);
+                        Vector2 wanderTarget = new Vector2(token.TargetLeft, token.TargetTop);
+                        float deckFloorY = 320f;
+                        if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 4f)
+                        {
+                            token.TargetLeft = UnityEngine.Random.Range(410f, 1020f) - tokenSize.x * 0.5f;
+                            // Variación en profundidad Y para aprovechar la amplia cubierta de 45º (+-24px)
+                            float depthSpread = ((i % 3) - 1) * 20f + UnityEngine.Random.Range(-8f, 8f);
+                            token.TargetTop = 226f + depthSpread;
+                            token.NextWanderTime = now + UnityEngine.Random.Range(3f, 6.5f);
+                        }
+
+                        // Interpolación fluida entre la cota plana interior (deckFloorY) y la cubierta ancha 45º
+                        float baseStandingY = Mathf.Lerp(deckFloorY - tokenSize.y, token.TargetTop + deckElevationShift, smoothElevation);
+                        target = new Vector2(token.TargetLeft, baseStandingY);
+                    }
+                }
+
+                Vector2 from = new Vector2(token.CurrentLeft, token.CurrentTop);
+                float hSpeed = 110f;
+                float vSpeed = (isExteriorStation || !isAssigned || isMainMenuActive) ? Mathf.Max(110f, Mathf.Abs(target.y - from.y) * 14f) : 110f;
+                Vector2 next = new Vector2(
+                    Vector2.MoveTowards(new Vector2(from.x, 0), new Vector2(target.x, 0), hSpeed * dt).x,
+                    Vector2.MoveTowards(new Vector2(0, from.y), new Vector2(0, target.y), vSpeed * dt).y
+                );
+                bool moving = (next - from).sqrMagnitude > 0.0001f;
+                token.CurrentLeft = next.x;
+                token.CurrentTop = next.y;
+
+                if (moving)
+                {
+                    float diffX = next.x - from.x;
+                    if (Mathf.Abs(diffX) > 0.01f)
+                        token.FacingDirection = Mathf.Sign(diffX);
+
+                    if (token.StatusIcon != null) token.StatusIcon.text = "";
+                    float walkBob = Mathf.Sin(now * 12f) * 2.8f;
+                    float walkTilt = Mathf.Sin(now * 12f) * 3.5f * token.FacingDirection;
+
+                    token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                    token.Character.style.rotate = new Rotate(Angle.Degrees(walkTilt));
+                    token.Root.style.left = token.CurrentLeft;
+                    token.Root.style.top = token.CurrentTop + walkBob;
+                }
+                else
+                {
+                    // En pantalla de inicio, la tripulación respira y contempla el horizonte sobre la cubierta
+                    if (isMainMenuActive)
+                    {
+                        float breathe = Mathf.Sin(now * 3f + i * 1.6f) * 1.2f;
+                        token.Root.style.left = token.CurrentLeft;
+                        token.Root.style.top = token.CurrentTop + breathe;
+                        token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
+                        token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                        if (token.StatusIcon != null) token.StatusIcon.text = "";
+                    }
+                    else if (isAssigned)
+                    {
+                        RoomType type = token.Crew.AssignedRoom.Definition.type;
+                        switch (type)
+                        {
+                            case RoomType.Beds:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "";
+                                    token.StatusIcon.style.top = -18f + Mathf.Sin(now * 2.2f + i) * 3f;
+                                }
+                                float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
+                                token.Character.style.scale = new Scale(new Vector2(1f, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(-82f));
+                                token.Root.style.left = token.CurrentLeft + 8f;
+                                token.Root.style.top = token.CurrentTop + 18f + breath;
+                                break;
+
+                            case RoomType.Kitchen:
+                                float chopHop = Mathf.Abs(Mathf.Sin(now * 7f + i)) * 2.8f;
+                                float chopTilt = Mathf.Sin(now * 7f + i) * 3f;
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "";
+                                    token.StatusIcon.style.top = -16f - chopHop;
+                                }
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(chopTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop - chopHop;
+                                break;
+
+                            case RoomType.Workshop:
+                                float cycle = (now * 2.2f + i * 0.4f) % 1f;
+                                float strikeBob = cycle < 0.7f ? -cycle * 3f : (cycle - 0.7f) * 8f;
+                                float strikeTilt = cycle < 0.7f ? -cycle * 4.5f : (cycle - 0.7f) * 6f;
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "";
+                                    token.StatusIcon.style.top = -16f + (cycle >= 0.7f ? 2f : 0f);
+                                }
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(strikeTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + strikeBob;
+                                break;
+
+                            case RoomType.Recreation:
+                                float recHop = Mathf.Max(0f, Mathf.Sin(now * 3f + i)) * 2.5f;
+                                float recTilt = Mathf.Sin(now * 2.5f + i) * 3.5f;
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "";
+                                    token.StatusIcon.style.top = -16f - recHop;
+                                }
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(recTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop - recHop;
+                                break;
+
+                            case RoomType.ExteriorHelm:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "";
+                                    token.StatusIcon.style.top = -16f;
+                                }
+                                float extHelmSway = Mathf.Sin(now * 1.8f) * 4f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(extHelmSway));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + Mathf.Sin(now * 1.8f) * 1.2f;
+                                break;
+
+                            case RoomType.Mast:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "";
+                                    token.StatusIcon.style.top = -16f;
+                                }
+                                float pullCycle = Mathf.Sin(now * 3.4f + i * 1.6f);
+                                float pullHop = Mathf.Abs(pullCycle) * 3f;
+                                float pullTilt = pullCycle * 6f;
+                                float mastFacing = (i % 2 == 0) ? 1f : -1f;
+                                token.Character.style.scale = new Scale(new Vector2(mastFacing, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(pullTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + pullHop;
+                                break;
+
+                            case RoomType.CrowNest:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "";
+                                    token.StatusIcon.style.top = -16f;
+                                }
+                                float scanCycle = Mathf.Sin(now * 1.1f);
+                                float lookTilt = scanCycle * 3.5f;
+                                float scanFacing = scanCycle >= 0f ? 1f : -1f;
+                                token.Character.style.scale = new Scale(new Vector2(scanFacing, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(lookTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + Mathf.Cos(now * 1.1f) * 1.2f;
+                                break;
+
+                            default:
+                                if (token.StatusIcon != null) token.StatusIcon.text = "";
+                                float idleB = Mathf.Sin(now * 2.2f + i * 1.3f) * 1.2f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + idleB;
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        // En cubierta / paseando (idle)
+                        if (token.StatusIcon != null) token.StatusIcon.text = "";
+                        float idleB = Mathf.Sin(now * 2.2f + i * 1.3f) * 1.2f;
+                        token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                        token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
+                        token.Root.style.left = token.CurrentLeft;
+                        token.Root.style.top = token.CurrentTop + idleB;
+                    }
+                }
+            }
+        }
+
+        private void OnTokenPointerDown(PointerDownEvent evt, CrewTokenUI token)
+        {
+            if (evt.button != 0 || token.Crew == null)
+                return;
+
+            token.Pressed = true;
+            token.Moved = false;
+            token.PointerId = evt.pointerId;
+            token.StartPointer = evt.position;
+            token.StartLeft = token.CurrentLeft;
+            token.StartTop = token.CurrentTop;
+            token.Root.CapturePointer(evt.pointerId);
+            token.Root.BringToFront();
+            evt.StopPropagation();
+        }
+
+        private void OnTokenPointerMove(PointerMoveEvent evt, CrewTokenUI token)
+        {
+            if (!token.Pressed || !token.Root.HasPointerCapture(token.PointerId))
+                return;
+
+            Vector2 pointer = evt.position;
+            Vector2 delta = (pointer - token.StartPointer) / (currentZoom > 0.05f ? currentZoom : 1f);
+            if (!token.Moved && delta.sqrMagnitude < 36f)
+                return;
+
+            token.Moved = true;
+            token.CurrentLeft = token.StartLeft + delta.x;
+            token.CurrentTop = token.StartTop + delta.y;
+            token.Root.pickingMode = PickingMode.Ignore;
+            token.Root.AddToClassList("dragging");
+            token.Root.style.left = token.CurrentLeft;
+            token.Root.style.top = token.CurrentTop;
+            evt.StopPropagation();
+        }
+
+        private void OnTokenPointerUp(PointerUpEvent evt, CrewTokenUI token)
+        {
+            if (!token.Pressed)
+                return;
+
+            token.Pressed = false;
+            token.Root.RemoveFromClassList("dragging");
+            if (token.Root.HasPointerCapture(token.PointerId))
+                token.Root.ReleasePointer(token.PointerId);
+
+            if (token.Moved)
+            {
+                int slotIndex = FindRoomSlotUnder(evt.position);
+                token.Root.pickingMode = PickingMode.Position;
+
+                if (slotIndex >= 0 && controller.State != null && token.Crew != null)
+                {
+                    controller.SelectCrew(token.Crew);
+                    if (slotIndex >= 100)
+                    {
+                        int extIndex = slotIndex - 100;
+                        if (extIndex >= 0 && extIndex < controller.State.ExteriorStations.Count)
+                            controller.AssignSelectedCrew(controller.State.ExteriorStations[extIndex]);
+                    }
+                    else if (slotIndex < controller.State.Rooms.Count)
+                    {
+                        controller.AssignSelectedCrew(controller.State.Rooms[slotIndex]);
+                    }
+                }
+                else
+                {
+                    token.CurrentLeft = token.DeckLeft;
+                    token.CurrentTop = token.DeckTop;
+                    token.TargetLeft = token.DeckLeft;
+                    token.TargetTop = token.DeckTop;
+                    token.NextWanderTime = Time.time + 1f;
+                    token.Root.style.left = token.CurrentLeft;
+                    token.Root.style.top = token.CurrentTop;
+                }
+            }
+            else
+            {
+                token.Root.pickingMode = PickingMode.Position;
+                if (token.Crew != null)
+                {
+                    controller.SelectCrew(token.Crew);
+                    OpenCarnet(token.Crew);
+                }
+            }
+
+            token.Moved = false;
+            evt.StopPropagation();
+        }
+
+        private void OnTokenCaptureOut(PointerCaptureOutEvent evt, CrewTokenUI token)
+        {
+            token.Pressed = false;
+            token.Moved = false;
+            token.Root.pickingMode = PickingMode.Position;
+            token.Root.RemoveFromClassList("dragging");
+            if (!token.MotionInitialized)
+            {
+                token.CurrentLeft = token.DeckLeft;
+                token.CurrentTop = token.DeckTop;
+            }
+            token.Root.style.left = token.CurrentLeft;
+            token.Root.style.top = token.CurrentTop;
+        }
+    }
+}
