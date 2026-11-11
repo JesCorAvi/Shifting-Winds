@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 1
   titleKey: event.loot_collapse.title
   descriptionKey: event.loot_collapse.desc
+  titleEnglish: The Floor Gives Way
+  titleSpanish: El suelo cede
+  descriptionEnglish: The floor of the old warehouse groans. Half the party is already
+    inside.
+  descriptionSpanish: "El suelo del viejo almac\xE9n cruje. Media partida ya est\xE1
+    dentro."
   minTurn: 1
   cooldownTurns: 2
   weight: 1
@@ -24,10 +30,14 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.loot_collapse.opt1.label
+    labelEnglish: Pull them out
+    labelSpanish: Sacarlos
     requiredTrait: 1
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.loot_collapse.opt1.trait
+      textEnglish: '{0} hauls two of them back through the gap before the floor drops.'
+      textSpanish: '{0} saca a dos por el hueco antes de que el suelo caiga.'
       food: 0
       materials: 4
       integrity: 0
@@ -45,8 +55,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_collapse.opt1.default
+      textEnglish: The party drags everyone out, but not before the floor takes its
+        due.
+      textSpanish: La partida los saca a todos, pero el suelo se cobra su parte.
       food: 0
       materials: 2
       integrity: 0
@@ -64,11 +82,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.loot_collapse.opt2.label
+    labelEnglish: Cut the packs loose
+    labelSpanish: Soltar las mochilas
     requiredTrait: 4
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.loot_collapse.opt2.trait
+      textEnglish: '{0} cuts the straps and shoves them toward the door. The packs
+        fall with the floor.'
+      textSpanish: '{0} corta las correas y los empuja hacia la puerta. Las mochilas
+        caen con el suelo.'
       food: 0
       materials: -3
       integrity: 0
@@ -86,8 +115,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_collapse.opt2.default
+      textEnglish: The packs go down with the floor. The party escapes empty-handed.
+      textSpanish: "Las mochilas caen con el suelo. La partida escapa con las manos
+        vac\xEDas."
       food: 0
       materials: -4
       integrity: 0
@@ -105,11 +142,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.loot_collapse.opt3.label
+    labelEnglish: Freeze
+    labelSpanish: Quedarse quietos
     requiredTrait: 8
     requiresFreeBed: 0
     traitOutcome:
-      textKey: 
+      textKey: event.loot_collapse.opt3.trait
+      textEnglish: 
+      textSpanish: 
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +173,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_collapse.opt3.default
+      textEnglish: The floor holds, barely. Everyone backs out slowly.
+      textSpanish: El suelo aguanta, apenas. Todos retroceden despacio.
       food: 0
       materials: 0
       integrity: 0
@@ -146,3 +199,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

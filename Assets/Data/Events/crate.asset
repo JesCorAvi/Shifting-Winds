@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 0
   titleKey: event.crate.title
   descriptionKey: event.crate.desc
+  titleEnglish: A Crate in the Rigging
+  titleSpanish: Una caja en el aparejo
+  descriptionEnglish: A sealed supply crate is tangled in the ropes. The markings
+    washed away long ago.
+  descriptionSpanish: "Una caja de suministros sellada est\xE1 enredada en las cuerdas.
+    Las marcas se borraron hace mucho."
   minTurn: 2
   cooldownTurns: 4
   weight: 1
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.crate.opt1.label
+    labelEnglish: Pry it open now
+    labelSpanish: Forzarla ahora
     requiredTrait: 4
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.crate.opt1.trait
+      textEnglish: "{0} rips the lid off before anyone can stop it. The crate is
+        full of tools \u2014 and a sharp surprise."
+      textSpanish: "{0} arranca la tapa antes de que nadie pueda evitarlo. La caja
+        est\xE1 llena de herramientas... y de una sorpresa cortante."
       food: 0
       materials: 14
       integrity: 0
@@ -45,8 +57,16 @@ MonoBehaviour:
       involvedTrauma: 6
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.crate.opt1.default
+      textEnglish: The crew works the lid open carefully. Useful scraps inside.
+      textSpanish: "La tripulaci\xF3n abre la tapa con cuidado. Dentro hay restos
+        \xFAtiles."
       food: 0
       materials: 6
       integrity: 0
@@ -64,11 +84,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.crate.opt2.label
+    labelEnglish: Winch it onto the deck
+    labelSpanish: Subirla con el cabrestante
     requiredTrait: 0
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.crate.opt2.trait
+      textEnglish: '{0} secures the crate with a proper harness. Everything inside
+        survives the trip.'
+      textSpanish: "{0} asegura la caja con un arn\xE9s adecuado. Todo lo que hay
+        dentro sobrevive al viaje."
       food: 2
       materials: 10
       integrity: 0
@@ -86,8 +117,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.crate.opt2.default
+      textEnglish: The crate swings wildly and cracks against the hull. Half the
+        contents are lost.
+      textSpanish: La caja oscila sin control y choca contra el casco. Se pierde
+        la mitad del contenido.
       food: 0
       materials: 3
       integrity: 0
@@ -105,11 +145,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.crate.opt3.label
+    labelEnglish: Cut it loose
+    labelSpanish: Cortar las cuerdas
     requiredTrait: 8
     requiresFreeBed: 0
     traitOutcome:
-      textKey: 
+      textKey: event.crate.opt3.trait
+      textEnglish: 
+      textSpanish: 
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +176,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.crate.opt3.default
+      textEnglish: The crate vanishes into the clouds. The crew breathes easier.
+      textSpanish: "La caja desaparece entre las nubes. La tripulaci\xF3n respira
+        m\xE1s tranquila."
       food: 0
       materials: 0
       integrity: 0
@@ -146,3 +203,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

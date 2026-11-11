@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 0
   titleKey: event.storm.title
   descriptionKey: event.storm.desc
+  titleEnglish: A Storm Front
+  titleSpanish: Frente de tormenta
+  descriptionEnglish: Black clouds churn ahead. The airship groans as the wind tears
+    at the hull.
+  descriptionSpanish: Nubes negras se arremolinan delante. El dirigible cruje mientras
+    el viento azota el casco.
   minTurn: 2
   cooldownTurns: 5
   weight: 1.2
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.storm.opt1.label
+    labelEnglish: Brace the hull
+    labelSpanish: Reforzar el casco
     requiredTrait: 0
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.storm.opt1.trait
+      textEnglish: '{0} crawls along the struts and lashes the seams tight. The storm
+        leaves its mark, but the hull holds.'
+      textSpanish: '{0} recorre los puntales y ata las juntas con fuerza. La tormenta
+        deja su marca, pero el casco aguanta.'
       food: 0
       materials: 0
       integrity: -6
@@ -45,8 +57,16 @@ MonoBehaviour:
       involvedTrauma: 4
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.storm.opt1.default
+      textEnglish: The crew ties down what it can, but a seam bursts under the pressure.
+      textSpanish: "La tripulaci\xF3n asegura lo que puede, pero una junta revienta
+        por la presi\xF3n."
       food: 0
       materials: 0
       integrity: -16
@@ -64,11 +84,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.storm.opt2.label
+    labelEnglish: Ride the high winds
+    labelSpanish: Subir a la corriente alta
     requiredTrait: 5
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.storm.opt2.trait
+      textEnglish: '{0} reads the clouds and finds a gap in the front. The ship slips
+        through almost untouched.'
+      textSpanish: '{0} lee las nubes y encuentra un hueco en el frente. La nave
+        se cuela casi intacta.'
       food: 0
       materials: 0
       integrity: -2
@@ -86,8 +117,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.storm.opt2.default
+      textEnglish: The helm fights the wind blindly. The hull takes a beating.
+      textSpanish: "El tim\xF3n lucha contra el viento a ciegas. El casco recibe
+        una paliza."
       food: 0
       materials: 0
       integrity: -10
@@ -105,11 +144,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.storm.opt3.label
+    labelEnglish: Lighten the load
+    labelSpanish: Aligerar la carga
     requiredTrait: 8
     requiresFreeBed: 0
     traitOutcome:
-      textKey: 
+      textKey: event.storm.opt3.trait
+      textEnglish: 
+      textSpanish: 
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +175,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.storm.opt3.default
+      textEnglish: Crates go overboard to gain height. The storm passes, but the
+        supplies are gone.
+      textSpanish: "Las cajas caen al vac\xEDo para ganar altura. La tormenta pasa,
+        pero los suministros se han ido."
       food: -2
       materials: -4
       integrity: -3
@@ -146,3 +203,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

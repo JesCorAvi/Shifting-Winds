@@ -76,6 +76,13 @@ namespace ShiftingWinds
             Workers.Clear();
         }
 
+        public void Dismantle()
+        {
+            Clear();
+            Definition = null;
+            InstanceNumber = 1;
+        }
+
         private static string ToRoman(int value)
         {
             switch (value)

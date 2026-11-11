@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 2
   titleKey: event.danger_raiders.title
   descriptionKey: event.danger_raiders.desc
+  titleEnglish: Scavengers on the Ridge
+  titleSpanish: "Carro\xF1eros en la cresta"
+  descriptionEnglish: Figures with rifles are working their way down the slope toward
+    the airship. They have seen you.
+  descriptionSpanish: Figuras con rifles bajan por la ladera hacia el dirigible.
+    Os han visto.
   minTurn: 1
   cooldownTurns: 3
   weight: 1
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.danger_raiders.opt1.label
+    labelEnglish: Stand your ground
+    labelSpanish: "Mantener la posici\xF3n"
     requiredTrait: 1
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.danger_raiders.opt1.trait
+      textEnglish: '{0} organizes the defense and holds the ramp. A few shots, no
+        casualties.'
+      textSpanish: '{0} organiza la defensa y aguanta la rampa. Unos disparos, sin
+        bajas.'
       food: 0
       materials: 0
       integrity: -4
@@ -45,8 +57,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.danger_raiders.opt1.default
+      textEnglish: The crew fires wildly and drives them off. The hull pays for it.
+      textSpanish: "La tripulaci\xF3n dispara sin orden y los ahuyenta. El casco
+        lo paga."
       food: 0
       materials: 0
       integrity: -12
@@ -64,11 +84,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.danger_raiders.opt2.label
+    labelEnglish: Pay them off
+    labelSpanish: Pagarles
     requiredTrait: 3
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.danger_raiders.opt2.trait
+      textEnglish: '{0} counts out a bribe and haggles them down. They leave.'
+      textSpanish: '{0} cuenta un soborno y regatea hasta bajarlo. Se marchan.'
       food: 0
       materials: -6
       integrity: 0
@@ -86,8 +115,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.danger_raiders.opt2.default
+      textEnglish: The scavengers take the offering and keep walking. It costs more
+        than it should.
+      textSpanish: "Los carro\xF1eros toman la ofrenda y siguen su camino. Cuesta
+        m\xE1s de lo que deber\xEDa."
       food: 0
       materials: -10
       integrity: 0
@@ -105,11 +143,21 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.danger_raiders.opt3.label
+    labelEnglish: Hide and wait
+    labelSpanish: Esconderse y esperar
     requiredTrait: 6
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.danger_raiders.opt3.trait
+      textEnglish: '{0} kills the lights and keeps everyone still. The raiders pass.'
+      textSpanish: "{0} apaga las luces y mantiene a todos quietos. Los carro\xF1eros
+        pasan de largo."
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +175,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.danger_raiders.opt3.default
+      textEnglish: The crew hides in the hold for hours. The raiders take a crate.
+      textSpanish: "La tripulaci\xF3n se esconde en la bodega durante horas. Los
+        carro\xF1eros se llevan una caja."
       food: 0
       materials: -4
       integrity: 0
@@ -146,3 +202,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

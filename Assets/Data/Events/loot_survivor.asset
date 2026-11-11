@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 1
   titleKey: event.loot_survivor.title
   descriptionKey: event.loot_survivor.desc
+  titleEnglish: Someone in the Rubble
+  titleSpanish: Alguien entre los escombros
+  descriptionEnglish: A weak voice calls from under a collapsed wall. They are pinned,
+    not dead.
+  descriptionSpanish: "Una voz d\xE9bil llama bajo una pared derrumbada. Est\xE1n
+    atrapados, no muertos."
   minTurn: 1
   cooldownTurns: 2
   weight: 1
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.loot_survivor.opt1.label
+    labelEnglish: Dig them out
+    labelSpanish: "Sacarlos de ah\xED"
     requiredTrait: 1
     requiresFreeBed: 1
     traitOutcome:
       textKey: event.loot_survivor.opt1.trait
+      textEnglish: '{0} lifts the slab and pulls the survivor free. They have a bad
+        leg, but they can walk.'
+      textSpanish: '{0} levanta la losa y saca al superviviente. Tiene una pierna
+        mala, pero puede caminar.'
       food: -1
       materials: 0
       integrity: 0
@@ -45,8 +57,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 1
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_survivor.opt1.default
+      textEnglish: The party digs with bare hands. The survivor is free, but it takes
+        a toll.
+      textSpanish: La partida cava con las manos desnudas. El superviviente queda
+        libre, pero les pasa factura.
       food: -1
       materials: 0
       integrity: 0
@@ -64,11 +85,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 1
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.loot_survivor.opt2.label
+    labelEnglish: Pass supplies through the gap
+    labelSpanish: Pasar suministros por el hueco
     requiredTrait: 2
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.loot_survivor.opt2.trait
+      textEnglish: '{0} kneels by the gap and talks to them while passing water.
+        The voice grows steadier.'
+      textSpanish: "{0} se arrodilla junto al hueco y les habla mientras les pasa
+        agua. La voz se vuelve m\xE1s firme."
       food: -2
       materials: 0
       integrity: 0
@@ -86,8 +118,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_survivor.opt2.default
+      textEnglish: The party leaves a canteen and moves on. The voice follows them.
+      textSpanish: La partida deja una cantimplora y sigue. La voz los persigue.
       food: -2
       materials: 0
       integrity: 0
@@ -105,11 +144,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.loot_survivor.opt3.label
+    labelEnglish: Leave
+    labelSpanish: Marcharse
     requiredTrait: 8
     requiresFreeBed: 0
     traitOutcome:
-      textKey: 
+      textKey: event.loot_survivor.opt3.trait
+      textEnglish: 
+      textSpanish: 
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +175,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_survivor.opt3.default
+      textEnglish: The rubble settles behind them.
+      textSpanish: Los escombros se asientan a sus espaldas.
       food: 0
       materials: 0
       integrity: 0
@@ -146,3 +201,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

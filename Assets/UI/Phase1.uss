@@ -959,6 +959,18 @@
     color: var(--danger);
 }
 
+.event-category.category-relationship {
+    color: #ec407a;
+}
+
+.event-category.category-production {
+    color: #ffa726;
+}
+
+.event-category.category-world {
+    color: #26c6da;
+}
+
 .event-description {
     font-size: 16px;
     color: var(--text);

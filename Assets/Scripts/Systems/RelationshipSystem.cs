@@ -93,6 +93,57 @@ namespace ShiftingWinds
         }
 
         /// <summary>
+        /// Establece directamente un valor exacto de afinidad entre dos tripulantes.
+        /// </summary>
+        public static void SetAffinity(GameState state, CrewMember a, CrewMember b, float exactAffinity, List<string> log = null)
+        {
+            CrewRelationship relationship = GetOrCreate(state, a, b);
+            if (relationship == null)
+                return;
+
+            float delta = exactAffinity - relationship.Affinity;
+            Adjust(state, a, b, delta, log);
+        }
+
+        /// <summary>
+        /// Fuerza un salto directo al estado especificado (Love, Friendship, Neutral, Rivalry, Enemies).
+        /// </summary>
+        public static void ForceTier(GameState state, CrewMember a, CrewMember b, RelationshipTier targetTier, float exactAffinity = 0f, List<string> log = null)
+        {
+            GameConfig config = state != null ? state.Config : null;
+            float targetValue = exactAffinity;
+
+            if (Mathf.Approximately(exactAffinity, 0f))
+            {
+                float loveTh = config != null ? config.loveThreshold : 50f;
+                float friendTh = config != null ? config.friendThreshold : 15f;
+                float rivalTh = config != null ? config.rivalThreshold : -15f;
+                float enemyTh = config != null ? config.enemyThreshold : -50f;
+
+                switch (targetTier)
+                {
+                    case RelationshipTier.Love:
+                        targetValue = Mathf.Min(loveTh + 15f, MaxAffinity);
+                        break;
+                    case RelationshipTier.Friendship:
+                        targetValue = (friendTh + loveTh) / 2f;
+                        break;
+                    case RelationshipTier.Neutral:
+                        targetValue = 0f;
+                        break;
+                    case RelationshipTier.Rivalry:
+                        targetValue = (rivalTh + enemyTh) / 2f;
+                        break;
+                    case RelationshipTier.Enemies:
+                        targetValue = Mathf.Max(enemyTh - 15f, MinAffinity);
+                        break;
+                }
+            }
+
+            SetAffinity(state, a, b, targetValue, log);
+        }
+
+        /// <summary>
         /// Ajusta la pareja con la afinidad más baja. Se usa para eventos en los
         /// que la tensión estalla entre los tripulantes más distanciados.
         /// </summary>

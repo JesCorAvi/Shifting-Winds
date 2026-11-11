@@ -29,7 +29,9 @@ namespace ShiftingWinds
                 CreateLootDogs(),
                 CreateDangerRaiders(),
                 CreateDangerStorm(),
-                CreateDangerSandstorm()
+                CreateDangerSandstorm(),
+                CreateBreakup(),
+                CreateHateToLove()
             };
         }
 
@@ -458,6 +460,119 @@ namespace ShiftingWinds
                 lowestPairAffinity = lowestPairAffinity,
                 recruit = recruit
             };
+        }
+
+        public static RelationshipEventDefinition CreateBreakup()
+        {
+            RelationshipEventDefinition evt = ScriptableObject.CreateInstance<RelationshipEventDefinition>();
+            evt.eventId = "breakup";
+            evt.titleKey = "event.breakup.title";
+            evt.titleEnglish = "Dramatic Breakup: {0} & {1}";
+            evt.titleSpanish = "Ruptura Dramática: {0} y {1}";
+            evt.descriptionKey = "event.breakup.desc";
+            evt.descriptionEnglish = "A heartbreaking confrontation shatters the bond between {0} and {1}. What was once deep love collapses under the relentless pressure of the voyage.";
+            evt.descriptionSpanish = "Una confrontación desgarradora estalla entre {0} y {1}. Lo que antes era un amor apasionado se derrumba ante la brutal presión del viaje.";
+            evt.category = EventCategory.Relationship;
+            evt.minTurn = 2;
+            evt.cooldownTurns = 5;
+            evt.weight = 1.2f;
+            evt.minLivingCrew = 2;
+            evt.requireSpecificTier = true;
+            evt.requiredTier = RelationshipTier.Love;
+            evt.boostingTraits = new List<TraitId> { TraitId.Impulsivo, TraitId.Pesimista };
+            evt.boostingTraitMultiplier = 1.4f;
+
+            EventOutcome opt1Trait = Outcome("event.breakup.opt1.trait");
+            opt1Trait.textEnglish = "{0} intervenes with gentle wisdom. The couple steps back before hatred takes hold, parting ways with quiet sadness.";
+            opt1Trait.textSpanish = "{0} interviene con templanza y sabiduría. La pareja se separa con tristeza antes de que el odio los consuma.";
+            opt1Trait.applyDrasticRelationshipChange = true;
+            opt1Trait.forceRelationshipTier = true;
+            opt1Trait.targetRelationshipTier = RelationshipTier.Rivalry;
+            opt1Trait.forcedExactAffinity = -20f;
+
+            EventOutcome opt1Def = Outcome("event.breakup.opt1.default", groupMorale: -5f);
+            opt1Def.textEnglish = "The clumsy attempt at mediation backfires. They turn on each other with open fury, swearing lifelong hatred.";
+            opt1Def.textSpanish = "El torpe intento de mediación fracasa. Estallan en cólera y se declaran enemigos a muerte.";
+            opt1Def.applyDrasticRelationshipChange = true;
+            opt1Def.forceRelationshipTier = true;
+            opt1Def.targetRelationshipTier = RelationshipTier.Enemies;
+            opt1Def.forcedExactAffinity = -75f;
+
+            EventOption opt1 = Option("event.breakup.opt1.label", TraitId.Optimista, opt1Trait, opt1Def);
+            opt1.labelEnglish = "Mediate with emotional care";
+            opt1.labelSpanish = "Mediar con empatía emocional";
+            evt.options.Add(opt1);
+
+            EventOutcome opt2Def = Outcome("event.breakup.opt2.default");
+            opt2Def.textEnglish = "They withdraw into sullen hostility. Cold rivalry takes root.";
+            opt2Def.textSpanish = "Se repliegan con hostilidad. Una distante rivalidad se instala entre ambos.";
+            opt2Def.applyDrasticRelationshipChange = true;
+            opt2Def.forceRelationshipTier = true;
+            opt2Def.targetRelationshipTier = RelationshipTier.Rivalry;
+            opt2Def.forcedExactAffinity = -30f;
+
+            EventOption opt2 = Option("event.breakup.opt2.label", TraitId.None, null, opt2Def);
+            opt2.labelEnglish = "Order an immediate separation";
+            opt2.labelSpanish = "Ordenar separación inmediata de salas";
+            evt.options.Add(opt2);
+            return evt;
+        }
+
+        public static RelationshipEventDefinition CreateHateToLove()
+        {
+            RelationshipEventDefinition evt = ScriptableObject.CreateInstance<RelationshipEventDefinition>();
+            evt.eventId = "hate_to_love";
+            evt.titleKey = "event.hate_to_love.title";
+            evt.titleEnglish = "From Hatred to Passion: {0} & {1}";
+            evt.titleSpanish = "Del Odio al Amor: {0} y {1}";
+            evt.descriptionKey = "event.hate_to_love.desc";
+            evt.descriptionEnglish = "An adrenaline-fueled crisis forces {0} and {1} to fight back-to-back. The burning friction between them suddenly sparks into passionate intensity.";
+            evt.descriptionSpanish = "Una crisis extrema obliga a {0} y {1} a luchar codo con codo. La intensa fricción entre ambos de pronto se transforma en una pasión desbordante.";
+            evt.category = EventCategory.Relationship;
+            evt.minTurn = 2;
+            evt.cooldownTurns = 6;
+            evt.weight = 1.0f;
+            evt.minLivingCrew = 2;
+            evt.requireSpecificTier = false;
+            evt.allowMultipleTiers = true;
+            evt.allowedTiers = new List<RelationshipTier> { RelationshipTier.Enemies, RelationshipTier.Rivalry };
+            evt.boostingTraits = new List<TraitId> { TraitId.Impulsivo, TraitId.Optimista };
+            evt.boostingTraitMultiplier = 1.5f;
+
+            EventOutcome opt1Def = Outcome("event.hate_to_love.opt1.default", groupMorale: 8f);
+            opt1Def.textEnglish = "In a breathtaking moment of vulnerability, they embrace. Hatred turns into undeniable love!";
+            opt1Def.textSpanish = "En un arrebato de emoción desarmante, se funden en un abrazo. ¡El odio se transforma en amor apasionado!";
+            opt1Def.applyDrasticRelationshipChange = true;
+            opt1Def.forceRelationshipTier = true;
+            opt1Def.targetRelationshipTier = RelationshipTier.Love;
+            opt1Def.forcedExactAffinity = 75f;
+
+            EventOption opt1 = Option("event.hate_to_love.opt1.label", TraitId.None, null, opt1Def);
+            opt1.labelEnglish = "Let passion take over";
+            opt1.labelSpanish = "Dejar fluir la pasión";
+            evt.options.Add(opt1);
+
+            EventOutcome opt2Trait = Outcome("event.hate_to_love.opt2.trait", materials: 5, groupMorale: 4f);
+            opt2Trait.textEnglish = "{0} helps them channel tension into cooperative work. They forge a strong mutual respect.";
+            opt2Trait.textSpanish = "{0} les ayuda a canalizar la adrenalina hacia el trabajo en equipo. Nace un profundo respeto mutuo.";
+            opt2Trait.applyDrasticRelationshipChange = true;
+            opt2Trait.forceRelationshipTier = true;
+            opt2Trait.targetRelationshipTier = RelationshipTier.Friendship;
+            opt2Trait.forcedExactAffinity = 35f;
+
+            EventOutcome opt2Def = Outcome("event.hate_to_love.opt2.default");
+            opt2Def.textEnglish = "They cool down and call a quiet truce. An unexpected friendship begins to form.";
+            opt2Def.textSpanish = "Se calman y pactan una tregua en silencio. Comienza a brotar una amistad sincera.";
+            opt2Def.applyDrasticRelationshipChange = true;
+            opt2Def.forceRelationshipTier = true;
+            opt2Def.targetRelationshipTier = RelationshipTier.Friendship;
+            opt2Def.forcedExactAffinity = 25f;
+
+            EventOption opt2 = Option("event.hate_to_love.opt2.label", TraitId.Manitas, opt2Trait, opt2Def);
+            opt2.labelEnglish = "Channel the adrenaline into duty";
+            opt2.labelSpanish = "Canalizar la adrenalina en trabajo";
+            evt.options.Add(opt2);
+            return evt;
         }
     }
 }

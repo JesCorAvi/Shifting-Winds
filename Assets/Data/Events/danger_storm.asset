@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 2
   titleKey: event.danger_storm.title
   descriptionKey: event.danger_storm.desc
+  titleEnglish: A Storm Wall
+  titleSpanish: Un muro de tormenta
+  descriptionEnglish: The horizon turns black and starts to move. A storm wall is
+    coming across the flats.
+  descriptionSpanish: El horizonte se vuelve negro y empieza a moverse. Un muro de
+    tormenta cruza la llanura.
   minTurn: 1
   cooldownTurns: 3
   weight: 1
@@ -24,10 +30,15 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.danger_storm.opt1.label
+    labelEnglish: Climb through it
+    labelSpanish: "Ascender a trav\xE9s"
     requiredTrait: 5
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.danger_storm.opt1.trait
+      textEnglish: '{0} reads the wall and finds the thin edge. The ship climbs through.'
+      textSpanish: "{0} lee el muro y encuentra su borde d\xE9bil. La nave asciende
+        a trav\xE9s."
       food: 0
       materials: 0
       integrity: -5
@@ -45,8 +56,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.danger_storm.opt1.default
+      textEnglish: The ship climbs blind and takes the full blow.
+      textSpanish: La nave asciende a ciegas y recibe el golpe completo.
       food: 0
       materials: 0
       integrity: -14
@@ -64,11 +82,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.danger_storm.opt2.label
+    labelEnglish: Anchor down and brace
+    labelSpanish: Anclar y asegurar
     requiredTrait: 0
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.danger_storm.opt2.trait
+      textEnglish: '{0} lashes the hull to the ground and seals the vents. The ship
+        shakes but holds.'
+      textSpanish: '{0} ata el casco al suelo y sella las ventilaciones. La nave
+        tiembla pero aguanta.'
       food: 0
       materials: 0
       integrity: -8
@@ -86,8 +115,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.danger_storm.opt2.default
+      textEnglish: The anchors tear loose and the hull screams.
+      textSpanish: Los anclajes se sueltan y el casco grita.
       food: 0
       materials: 0
       integrity: -18
@@ -105,11 +141,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.danger_storm.opt3.label
+    labelEnglish: Dump ballast
+    labelSpanish: Soltar lastre
     requiredTrait: 8
     requiresFreeBed: 0
     traitOutcome:
-      textKey: 
+      textKey: event.danger_storm.opt3.trait
+      textEnglish: 
+      textSpanish: 
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +172,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.danger_storm.opt3.default
+      textEnglish: The crew dumps cargo to keep the ship steady.
+      textSpanish: "La tripulaci\xF3n suelta carga para mantener la nave estable."
       food: 0
       materials: -5
       integrity: -3
@@ -146,3 +198,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

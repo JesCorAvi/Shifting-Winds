@@ -131,6 +131,86 @@ namespace ShiftingWinds.Editor
                 Check(traitMatrix.GetCompatibility(TraitId.Extrovertido, TraitId.Extrovertido) > 0f, "extrovert positive synergy");
                 Check(traitMatrix.GetCompatibility(TraitId.Optimista, TraitId.Pesimista) < 0f, "optimist-pessimist negative clash");
 
+                // Eventos drásticos de relación (giros dramáticos)
+                RelationshipEventDefinition breakupEvt = EventLibrary.CreateBreakup();
+                RelationshipEventDefinition hateToLoveEvt = EventLibrary.CreateHateToLove();
+
+                rel.Affinity = 60f; // En Amor
+                Check(breakupEvt.TryFindEligiblePair(state, out CrewMember pairA, out CrewMember pairB), "eligible pair in Love found for breakup");
+                Check(pairA != null && pairB != null, "breakup targets valid crew");
+
+                // Resolver opción por defecto: fuerza salto a Enemigos (-75)
+                EventSystem.EventResolution breakupRes = EventSystem.Resolve(state, breakupEvt, 0, new List<string>(), null, null, pairA, pairB);
+                Check(breakupRes != null, "breakup event resolved");
+                Check(rel.GetTier(config) == RelationshipTier.Enemies, "breakup forced tier jump from Love to Enemies");
+                Check(rel.Affinity <= -70f, "breakup forced negative affinity value");
+                Check(!string.IsNullOrEmpty(breakupEvt.GetTitle(pairA.FirstName, pairB.FirstName)), "breakup bilingual title resolved");
+                Check(!string.IsNullOrEmpty(breakupEvt.GetDescription(pairA.FirstName, pairB.FirstName)), "breakup bilingual desc resolved");
+                Check(!string.IsNullOrEmpty(breakupEvt.options[0].GetLabel()), "breakup bilingual option label resolved");
+                Check(!string.IsNullOrEmpty(breakupRes.Outcome.GetText(pairA.FirstName)), "breakup outcome text resolved");
+
+                // Giro inverso: Del odio al amor (fuerza salto a Amor +75)
+                Check(hateToLoveEvt.TryFindEligiblePair(state, out pairA, out pairB), "eligible pair in Enemies found for hate-to-love");
+                EventSystem.EventResolution loveRes = EventSystem.Resolve(state, hateToLoveEvt, 0, new List<string>(), null, null, pairA, pairB);
+                Check(loveRes != null, "hate-to-love event resolved");
+                Check(rel.GetTier(config) == RelationshipTier.Love, "hate-to-love forced tier jump from Enemies to Love");
+                Check(rel.Affinity >= 70f, "hate-to-love forced positive affinity value");
+
+                Object.DestroyImmediate(breakupEvt);
+                Object.DestroyImmediate(hateToLoveEvt);
+
+                // --- Smoke Tests para las Nuevas Variables de Eventos ---
+                EventDefinition varEvt = ScriptableObject.CreateInstance<EventDefinition>();
+                varEvt.eventId = "test_var_evt";
+                varEvt.minTurn = 1;
+                varEvt.requireLowFood = true;
+                varEvt.maxFoodThreshold = 3;
+
+                EventOption varOpt = new EventOption
+                {
+                    labelEnglish = "Test Choice",
+                    labelSpanish = "Elección Test",
+                    requiredFood = 2,
+                    requiredStat = CrewStatType.Strength,
+                    minStatValue = 2,
+                    defaultOutcome = new EventOutcome
+                    {
+                        textEnglish = "Success with variables",
+                        textSpanish = "Éxito con variables",
+                        groupHunger = -15f
+                    }
+                };
+                varEvt.options.Add(varOpt);
+
+                // Comprobación de umbrales de recursos
+                int originalFood = state.Food;
+                state.Food = 10;
+                Check(!EventSystem.IsEligible(state, varEvt), "event blocked by high food threshold");
+                state.Food = 3;
+                Check(EventSystem.IsEligible(state, varEvt), "event eligible under low food threshold");
+
+                // Comprobación de costes de opción
+                state.Food = 1; // Menos de los 2 requeridos
+                Check(!EventSystem.CanChooseOption(state, varOpt), "option blocked by insufficient food cost");
+                state.Food = 5;
+                Check(EventSystem.CanChooseOption(state, varOpt), "option allowed when food cost is satisfied");
+
+                // Comprobación de stat check
+                varOpt.minStatValue = 99; // Imposible
+                Check(!EventSystem.CanChooseOption(state, varOpt), "option blocked by impossible strength stat check");
+                varOpt.minStatValue = 2; // Tripulantes iniciales tienen >= 2
+                Check(EventSystem.CanChooseOption(state, varOpt), "option allowed with valid strength stat check");
+
+                // Resolución y aplicación de costes + hambre
+                float hungerBefore = state.Crew[0].Hunger;
+                EventSystem.EventResolution varRes = EventSystem.Resolve(state, varEvt, 0, new List<string>());
+                Check(varRes != null, "variable test event resolved successfully");
+                Check(state.Food == 3, "option food cost properly deducted (5 - 2 = 3)");
+                Check(state.Crew[0].Hunger == hungerBefore - 15f, "outcome hunger modification properly applied");
+
+                state.Food = originalFood;
+                Object.DestroyImmediate(varEvt);
+
                 // Vientos y patrones
                 List<WindRoute> routes = WindSystem.GetActiveRoutes(state);
                 Check(routes.Count > 0, "active wind routes in current pattern");

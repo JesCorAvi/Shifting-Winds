@@ -160,6 +160,33 @@ namespace ShiftingWinds
             return args != null && args.Length > 0 ? SafeFormat(value, args) : value;
         }
 
+        public static bool TryGetEntry(string key, out string english, out string spanish)
+        {
+            if (!string.IsNullOrEmpty(key) && entries.TryGetValue(key, out LocalizationEntry entry))
+            {
+                english = entry.english;
+                spanish = entry.spanish;
+                return true;
+            }
+            english = null;
+            spanish = null;
+            return false;
+        }
+
+        public static void SetEntry(string key, string english, string spanish)
+        {
+            if (string.IsNullOrEmpty(key)) return;
+            if (entries.TryGetValue(key, out LocalizationEntry existing))
+            {
+                existing.english = english;
+                existing.spanish = spanish;
+            }
+            else
+            {
+                entries[key] = new LocalizationEntry { key = key, english = english, spanish = spanish };
+            }
+        }
+
         public static string LanguageLabel(GameLanguage language)
         {
             return language == GameLanguage.Spanish ? "ESPAÑOL" : "ENGLISH";
@@ -474,6 +501,9 @@ namespace ShiftingWinds
                 E("ui.event.category.ship", "SHIP EVENT", "EVENTO DE LA NAVE"),
                 E("ui.event.category.loot", "LOOTING", "SAQUEO"),
                 E("ui.event.category.danger", "DANGER", "PELIGRO"),
+                E("ui.event.category.relationship", "RELATIONSHIP DRAMA", "GIRO DE RELACIÓN"),
+                E("ui.event.category.production", "PRODUCTION", "PRODUCCIÓN"),
+                E("ui.event.category.world", "WORLD EVENT", "EVENTO DEL MUNDO"),
                 E("ui.relations", "RELATIONS", "RELACIONES"),
                 E("ui.relations.title", "CREW RELATIONS", "RELACIONES DE LA TRIPULACIÓN"),
                 E("ui.relations.subtitle", "Crew who share a room grow closer or further apart. Friends lift morale; rivals drag it down.", "Los tripulantes que comparten sala se acercan o se distancian. Los amigos suben la moral; los rivales la hunden."),
@@ -493,6 +523,9 @@ namespace ShiftingWinds
                 E("ui.event.plain", "NO TRAIT CHECK", "SIN CONTROL DE RASGO"),
                 E("ui.event.no_bed", "NO FREE BUNK", "SIN LITERA LIBRE"),
                 E("ui.event.no_survivors", "NO SURVIVORS LEFT", "NO QUEDAN SUPERVIVIENTES"),
+                E("ui.event.no_food", "NOT ENOUGH FOOD", "COMIDA INSUFICIENTE"),
+                E("ui.event.no_materials", "NOT ENOUGH MATERIALS", "MATERIALES INSUFICIENTES"),
+                E("ui.event.no_stat", "{0} {1}+ REQUIRED", "REQUIERE {0} {1}+"),
                 E("ui.event.outcome", "OUTCOME", "DESENLACE"),
                 E("ui.event.effects", "EFFECTS", "EFECTOS"),
                 E("ui.gameover.title", "RUN OVER", "FIN DE LA PARTIDA"),
@@ -637,6 +670,24 @@ namespace ShiftingWinds
                 E("event.argument.opt3.trait", "{0} coldly reminds them what real hunger feels like. The fight stops, but nobody thanks them.", "{0} les recuerda con frialdad lo que es el hambre de verdad. La pelea termina, pero nadie se lo agradece."),
                 E("event.argument.opt3.default", "The punishment shames them both. The deck stays quiet.", "El castigo avergüenza a ambos. La cubierta queda en silencio."),
 
+                E("event.breakup.title", "Dramatic Breakup: {0} & {1}", "Ruptura Dramática: {0} y {1}"),
+                E("event.breakup.desc", "A heartbreaking confrontation shatters the bond between {0} and {1}. What was once deep love collapses under the relentless pressure of the voyage.", "Una confrontación desgarradora estalla entre {0} y {1}. Lo que antes era un amor apasionado se derrumba ante la brutal presión del viaje."),
+                E("event.breakup.opt1.label", "Mediate with emotional care", "Mediar con empatía emocional"),
+                E("event.breakup.opt1.trait", "{0} intervenes with gentle wisdom. The couple steps back before hatred takes hold, parting ways with quiet sadness.", "{0} interviene con templanza y sabiduría. La pareja se separa con tristeza antes de que el odio los consuma."),
+                E("event.breakup.opt1.default", "The clumsy attempt at mediation backfires. They turn on each other with open fury, swearing lifelong hatred.", "El torpe intento de mediación fracasa. Estallan en cólera y se declaran enemigos a muerte."),
+                E("event.breakup.opt2.label", "Order an immediate separation", "Ordenar separación inmediata de salas"),
+                E("event.breakup.opt2.trait", "{0} enforces order swiftly. Bitter rivalry replaces their shared affection.", "{0} impone orden con rapidez. Una fría rivalidad sustituye su antiguo afecto."),
+                E("event.breakup.opt2.default", "They withdraw into sullen hostility. Cold rivalry takes root.", "Se repliegan con hostilidad. Una distante rivalidad se instala entre ambos."),
+
+                E("event.hate_to_love.title", "From Hate to Love: {0} & {1}", "Del Odio al Amor: {0} y {1}"),
+                E("event.hate_to_love.desc", "Trapped together resolving a catastrophic malfunction, an unexpected spark ignites between {0} and {1}. Their hostility transforms into overpowering passion.", "Atrapados juntos resolviendo una avería catastrófica, una chispa inesperada salta entre {0} y {1}. Su enemistad se transforma de golpe en una pasión arrolladora."),
+                E("event.hate_to_love.opt1.label", "Surrender to the newfound passion", "Entregarse a la pasión repentina"),
+                E("event.hate_to_love.opt1.trait", "{0} celebrates their unexpected union. The crew is stunned, but love has conquered hostility!", "{0} celebra su inesperada unión. ¡La tripulación queda asombrada ante este amor apasionado!"),
+                E("event.hate_to_love.opt1.default", "Past grievances dissolve completely. They fall deeply and passionately in love!", "Los viejos rencores se desvanecen por completo. ¡Han caído en un amor ciego y apasionado!"),
+                E("event.hate_to_love.opt2.label", "Channel the energy into camaraderie", "Canalizar la energía en pura camaradería"),
+                E("event.hate_to_love.opt2.trait", "{0} turns their intensity into productive teamwork. They emerge as firm, trusted friends.", "{0} canaliza la energía hacia el trabajo en equipo. Salen de allí como sólidos amigos de confianza."),
+                E("event.hate_to_love.opt2.default", "They acknowledge mutual respect. Their feud ends and a solid friendship begins.", "Reconocen su respeto mutuo. La enemistad termina y nace una amistad sincera."),
+
                 E("event.stowaway.title", "A Stowaway", "Un polizón"),
                 E("event.stowaway.desc", "A thin stranger crawls out of the cargo hold. They look more hungry than dangerous.", "Un desconocido flaco sale del depósito de carga. Parece más hambriento que peligroso."),
                 E("event.stowaway.opt1.label", "Give them a bunk", "Darles una litera"),
@@ -748,11 +799,30 @@ namespace ShiftingWinds
                 E("event.effect.party", "Loot party {0} {1}", "Partida: {0} {1}"),
                 E("event.effect.involved", "{0}: {1} {2}", "{0}: {1} {2}"),
                 E("event.effect.affinity", "Bond {0}", "Vínculo {0}"),
+                E("event.effect.force_tier", "Relationship forced to {0}!", "¡Relación forzada a {0}!"),
+                E("event.effect.pair_affinity", "Couple bond {0}", "Vínculo de pareja {0}"),
                 E("event.effect.recruit", "New survivor", "Nuevo superviviente"),
                 E("event.stat.morale", "morale", "moral"),
                 E("event.stat.health", "health", "salud"),
                 E("event.stat.energy", "energy", "energía"),
                 E("event.stat.trauma", "trauma", "trauma"),
+                E("event.stat.hunger", "hunger", "hambre"),
+                E("event.effect.travel_turns", "Travel time {0} turns", "Tiempo de viaje {0} turnos"),
+                E("event.effect.wind_shift", "Sudden wind current shift!", "¡Cambio repentino de corrientes de viento!"),
+                E("event.effect.room_damaged", "Room damaged: {0}", "Sala averiada: {0}"),
+                E("ui.event.random_room", "Random room", "Sala aleatoria"),
+                E("event.effect.crew_killed", "{0} was lost!", "¡{0} ha perecido!"),
+                E("event.effect.random_killed", "A crew member was lost!", "¡Un tripulante ha caído al vacío!"),
+                E("event.effect.trait_granted", "{0} gained trait: {1}", "{0} adquiere el rasgo: {1}"),
+                E("event.effect.trait_removed", "{0} lost trait: {1}", "{0} pierde el rasgo: {1}"),
+                E("event.effect.pair_stat", "Couple {0} {1}", "Pareja: {0} {1}"),
+                E("event.effect.cost_food", "-{0} Food", "-{0} Comida"),
+                E("event.effect.cost_materials", "-{0} Materials", "-{0} Materiales"),
+                E("event.effect.stat_check", "{0} {1}+", "{0} {1}+"),
+                E("event.effect.chance", "{0}% success chance", "{0}% prob. de éxito"),
+                E("event.stat.strength", "Strength", "Fuerza"),
+                E("event.stat.intelligence", "Intelligence", "Inteligencia"),
+                E("event.stat.faith", "Faith", "Fe"),
 
                 E("loot.result", "Loot: {0} food · {1} material", "Botín: {0} comida · {1} material"),
                 E("loot.result_lost", "The salvage never made it back.", "El botín nunca regresó."),

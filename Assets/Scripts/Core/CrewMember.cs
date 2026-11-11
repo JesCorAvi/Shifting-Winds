@@ -145,6 +145,43 @@ namespace ShiftingWinds
             return null;
         }
 
+        public bool AddTrait(TraitId traitId, GameDatabase database)
+        {
+            if (traitId == TraitId.None || HasTrait(traitId)) return false;
+            EnsureCustomTraits();
+            TraitDefinition def = database != null && database.traits != null
+                ? database.traits.Find(t => t != null && t.id == traitId)
+                : null;
+            if (def != null)
+            {
+                CustomTraits.Add(def);
+                return true;
+            }
+            return false;
+        }
+
+        public bool RemoveTrait(TraitId traitId)
+        {
+            if (traitId == TraitId.None || !HasTrait(traitId)) return false;
+            EnsureCustomTraits();
+            return CustomTraits.RemoveAll(t => t != null && t.id == traitId) > 0;
+        }
+
+        private void EnsureCustomTraits()
+        {
+            if (CustomTraits == null)
+                CustomTraits = new List<TraitDefinition>();
+
+            if (CustomTraits.Count == 0 && Definition != null && Definition.traits != null)
+            {
+                foreach (var t in Definition.traits)
+                {
+                    if (t != null)
+                        CustomTraits.Add(t);
+                }
+            }
+        }
+
         /// <summary>
         /// Genera un tripulante 100% procedural con nombre, apariencia modular, atributos y rasgos aleatorios.
         /// </summary>

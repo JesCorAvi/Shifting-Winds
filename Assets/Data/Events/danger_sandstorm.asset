@@ -16,6 +16,11 @@ MonoBehaviour:
   category: 2
   titleKey: event.danger_sandstorm.title
   descriptionKey: event.danger_sandstorm.desc
+  titleEnglish: Ash Storm
+  titleSpanish: Tormenta de ceniza
+  descriptionEnglish: The wind rises and the air turns gray. Ash gets into everything.
+  descriptionSpanish: El viento arrecia y el aire se vuelve gris. La ceniza se mete
+    en todo.
   minTurn: 1
   cooldownTurns: 3
   weight: 1
@@ -24,10 +29,15 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.danger_sandstorm.opt1.label
+    labelEnglish: Seal the ship
+    labelSpanish: Sellar la nave
     requiredTrait: 0
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.danger_sandstorm.opt1.trait
+      textEnglish: '{0} patches the vents and seals the deck. The crew breathes easy.'
+      textSpanish: "{0} parchea las ventilaciones y sella la cubierta. La tripulaci\xF3n
+        respira tranquila."
       food: 0
       materials: 0
       integrity: -2
@@ -45,8 +55,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.danger_sandstorm.opt1.default
+      textEnglish: The crew stuffs rags into the gaps. It is not enough.
+      textSpanish: "La tripulaci\xF3n mete trapos en las grietas. No es suficiente."
       food: 0
       materials: 0
       integrity: -4
@@ -64,11 +81,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.danger_sandstorm.opt2.label
+    labelEnglish: Wait it out
+    labelSpanish: Esperar a que pase
     requiredTrait: 2
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.danger_sandstorm.opt2.trait
+      textEnglish: '{0} keeps the crew busy with stories while the storm passes.
+        Spirits hold.'
+      textSpanish: "{0} mantiene a la tripulaci\xF3n entretenida con historias mientras
+        pasa la tormenta. El \xE1nimo aguanta."
       food: 0
       materials: 0
       integrity: 0
@@ -86,8 +114,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.danger_sandstorm.opt2.default
+      textEnglish: The storm lasts longer than anyone expected. The crew sits in
+        silence.
+      textSpanish: "La tormenta dura m\xE1s de lo esperado. La tripulaci\xF3n se
+        sienta en silencio."
       food: 0
       materials: 0
       integrity: 0
@@ -105,11 +142,21 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.danger_sandstorm.opt3.label
+    labelEnglish: Move deeper into the wreck
+    labelSpanish: Adentrarse en los restos
     requiredTrait: 5
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.danger_sandstorm.opt3.trait
+      textEnglish: '{0} leads the crew into a sheltered trench. The ship waits alone.'
+      textSpanish: "{0} gu\xEDa a la tripulaci\xF3n a una trinchera resguardada.
+        La nave espera sola."
       food: 0
       materials: 0
       integrity: -1
@@ -127,8 +174,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.danger_sandstorm.opt3.default
+      textEnglish: The party gets lost in the ash and comes back exhausted.
+      textSpanish: La partida se pierde en la ceniza y vuelve agotada.
       food: 0
       materials: 0
       integrity: 0
@@ -146,3 +200,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

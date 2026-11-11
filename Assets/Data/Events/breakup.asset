@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd440105891dc47469bf2ec73b646131, type: 3}
+  m_Name: breakup
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.RelationshipEventDefinition
+  eventId: breakup
+  category: 3
+  titleKey: event.breakup.title
+  descriptionKey: event.breakup.desc
+  titleEnglish: 'Dramatic Breakup: {0} & {1}'
+  titleSpanish: "Ruptura Dram\xE1tica: {0} y {1}"
+  descriptionEnglish: A heartbreaking confrontation shatters the bond between {0}
+    and {1}. What was once deep love collapses under the relentless pressure of the
+    voyage.
+  descriptionSpanish: "Una confrontaci\xF3n desgarradora estalla entre {0} y {1}.
+    Lo que antes era un amor apasionado se derrumba ante la brutal presi\xF3n del
+    viaje."
+  minTurn: 2
+  cooldownTurns: 5
+  weight: 1.2
+  minLivingCrew: 2
+  requiresBuiltRoom: 0
+  requiredRoom: 0
+  options:
+  - labelKey: event.breakup.opt1.label
+    labelEnglish: Mediate with emotional care
+    labelSpanish: "Mediar con empat\xEDa emocional"
+    requiredTrait: 2
+    requiresFreeBed: 0
+    traitOutcome:
+      textKey: event.breakup.opt1.trait
+      textEnglish: '{0} intervenes with gentle wisdom. The couple steps back before
+        hatred takes hold, parting ways with quiet sadness.'
+      textSpanish: "{0} interviene con templanza y sabidur\xEDa. La pareja se separa
+        con tristeza antes de que el odio los consuma."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 1
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 1
+      targetRelationshipTier: 1
+      forcedExactAffinity: -20
+    defaultOutcome:
+      textKey: event.breakup.opt1.default
+      textEnglish: The clumsy attempt at mediation backfires. They turn on each other
+        with open fury, swearing lifelong hatred.
+      textSpanish: "El torpe intento de mediaci\xF3n fracasa. Estallan en c\xF3lera
+        y se declaran enemigos a muerte."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: -5
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 1
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 1
+      targetRelationshipTier: 0
+      forcedExactAffinity: -75
+  - labelKey: event.breakup.opt2.label
+    labelEnglish: Order an immediate separation
+    labelSpanish: "Ordenar separaci\xF3n inmediata de salas"
+    requiredTrait: 8
+    requiresFreeBed: 0
+    traitOutcome:
+      textKey: event.breakup.opt2.trait
+      textEnglish: '{0} enforces order swiftly. Bitter rivalry replaces their shared
+        affection.'
+      textSpanish: "{0} impone orden con rapidez. Una fr\xEDa rivalidad sustituye
+        su antiguo afecto."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+    defaultOutcome:
+      textKey: event.breakup.opt2.default
+      textEnglish: They withdraw into sullen hostility. Cold rivalry takes root.
+      textSpanish: Se repliegan con hostilidad. Una distante rivalidad se instala
+        entre ambos.
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 1
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 1
+      targetRelationshipTier: 1
+      forcedExactAffinity: -30
+  requireSpecificTier: 1
+  requiredTier: 4
+  allowMultipleTiers: 0
+  allowedTiers: 
+  requiresSharingRoom: 0
+  boostingTraits: 0400000003000000
+  boostingTraitMultiplier: 1.4

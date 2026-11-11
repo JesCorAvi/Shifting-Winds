@@ -10,11 +10,15 @@ namespace ShiftingWinds
     /// </summary>
     public class GameController : MonoBehaviour
     {
+        public static GameController Instance { get; private set; }
+
         public GameDatabase Database { get; private set; }
         public GameState State { get; private set; }
         public CrewMember SelectedCrew { get; private set; }
         public EventDefinition PendingEvent { get; private set; }
         public EventSystem.EventResolution LastEventResolution { get; private set; }
+        public CrewMember ActiveEventPairA { get; private set; }
+        public CrewMember ActiveEventPairB { get; private set; }
         public bool HasPendingEvent => PendingEvent != null;
         public bool HasLootResult { get; private set; }
         public int LootFoodGained { get; private set; }
@@ -38,6 +42,17 @@ namespace ShiftingWinds
         private bool runRecordSubmitted;
 
         public IReadOnlyList<string> LogLines => logEntries;
+
+        private void Awake()
+        {
+            Instance = this;
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+                Instance = null;
+        }
 
         public void Initialize(GameDatabase database)
         {
@@ -214,7 +229,9 @@ namespace ShiftingWinds
                 optionIndex,
                 eventLog,
                 party,
-                isLootEvent ? party : null);
+                isLootEvent ? party : null,
+                ActiveEventPairA,
+                ActiveEventPairB);
 
             if (resolution == null)
                 return false;
@@ -597,12 +614,8 @@ namespace ShiftingWinds
 
         private void TryTriggerEvent()
         {
-            EventCategory category = State.Map != null && State.Map.IsLanded
-                ? EventCategory.Danger
-                : EventCategory.Ship;
-
-            if (EventSystem.TryTrigger(State, eventPool, category, out EventDefinition evt))
-                BeginEvent(evt);
+            if (EventSystem.TryTriggerTurnEvent(State, eventPool, out EventDefinition evt, out CrewMember pA, out CrewMember pB))
+                BeginEvent(evt, pA, pB);
         }
 
         private void TryTriggerLootDanger()
@@ -627,15 +640,70 @@ namespace ShiftingWinds
             BeginEvent(danger);
         }
 
-        private void BeginEvent(EventDefinition evt)
+        public void BeginEvent(EventDefinition evt, CrewMember pairA = null, CrewMember pairB = null)
         {
             if (evt == null)
                 return;
 
+            ActiveEventPairA = pairA;
+            ActiveEventPairB = pairB;
             PendingEvent = evt;
             LastEventResolution = null;
             ResetLootResult();
-            AddLog(Localization.T("log.event", Localization.T(evt.titleKey)));
+
+            string title;
+            if (pairA != null && pairB != null)
+                title = string.Format(Localization.T(evt.titleKey), pairA.FirstName, pairB.FirstName);
+            else
+                title = Localization.T(evt.titleKey);
+
+            AddLog(Localization.T("log.event", title));
+        }
+
+        /// <summary>
+        /// Fuerza el disparo inmediato de un evento en tiempo real (para depuración en Play Mode desde el Editor).
+        /// </summary>
+        public bool TriggerEventForced(EventDefinition evt, CrewMember pairA = null, CrewMember pairB = null)
+        {
+            if (State == null || evt == null)
+                return false;
+
+            if (evt is RelationshipEventDefinition relEvt && (pairA == null || pairB == null))
+            {
+                relEvt.TryFindEligiblePair(State, out pairA, out pairB);
+            }
+
+            BeginEvent(evt, pairA, pairB);
+            NotifyStateChanged();
+            return true;
+        }
+
+        /// <summary>
+        /// Aplica una opción concreta del evento directamente sobre los tripulantes indicados sin pasar por modal.
+        /// </summary>
+        public bool ApplyEventOptionDirectly(EventDefinition evt, int optionIndex, CrewMember pairA = null, CrewMember pairB = null)
+        {
+            if (State == null || evt == null || evt.options == null || optionIndex < 0 || optionIndex >= evt.options.Count)
+                return false;
+
+            if (evt is RelationshipEventDefinition relEvt && (pairA == null || pairB == null))
+            {
+                relEvt.TryFindEligiblePair(State, out pairA, out pairB);
+            }
+
+            List<string> eventLog = new List<string>();
+            EventSystem.EventResolution res = EventSystem.Resolve(
+                State, evt, optionIndex, eventLog, null, null, pairA, pairB);
+
+            if (res != null)
+            {
+                foreach (string entry in eventLog)
+                    AddLog(entry);
+                NotifyStateChanged();
+                return true;
+            }
+
+            return false;
         }
 
         private void ResetLootResult()

@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 1
   titleKey: event.loot_clinic.title
   descriptionKey: event.loot_clinic.desc
+  titleEnglish: The Ruined Clinic
+  titleSpanish: "La cl\xEDnica en ruinas"
+  descriptionEnglish: Dust and shattered glass. A few sealed cabinets might still
+    hold something useful.
+  descriptionSpanish: "Polvo y cristales rotos. Puede que algunas vitrinas selladas
+    guarden algo \xFAtil."
   minTurn: 1
   cooldownTurns: 2
   weight: 1
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.loot_clinic.opt1.label
+    labelEnglish: Search the cabinets
+    labelSpanish: Registrar las vitrinas
     requiredTrait: 0
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.loot_clinic.opt1.trait
+      textEnglish: "{0} pries the cabinets open without breaking the seals. Bandages
+        and pills \u2014 and a little food."
+      textSpanish: '{0} abre las vitrinas sin romper los sellos. Vendas, pastillas...
+        y algo de comida.'
       food: 4
       materials: 0
       integrity: 0
@@ -45,8 +57,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_clinic.opt1.default
+      textEnglish: The cabinets crumble at the touch. A few supplies survive.
+      textSpanish: Las vitrinas se deshacen al tocarlas. Sobreviven unos pocos suministros.
       food: 1
       materials: 0
       integrity: 0
@@ -64,11 +83,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.loot_clinic.opt2.label
+    labelEnglish: Smash and grab
+    labelSpanish: Romper y coger
     requiredTrait: 4
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.loot_clinic.opt2.trait
+      textEnglish: '{0} kicks the cabinets apart and grabs everything in reach. Glass
+        cuts deep, but the haul is good.'
+      textSpanish: "{0} derriba las vitrinas a patadas y agarra todo lo que alcanza.
+        El cristal corta, pero el bot\xEDn es bueno."
       food: 6
       materials: 0
       integrity: 0
@@ -86,8 +116,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_clinic.opt2.default
+      textEnglish: The noise draws attention. The party grabs what it can and runs.
+      textSpanish: "El ruido llama la atenci\xF3n. La partida coge lo que puede y
+        corre."
       food: 3
       materials: 0
       integrity: 0
@@ -105,11 +143,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.loot_clinic.opt3.label
+    labelEnglish: Leave it
+    labelSpanish: Dejarlo
     requiredTrait: 8
     requiresFreeBed: 0
     traitOutcome:
-      textKey: 
+      textKey: event.loot_clinic.opt3.trait
+      textEnglish: 
+      textSpanish: 
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +174,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_clinic.opt3.default
+      textEnglish: The clinic is too quiet. The party backs out.
+      textSpanish: "La cl\xEDnica est\xE1 demasiado silenciosa. La partida retrocede."
       food: 0
       materials: 0
       integrity: 0
@@ -146,3 +200,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

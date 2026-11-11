@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 0
   titleKey: event.signal.title
   descriptionKey: event.signal.desc
+  titleEnglish: A Distress Signal
+  titleSpanish: "Una se\xF1al de socorro"
+  descriptionEnglish: A cracked relay repeats the same coordinates. Someone down
+    there is still alive.
+  descriptionSpanish: "Un repetidor agrietado repite las mismas coordenadas. Alguien
+    ah\xED abajo sigue vivo."
   minTurn: 3
   cooldownTurns: 6
   weight: 1
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.signal.opt1.label
+    labelEnglish: Answer the call
+    labelSpanish: Responder a la llamada
     requiredTrait: 7
     requiresFreeBed: 1
     traitOutcome:
       textKey: event.signal.opt1.trait
+      textEnglish: '{0} talks the survivor through the wreckage. They climb aboard
+        with a shaky smile.'
+      textSpanish: "{0} gu\xEDa al superviviente entre los restos. Sube a bordo con
+        una sonrisa temblorosa."
       food: 0
       materials: 0
       integrity: 0
@@ -45,8 +57,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 1
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.signal.opt1.default
+      textEnglish: The crew follows the signal and finds a survivor. There is barely
+        room, but no one is left behind.
+      textSpanish: "La tripulaci\xF3n sigue la se\xF1al y encuentra a un superviviente.
+        Apenas hay sitio, pero nadie se queda atr\xE1s."
       food: -2
       materials: 0
       integrity: 0
@@ -64,11 +85,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 1
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.signal.opt2.label
+    labelEnglish: Broadcast a warning
+    labelSpanish: Emitir una advertencia
     requiredTrait: 2
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.signal.opt2.trait
+      textEnglish: '{0} keeps the channel open and lifts the crew''s spirits with
+        a steady voice.'
+      textSpanish: "{0} mantiene abierto el canal y anima a la tripulaci\xF3n con
+        una voz firme."
       food: -1
       materials: 0
       integrity: 0
@@ -86,8 +118,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.signal.opt2.default
+      textEnglish: The warning goes out, but the silence afterward weighs on everyone.
+      textSpanish: La advertencia se emite, pero el silencio posterior pesa sobre
+        todos.
       food: 0
       materials: 0
       integrity: 0
@@ -105,11 +145,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.signal.opt3.label
+    labelEnglish: Stay silent
+    labelSpanish: Mantener silencio
     requiredTrait: 6
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.signal.opt3.trait
+      textEnglish: '{0} turns the radio off. They have heard too many traps dressed
+        as rescue.'
+      textSpanish: "{0} apaga la radio. Ha o\xEDdo demasiadas trampas disfrazadas
+        de rescate."
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +178,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.signal.opt3.default
+      textEnglish: The signal fades behind the clouds. Nobody says what they are
+        thinking.
+      textSpanish: "La se\xF1al se desvanece tras las nubes. Nadie dice lo que piensa."
       food: 0
       materials: 0
       integrity: 0
@@ -146,3 +205,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

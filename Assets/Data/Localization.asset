@@ -2304,3 +2304,86 @@ MonoBehaviour:
   - key: log.relations.neutral
     english: '{0} and {1} are now on neutral terms.'
     spanish: "La relaci\xF3n entre {0} y {1} es ahora neutral."
+  - key: ui.event.category.relationship
+    english: RELATIONSHIP DRAMA
+    spanish: "GIRO DE RELACI\xD3N"
+  - key: ui.event.category.production
+    english: PRODUCTION
+    spanish: "PRODUCCI\xD3N"
+  - key: ui.event.category.world
+    english: WORLD EVENT
+    spanish: EVENTO DEL MUNDO
+  - key: event.breakup.title
+    english: 'Dramatic Breakup: {0} & {1}'
+    spanish: "Ruptura Dram\xE1tica: {0} y {1}"
+  - key: event.breakup.desc
+    english: A heartbreaking confrontation shatters the bond between {0} and {1}.
+      What was once deep love collapses under the relentless pressure of the voyage.
+    spanish: "Una confrontaci\xF3n desgarradora estalla entre {0} y {1}. Lo que antes
+      era un amor apasionado se derrumba ante la brutal presi\xF3n del viaje."
+  - key: event.breakup.opt1.label
+    english: Mediate with emotional care
+    spanish: "Mediar con empat\xEDa emocional"
+  - key: event.breakup.opt1.trait
+    english: '{0} intervenes with gentle wisdom. The couple steps back before hatred
+      takes hold, parting ways with quiet sadness.'
+    spanish: "{0} interviene con templanza y sabidur\xEDa. La pareja se separa con
+      tristeza antes de que el odio los consuma."
+  - key: event.breakup.opt1.default
+    english: The clumsy attempt at mediation backfires. They turn on each other with
+      open fury, swearing lifelong hatred.
+    spanish: "El torpe intento de mediaci\xF3n fracasa. Estallan en c\xF3lera y se
+      declaran enemigos a muerte."
+  - key: event.breakup.opt2.label
+    english: Order an immediate separation
+    spanish: "Ordenar separaci\xF3n inmediata de salas"
+  - key: event.breakup.opt2.trait
+    english: '{0} enforces order swiftly. Bitter rivalry replaces their shared affection.'
+    spanish: "{0} impone orden con rapidez. Una fr\xEDa rivalidad sustituye su antiguo
+      afecto."
+  - key: event.breakup.opt2.default
+    english: They withdraw into sullen hostility. Cold rivalry takes root.
+    spanish: Se repliegan con hostilidad. Una distante rivalidad se instala entre
+      ambos.
+  - key: event.hate_to_love.title
+    english: 'From Hate to Love: {0} & {1}'
+    spanish: 'Del Odio al Amor: {0} y {1}'
+  - key: event.hate_to_love.desc
+    english: Trapped together resolving a catastrophic malfunction, an unexpected
+      spark ignites between {0} and {1}. Their hostility transforms into overpowering
+      passion.
+    spanish: "Atrapados juntos resolviendo una aver\xEDa catastr\xF3fica, una chispa
+      inesperada salta entre {0} y {1}. Su enemistad se transforma de golpe en una
+      pasi\xF3n arrolladora."
+  - key: event.hate_to_love.opt1.label
+    english: Surrender to the newfound passion
+    spanish: "Entregarse a la pasi\xF3n repentina"
+  - key: event.hate_to_love.opt1.trait
+    english: '{0} celebrates their unexpected union. The crew is stunned, but love
+      has conquered hostility!'
+    spanish: "{0} celebra su inesperada uni\xF3n. \xA1La tripulaci\xF3n queda asombrada
+      ante este amor apasionado!"
+  - key: event.hate_to_love.opt1.default
+    english: Past grievances dissolve completely. They fall deeply and passionately
+      in love!
+    spanish: "Los viejos rencores se desvanecen por completo. \xA1Han ca\xEDdo en
+      un amor ciego y apasionado!"
+  - key: event.hate_to_love.opt2.label
+    english: Channel the energy into camaraderie
+    spanish: "Canalizar la energ\xEDa en pura camarader\xEDa"
+  - key: event.hate_to_love.opt2.trait
+    english: '{0} turns their intensity into productive teamwork. They emerge as
+      firm, trusted friends.'
+    spanish: "{0} canaliza la energ\xEDa hacia el trabajo en equipo. Salen de all\xED
+      como s\xF3lidos amigos de confianza."
+  - key: event.hate_to_love.opt2.default
+    english: They acknowledge mutual respect. Their feud ends and a solid friendship
+      begins.
+    spanish: Reconocen su respeto mutuo. La enemistad termina y nace una amistad
+      sincera.
+  - key: event.effect.force_tier
+    english: Relationship forced to {0}!
+    spanish: "\xA1Relaci\xF3n forzada a {0}!"
+  - key: event.effect.pair_affinity
+    english: Couple bond {0}
+    spanish: "V\xEDnculo de pareja {0}"

@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 0
   titleKey: event.farm.title
   descriptionKey: event.farm.desc
+  titleEnglish: Ruined Fields
+  titleSpanish: Campos en ruinas
+  descriptionEnglish: A dead farm drifts below the airship. There might be something
+    left in the silos.
+  descriptionSpanish: Una granja muerta pasa bajo el dirigible. Puede que quede algo
+    en los silos.
   minTurn: 3
   cooldownTurns: 5
   weight: 1
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.farm.opt1.label
+    labelEnglish: Send a foraging party
+    labelSpanish: "Enviar un grupo de b\xFAsqueda"
     requiredTrait: 5
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.farm.opt1.trait
+      textEnglish: '{0} finds a dry silo under the ash and fills every sack they
+        can haul.'
+      textSpanish: '{0} encuentra un silo seco bajo la ceniza y llena todos los sacos
+        que pueden cargar.'
       food: 9
       materials: 2
       integrity: 0
@@ -45,8 +57,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.farm.opt1.default
+      textEnglish: The party comes back with a few edible roots and a lot of ash.
+      textSpanish: "El grupo vuelve con unas pocas ra\xEDces comestibles y mucha
+        ceniza."
       food: 3
       materials: 0
       integrity: 0
@@ -64,11 +84,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.farm.opt2.label
+    labelEnglish: Strip the sheds for parts
+    labelSpanish: Desmantelar los cobertizos
     requiredTrait: 1
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.farm.opt2.trait
+      textEnglish: '{0} tears the old machinery apart and hauls back a full load
+        of scrap.'
+      textSpanish: '{0} desmonta la vieja maquinaria y trae una carga completa de
+        chatarra.'
       food: 0
       materials: 11
       integrity: 0
@@ -86,8 +117,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.farm.opt2.default
+      textEnglish: The sheds are already picked clean. The crew wastes the day searching.
+      textSpanish: "Los cobertizos ya est\xE1n vac\xEDos. La tripulaci\xF3n pierde
+        el d\xEDa buscando."
       food: 0
       materials: 3
       integrity: 0
@@ -105,11 +144,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.farm.opt3.label
+    labelEnglish: Keep flying
+    labelSpanish: Seguir volando
     requiredTrait: 8
     requiresFreeBed: 0
     traitOutcome:
-      textKey: 
+      textKey: event.farm.opt3.trait
+      textEnglish: 
+      textSpanish: 
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +175,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.farm.opt3.default
+      textEnglish: The farm disappears behind the clouds. The crew saves its strength.
+      textSpanish: "La granja desaparece tras las nubes. La tripulaci\xF3n ahorra
+        fuerzas."
       food: 0
       materials: 0
       integrity: 0
@@ -146,3 +202,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

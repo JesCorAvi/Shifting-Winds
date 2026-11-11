@@ -470,17 +470,18 @@ namespace ShiftingWinds.Editor
                     continue;
 
                 string path = $"{DataRoot}/Events/{source.eventId}.asset";
-                bool created = !System.IO.File.Exists(path);
-                EventDefinition asset = CreateOrLoad<EventDefinition>(path);
-
-                if (created)
+                EventDefinition asset = AssetDatabase.LoadAssetAtPath<EventDefinition>(path);
+                if (asset == null)
                 {
-                    EditorUtility.CopySerialized(source, asset);
-                    EditorUtility.SetDirty(asset);
+                    AssetDatabase.CreateAsset(source, path);
+                    asset = source;
+                }
+                else
+                {
+                    Object.DestroyImmediate(source);
                 }
 
                 assets.Add(asset);
-                Object.DestroyImmediate(source);
             }
 
             return assets;

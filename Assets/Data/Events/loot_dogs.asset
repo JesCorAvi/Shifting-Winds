@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 1
   titleKey: event.loot_dogs.title
   descriptionKey: event.loot_dogs.desc
+  titleEnglish: Wild Dogs
+  titleSpanish: Perros salvajes
+  descriptionEnglish: A pack of thin dogs circles the salvage. They are hungry, not
+    stupid.
+  descriptionSpanish: "Una jaur\xEDa de perros flacos rodea el bot\xEDn. Tienen hambre,
+    no son tontos."
   minTurn: 1
   cooldownTurns: 2
   weight: 1
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.loot_dogs.opt1.label
+    labelEnglish: Fight them off
+    labelSpanish: Ahuyentarlos
     requiredTrait: 4
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.loot_dogs.opt1.trait
+      textEnglish: '{0} charges the pack with a pipe. The dogs scatter, leaving their
+        den.'
+      textSpanish: "{0} carga contra la jaur\xEDa con un tubo. Los perros se dispersan
+        y abandonan su guarida."
       food: 5
       materials: 0
       integrity: 0
@@ -45,8 +57,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_dogs.opt1.default
+      textEnglish: The party fights them off with sticks. It is ugly and close.
+      textSpanish: La partida los ahuyenta con palos. Es feo y demasiado cerca.
       food: 2
       materials: 0
       integrity: 0
@@ -64,11 +83,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.loot_dogs.opt2.label
+    labelEnglish: Throw them food
+    labelSpanish: Lanzarles comida
     requiredTrait: 5
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.loot_dogs.opt2.trait
+      textEnglish: '{0} tosses a ration wide and calm. The pack follows it, not the
+        party.'
+      textSpanish: "{0} lanza una raci\xF3n lejos y con calma. La jaur\xEDa la sigue
+        a ella, no a la partida."
       food: -2
       materials: 0
       integrity: 0
@@ -86,8 +116,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_dogs.opt2.default
+      textEnglish: The dogs take the ration and keep circling. The party retreats.
+      textSpanish: "Los perros se llevan la raci\xF3n y siguen rondando. La partida
+        se retira."
       food: -2
       materials: 0
       integrity: 0
@@ -105,11 +143,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.loot_dogs.opt3.label
+    labelEnglish: Back away
+    labelSpanish: Retroceder
     requiredTrait: 8
     requiresFreeBed: 0
     traitOutcome:
-      textKey: 
+      textKey: event.loot_dogs.opt3.trait
+      textEnglish: 
+      textSpanish: 
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +174,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.loot_dogs.opt3.default
+      textEnglish: The party leaves the salvage to the dogs.
+      textSpanish: "La partida deja el bot\xEDn a los perros."
       food: 0
       materials: 0
       integrity: 0
@@ -146,3 +200,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

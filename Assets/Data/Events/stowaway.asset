@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 0
   titleKey: event.stowaway.title
   descriptionKey: event.stowaway.desc
+  titleEnglish: A Stowaway
+  titleSpanish: "Un poliz\xF3n"
+  descriptionEnglish: A thin stranger crawls out of the cargo hold. They look more
+    hungry than dangerous.
+  descriptionSpanish: "Un desconocido flaco sale del dep\xF3sito de carga. Parece
+    m\xE1s hambriento que peligroso."
   minTurn: 4
   cooldownTurns: 6
   weight: 0.9
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.stowaway.opt1.label
+    labelEnglish: Give them a bunk
+    labelSpanish: Darles una litera
     requiredTrait: 7
     requiresFreeBed: 1
     traitOutcome:
       textKey: event.stowaway.opt1.trait
+      textEnglish: '{0} shares a blanket and a few stories. By morning, the stranger
+        is one of the crew.'
+      textSpanish: "{0} comparte una manta y unas historias. Por la ma\xF1ana, el
+        desconocido es uno m\xE1s."
       food: 0
       materials: 0
       integrity: 0
@@ -45,8 +57,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 1
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.stowaway.opt1.default
+      textEnglish: The stranger gets a bunk and a ration. The crew watches them all
+        night.
+      textSpanish: "El desconocido recibe una litera y una raci\xF3n. La tripulaci\xF3n
+        lo vigila toda la noche."
       food: -2
       materials: 0
       integrity: 0
@@ -64,11 +85,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 1
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.stowaway.opt2.label
+    labelEnglish: Share a meal and let them go
+    labelSpanish: Compartir comida y dejarlos marchar
     requiredTrait: 2
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.stowaway.opt2.trait
+      textEnglish: '{0} packs a ration and a kind word. The stranger leaves lighter,
+        and so does the crew.'
+      textSpanish: "{0} prepara una raci\xF3n y una palabra amable. El desconocido
+        se va m\xE1s ligero, y la tripulaci\xF3n tambi\xE9n."
       food: -1
       materials: 0
       integrity: 0
@@ -86,8 +118,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.stowaway.opt2.default
+      textEnglish: The stranger eats quickly and slips away with a nod. The crew
+        feels the loss.
+      textSpanish: "El desconocido come r\xE1pido y se marcha con un gesto. La tripulaci\xF3n
+        siente la p\xE9rdida."
       food: -1
       materials: 0
       integrity: 0
@@ -105,11 +146,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.stowaway.opt3.label
+    labelEnglish: Search them for supplies
+    labelSpanish: Registrarles en busca de suministros
     requiredTrait: 3
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.stowaway.opt3.trait
+      textEnglish: '{0} finds a hidden tool roll, then lets the stranger keep their
+        boots. Nobody argues.'
+      textSpanish: '{0} encuentra un rollo de herramientas escondido y deja que el
+        desconocido se quede con sus botas. Nadie protesta.'
       food: 0
       materials: 8
       integrity: 0
@@ -127,8 +179,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.stowaway.opt3.default
+      textEnglish: The search turns ugly. There is little to show for it.
+      textSpanish: El registro se vuelve feo. Apenas hay nada que mostrar.
       food: 0
       materials: 3
       integrity: 0
@@ -146,3 +205,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

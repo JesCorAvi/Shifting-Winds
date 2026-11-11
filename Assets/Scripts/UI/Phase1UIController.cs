@@ -3213,9 +3213,11 @@ namespace ShiftingWinds
             Show(eventModal);
 
             EventDefinition evt = controller.PendingEvent;
-            eventTitle.text = Localization.T(evt.titleKey);
+            string pairA = controller.ActiveEventPairA != null ? controller.ActiveEventPairA.FirstName : "";
+            string pairB = controller.ActiveEventPairB != null ? controller.ActiveEventPairB.FirstName : "";
+            eventTitle.text = evt.GetTitle(pairA, pairB);
             SetEventCategory(evt.category);
-            eventDescription.text = Localization.T(evt.descriptionKey);
+            eventDescription.text = evt.GetDescription(pairA, pairB);
 
             EventSystem.EventResolution resolution = controller.LastEventResolution;
             bool resolved = resolution != null;
@@ -3233,11 +3235,10 @@ namespace ShiftingWinds
             }
 
             Show(eventOutcome);
-            eventOutcomeText.text = Localization.T(
-                resolution.Outcome.textKey,
+            eventOutcomeText.text = resolution.Outcome.GetText(
                 resolution.Involved != null ? resolution.Involved.FirstName : string.Empty);
 
-            string effects = EventSystem.DescribeEffects(resolution.Outcome, resolution.Involved);
+            string effects = EventSystem.DescribeEffects(resolution.Outcome, resolution.Involved, controller.ActiveEventPairA, controller.ActiveEventPairB);
 
             if (controller.HasLootResult)
             {
@@ -3283,7 +3284,7 @@ namespace ShiftingWinds
                 if (!canChoose)
                     row.AddToClassList("is-disabled");
 
-                Label label = new Label(Localization.T(option.labelKey));
+                Label label = new Label(option.GetLabel());
                 label.AddToClassList("event-option-label");
 
                 Label hint = new Label(BuildEventOptionHint(evt.category, option, involved, canChoose));
@@ -3307,33 +3308,65 @@ namespace ShiftingWinds
             CrewMember involved,
             bool canChoose)
         {
-            string traitHint;
-            if (option.requiredTrait == TraitId.None)
-            {
-                traitHint = Localization.T("ui.event.plain");
-            }
-            else
+            List<string> tags = new List<string>();
+
+            if (option.requiredTrait != TraitId.None)
             {
                 string traitName = Localization.TraitName(option.requiredTrait);
                 if (involved != null)
-                {
-                    traitHint = Localization.T("ui.event.trait_ready", traitName, involved.FirstName);
-                }
+                    tags.Add(Localization.T("ui.event.trait_ready", traitName, involved.FirstName));
                 else
+                    tags.Add(Localization.T(category == EventCategory.Loot ? "ui.event.trait_missing_party" : "ui.event.trait_missing", traitName));
+            }
+            else
+            {
+                tags.Add(Localization.T("ui.event.plain"));
+            }
+
+            if (option.requiredFood > 0)
+                tags.Add(Localization.T("event.effect.cost_food", option.requiredFood));
+
+            if (option.requiredMaterials > 0)
+                tags.Add(Localization.T("event.effect.cost_materials", option.requiredMaterials));
+
+            if (option.requiredStat != CrewStatType.None)
+            {
+                string statName = Localization.T($"event.stat.{option.requiredStat.ToString().ToLower()}");
+                tags.Add(Localization.T("event.effect.stat_check", statName, option.minStatValue));
+            }
+
+            if (option.hasSuccessChance)
+                tags.Add(Localization.T("event.effect.chance", Mathf.RoundToInt(option.successChancePercent)));
+
+            string mainHint = string.Join(" · ", tags);
+
+            if (canChoose)
+                return mainHint;
+
+            List<string> blockers = new List<string>();
+            if (option.requiresFreeBed && controller.State != null)
+            {
+                if (controller.State.LivingCrewCount >= controller.State.CrewCapacity)
+                    blockers.Add(Localization.T("ui.event.no_bed"));
+                else if (!controller.State.HasRecruitAvailable)
+                    blockers.Add(Localization.T("ui.event.no_survivors"));
+            }
+
+            if (controller.State != null)
+            {
+                if (option.requiredFood > 0 && controller.State.Food < option.requiredFood)
+                    blockers.Add(Localization.T("ui.event.no_food"));
+                if (option.requiredMaterials > 0 && controller.State.Materials < option.requiredMaterials)
+                    blockers.Add(Localization.T("ui.event.no_materials"));
+                if (option.requiredStat != CrewStatType.None)
                 {
-                    traitHint = Localization.T(category == EventCategory.Loot
-                        ? "ui.event.trait_missing_party"
-                        : "ui.event.trait_missing", traitName);
+                    string statName = Localization.T($"event.stat.{option.requiredStat.ToString().ToLower()}");
+                    blockers.Add(Localization.T("ui.event.no_stat", statName, option.minStatValue));
                 }
             }
 
-            if (canChoose)
-                return traitHint;
-
-            string blocked = controller.State != null && !controller.State.HasRecruitAvailable
-                ? Localization.T("ui.event.no_survivors")
-                : Localization.T("ui.event.no_bed");
-            return blocked + " · " + traitHint;
+            string blockedText = blockers.Count > 0 ? string.Join(" · ", blockers) : Localization.T("ui.event.blocked");
+            return blockedText + " · " + mainHint;
         }
 
         private void SetEventCategory(EventCategory category)
@@ -3344,6 +3377,9 @@ namespace ShiftingWinds
             eventCategory.RemoveFromClassList("category-ship");
             eventCategory.RemoveFromClassList("category-loot");
             eventCategory.RemoveFromClassList("category-danger");
+            eventCategory.RemoveFromClassList("category-relationship");
+            eventCategory.RemoveFromClassList("category-production");
+            eventCategory.RemoveFromClassList("category-world");
 
             switch (category)
             {
@@ -3354,6 +3390,18 @@ namespace ShiftingWinds
                 case EventCategory.Danger:
                     eventCategory.text = Localization.T("ui.event.category.danger");
                     eventCategory.AddToClassList("category-danger");
+                    break;
+                case EventCategory.Relationship:
+                    eventCategory.text = Localization.T("ui.event.category.relationship");
+                    eventCategory.AddToClassList("category-relationship");
+                    break;
+                case EventCategory.Production:
+                    eventCategory.text = Localization.T("ui.event.category.production");
+                    eventCategory.AddToClassList("category-production");
+                    break;
+                case EventCategory.World:
+                    eventCategory.text = Localization.T("ui.event.category.world");
+                    eventCategory.AddToClassList("category-world");
                     break;
                 default:
                     eventCategory.text = Localization.T("ui.event.category.ship");

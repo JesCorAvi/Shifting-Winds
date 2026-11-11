@@ -1428,6 +1428,10 @@ private void DrawMapCanvasTab()
 
             // Columna Izquierda: Filtro y Lista de Eventos
             EditorGUILayout.BeginVertical(GUILayout.Width(250));
+            if (GUILayout.Button("📜 Gestor Central de Eventos", GUILayout.Height(28)))
+            {
+                EventManagerEditorWindow.Open();
+            }
             eventCategoryFilter = GUILayout.Toolbar(eventCategoryFilter, new string[] { "Todos", "Ship", "Loot", "Danger" });
 
             if (GUILayout.Button("+ Añadir Nuevo Evento", GUILayout.Height(28)))

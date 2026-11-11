@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 0
   titleKey: event.fire.title
   descriptionKey: event.fire.desc
+  titleEnglish: Fire in the Galley
+  titleSpanish: Fuego en la cocina
+  descriptionEnglish: Grease has caught fire in the Kitchen. Smoke crawls along the
+    ceiling.
+  descriptionSpanish: La grasa se ha incendiado en la cocina. El humo trepa por el
+    techo.
   minTurn: 3
   cooldownTurns: 6
   weight: 1.1
@@ -24,10 +30,14 @@ MonoBehaviour:
   requiredRoom: 2
   options:
   - labelKey: event.fire.opt1.label
+    labelEnglish: Smother it with wet cloth
+    labelSpanish: "Sofocarlo con tela h\xFAmeda"
     requiredTrait: 0
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.fire.opt1.trait
+      textEnglish: '{0} cuts off the air and beats the flames down. The Kitchen survives.'
+      textSpanish: '{0} corta el aire y sofoca las llamas. La cocina sobrevive.'
       food: -2
       materials: 0
       integrity: -1
@@ -45,8 +55,17 @@ MonoBehaviour:
       involvedTrauma: 3
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.fire.opt1.default
+      textEnglish: The crew throws water and cloth at the flames. The fire dies,
+        but the stores are ruined.
+      textSpanish: "La tripulaci\xF3n lanza agua y tela a las llamas. El fuego muere,
+        pero los v\xEDveres est\xE1n arruinados."
       food: -7
       materials: 0
       integrity: -4
@@ -64,11 +83,20 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.fire.opt2.label
+    labelEnglish: Dump the burning stores
+    labelSpanish: "Tirar los v\xEDveres ardiendo"
     requiredTrait: 8
     requiresFreeBed: 0
     traitOutcome:
-      textKey: 
+      textKey: event.fire.opt2.trait
+      textEnglish: 
+      textSpanish: 
       food: 0
       materials: 0
       integrity: 0
@@ -86,8 +114,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.fire.opt2.default
+      textEnglish: The burning shelves go out the hatch. The crew is safe, but dinner
+        is gone.
+      textSpanish: "Los estantes en llamas salen por la escotilla. La tripulaci\xF3n
+        est\xE1 a salvo, pero la cena se ha ido."
       food: -8
       materials: 0
       integrity: 0
@@ -105,11 +142,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.fire.opt3.label
+    labelEnglish: Fight it bare-handed
+    labelSpanish: Luchar a mano limpia
     requiredTrait: 4
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.fire.opt3.trait
+      textEnglish: '{0} charges into the smoke and drags the burning barrel out.
+        The crew cheers.'
+      textSpanish: "{0} entra en el humo y saca el barril ardiendo. La tripulaci\xF3n
+        vitorea."
       food: -2
       materials: 0
       integrity: 0
@@ -127,8 +175,16 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.fire.opt3.default
+      textEnglish: The crew fights the fire with whatever is at hand. It costs them.
+      textSpanish: "La tripulaci\xF3n lucha contra el fuego con lo que tiene a mano.
+        Les cuesta caro."
       food: -5
       materials: 0
       integrity: 0
@@ -146,3 +202,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 0
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0

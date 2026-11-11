@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd440105891dc47469bf2ec73b646131, type: 3}
+  m_Name: hate_to_love
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.RelationshipEventDefinition
+  eventId: hate_to_love
+  category: 3
+  titleKey: event.hate_to_love.title
+  descriptionKey: event.hate_to_love.desc
+  titleEnglish: 'From Hate to Love: {0} & {1}'
+  titleSpanish: 'Del Odio al Amor: {0} y {1}'
+  descriptionEnglish: Trapped together resolving a catastrophic malfunction, an unexpected
+    spark ignites between {0} and {1}. Their hostility transforms into overpowering
+    passion.
+  descriptionSpanish: "Atrapados juntos resolviendo una aver\xEDa catastr\xF3fica,
+    una chispa inesperada salta entre {0} y {1}. Su enemistad se transforma de golpe
+    en una pasi\xF3n arrolladora."
+  minTurn: 2
+  cooldownTurns: 6
+  weight: 1
+  minLivingCrew: 2
+  requiresBuiltRoom: 0
+  requiredRoom: 0
+  options:
+  - labelKey: event.hate_to_love.opt1.label
+    labelEnglish: Surrender to the newfound passion
+    labelSpanish: "Entregarse a la pasi\xF3n repentina"
+    requiredTrait: 8
+    requiresFreeBed: 0
+    traitOutcome:
+      textKey: event.hate_to_love.opt1.trait
+      textEnglish: '{0} celebrates their unexpected union. The crew is stunned, but
+        love has conquered hostility!'
+      textSpanish: "{0} celebra su inesperada uni\xF3n. \xA1La tripulaci\xF3n queda
+        asombrada ante este amor apasionado!"
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+    defaultOutcome:
+      textKey: event.hate_to_love.opt1.default
+      textEnglish: Past grievances dissolve completely. They fall deeply and passionately
+        in love!
+      textSpanish: "Los viejos rencores se desvanecen por completo. \xA1Han ca\xEDdo
+        en un amor ciego y apasionado!"
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 8
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 1
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 1
+      targetRelationshipTier: 4
+      forcedExactAffinity: 75
+  - labelKey: event.hate_to_love.opt2.label
+    labelEnglish: Channel the energy into camaraderie
+    labelSpanish: "Canalizar la energ\xEDa en pura camarader\xEDa"
+    requiredTrait: 0
+    requiresFreeBed: 0
+    traitOutcome:
+      textKey: event.hate_to_love.opt2.trait
+      textEnglish: '{0} turns their intensity into productive teamwork. They emerge
+        as firm, trusted friends.'
+      textSpanish: "{0} canaliza la energ\xEDa hacia el trabajo en equipo. Salen
+        de all\xED como s\xF3lidos amigos de confianza."
+      food: 0
+      materials: 5
+      integrity: 0
+      groupMorale: 4
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 1
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 1
+      targetRelationshipTier: 3
+      forcedExactAffinity: 35
+    defaultOutcome:
+      textKey: event.hate_to_love.opt2.default
+      textEnglish: They acknowledge mutual respect. Their feud ends and a solid friendship
+        begins.
+      textSpanish: Reconocen su respeto mutuo. La enemistad termina y nace una amistad
+        sincera.
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 1
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 1
+      targetRelationshipTier: 3
+      forcedExactAffinity: 25
+  requireSpecificTier: 0
+  requiredTier: 4
+  allowMultipleTiers: 1
+  allowedTiers: 0000000001000000
+  requiresSharingRoom: 0
+  boostingTraits: 0400000002000000
+  boostingTraitMultiplier: 1.5

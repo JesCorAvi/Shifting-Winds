@@ -58,3 +58,12 @@ MonoBehaviour:
   - traitA: 5
     traitB: 3
     affinity: -0.4
+  - traitA: 4
+    traitB: 4
+    affinity: 1
+  - traitA: 4
+    traitB: 3
+    affinity: -0
+  - traitA: 0
+    traitB: 7
+    affinity: 1

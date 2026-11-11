@@ -16,6 +16,12 @@ MonoBehaviour:
   category: 0
   titleKey: event.argument.title
   descriptionKey: event.argument.desc
+  titleEnglish: A Heated Argument
+  titleSpanish: "Una discusi\xF3n acalorada"
+  descriptionEnglish: Two crew members are shouting over a spilled ration. The whole
+    deck is watching.
+  descriptionSpanish: "Dos tripulantes gritan por una raci\xF3n derramada. Toda la
+    cubierta mira."
   minTurn: 4
   cooldownTurns: 4
   weight: 0.9
@@ -24,10 +30,16 @@ MonoBehaviour:
   requiredRoom: 0
   options:
   - labelKey: event.argument.opt1.label
+    labelEnglish: Step in and mediate
+    labelSpanish: Intervenir y mediar
     requiredTrait: 7
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.argument.opt1.trait
+      textEnglish: '{0} gets both of them talking instead of shouting. The ration
+        is forgotten.'
+      textSpanish: "{0} consigue que ambos hablen en vez de gritar. La raci\xF3n
+        queda olvidada."
       food: 0
       materials: 0
       integrity: 0
@@ -45,8 +57,17 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 14
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.argument.opt1.default
+      textEnglish: The crew separates them before someone throws a punch. Nothing
+        is settled.
+      textSpanish: "La tripulaci\xF3n los separa antes de que alguien lance un pu\xF1etazo.
+        Nada queda resuelto."
       food: 0
       materials: 0
       integrity: 0
@@ -64,11 +85,21 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: -4
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.argument.opt2.label
+    labelEnglish: Let them settle it
+    labelSpanish: Dejar que lo resuelvan
     requiredTrait: 4
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.argument.opt2.trait
+      textEnglish: '{0} lets them shout it out, then drags both to the galley. It
+        works.'
+      textSpanish: '{0} deja que griten, luego arrastra a los dos a la cocina. Funciona.'
       food: 0
       materials: 0
       integrity: 0
@@ -86,8 +117,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: -2
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.argument.opt2.default
+      textEnglish: The argument ends with a split lip and a cold silence.
+      textSpanish: "La discusi\xF3n acaba con un labio partido y un silencio g\xE9lido."
       food: 0
       materials: 0
       integrity: 0
@@ -105,11 +143,22 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: -10
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
   - labelKey: event.argument.opt3.label
+    labelEnglish: Take away the ration
+    labelSpanish: "Quitarles la raci\xF3n"
     requiredTrait: 3
     requiresFreeBed: 0
     traitOutcome:
       textKey: event.argument.opt3.trait
+      textEnglish: '{0} coldly reminds them what real hunger feels like. The fight
+        stops, but nobody thanks them.'
+      textSpanish: '{0} les recuerda con frialdad lo que es el hambre de verdad.
+        La pelea termina, pero nadie se lo agradece.'
       food: 0
       materials: 0
       integrity: 0
@@ -127,8 +176,15 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 4
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
     defaultOutcome:
       textKey: event.argument.opt3.default
+      textEnglish: The punishment shames them both. The deck stays quiet.
+      textSpanish: "El castigo averg\xFCenza a ambos. La cubierta queda en silencio."
       food: 0
       materials: 0
       integrity: 0
@@ -146,3 +202,8 @@ MonoBehaviour:
       involvedTrauma: 0
       lowestPairAffinity: 2
       recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
