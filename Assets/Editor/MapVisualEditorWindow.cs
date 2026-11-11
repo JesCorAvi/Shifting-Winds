@@ -993,10 +993,107 @@ private void DrawMapCanvasTab()
                 "Sprite del barco posado en el suelo con anclas y apoyos desplegados cuando llega a un asentamiento o ruina.",
                 ref database.shipLandedSprite, 180, 80);
 
-            // 3. Cielo general
-            DrawAssetCard("Cielo / Atmósfera General (Fondo)",
-                "Fondo de cielo con nubes que se dibuja tras el barco en la vista de navegación general.",
-                ref database.skySprite, 180, 80);
+            // 3. Cielo general (Fondo Cielo Diurno)
+            DrawAssetCard("Cielo Diurno Panorámico (Cielo)",
+                "Textura de la bóveda celeste diurna (fondo_cielo_dia_2083x1000_v01).",
+                ref database.skyDaySprite, 180, 80);
+
+            // 3b. Terreno Profundo (Fondo Fondo)
+            DrawAssetCard("Terreno Lejano / Horizonte Profundo (fondo_fondo)",
+                "Capa lejana del relieve que avanza de manera cíclica a velocidad de fondo.",
+                ref database.terrainDeepSprite, 180, 80);
+            if (database.terrainDeepSprite != null) database.skySprite = database.terrainDeepSprite;
+
+            // 3c. Terreno Cercano (Fondo Frente)
+            DrawAssetCard("Terreno Frente / Relieve Cercano (fondo_frente)",
+                "Capa intermedia con transparencia que produce efecto parallax a diferente velocidad y cadencia.",
+                ref database.terrainForeSprite, 180, 80);
+            if (database.terrainForeSprite != null) database.skyForeSprite = database.terrainForeSprite;
+
+            // 3d. Colección de Nubes Vivas y Tasas de Spawneo
+            EditorGUILayout.Space(6);
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("☁️ Sistema de Nubes Vivas y Tasas de Spawneo", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Controla aquí todas las categorías de nubes reales (Grandes, Medianas, Pequeñas, Débiles), sus sprites asignados y sus tasas relativas de spawneo.", MessageType.None);
+            EditorGUILayout.Space(2);
+
+            database.maxActiveClouds = EditorGUILayout.IntSlider("Nubes Activas Máximas (Cielo):", database.maxActiveClouds, 4, 30);
+            database.maxActiveLowClouds = EditorGUILayout.IntSlider("Nubes Bajas (Modo Exterior):", database.maxActiveLowClouds, 2, 16);
+
+            if (database.cloudCategories == null) database.cloudCategories = new List<CloudCategory>();
+
+            EditorGUILayout.Space(4);
+            for (int c = 0; c < database.cloudCategories.Count; c++)
+            {
+                CloudCategory cat = database.cloudCategories[c];
+                if (cat == null) continue;
+
+                EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+                EditorGUILayout.BeginHorizontal();
+                cat.displayName = EditorGUILayout.TextField(cat.displayName, EditorStyles.boldLabel);
+                GUILayout.FlexibleSpace();
+                EditorGUILayout.LabelField($"ID: {cat.categoryId}", EditorStyles.miniLabel, GUILayout.Width(80));
+                EditorGUILayout.EndHorizontal();
+
+                cat.spawnWeight = EditorGUILayout.Slider("Tasa de Spawneo:", cat.spawnWeight, 0.05f, 1f);
+
+                EditorGUILayout.BeginHorizontal();
+                cat.minSpeed = EditorGUILayout.FloatField("Vel Mín:", cat.minSpeed);
+                cat.maxSpeed = EditorGUILayout.FloatField("Vel Máx:", cat.maxSpeed);
+                EditorGUILayout.EndHorizontal();
+
+                EditorGUILayout.BeginHorizontal();
+                cat.minScale = EditorGUILayout.FloatField("Escala Mín:", cat.minScale);
+                cat.maxScale = EditorGUILayout.FloatField("Escala Máx:", cat.maxScale);
+                EditorGUILayout.EndHorizontal();
+
+                EditorGUILayout.BeginHorizontal();
+                cat.minAltitude = EditorGUILayout.FloatField("Altitud Mín:", cat.minAltitude);
+                cat.maxAltitude = EditorGUILayout.FloatField("Altitud Máx:", cat.maxAltitude);
+                EditorGUILayout.EndHorizontal();
+
+                EditorGUILayout.BeginHorizontal();
+                cat.minOpacity = EditorGUILayout.Slider("Opacidad Mín:", cat.minOpacity, 0.1f, 1f);
+                cat.maxOpacity = EditorGUILayout.Slider("Opacidad Máx:", cat.maxOpacity, 0.1f, 1f);
+                EditorGUILayout.EndHorizontal();
+
+                EditorGUILayout.BeginHorizontal();
+                cat.parallaxMult = EditorGUILayout.Slider("Parallax:", cat.parallaxMult, 0.05f, 1f);
+                cat.isForeground = EditorGUILayout.Toggle("Primer Plano:", cat.isForeground);
+                cat.allowInLowLayer = EditorGUILayout.Toggle("Apta Capa Baja:", cat.allowInLowLayer);
+                EditorGUILayout.EndHorizontal();
+
+                // Galería de sprites de esta categoría
+                if (cat.sprites == null) cat.sprites = new List<Sprite>();
+                EditorGUILayout.LabelField($"Sprites ({cat.sprites.Count}):", EditorStyles.miniBoldLabel);
+                EditorGUILayout.BeginHorizontal();
+                for (int s = 0; s < cat.sprites.Count; s++)
+                {
+                    EditorGUILayout.BeginVertical(GUILayout.Width(64));
+                    DrawSpriteThumbnail(cat.sprites[s], 58, 32);
+                    cat.sprites[s] = (Sprite)EditorGUILayout.ObjectField(cat.sprites[s], typeof(Sprite), false, GUILayout.Width(58));
+                    if (GUILayout.Button("X", GUILayout.Width(20)))
+                    {
+                        cat.sprites.RemoveAt(s);
+                        break;
+                    }
+                    EditorGUILayout.EndVertical();
+                }
+                if (GUILayout.Button("+", GUILayout.Width(30), GUILayout.Height(30)))
+                {
+                    cat.sprites.Add(null);
+                }
+                EditorGUILayout.EndHorizontal();
+
+                EditorGUILayout.EndVertical();
+                EditorGUILayout.Space(2);
+            }
+
+            if (GUILayout.Button("🔄 Recargar Sprites de Assets/Sprites/World/Nubes"))
+            {
+                RebindWorldClouds(database);
+            }
+            EditorGUILayout.EndVertical();
 
             // 4. Banner de alerta de cambio de vientos
             DrawAssetCard("Banner de Alerta de Cambio de Viento",
@@ -1022,6 +1119,120 @@ private void DrawMapCanvasTab()
             {
                 EditorUtility.SetDirty(database);
             }
+        }
+
+        private void RebindWorldClouds(GameDatabase db)
+        {
+            if (db == null) return;
+            Undo.RecordObject(db, "Recargar Nubes del Mundo");
+
+            db.skyDaySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Cielo/fondo_cielo_dia_2083x1000_v01.png");
+            db.terrainDeepSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Terreno/fondo_fondo.png");
+            db.skySprite = db.terrainDeepSprite;
+            db.terrainForeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Terreno/fondo_frente.png");
+            db.skyForeSprite = db.terrainForeSprite;
+
+            if (db.cloudCategories == null) db.cloudCategories = new List<CloudCategory>();
+            db.cloudCategories.Clear();
+
+            // Grande
+            CloudCategory catG = new CloudCategory
+            {
+                categoryId = "grande",
+                displayName = "Cúmulos Grandes (Hero Clouds)",
+                spawnWeight = 0.20f,
+                minSpeed = 20f,
+                maxSpeed = 38f,
+                minScale = 1.0f,
+                maxScale = 1.35f,
+                minAltitude = 60f,
+                maxAltitude = 450f,
+                minOpacity = 0.75f,
+                maxOpacity = 0.95f,
+                parallaxMult = 0.18f,
+                sprites = new List<Sprite> { AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_grande/nube_grande_01.png") }
+            };
+            db.cloudCategories.Add(catG);
+
+            // Mediana
+            CloudCategory catM = new CloudCategory
+            {
+                categoryId = "mediana",
+                displayName = "Cúmulos Medianos (Cuerpo Principal)",
+                spawnWeight = 0.40f,
+                minSpeed = 35f,
+                maxSpeed = 65f,
+                minScale = 0.85f,
+                maxScale = 1.20f,
+                minAltitude = 100f,
+                maxAltitude = 580f,
+                minOpacity = 0.70f,
+                maxOpacity = 0.90f,
+                parallaxMult = 0.25f,
+                sprites = new List<Sprite>
+                {
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_mediana/nube_mediana_01.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_mediana/nube_mediana_02.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_mediana/nube_mediana_03.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_mediana/nube_mediana_04.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_mediana/nube_mediana_05.png")
+                }
+            };
+            db.cloudCategories.Add(catM);
+
+            // Pequeña
+            CloudCategory catP = new CloudCategory
+            {
+                categoryId = "pequeña",
+                displayName = "Jirones Rápidos y Pequeños",
+                spawnWeight = 0.20f,
+                minSpeed = 65f,
+                maxSpeed = 110f,
+                minScale = 0.75f,
+                maxScale = 1.10f,
+                minAltitude = 150f,
+                maxAltitude = 650f,
+                minOpacity = 0.55f,
+                maxOpacity = 0.80f,
+                parallaxMult = 0.35f,
+                isForeground = true,
+                allowInLowLayer = true,
+                sprites = new List<Sprite>
+                {
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_pequeña/nube_pequeña_01.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_pequeña/nube_pequeña_02.png")
+                }
+            };
+            db.cloudCategories.Add(catP);
+
+            // Débil
+            CloudCategory catD = new CloudCategory
+            {
+                categoryId = "debil",
+                displayName = "Estratos Tenues y Velo Atmosférico",
+                spawnWeight = 0.25f,
+                minSpeed = 15f,
+                maxSpeed = 32f,
+                minScale = 1.10f,
+                maxScale = 1.55f,
+                minAltitude = 30f,
+                maxAltitude = 350f,
+                minOpacity = 0.30f,
+                maxOpacity = 0.60f,
+                parallaxMult = 0.12f,
+                allowInLowLayer = true,
+                sprites = new List<Sprite>
+                {
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_debil/nube_debil_01.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_debil/nube_debil_02.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_debil/nube_debil_03.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Nubes/nube_debil/nube_debil_04.png")
+                }
+            };
+            db.cloudCategories.Add(catD);
+
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
         }
 
         // -------------------------------------------------------------------------

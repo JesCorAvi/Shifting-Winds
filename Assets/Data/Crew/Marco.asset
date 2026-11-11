@@ -19,6 +19,7 @@ MonoBehaviour:
   placeholderColor: {r: 0.7, g: 0.52, b: 0.38, a: 1}
   appearance:
     bodyTypeId: standard
+    bodyTypeIndex: 0
     skinToneIndex: 0
     skinColor: {r: 0.86, g: 0.72, b: 0.58, a: 1}
     hairStyleIndex: 1

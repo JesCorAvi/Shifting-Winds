@@ -23,9 +23,29 @@ MonoBehaviour:
   descriptionSpanish: "Un desconocido flaco sale del dep\xF3sito de carga. Parece
     m\xE1s hambriento que peligroso."
   minTurn: 4
+  maxTurn: 0
   cooldownTurns: 6
   weight: 0.9
+  isOneShot: 0
   minLivingCrew: 1
+  maxLivingCrew: 0
+  requireInjuredCrew: 0
+  requireHighTraumaCrew: 0
+  requireTraitInCrew: 0
+  requiredCrewTrait: 8
+  requireLowFood: 0
+  maxFoodThreshold: 4
+  requireHighFood: 0
+  minFoodThreshold: 15
+  requireLowMaterials: 0
+  maxMaterialsThreshold: 3
+  requireLowIntegrity: 0
+  maxIntegrityThreshold: 40
+  navigationState: 0
+  requireSpecificBiome: 0
+  requiredBiome: 0
+  minThreatTier: 0
+  maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
   options:
@@ -34,6 +54,54 @@ MonoBehaviour:
     labelSpanish: Darles una litera
     requiredTrait: 7
     requiresFreeBed: 1
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
     traitOutcome:
       textKey: event.stowaway.opt1.trait
       textEnglish: '{0} shares a blanket and a few stories. By morning, the stranger
@@ -62,6 +130,22 @@ MonoBehaviour:
       forceRelationshipTier: 0
       targetRelationshipTier: 2
       forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
     defaultOutcome:
       textKey: event.stowaway.opt1.default
       textEnglish: The stranger gets a bunk and a ration. The crew watches them all
@@ -90,11 +174,75 @@ MonoBehaviour:
       forceRelationshipTier: 0
       targetRelationshipTier: 2
       forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
   - labelKey: event.stowaway.opt2.label
     labelEnglish: Share a meal and let them go
     labelSpanish: Compartir comida y dejarlos marchar
     requiredTrait: 2
     requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
     traitOutcome:
       textKey: event.stowaway.opt2.trait
       textEnglish: '{0} packs a ration and a kind word. The stranger leaves lighter,
@@ -123,6 +271,22 @@ MonoBehaviour:
       forceRelationshipTier: 0
       targetRelationshipTier: 2
       forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
     defaultOutcome:
       textKey: event.stowaway.opt2.default
       textEnglish: The stranger eats quickly and slips away with a nod. The crew
@@ -151,11 +315,75 @@ MonoBehaviour:
       forceRelationshipTier: 0
       targetRelationshipTier: 2
       forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
   - labelKey: event.stowaway.opt3.label
     labelEnglish: Search them for supplies
     labelSpanish: Registrarles en busca de suministros
     requiredTrait: 3
     requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
     traitOutcome:
       textKey: event.stowaway.opt3.trait
       textEnglish: '{0} finds a hidden tool roll, then lets the stranger keep their
@@ -184,6 +412,22 @@ MonoBehaviour:
       forceRelationshipTier: 0
       targetRelationshipTier: 2
       forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
     defaultOutcome:
       textKey: event.stowaway.opt3.default
       textEnglish: The search turns ugly. There is little to show for it.
@@ -210,3 +454,19 @@ MonoBehaviour:
       forceRelationshipTier: 0
       targetRelationshipTier: 2
       forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0

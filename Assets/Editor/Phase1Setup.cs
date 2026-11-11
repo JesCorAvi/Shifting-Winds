@@ -161,7 +161,9 @@ namespace ShiftingWinds.Editor
             database.shipBalloonSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipBalloon.png");
             database.shipInteriorHullSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipInteriorHull.png");
             database.shipExteriorCoverSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipExteriorCover.png");
-            database.skySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/SkyBackground.png");
+            Sprite fondoFondo = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/fondo_fondo.png");
+            database.skySprite = fondoFondo != null ? fondoFondo : AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Ilustracion_sin_titulo.png");
+            database.skyForeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/fondo_frente.png");
             EditorUtility.SetDirty(database);
 
             AssetDatabase.SaveAssets();

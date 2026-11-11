@@ -62,7 +62,70 @@ namespace ShiftingWinds
         public Sprite shipInteriorHullSprite;
         [Tooltip("Sprite del barco posado en tierra (tren de aterrizaje, anclas desplegadas).")]
         public Sprite shipLandedSprite;
+        [Tooltip("Sprite del fondo lejano (fondo_fondo) para la atmósfera general.")]
         public Sprite skySprite;
+        [Tooltip("Sprite del fondo intermedio/frente (fondo_frente) para el efecto parallax.")]
+        public Sprite skyForeSprite;
+
+        [Header("Atmósfera y Mundo (Cielo, Terrenos y Nubes Vivas)")]
+        [Tooltip("Capa de cielo superior/lejana (fondo_cielo_dia_2083x1000_v01).")]
+        public Sprite skyDaySprite;
+        [Tooltip("Capa de terreno profundo / horizonte lejano (fondo_fondo).")]
+        public Sprite terrainDeepSprite;
+        [Tooltip("Capa de terreno frontal / relieve cercano con parallax a destiempo (fondo_frente).")]
+        public Sprite terrainForeSprite;
+
+        [Header("Sistema de Nubes Vivas y Tasas de Spawneo")]
+        [Tooltip("Número máximo de nubes en la atmósfera general.")]
+        public int maxActiveClouds = 14;
+        [Tooltip("Número de nubes bajas en profundidad durante Exterior Flight Mode.")]
+        public int maxActiveLowClouds = 6;
+        [Tooltip("Categorías de nubes configuradas (Grandes, Medianas, Pequeñas, Débiles) con sus sprites y parámetros de spawn.")]
+        public List<CloudCategory> cloudCategories = new List<CloudCategory>();
+
+        public Sprite SkyDay => skyDaySprite;
+        public Sprite TerrainDeep => (terrainDeepSprite != null) ? terrainDeepSprite : skySprite;
+        public Sprite TerrainFore => (terrainForeSprite != null) ? terrainForeSprite : skyForeSprite;
+
+        public CloudCategory GetRandomCloudCategory(bool lowLayerOnly = false)
+        {
+            if (cloudCategories == null || cloudCategories.Count == 0) return null;
+
+            List<CloudCategory> candidates = new List<CloudCategory>();
+            float totalWeight = 0f;
+
+            for (int i = 0; i < cloudCategories.Count; i++)
+            {
+                var cat = cloudCategories[i];
+                if (cat == null || cat.sprites == null || cat.sprites.Count == 0) continue;
+                if (lowLayerOnly && !cat.allowInLowLayer) continue;
+
+                candidates.Add(cat);
+                totalWeight += Mathf.Max(0.01f, cat.spawnWeight);
+            }
+
+            if (candidates.Count == 0) return null;
+
+            float r = UnityEngine.Random.Range(0f, totalWeight);
+            float accum = 0f;
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                accum += Mathf.Max(0.01f, candidates[i].spawnWeight);
+                if (r <= accum)
+                    return candidates[i];
+            }
+            return candidates[candidates.Count - 1];
+        }
+
+        public Sprite GetRandomCloudSprite(out CloudCategory outCategory, bool lowLayerOnly = false)
+        {
+            outCategory = GetRandomCloudCategory(lowLayerOnly);
+            if (outCategory == null || outCategory.sprites == null || outCategory.sprites.Count == 0)
+                return null;
+
+            int idx = UnityEngine.Random.Range(0, outCategory.sprites.Count);
+            return outCategory.sprites[idx];
+        }
 
         [Header("Efectos de Anuncio Épico de Viento")]
         public Sprite windShiftBannerSprite;
@@ -101,5 +164,28 @@ namespace ShiftingWinds
             int safeIndex = ((index % windPatterns.Count) + windPatterns.Count) % windPatterns.Count;
             return windPatterns[safeIndex];
         }
+    }
+
+    [System.Serializable]
+    public class CloudCategory
+    {
+        public string categoryId = "mediana";
+        public string displayName = "Nubes Medianas";
+        public List<Sprite> sprites = new List<Sprite>();
+
+        [Range(0.01f, 1f)]
+        public float spawnWeight = 0.25f; // Probabilidad relativa de spawneo
+
+        public float minSpeed = 35f;
+        public float maxSpeed = 65f;
+        public float minScale = 0.85f;
+        public float maxScale = 1.20f;
+        public float minAltitude = 80f;
+        public float maxAltitude = 600f;
+        public float minOpacity = 0.65f;
+        public float maxOpacity = 0.90f;
+        public float parallaxMult = 0.25f;
+        public bool isForeground = false;
+        public bool allowInLowLayer = false;
     }
 }

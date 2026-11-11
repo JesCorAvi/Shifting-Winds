@@ -16,12 +16,12 @@ MonoBehaviour:
   displayName: Pueblo Central
   description: "Punto de partida de la nave. Sin bot\xEDn."
   biome: {fileID: 11400000, guid: b2ccad2a52091d04a9a655ca64726a42, type: 2}
-  mapPosition: {x: 0, y: 0}
+  mapPosition: {x: -1.333313, y: 1.333313}
   icon: {fileID: 0}
   uniqueArtworkOverride: {fileID: 0}
   placeholderColor: {r: 0.28, g: 0.42, b: 0.45, a: 1}
   lootFood: 0
   lootMaterials: 0
   maxLootCharges: 0
-  replenishTurns: 0
+  replenishTurns: 1
   customExpeditionTurns: 0

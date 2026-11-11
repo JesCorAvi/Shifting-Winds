@@ -2,7 +2,20 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="Phase1.uss" />
     <ui:VisualElement name="app" class="app">
-        <ui:VisualElement name="sky" class="sky" />
+        <ui:VisualElement name="sky" class="sky" picking-mode="Ignore">
+            <ui:VisualElement name="sky-bg-track" class="sky-bg-track" picking-mode="Ignore">
+                <ui:VisualElement name="sky-bg-tile-0" class="sky-tile sky-bg-tile" picking-mode="Ignore" />
+                <ui:VisualElement name="sky-bg-tile-1" class="sky-tile sky-bg-tile" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="sky-deep-track" class="sky-deep-track" picking-mode="Ignore">
+                <ui:VisualElement name="sky-deep-tile-0" class="sky-tile sky-deep-tile" picking-mode="Ignore" />
+                <ui:VisualElement name="sky-deep-tile-1" class="sky-tile sky-deep-tile" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="sky-fore-track" class="sky-fore-track" picking-mode="Ignore">
+                <ui:VisualElement name="sky-fore-tile-0" class="sky-tile sky-fore-tile" picking-mode="Ignore" />
+                <ui:VisualElement name="sky-fore-tile-1" class="sky-tile sky-fore-tile" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="flight-ground-layer" class="flight-ground-layer" picking-mode="Ignore">
             <ui:VisualElement name="flight-ground-track" class="flight-ground-track" picking-mode="Ignore">
                 <ui:VisualElement name="flight-ground-tile-0" class="flight-ground-tile" picking-mode="Ignore" />
@@ -14,41 +27,71 @@
         <ui:VisualElement name="ground" class="ground" />
         <ui:VisualElement name="clouds-container" class="clouds-container" picking-mode="Ignore" />
 
-        <ui:VisualElement name="top-bar" class="top-bar">
-            <ui:Label name="turn-label" text="Turn 1" class="turn" />
-            <ui:VisualElement name="resource-row" class="resource-row">
-                <ui:VisualElement name="food-chip" class="chip food">
-                    <ui:Label name="food-label" text="FOOD" class="chip-label" />
-                    <ui:Label name="food-value" text="10" class="chip-value" />
-                </ui:VisualElement>
-                <ui:VisualElement name="material-chip" class="chip material">
-                    <ui:Label name="material-label" text="MATERIAL" class="chip-label" />
-                    <ui:Label name="material-value" text="30" class="chip-value" />
-                </ui:VisualElement>
-                <ui:VisualElement name="people-chip" class="chip people">
-                    <ui:Label name="people-label" text="PEOPLE" class="chip-label" />
-                    <ui:Label name="people-value" text="3/3" class="chip-value" />
-                </ui:VisualElement>
-                <ui:VisualElement name="morale-chip" class="chip morale">
-                    <ui:Label name="morale-label" text="MORALE" class="chip-label" />
-                    <ui:Label name="morale-value" text="70" class="chip-value" />
-                </ui:VisualElement>
-                <ui:VisualElement name="integrity-chip" class="chip integrity">
-                    <ui:Label name="integrity-label" text="INTEGRITY" class="chip-label" />
-                    <ui:Label name="integrity-value" text="100%" class="chip-value" />
-                </ui:VisualElement>
-                <ui:VisualElement name="location-chip" class="chip location">
-                    <ui:Label name="location-label" text="LOCATION" class="chip-label" />
-                    <ui:Label name="location-value" text="The Nest" class="chip-value" />
-                </ui:VisualElement>
-                <ui:VisualElement name="threat-chip" class="chip threat">
-                    <ui:Label name="threat-label" text="PRESSURE" class="chip-label" />
-                    <ui:Label name="threat-value" text="CALM" class="chip-value" />
+        <ui:VisualElement name="top-bar" class="top-bar-floating" picking-mode="Ignore">
+            <!-- Píldora Superior Izquierda: Recursos Compactos (Badge + Número) -->
+            <ui:VisualElement name="top-left-pill" class="hud-pill top-left-pill" picking-mode="Position">
+                <ui:VisualElement name="resource-row" class="resource-row-compact" picking-mode="Ignore">
+                    <ui:VisualElement name="food-chip" class="chip-compact food">
+                        <ui:Label name="food-label" text="COM" class="chip-badge" />
+                        <ui:Label name="food-value" text="10" class="chip-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="material-chip" class="chip-compact material">
+                        <ui:Label name="material-label" text="MAT" class="chip-badge" />
+                        <ui:Label name="material-value" text="30" class="chip-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="people-chip" class="chip-compact people">
+                        <ui:Label name="people-label" text="POB" class="chip-badge" />
+                        <ui:Label name="people-value" text="3/3" class="chip-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="morale-chip" class="chip-compact morale">
+                        <ui:Label name="morale-label" text="MOR" class="chip-badge" />
+                        <ui:Label name="morale-value" text="70" class="chip-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="integrity-chip" class="chip-compact integrity">
+                        <ui:Label name="integrity-label" text="INT" class="chip-badge" />
+                        <ui:Label name="integrity-value" text="100%" class="chip-value" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label name="ship-name-label" text="Céfiro Errante" class="ship-name-label" />
-            <ui:Label name="phase-label" text="ENDLESS FLIGHT" class="phase-label" />
-            <ui:Button name="menu-hud-btn" text="MENÚ (ESC)" class="btn secondary menu-hud-btn" />
+
+            <!-- Píldora Superior Derecha: Estado, Navegación y Sistema -->
+            <ui:VisualElement name="top-right-pill" class="hud-pill top-right-pill" picking-mode="Position">
+                <ui:Label name="turn-label" text="Turn 1" class="turn-compact" />
+                <ui:VisualElement class="pill-divider" />
+                <ui:VisualElement name="location-chip" class="chip-compact location">
+                    <ui:Label name="location-label" text="LOC" class="chip-badge" />
+                    <ui:Label name="location-value" text="The Nest" class="chip-value-alt" />
+                </ui:VisualElement>
+                <ui:VisualElement class="pill-divider" />
+                <ui:VisualElement name="threat-chip" class="chip-compact threat">
+                    <ui:Label name="threat-label" text="PRES" class="chip-badge" />
+                    <ui:Label name="threat-value" text="CALM" class="chip-value-alt" />
+                </ui:VisualElement>
+                <ui:VisualElement class="pill-divider" />
+                <ui:Button name="log-history-btn" text="LOG" class="btn icon-pill-btn" />
+                <ui:Button name="help-button" text="?" class="btn icon-pill-btn" />
+                <ui:Button name="menu-hud-btn" text="ESC" class="btn icon-pill-btn" />
+                <ui:Button name="debug-button" text="DEBUG (F1)" class="btn secondary action-small hidden" style="display: none;" />
+                <ui:Label name="ship-name-label" text="Céfiro Errante" class="hidden" style="display: none;" />
+                <ui:Label name="phase-label" text="ENDLESS FLIGHT" class="hidden" style="display: none;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Notificación Toast de Log (1 línea efímera) -->
+        <ui:VisualElement name="log-toast" class="log-toast hidden" picking-mode="Position">
+            <ui:Label name="log-toast-badge" text="LOG" class="toast-badge" />
+            <ui:Label name="log-toast-text" text="" class="toast-text" />
+        </ui:VisualElement>
+
+        <!-- Panel Lateral Desplegable de Historial Completo de Log -->
+        <ui:VisualElement name="log-history-drawer" class="log-history-drawer hidden" picking-mode="Position">
+            <ui:VisualElement class="log-history-header">
+                <ui:Label name="log-title" text="REGISTRO DE VUELO" class="log-history-title" />
+                <ui:Button name="log-history-close" text="X" class="icon-button" />
+            </ui:VisualElement>
+            <ui:ScrollView class="log-history-scroll">
+                <ui:Label name="log-text" text="" class="log-text" />
+            </ui:ScrollView>
         </ui:VisualElement>
 
         <ui:VisualElement name="autosave-toast" class="autosave-toast hidden" picking-mode="Ignore">
@@ -95,31 +138,88 @@
         </ui:VisualElement>
         <ui:VisualElement name="fore-wind-container" class="fore-wind-container" picking-mode="Ignore" />
 
-        <ui:VisualElement name="zoom-controls" class="zoom-controls">
-            <ui:Button name="zoom-in-btn" text="+" class="zoom-btn" />
-            <ui:Button name="zoom-reset-btn" text="100%" class="zoom-btn zoom-reset-btn" />
-            <ui:Button name="zoom-out-btn" text="−" class="zoom-btn" />
-            <ui:Button name="view-toggle-btn" text="VISTA" class="zoom-btn view-toggle-btn" />
-        </ui:VisualElement>
+        <ui:VisualElement name="bottom-bar" class="bottom-bar-floating" picking-mode="Ignore">
+            <!-- Esquina Inferior Izquierda: Tripulación + Inspector Contextual -->
+            <ui:VisualElement name="crew-dock" class="crew-dock" picking-mode="Ignore">
+                <!-- Inspector de Tripulante (Desplegable flotante sobre las fichas de retrato) -->
+                <ui:VisualElement name="crew-inspector-drawer" class="crew-inspector-drawer hidden" picking-mode="Position">
+                    <ui:VisualElement class="inspector-header" picking-mode="Ignore">
+                        <ui:VisualElement class="inspector-identity" picking-mode="Ignore">
+                            <ui:VisualElement name="inspector-portrait-box" class="portrait-box mini" picking-mode="Ignore">
+                                <ui:Image name="inspector-portrait" class="card-portrait" picking-mode="Ignore" />
+                                <ui:Label name="inspector-initials" text="??" class="card-initials" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="inspector-name-col" picking-mode="Ignore">
+                                <ui:Label name="inspector-name" text="Nombre" class="inspector-title" picking-mode="Ignore" />
+                                <ui:Label name="inspector-assignment" text="En cubierta" class="inspector-subtitle" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Button name="inspector-close" text="X" class="icon-button inspector-close-btn" />
+                    </ui:VisualElement>
 
-        <ui:VisualElement name="log-panel" class="log-panel">
-            <ui:Label name="log-title" text="LOG" class="panel-title" />
-            <ui:Label name="log-text" text="" class="log-text" />
-        </ui:VisualElement>
+                    <!-- Atributos S H I F T -->
+                    <ui:VisualElement class="inspector-shift-row" picking-mode="Ignore">
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="S" class="shift-tag" /><ui:Label name="inspector-stat-s" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="H" class="shift-tag" /><ui:Label name="inspector-stat-h" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="I" class="shift-tag" /><ui:Label name="inspector-stat-i" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="F" class="shift-tag" /><ui:Label name="inspector-stat-f" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="T" class="shift-tag" /><ui:Label name="inspector-stat-t" text="0" class="shift-val" /></ui:VisualElement>
+                    </ui:VisualElement>
 
-        <ui:VisualElement name="bottom-bar" class="bottom-bar">
-            <ui:VisualElement name="crew-cards" class="crew-cards" />
-            <ui:VisualElement name="actions" class="actions">
-                <ui:Button name="advance-button" text="ADVANCE TURN" class="btn primary advance-button" />
-                <ui:Button name="map-button" text="MAP &amp; WINDS" class="btn secondary action-small" />
-                <ui:Button name="rest-button" text="REST" class="btn secondary action-small" />
-                <ui:Button name="unassign-button" text="UNASSIGN" class="btn secondary action-small" />
-                <ui:Button name="debug-button" text="DEBUG (F1)" class="btn secondary action-small" />
-                <ui:Button name="carnet-button" text="VIEW ID CARD" class="btn secondary action-small" />
-                <ui:Button name="relations-button" text="RELATIONS" class="btn secondary action-small" />
-                <ui:Button name="help-button" text="HOW TO PLAY" class="btn secondary action-small" />
-                <ui:Label name="help-text" text="Click or drag a crew token to a room.&#10;Open MAP &amp; WINDS to sail, land and loot nodes.&#10;Currents shift every 3 turns; a route commits when you set sail.&#10;While landed, loot with 1-3 crew and take off before danger finds you." class="help-text" />
+                    <!-- Barras detalladas -->
+                    <ui:VisualElement class="inspector-bars" picking-mode="Ignore">
+                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                            <ui:Label text="HAMBRE" name="inspector-hunger-label" class="mini-bar-label" />
+                            <ui:VisualElement class="bar"><ui:VisualElement name="inspector-hunger-fill" class="bar-fill hunger" /></ui:VisualElement>
+                            <ui:Label name="inspector-hunger-val" text="0" class="mini-bar-value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                            <ui:Label text="ENERGÍA" name="inspector-energy-label" class="mini-bar-label" />
+                            <ui:VisualElement class="bar"><ui:VisualElement name="inspector-energy-fill" class="bar-fill energy" /></ui:VisualElement>
+                            <ui:Label name="inspector-energy-val" text="0" class="mini-bar-value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                            <ui:Label text="MORAL" name="inspector-morale-label" class="mini-bar-label" />
+                            <ui:VisualElement class="bar"><ui:VisualElement name="inspector-morale-fill" class="bar-fill morale" /></ui:VisualElement>
+                            <ui:Label name="inspector-morale-val" text="0" class="mini-bar-value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                            <ui:Label text="SALUD" name="inspector-health-label" class="mini-bar-label" />
+                            <ui:VisualElement class="bar"><ui:VisualElement name="inspector-health-fill" class="bar-fill health" /></ui:VisualElement>
+                            <ui:Label name="inspector-health-val" text="0" class="mini-bar-value" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Acciones contextuales del tripulante -->
+                    <ui:VisualElement class="inspector-actions" picking-mode="Position">
+                        <ui:Button name="rest-button" text="DESCANSAR" class="btn secondary action-inspector-btn" />
+                        <ui:Button name="unassign-button" text="QUITAR SALA" class="btn secondary action-inspector-btn" />
+                        <ui:Button name="carnet-button" text="VER CARNET" class="btn secondary action-inspector-btn" />
+                        <ui:Button name="relations-button" text="RELACIONES" class="btn secondary action-inspector-btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Fichas de retrato de la tripulación (Horizontales compactas) -->
+                <ui:VisualElement name="crew-cards" class="crew-cards-pill hud-pill" picking-mode="Position" />
             </ui:VisualElement>
+
+            <!-- Esquina Inferior Derecha: Navegación y Zoom -->
+            <ui:VisualElement name="nav-dock" class="nav-dock" picking-mode="Ignore">
+                <ui:VisualElement name="zoom-controls" class="zoom-controls-pod hud-pill" picking-mode="Position">
+                    <ui:Button name="zoom-in-btn" text="+" class="zoom-btn" />
+                    <ui:Button name="zoom-reset-btn" text="100%" class="zoom-btn zoom-reset-btn" />
+                    <ui:Button name="zoom-out-btn" text="−" class="zoom-btn" />
+                    <ui:VisualElement class="pill-divider" />
+                    <ui:Button name="view-toggle-btn" text="VISTA" class="zoom-btn view-toggle-btn" />
+                </ui:VisualElement>
+                <ui:VisualElement class="nav-actions-pod hud-pill" picking-mode="Position">
+                    <ui:Button name="advance-button" text="AVANZAR TURNO ❯" class="btn primary advance-button-hero" />
+                    <ui:Button name="map-button" text="MAPA Y VIENTOS" class="btn secondary map-button-sub" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Elemento de compatibilidad oculto -->
+            <ui:Label name="help-text" class="hidden" style="display: none;" picking-mode="Ignore" />
         </ui:VisualElement>
 
         <ui:VisualElement name="build-modal" class="modal-overlay hidden">
@@ -150,27 +250,27 @@
                         <ui:VisualElement name="carnet-shift" class="carnet-shift">
                             <ui:VisualElement class="carnet-shift-row">
                                 <ui:Label text="S" class="carnet-shift-letter" />
-                                <ui:Label text="trength" class="carnet-shift-name" />
+                                <ui:Label text="STRENGTH" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-s" text="0" class="carnet-shift-value" />
                             </ui:VisualElement>
                             <ui:VisualElement class="carnet-shift-row">
                                 <ui:Label text="H" class="carnet-shift-letter" />
-                                <ui:Label text="ealth" class="carnet-shift-name" />
+                                <ui:Label text="HEALTH" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-h" text="0" class="carnet-shift-value" />
                             </ui:VisualElement>
                             <ui:VisualElement class="carnet-shift-row">
                                 <ui:Label text="I" class="carnet-shift-letter" />
-                                <ui:Label text="ntelligence" class="carnet-shift-name" />
+                                <ui:Label text="INTELLIGENCE" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-i" text="0" class="carnet-shift-value" />
                             </ui:VisualElement>
                             <ui:VisualElement class="carnet-shift-row">
                                 <ui:Label text="F" class="carnet-shift-letter" />
-                                <ui:Label text="aith" class="carnet-shift-name" />
+                                <ui:Label text="FAITH" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-f" text="0" class="carnet-shift-value" />
                             </ui:VisualElement>
                             <ui:VisualElement class="carnet-shift-row">
                                 <ui:Label text="T" class="carnet-shift-letter" />
-                                <ui:Label text="rauma" class="carnet-shift-name" />
+                                <ui:Label text="TRAUMA" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-t" text="0" class="carnet-shift-value" />
                             </ui:VisualElement>
                         </ui:VisualElement>
@@ -201,10 +301,10 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement class="carnet-actions">
-                    <ui:Button name="carnet-rest" text="REST" class="btn secondary" />
+                    <ui:Button name="carnet-rest" text="REST" class="btn secondary carnet-btn-first" />
                     <ui:Button name="carnet-customize" text="CUSTOMIZE" class="btn secondary" />
                     <ui:Button name="carnet-unassign" text="UNASSIGN" class="btn secondary" />
-                    <ui:Button name="carnet-close-bottom" text="CLOSE" class="btn primary" />
+                    <ui:Button name="carnet-close-bottom" text="CLOSE" class="btn primary carnet-btn-last" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

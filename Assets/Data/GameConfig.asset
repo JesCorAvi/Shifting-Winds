@@ -62,16 +62,30 @@ MonoBehaviour:
   eventChance: 0.55
   firstEventTurn: 2
   eventMinGapTurns: 2
+  loveThreshold: 50
+  friendThreshold: 25
+  rivalThreshold: -25
+  enemyThreshold: -50
+  loveWorkBonus: 0.25
+  friendWorkBonus: 0.15
+  rivalWorkPenalty: 0.15
+  enemyWorkPenalty: 0.3
+  affinityWorkBonus: 0.15
+  loveMoraleBonus: 4
+  friendMoraleBonus: 2
+  rivalMoralePenalty: 2
+  enemyMoralePenalty: 4
+  basePositiveInteractionChance: 0.5
+  traitSynergyWeight: 0.1
+  minInteractionGain: 2
+  maxInteractionGain: 6
+  minInteractionLoss: 2
+  maxInteractionLoss: 6
   affinityShareGain: 3
   affinityExtrovertBonus: 2
   affinityIntrovertPenalty: 1
   affinityOptimistBonus: 1
   affinityPessimistPenalty: 1
-  friendThreshold: 25
-  rivalThreshold: -25
-  friendMoraleBonus: 2
-  rivalMoralePenalty: 2
-  affinityWorkBonus: 0.15
   windCycleTurns: 3
   lootMaxParty: 3
   landedDangerChance: 0.65

@@ -335,8 +335,11 @@ namespace ShiftingWinds
             public float WaveAmp;
             public float Width;
             public float Height;
+            public float ParallaxMult;
+            public float TargetOpacity;
             public bool IsWindStreak;
             public bool IsForeground;
+            public CloudCategory Category;
         }
 
         private VisualElement cloudsContainer;
@@ -556,6 +559,18 @@ namespace ShiftingWinds
         private float slotsToastTimer = 0f;
 
         private VisualElement skyElement;
+        private VisualElement skyBgTrack;
+        private VisualElement skyBgTile0;
+        private VisualElement skyBgTile1;
+        private VisualElement skyDeepTrack;
+        private VisualElement skyDeepTile0;
+        private VisualElement skyDeepTile1;
+        private VisualElement skyForeTrack;
+        private VisualElement skyForeTile0;
+        private VisualElement skyForeTile1;
+        private float skyBgScrollX = 0f;
+        private float skyDeepScrollX = 0f;
+        private float skyForeScrollX = 0f;
         private VisualElement groundElement;
         private VisualElement windShiftModal;
         private Label windShiftEyebrow;
@@ -568,6 +583,44 @@ namespace ShiftingWinds
         private readonly List<CrewCardUI> crewCards = new List<CrewCardUI>();
         private readonly List<CrewTokenUI> crewTokens = new List<CrewTokenUI>();
         private readonly List<BuildRowUI> buildRows = new List<BuildRowUI>();
+
+        // Inspector de Tripulante Flotante
+        private VisualElement crewInspectorDrawer;
+        private VisualElement inspectorPortraitBox;
+        private Image inspectorPortrait;
+        private Label inspectorInitials;
+        private Label inspectorName;
+        private Label inspectorAssignment;
+        private Button inspectorClose;
+        private Label inspectorStatS;
+        private Label inspectorStatH;
+        private Label inspectorStatI;
+        private Label inspectorStatF;
+        private Label inspectorStatT;
+        private Label inspectorHungerLabel;
+        private Label inspectorEnergyLabel;
+        private Label inspectorMoraleLabel;
+        private Label inspectorHealthLabel;
+        private VisualElement inspectorHungerFill;
+        private VisualElement inspectorEnergyFill;
+        private VisualElement inspectorMoraleFill;
+        private VisualElement inspectorHealthFill;
+        private Label inspectorHungerVal;
+        private Label inspectorEnergyVal;
+        private Label inspectorMoraleVal;
+        private Label inspectorHealthVal;
+
+        // Log Toast & Drawer
+        private VisualElement logToast;
+        private Label logToastText;
+        private float logToastTimer = 0f;
+        private VisualElement logHistoryDrawer;
+        private Button logHistoryBtn;
+        private Button logHistoryClose;
+        private int lastSeenLogCount = 0;
+
+        // Modo Construcción
+        private bool isBuildModeActive = false;
 
         private CrewMember inspectedCrew;
         private int pendingBuildSlot = -1;
@@ -692,6 +745,15 @@ namespace ShiftingWinds
                 }
             }
 
+            if (logToastTimer > 0f)
+            {
+                logToastTimer -= dt;
+                if (logToastTimer <= 0f && logToast != null)
+                {
+                    logToast.AddToClassList("hidden");
+                }
+            }
+
             if (isMainMenuActive)
             {
                 if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -730,6 +792,11 @@ namespace ShiftingWinds
                     ResetCameraView();
                 else if (Keyboard.current.xKey.wasPressedThisFrame)
                     ToggleViewMode();
+                else if (Keyboard.current.bKey.wasPressedThisFrame)
+                {
+                    isBuildModeActive = !isBuildModeActive;
+                    roomLayer?.EnableInClassList("build-mode-active", isBuildModeActive);
+                }
 
                 // Panning con teclado (WASD o Flechas de dirección)
                 Vector2 keyPan = Vector2.zero;
@@ -812,6 +879,71 @@ namespace ShiftingWinds
             relationsButton = root.Q<Button>("relations-button");
             mapButton = root.Q<Button>("map-button");
             helpButton = root.Q<Button>("help-button");
+
+            // Inspector de Tripulante Flotante
+            crewInspectorDrawer = root.Q<VisualElement>("crew-inspector-drawer");
+            inspectorPortraitBox = root.Q<VisualElement>("inspector-portrait-box");
+            inspectorPortrait = root.Q<Image>("inspector-portrait");
+            inspectorInitials = root.Q<Label>("inspector-initials");
+            inspectorName = root.Q<Label>("inspector-name");
+            inspectorAssignment = root.Q<Label>("inspector-assignment");
+            inspectorClose = root.Q<Button>("inspector-close");
+            if (inspectorClose != null)
+                inspectorClose.clicked += () => controller.SelectCrew(null);
+
+            inspectorStatS = root.Q<Label>("inspector-stat-s");
+            inspectorStatH = root.Q<Label>("inspector-stat-h");
+            inspectorStatI = root.Q<Label>("inspector-stat-i");
+            inspectorStatF = root.Q<Label>("inspector-stat-f");
+            inspectorStatT = root.Q<Label>("inspector-stat-t");
+            inspectorHungerLabel = root.Q<Label>("inspector-hunger-label");
+            inspectorEnergyLabel = root.Q<Label>("inspector-energy-label");
+            inspectorMoraleLabel = root.Q<Label>("inspector-morale-label");
+            inspectorHealthLabel = root.Q<Label>("inspector-health-label");
+            inspectorHungerFill = root.Q<VisualElement>("inspector-hunger-fill");
+            inspectorEnergyFill = root.Q<VisualElement>("inspector-energy-fill");
+            inspectorMoraleFill = root.Q<VisualElement>("inspector-morale-fill");
+            inspectorHealthFill = root.Q<VisualElement>("inspector-health-fill");
+            inspectorHungerVal = root.Q<Label>("inspector-hunger-val");
+            inspectorEnergyVal = root.Q<Label>("inspector-energy-val");
+            inspectorMoraleVal = root.Q<Label>("inspector-morale-val");
+            inspectorHealthVal = root.Q<Label>("inspector-health-val");
+
+            // Log Toast & History Drawer
+            logToast = root.Q<VisualElement>("log-toast");
+            logToastText = root.Q<Label>("log-toast-text");
+            logHistoryDrawer = root.Q<VisualElement>("log-history-drawer");
+            logHistoryBtn = root.Q<Button>("log-history-btn");
+            logHistoryClose = root.Q<Button>("log-history-close");
+
+            if (logHistoryBtn != null)
+            {
+                logHistoryBtn.clicked += () => {
+                    if (logHistoryDrawer != null)
+                        logHistoryDrawer.ToggleInClassList("hidden");
+                };
+            }
+            if (logHistoryClose != null)
+            {
+                logHistoryClose.clicked += () => logHistoryDrawer?.AddToClassList("hidden");
+            }
+            if (logToast != null)
+            {
+                logToast.RegisterCallback<ClickEvent>(evt => {
+                    logToast.AddToClassList("hidden");
+                    logHistoryDrawer?.RemoveFromClassList("hidden");
+                });
+            }
+
+            // Picking Mode seguro en wrappers
+            VisualElement topBarEl = root.Q<VisualElement>("top-bar");
+            if (topBarEl != null) topBarEl.pickingMode = PickingMode.Ignore;
+            VisualElement bottomBarEl = root.Q<VisualElement>("bottom-bar");
+            if (bottomBarEl != null) bottomBarEl.pickingMode = PickingMode.Ignore;
+            VisualElement crewDockEl = root.Q<VisualElement>("crew-dock");
+            if (crewDockEl != null) crewDockEl.pickingMode = PickingMode.Ignore;
+            VisualElement navDockEl = root.Q<VisualElement>("nav-dock");
+            if (navDockEl != null) navDockEl.pickingMode = PickingMode.Ignore;
 
             shipElement = root.Q<VisualElement>("ship");
             shipPropeller = root.Q<VisualElement>("ship-propeller");
@@ -1075,6 +1207,15 @@ namespace ShiftingWinds
             restartButton = root.Q<Button>("restart-button");
 
             skyElement = root.Q<VisualElement>("sky");
+            skyBgTrack = root.Q<VisualElement>("sky-bg-track");
+            skyBgTile0 = root.Q<VisualElement>("sky-bg-tile-0");
+            skyBgTile1 = root.Q<VisualElement>("sky-bg-tile-1");
+            skyDeepTrack = root.Q<VisualElement>("sky-deep-track");
+            skyDeepTile0 = root.Q<VisualElement>("sky-deep-tile-0");
+            skyDeepTile1 = root.Q<VisualElement>("sky-deep-tile-1");
+            skyForeTrack = root.Q<VisualElement>("sky-fore-track");
+            skyForeTile0 = root.Q<VisualElement>("sky-fore-tile-0");
+            skyForeTile1 = root.Q<VisualElement>("sky-fore-tile-1");
             groundElement = root.Q<VisualElement>("ground");
             windShiftModal = root.Q<VisualElement>("wind-shift-modal");
             windShiftEyebrow = root.Q<Label>("wind-shift-eyebrow");
@@ -1759,14 +1900,19 @@ namespace ShiftingWinds
 
         private void ApplyLocalization()
         {
-            if (foodLabel != null) foodLabel.text = Localization.T("ui.food");
-            if (materialLabel != null) materialLabel.text = Localization.T("ui.material");
-            if (peopleLabel != null) peopleLabel.text = Localization.T("ui.people");
-            if (moraleLabel != null) moraleLabel.text = Localization.T("ui.morale");
-            if (integrityLabel != null) integrityLabel.text = Localization.T("ui.integrity");
+            if (foodLabel != null) foodLabel.text = Localization.T("ui.food.abbr");
+            if (materialLabel != null) materialLabel.text = Localization.T("ui.material.abbr");
+            if (peopleLabel != null) peopleLabel.text = Localization.T("ui.people.abbr");
+            if (moraleLabel != null) moraleLabel.text = Localization.T("ui.morale.abbr");
+            if (integrityLabel != null) integrityLabel.text = Localization.T("ui.integrity.abbr");
             if (phaseLabel != null) phaseLabel.text = Localization.T("ui.phase");
-            if (logTitle != null) logTitle.text = Localization.T("ui.log");
+            if (logTitle != null) logTitle.text = Localization.T("ui.log.history_title");
             if (helpText != null) helpText.text = Localization.T("ui.help");
+
+            if (inspectorHungerLabel != null) inspectorHungerLabel.text = Localization.T("ui.carnet.hunger");
+            if (inspectorEnergyLabel != null) inspectorEnergyLabel.text = Localization.T("ui.carnet.energy");
+            if (inspectorMoraleLabel != null) inspectorMoraleLabel.text = Localization.T("ui.carnet.morale");
+            if (inspectorHealthLabel != null) inspectorHealthLabel.text = Localization.T("ui.carnet.health");
 
             if (advanceButton != null) advanceButton.text = Localization.T("ui.advance");
             if (restButton != null) restButton.text = Localization.T("ui.rest");
@@ -2397,9 +2543,16 @@ namespace ShiftingWinds
                 return;
             }
 
+            Sprite deepSky = (database != null && database.skySprite != null) ? database.skySprite : null;
+            Sprite foreSky = (database != null && database.skyForeSprite != null) ? database.skyForeSprite : null;
+
+            if (skyDeepTile0 != null && deepSky != null) skyDeepTile0.style.backgroundImage = new StyleBackground(deepSky);
+            if (skyDeepTile1 != null && deepSky != null) skyDeepTile1.style.backgroundImage = new StyleBackground(deepSky);
+            if (skyForeTile0 != null && foreSky != null) skyForeTile0.style.backgroundImage = new StyleBackground(foreSky);
+            if (skyForeTile1 != null && foreSky != null) skyForeTile1.style.backgroundImage = new StyleBackground(foreSky);
+
             VisualElement sky = root.Q<VisualElement>("sky");
-            if (sky != null && database.skySprite != null)
-                sky.style.backgroundImage = new StyleBackground(database.skySprite);
+            if (sky != null) sky.style.backgroundImage = StyleKeyword.None;
 
             if (shipElement == null)
                 return;
@@ -2464,6 +2617,9 @@ namespace ShiftingWinds
             shipElement.style.left = (ReferenceWidth - shipSize.x) * 0.5f;
 
             bool isLanded = state != null && state.Map != null && state.Map.IsLanded && state.Map.Travel == null;
+            Sprite deepSky = null;
+            Sprite foreSky = null;
+
             if (isLanded)
             {
                 // shipElement.style.top gestionado fluidamente por AnimateEnvironment
@@ -2479,11 +2635,11 @@ namespace ShiftingWinds
                 {
                     if (biome.backgroundSky != null)
                     {
-                        sky.style.backgroundImage = new StyleBackground(biome.backgroundSky);
+                        deepSky = biome.backgroundSky;
+                        foreSky = null;
                     }
                     else
                     {
-                        sky.style.backgroundImage = StyleKeyword.None;
                         sky.style.backgroundColor = biome.ambientColor;
                     }
 
@@ -2516,17 +2672,55 @@ namespace ShiftingWinds
                     shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
                 }
 
-                if (database.skySprite != null)
-                    sky.style.backgroundImage = new StyleBackground(database.skySprite);
+                if (database != null)
+                {
+                    deepSky = database.TerrainDeep;
+                    foreSky = database.TerrainFore;
+                }
                 else
                 {
-                    sky.style.backgroundImage = StyleKeyword.None;
-                    sky.style.backgroundColor = new Color(0.18f, 0.44f, 0.68f, 1f);
+                    sky.style.backgroundColor = new Color(0.66f, 0.71f, 0.96f, 1f);
                 }
 
                 if (groundElement != null)
                     groundElement.RemoveFromClassList("is-visible");
             }
+
+            Sprite skyDay = (database != null) ? database.SkyDay : null;
+            if (skyDay != null)
+            {
+                if (skyBgTile0 != null) skyBgTile0.style.backgroundImage = new StyleBackground(skyDay);
+                if (skyBgTile1 != null) skyBgTile1.style.backgroundImage = new StyleBackground(skyDay);
+            }
+            else
+            {
+                if (skyBgTile0 != null) skyBgTile0.style.backgroundImage = StyleKeyword.None;
+                if (skyBgTile1 != null) skyBgTile1.style.backgroundImage = StyleKeyword.None;
+            }
+
+            if (deepSky != null)
+            {
+                if (skyDeepTile0 != null) skyDeepTile0.style.backgroundImage = new StyleBackground(deepSky);
+                if (skyDeepTile1 != null) skyDeepTile1.style.backgroundImage = new StyleBackground(deepSky);
+            }
+            else
+            {
+                if (skyDeepTile0 != null) skyDeepTile0.style.backgroundImage = StyleKeyword.None;
+                if (skyDeepTile1 != null) skyDeepTile1.style.backgroundImage = StyleKeyword.None;
+            }
+
+            if (foreSky != null)
+            {
+                if (skyForeTile0 != null) skyForeTile0.style.backgroundImage = new StyleBackground(foreSky);
+                if (skyForeTile1 != null) skyForeTile1.style.backgroundImage = new StyleBackground(foreSky);
+            }
+            else
+            {
+                if (skyForeTile0 != null) skyForeTile0.style.backgroundImage = StyleKeyword.None;
+                if (skyForeTile1 != null) skyForeTile1.style.backgroundImage = StyleKeyword.None;
+            }
+
+            sky.style.backgroundImage = StyleKeyword.None;
         }
 
         private void CheckWindShiftModal(GameState state)
@@ -2591,17 +2785,17 @@ namespace ShiftingWinds
 
             if (stationHelmCap != null && state.ExteriorHelm != null)
             {
-                stationHelmCap.text = $"{state.ExteriorHelm.Workers.Count}/{state.ExteriorHelm.Capacity}";
+                stationHelmCap.text = FormatCapacityDots(state.ExteriorHelm.Workers.Count, state.ExteriorHelm.Capacity);
                 stationHelmBadge?.EnableInClassList("full", state.ExteriorHelm.IsFull);
             }
             if (stationMastCap != null && state.MastStation != null)
             {
-                stationMastCap.text = $"{state.MastStation.Workers.Count}/{state.MastStation.Capacity}";
+                stationMastCap.text = FormatCapacityDots(state.MastStation.Workers.Count, state.MastStation.Capacity);
                 stationMastBadge?.EnableInClassList("full", state.MastStation.IsFull);
             }
             if (stationVigiaCap != null && state.CrowNestStation != null)
             {
-                stationVigiaCap.text = $"{state.CrowNestStation.Workers.Count}/{state.CrowNestStation.Capacity}";
+                stationVigiaCap.text = FormatCapacityDots(state.CrowNestStation.Workers.Count, state.CrowNestStation.Capacity);
                 stationVigiaBadge?.EnableInClassList("full", state.CrowNestStation.IsFull);
             }
 
@@ -2618,6 +2812,8 @@ namespace ShiftingWinds
             relationsButton.SetEnabled(interactable);
             mapButton.SetEnabled(interactable);
             helpButton.SetEnabled(interactable);
+
+            UpdateCrewInspector(controller.SelectedCrew, hasSelection);
 
             UpdateLocationChip(state);
             UpdateMapButton(state);
@@ -2696,22 +2892,49 @@ namespace ShiftingWinds
             if (foreWindContainer != null) foreWindContainer.Clear();
             cloudItems.Clear();
 
-            // 1. Capa de Nubes Lejanas (fondos altos, lentas)
-            for (int i = 0; i < 5; i++)
+            int cloudCount = (database != null && database.maxActiveClouds > 0) ? database.maxActiveClouds : 14;
+
+            // 1. Capa de Nubes Vivas del Cielo
+            for (int i = 0; i < cloudCount; i++)
             {
+                CloudCategory cat = null;
+                Sprite sp = (database != null) ? database.GetRandomCloudSprite(out cat) : null;
+                if (sp == null) continue;
+
                 VisualElement el = new VisualElement();
                 el.AddToClassList("cloud-element");
                 el.pickingMode = PickingMode.Ignore;
-                Sprite sp = (i % 2 == 0) ? CloudSpriteGenerator.WispyCloud : CloudSpriteGenerator.PuffyCloud;
                 el.style.backgroundImage = new StyleBackground(sp);
-                float w = sp.rect.width * UnityEngine.Random.Range(0.85f, 1.25f);
-                float h = sp.rect.height * (w / sp.rect.width);
+
+                float scale = (cat != null) ? UnityEngine.Random.Range(cat.minScale, cat.maxScale) : 1f;
+                float baseWidth = 950f;
+                if (cat != null)
+                {
+                    if (cat.categoryId == "grande") baseWidth = 1250f;
+                    else if (cat.categoryId == "mediana") baseWidth = 950f;
+                    else if (cat.categoryId == "pequeña") baseWidth = 720f;
+                    else if (cat.categoryId == "debil") baseWidth = 1450f;
+                }
+
+                float w = baseWidth * scale;
+                float h = w / 2.083f; // aspect ratio 2083x1000
                 el.style.width = w;
                 el.style.height = h;
-                el.style.opacity = UnityEngine.Random.Range(0.6f, 0.8f);
 
-                float startX = (ReferenceWidth / 5f) * i + UnityEngine.Random.Range(-50f, 50f);
-                float startY = UnityEngine.Random.Range(20f, 160f);
+                float minOp = (cat != null) ? cat.minOpacity : 0.6f;
+                float maxOp = (cat != null) ? cat.maxOpacity : 0.9f;
+                float targetOp = UnityEngine.Random.Range(minOp, maxOp);
+                el.style.opacity = targetOp;
+
+                float startX = (ReferenceWidth / (float)cloudCount) * i + UnityEngine.Random.Range(-90f, 90f);
+                float minY = (cat != null) ? cat.minAltitude : 50f;
+                float maxY = (cat != null) ? cat.maxAltitude : 600f;
+                float startY = UnityEngine.Random.Range(minY, maxY);
+
+                float minSpd = (cat != null) ? cat.minSpeed : 30f;
+                float maxSpd = (cat != null) ? cat.maxSpeed : 60f;
+                float speed = UnityEngine.Random.Range(minSpd, maxSpd);
+                float pMult = (cat != null) ? cat.parallaxMult : 0.25f;
 
                 cloudsContainer.Add(el);
                 cloudItems.Add(new CloudItem
@@ -2721,56 +2944,21 @@ namespace ShiftingWinds
                     Y = startY,
                     Width = w,
                     Height = h,
-                    BaseSpeed = UnityEngine.Random.Range(18f, 32f),
+                    BaseSpeed = speed,
                     WavePhase = UnityEngine.Random.Range(0f, Mathf.PI * 2f),
-                    WaveAmp = UnityEngine.Random.Range(3f, 8f),
+                    WaveAmp = UnityEngine.Random.Range(3f, 10f),
+                    ParallaxMult = pMult,
+                    TargetOpacity = targetOp,
                     IsWindStreak = false,
-                    IsForeground = false
+                    IsForeground = (cat != null && cat.isForeground),
+                    Category = cat
                 });
             }
 
-            // 2. Capa de Nubes Medias (altitud de la nave y por debajo)
-            for (int i = 0; i < 6; i++)
-            {
-                VisualElement el = new VisualElement();
-                el.AddToClassList("cloud-element");
-                el.pickingMode = PickingMode.Ignore;
-                Sprite sp;
-                int type = i % 3;
-                if (type == 0) sp = CloudSpriteGenerator.LargeCloud;
-                else if (type == 1) sp = CloudSpriteGenerator.StratusCloud;
-                else sp = CloudSpriteGenerator.PuffyCloud;
-
-                el.style.backgroundImage = new StyleBackground(sp);
-                float w = sp.rect.width * UnityEngine.Random.Range(0.9f, 1.35f);
-                float h = sp.rect.height * (w / sp.rect.width);
-                el.style.width = w;
-                el.style.height = h;
-                el.style.opacity = UnityEngine.Random.Range(0.75f, 0.95f);
-
-                float startX = (ReferenceWidth / 6f) * i + UnityEngine.Random.Range(-70f, 70f);
-                float startY = UnityEngine.Random.Range(150f, 620f);
-
-                cloudsContainer.Add(el);
-                cloudItems.Add(new CloudItem
-                {
-                    Element = el,
-                    X = startX,
-                    Y = startY,
-                    Width = w,
-                    Height = h,
-                    BaseSpeed = UnityEngine.Random.Range(45f, 75f),
-                    WavePhase = UnityEngine.Random.Range(0f, Mathf.PI * 2f),
-                    WaveAmp = UnityEngine.Random.Range(5f, 12f),
-                    IsWindStreak = false,
-                    IsForeground = false
-                });
-            }
-
-            // 3. Estelas de Viento en Primer Plano (sensación de velocidad atmosférica)
+            // 2. Estelas de Viento en Primer Plano
             if (foreWindContainer != null)
             {
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 4; i++)
                 {
                     VisualElement el = new VisualElement();
                     el.AddToClassList("cloud-element");
@@ -2781,10 +2969,10 @@ namespace ShiftingWinds
                     float h = sp.rect.height * UnityEngine.Random.Range(1.0f, 1.5f);
                     el.style.width = w;
                     el.style.height = h;
-                    el.style.opacity = UnityEngine.Random.Range(0.5f, 0.75f);
+                    el.style.opacity = UnityEngine.Random.Range(0.45f, 0.70f);
 
-                    float startX = (ReferenceWidth / 5f) * i + UnityEngine.Random.Range(-60f, 60f);
-                    float startY = UnityEngine.Random.Range(100f, 700f);
+                    float startX = (ReferenceWidth / 4f) * i + UnityEngine.Random.Range(-60f, 60f);
+                    float startY = UnityEngine.Random.Range(120f, 680f);
 
                     foreWindContainer.Add(el);
                     cloudItems.Add(new CloudItem
@@ -2794,35 +2982,48 @@ namespace ShiftingWinds
                         Y = startY,
                         Width = w,
                         Height = h,
-                        BaseSpeed = UnityEngine.Random.Range(130f, 210f),
+                        BaseSpeed = UnityEngine.Random.Range(140f, 220f),
                         WavePhase = UnityEngine.Random.Range(0f, Mathf.PI * 2f),
                         WaveAmp = UnityEngine.Random.Range(2f, 5f),
+                        ParallaxMult = 0.45f,
+                        TargetOpacity = 0.65f,
                         IsWindStreak = true,
                         IsForeground = true
                     });
                 }
             }
 
-            // 4. Capa de Nubes Bajas (por debajo del casco pero sobre el suelo en Exterior Flight Mode)
+            // 3. Capa de Nubes Bajas en Profundidad (debajo del casco pero sobre el suelo en Exterior Flight Mode)
             if (lowCloudsContainer != null)
             {
                 lowCloudsContainer.Clear();
                 lowCloudItems.Clear();
-                for (int i = 0; i < 5; i++)
+                int lowCount = (database != null && database.maxActiveLowClouds > 0) ? database.maxActiveLowClouds : 6;
+
+                for (int i = 0; i < lowCount; i++)
                 {
+                    CloudCategory cat = null;
+                    Sprite sp = (database != null) ? database.GetRandomCloudSprite(out cat, lowLayerOnly: true) : null;
+                    if (sp == null) continue;
+
                     VisualElement el = new VisualElement();
                     el.AddToClassList("cloud-element");
                     el.pickingMode = PickingMode.Ignore;
-                    Sprite sp = (i % 2 == 0) ? CloudSpriteGenerator.StratusCloud : CloudSpriteGenerator.WispyCloud;
                     el.style.backgroundImage = new StyleBackground(sp);
-                    float w = sp.rect.width * UnityEngine.Random.Range(1.15f, 1.65f);
-                    float h = sp.rect.height * (w / sp.rect.width);
+
+                    float scale = (cat != null) ? UnityEngine.Random.Range(cat.minScale, cat.maxScale) : 1f;
+                    float baseWidth = (cat != null && cat.categoryId == "debil") ? 1400f : 850f;
+                    float w = baseWidth * scale;
+                    float h = w / 2.083f;
                     el.style.width = w;
                     el.style.height = h;
                     el.style.opacity = 0f;
 
-                    float startX = (ReferenceWidth / 5f) * i + UnityEngine.Random.Range(-80f, 80f);
-                    float startY = UnityEngine.Random.Range(420f, 750f);
+                    float startX = (ReferenceWidth / (float)lowCount) * i + UnityEngine.Random.Range(-80f, 80f);
+                    float startY = UnityEngine.Random.Range(420f, 760f);
+
+                    float minSpd = (cat != null) ? cat.minSpeed : 25f;
+                    float maxSpd = (cat != null) ? cat.maxSpeed : 55f;
 
                     lowCloudsContainer.Add(el);
                     lowCloudItems.Add(new CloudItem
@@ -2832,11 +3033,14 @@ namespace ShiftingWinds
                         Y = startY,
                         Width = w,
                         Height = h,
-                        BaseSpeed = UnityEngine.Random.Range(35f, 65f),
+                        BaseSpeed = UnityEngine.Random.Range(minSpd, maxSpd),
                         WavePhase = UnityEngine.Random.Range(0f, Mathf.PI * 2f),
-                        WaveAmp = UnityEngine.Random.Range(4f, 9f),
+                        WaveAmp = UnityEngine.Random.Range(3f, 8f),
+                        ParallaxMult = 0.22f,
+                        TargetOpacity = (cat != null) ? cat.maxOpacity : 0.65f,
                         IsWindStreak = false,
-                        IsForeground = false
+                        IsForeground = false,
+                        Category = cat
                     });
                 }
             }
@@ -2870,7 +3074,7 @@ namespace ShiftingWinds
                 }
                 else
                 {
-                    float targetOp = item.IsForeground ? 0.65f : 0.85f;
+                    float targetOp = item.TargetOpacity;
                     item.Element.style.opacity = Mathf.Lerp(item.Element.resolvedStyle.opacity, targetOp, dt * 4f);
                 }
 
@@ -2878,14 +3082,33 @@ namespace ShiftingWinds
                 {
                     item.X = ReferenceWidth + UnityEngine.Random.Range(30f, 160f);
                     if (item.IsWindStreak)
+                    {
                         item.Y = UnityEngine.Random.Range(100f, 700f);
-                    else if (item.BaseSpeed < 40f)
-                        item.Y = UnityEngine.Random.Range(20f, 160f);
-                    else
-                        item.Y = UnityEngine.Random.Range(150f, 620f);
+                    }
+                    else if (database != null)
+                    {
+                        CloudCategory newCat;
+                        Sprite newSp = database.GetRandomCloudSprite(out newCat);
+                        if (newSp != null && newCat != null)
+                        {
+                            item.Category = newCat;
+                            item.Element.style.backgroundImage = new StyleBackground(newSp);
+                            float scale = UnityEngine.Random.Range(newCat.minScale, newCat.maxScale);
+                            float baseWidth = (newCat.categoryId == "grande") ? 1250f : ((newCat.categoryId == "mediana") ? 950f : ((newCat.categoryId == "pequeña") ? 720f : 1450f));
+                            item.Width = baseWidth * scale;
+                            item.Height = item.Width / 2.083f;
+                            item.Element.style.width = item.Width;
+                            item.Element.style.height = item.Height;
+                            item.BaseSpeed = UnityEngine.Random.Range(newCat.minSpeed, newCat.maxSpeed);
+                            item.TargetOpacity = UnityEngine.Random.Range(newCat.minOpacity, newCat.maxOpacity);
+                            item.ParallaxMult = newCat.parallaxMult;
+                            item.IsForeground = newCat.isForeground;
+                            item.Y = UnityEngine.Random.Range(newCat.minAltitude, newCat.maxAltitude);
+                        }
+                    }
                 }
 
-                float parallaxMult = item.IsForeground ? 0.45f : 0.20f;
+                float parallaxMult = item.ParallaxMult;
                 // Parallax vertical cinemático: al elevarse la cámara, las nubes descienden sutilmente
                 float cloudElevationShift = cameraElevation * (item.IsForeground ? 55f : 30f);
                 item.Element.style.left = item.X + currentPanOffset.x * parallaxMult;
@@ -2902,12 +3125,30 @@ namespace ShiftingWinds
                 if (item.X < -item.Width - 60f)
                 {
                     item.X = ReferenceWidth + UnityEngine.Random.Range(30f, 150f);
+                    if (database != null)
+                    {
+                        CloudCategory lowCat;
+                        Sprite lowSp = database.GetRandomCloudSprite(out lowCat, lowLayerOnly: true);
+                        if (lowSp != null && lowCat != null)
+                        {
+                            item.Category = lowCat;
+                            item.Element.style.backgroundImage = new StyleBackground(lowSp);
+                            float scale = UnityEngine.Random.Range(lowCat.minScale, lowCat.maxScale);
+                            float baseWidth = (lowCat.categoryId == "debil") ? 1400f : 850f;
+                            item.Width = baseWidth * scale;
+                            item.Height = item.Width / 2.083f;
+                            item.Element.style.width = item.Width;
+                            item.Element.style.height = item.Height;
+                            item.BaseSpeed = UnityEngine.Random.Range(lowCat.minSpeed, lowCat.maxSpeed);
+                            item.TargetOpacity = UnityEngine.Random.Range(lowCat.minOpacity, lowCat.maxOpacity);
+                        }
+                    }
                     item.Y = UnityEngine.Random.Range(420f, 750f);
                 }
 
                 item.Element.style.left = item.X + currentPanOffset.x * 0.25f;
                 item.Element.style.top = item.Y + wave + currentPanOffset.y * 0.25f + (cameraElevation * 45f);
-                item.Element.style.opacity = cameraElevation * 0.70f;
+                item.Element.style.opacity = cameraElevation * item.TargetOpacity;
             }
 
             // Física y flotación suave del barco volador
@@ -2950,6 +3191,51 @@ namespace ShiftingWinds
             if (skyElement != null)
             {
                 skyElement.style.top = Mathf.Lerp(0f, -680f, smoothElevation);
+            }
+
+            // Desplazamiento continuo horizontal cíclico y efecto Parallax multícapa:
+            // 0. Capa de Cielo Diurno Panorámico (fondo_cielo_dia_2083x1000_v01): desplazamiento atmosférico sereno
+            float baseBgSpeed = isTraveling ? 35f : (isLanded ? 0f : 12f);
+            float bgScrollSpeed = baseBgSpeed * (isLanded ? 1f : speedMult);
+            skyBgScrollX -= bgScrollSpeed * dt;
+            if (skyBgScrollX <= -4000f)
+                skyBgScrollX += 4000f;
+            else if (skyBgScrollX > 0f)
+                skyBgScrollX -= 4000f;
+
+            if (skyBgTrack != null)
+            {
+                skyBgTrack.style.left = skyBgScrollX + currentPanOffset.x * 0.02f;
+            }
+
+            // 1. Capa Lejana / Profunda (fondo_fondo): movimiento suave y majestuoso
+            float baseDeepSpeed = isTraveling ? 75f : (isLanded ? 0f : 26f);
+            float deepScrollSpeed = baseDeepSpeed * (isLanded ? 1f : speedMult);
+            skyDeepScrollX -= deepScrollSpeed * dt;
+            if (skyDeepScrollX <= -4000f)
+                skyDeepScrollX += 4000f;
+            else if (skyDeepScrollX > 0f)
+                skyDeepScrollX -= 4000f;
+
+            if (skyDeepTrack != null)
+            {
+                skyDeepTrack.style.left = skyDeepScrollX + currentPanOffset.x * 0.04f;
+            }
+
+            // 2. Capa Cercana / Relieve (fondo_frente): desplazamiento más veloz y balanceo atmosférico desfasado
+            float baseForeSpeed = isTraveling ? 180f : (isLanded ? 0f : 68f);
+            float foreScrollSpeed = baseForeSpeed * (isLanded ? 1f : speedMult);
+            skyForeScrollX -= foreScrollSpeed * dt;
+            if (skyForeScrollX <= -4000f)
+                skyForeScrollX += 4000f;
+            else if (skyForeScrollX > 0f)
+                skyForeScrollX -= 4000f;
+
+            if (skyForeTrack != null)
+            {
+                float foreWave = Mathf.Sin(now * 0.65f) * 1.5f;
+                skyForeTrack.style.left = skyForeScrollX + currentPanOffset.x * 0.12f;
+                skyForeTrack.style.top = foreWave;
             }
 
             // Capa de Suelo en Vuelo Exterior con scrolling continuo y sombra del dirigible
@@ -3452,7 +3738,19 @@ namespace ShiftingWinds
         private void UpdateLog()
         {
             IReadOnlyList<string> lines = controller.LogLines;
-            int start = Mathf.Max(0, lines.Count - 9);
+            if (lines.Count > lastSeenLogCount && lines.Count > 0)
+            {
+                string latest = lines[lines.Count - 1];
+                if (logToastText != null)
+                {
+                    logToastText.text = latest;
+                    logToastTimer = 4.5f;
+                    logToast?.RemoveFromClassList("hidden");
+                }
+                lastSeenLogCount = lines.Count;
+            }
+
+            int start = Mathf.Max(0, lines.Count - 25);
             StringBuilder builder = new StringBuilder();
             for (int i = start; i < lines.Count; i++)
             {
@@ -3461,7 +3759,59 @@ namespace ShiftingWinds
                 builder.Append(lines[i]);
             }
 
-            logText.text = builder.Length > 0 ? builder.ToString() : Localization.T("ui.log.empty");
+            if (logText != null)
+                logText.text = builder.Length > 0 ? builder.ToString() : Localization.T("ui.log.empty");
+        }
+
+        public static string FormatCapacityDots(int current, int max)
+        {
+            if (max <= 0) return string.Empty;
+            StringBuilder sb = new StringBuilder(max);
+            for (int i = 0; i < max; i++)
+            {
+                sb.Append(i < current ? '●' : '○');
+            }
+            return sb.ToString();
+        }
+
+        private void UpdateCrewInspector(CrewMember crew, bool hasSelection)
+        {
+            if (crewInspectorDrawer == null)
+                return;
+
+            if (crew == null || !hasSelection)
+            {
+                crewInspectorDrawer.AddToClassList("hidden");
+                return;
+            }
+
+            crewInspectorDrawer.RemoveFromClassList("hidden");
+
+            if (inspectorName != null) inspectorName.text = crew.FullName;
+            if (inspectorAssignment != null) inspectorAssignment.text = crew.AssignmentLabel;
+
+            bool hasPortrait = crew.Definition != null && crew.Definition.portrait != null;
+            if (inspectorPortraitBox != null)
+                inspectorPortraitBox.style.backgroundColor = crew.Definition != null ? crew.Definition.placeholderColor : Color.clear;
+            if (inspectorPortrait != null)
+                inspectorPortrait.sprite = hasPortrait ? crew.Definition.portrait : null;
+            if (inspectorInitials != null)
+            {
+                inspectorInitials.style.display = hasPortrait ? DisplayStyle.None : DisplayStyle.Flex;
+                inspectorInitials.text = crew.Definition != null ? crew.Definition.Initials : "?";
+                inspectorInitials.style.color = GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
+            }
+
+            if (inspectorStatS != null) inspectorStatS.text = crew.Strength.ToString();
+            if (inspectorStatH != null) inspectorStatH.text = crew.Health.ToString("0");
+            if (inspectorStatI != null) inspectorStatI.text = crew.Intelligence.ToString();
+            if (inspectorStatF != null) inspectorStatF.text = crew.Faith.ToString();
+            if (inspectorStatT != null) inspectorStatT.text = crew.Trauma.ToString("0");
+
+            SetBar(inspectorHungerFill, inspectorHungerVal, crew.Hunger);
+            SetBar(inspectorEnergyFill, inspectorEnergyVal, crew.Energy);
+            SetBar(inspectorMoraleFill, inspectorMoraleVal, crew.Morale);
+            SetBar(inspectorHealthFill, inspectorHealthVal, crew.Health);
         }
 
         private void UpdateGameOver(GameState state)
@@ -5432,7 +5782,7 @@ namespace ShiftingWinds
                     if (BadgeName != null)
                         BadgeName.text = Localization.RoomName(definition.type).ToUpperInvariant();
                     if (BadgeCount != null)
-                        BadgeCount.text = $"[{room.Workers.Count}/{room.Capacity}]";
+                        BadgeCount.text = FormatCapacityDots(room.Workers.Count, room.Capacity);
 
                     Badge.EnableInClassList("full", room.IsFull);
                 }
@@ -5665,6 +6015,9 @@ namespace ShiftingWinds
             public readonly Label MoraleValue;
             public readonly Label HealthValue;
             public readonly Button Hit;
+            public readonly VisualElement StatusDotHunger;
+            public readonly VisualElement StatusDotEnergy;
+            public readonly VisualElement StatusDotMorale;
             public CrewMember Crew { get; private set; }
 
             public CrewCardUI(VisualElement root)
@@ -5693,7 +6046,10 @@ namespace ShiftingWinds
                 MoraleValue = root.Q<Label>("card-morale-value");
                 HealthValue = root.Q<Label>("card-health-value");
                 Hit = root.Q<Button>("card-hit");
-                Portrait.scaleMode = ScaleMode.ScaleAndCrop;
+                StatusDotHunger = root.Q<VisualElement>("status-dot-hunger");
+                StatusDotEnergy = root.Q<VisualElement>("status-dot-energy");
+                StatusDotMorale = root.Q<VisualElement>("status-dot-morale");
+                if (Portrait != null) Portrait.scaleMode = ScaleMode.ScaleAndCrop;
             }
 
             public void SetCrew(CrewMember crew, bool selected)
@@ -5702,46 +6058,66 @@ namespace ShiftingWinds
                 if (crew == null)
                 {
                     Root.style.display = DisplayStyle.None;
-                    Hit.SetEnabled(false);
+                    if (Hit != null) Hit.SetEnabled(false);
                     return;
                 }
 
                 Root.style.display = DisplayStyle.Flex;
-                Hit.SetEnabled(true);
+                if (Hit != null) Hit.SetEnabled(true);
                 if (selected)
                     Root.AddToClassList("selected");
                 else
                     Root.RemoveFromClassList("selected");
 
                 bool hasPortrait = crew.Definition != null && crew.Definition.portrait != null;
-                PortraitBox.style.backgroundColor = crew.Definition != null ? crew.Definition.placeholderColor : Color.clear;
-                Portrait.sprite = hasPortrait ? crew.Definition.portrait : null;
-                Initials.style.display = hasPortrait ? DisplayStyle.None : DisplayStyle.Flex;
-                Initials.text = crew.Definition != null ? crew.Definition.Initials : "?";
-                Initials.style.color = GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
+                if (PortraitBox != null)
+                    PortraitBox.style.backgroundColor = crew.Definition != null ? crew.Definition.placeholderColor : Color.clear;
+                if (Portrait != null)
+                    Portrait.sprite = hasPortrait ? crew.Definition.portrait : null;
+                if (Initials != null)
+                {
+                    Initials.style.display = hasPortrait ? DisplayStyle.None : DisplayStyle.Flex;
+                    Initials.text = crew.Definition != null ? crew.Definition.Initials : "?";
+                    Initials.style.color = GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
+                }
 
-                Name.text = crew.FullName;
-                Assignment.text = crew.AssignmentLabel;
-                if (crew.AssignedRoom != null)
-                    Assignment.AddToClassList("is-active");
-                else
-                    Assignment.RemoveFromClassList("is-active");
+                if (Name != null) Name.text = crew.FullName;
+                if (Assignment != null)
+                {
+                    Assignment.text = crew.AssignmentLabel;
+                    if (crew.AssignedRoom != null)
+                        Assignment.AddToClassList("is-active");
+                    else
+                        Assignment.RemoveFromClassList("is-active");
+                }
 
-                StatS.text = crew.Strength.ToString();
-                StatH.text = crew.Health.ToString("0");
-                StatI.text = crew.Intelligence.ToString();
-                StatF.text = crew.Faith.ToString();
-                StatT.text = crew.Trauma.ToString("0");
+                if (StatS != null) StatS.text = crew.Strength.ToString();
+                if (StatH != null) StatH.text = crew.Health.ToString("0");
+                if (StatI != null) StatI.text = crew.Intelligence.ToString();
+                if (StatF != null) StatF.text = crew.Faith.ToString();
+                if (StatT != null) StatT.text = crew.Trauma.ToString("0");
 
-                HungerLabel.text = Localization.T("ui.carnet.hunger");
-                EnergyLabel.text = Localization.T("ui.carnet.energy");
-                MoraleLabel.text = Localization.T("ui.carnet.morale");
-                HealthLabel.text = Localization.T("ui.carnet.health");
+                if (HungerLabel != null) HungerLabel.text = Localization.T("ui.carnet.hunger");
+                if (EnergyLabel != null) EnergyLabel.text = Localization.T("ui.carnet.energy");
+                if (MoraleLabel != null) MoraleLabel.text = Localization.T("ui.carnet.morale");
+                if (HealthLabel != null) HealthLabel.text = Localization.T("ui.carnet.health");
 
-                SetBar(HungerFill, HungerValue, crew.Hunger);
-                SetBar(EnergyFill, EnergyValue, crew.Energy);
-                SetBar(MoraleFill, MoraleValue, crew.Morale);
-                SetBar(HealthFill, HealthValue, crew.Health);
+                if (HungerFill != null) SetBar(HungerFill, HungerValue, crew.Hunger);
+                if (EnergyFill != null) SetBar(EnergyFill, EnergyValue, crew.Energy);
+                if (MoraleFill != null) SetBar(MoraleFill, MoraleValue, crew.Morale);
+                if (HealthFill != null)
+                {
+                    float hpNorm = Mathf.Clamp01(crew.Health / 100f);
+                    HealthFill.style.width = Length.Percent(hpNorm * 100f);
+                    if (HealthValue != null) HealthValue.text = crew.Health.ToString("0");
+                    if (hpNorm < 0.25f) HealthFill.style.backgroundColor = new Color(0.9f, 0.25f, 0.2f, 1f);
+                    else if (hpNorm < 0.5f) HealthFill.style.backgroundColor = new Color(0.95f, 0.7f, 0.2f, 1f);
+                    else HealthFill.style.backgroundColor = new Color(0.18f, 0.8f, 0.44f, 1f);
+                }
+
+                if (StatusDotHunger != null) StatusDotHunger.EnableInClassList("hidden", crew.Hunger >= 30f);
+                if (StatusDotEnergy != null) StatusDotEnergy.EnableInClassList("hidden", crew.Energy >= 30f);
+                if (StatusDotMorale != null) StatusDotMorale.EnableInClassList("hidden", crew.Morale >= 30f);
             }
         }
 

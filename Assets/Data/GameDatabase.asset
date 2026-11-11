@@ -108,6 +108,85 @@ MonoBehaviour:
   shipBalloonSprite: {fileID: 21300000, guid: cd57155c57e7d074fb4b7dd8bb86eec4, type: 3}
   shipInteriorHullSprite: {fileID: 21300000, guid: a6e0942455c9bf94c9830b767da357b8, type: 3}
   shipLandedSprite: {fileID: 0}
-  skySprite: {fileID: 21300000, guid: dc06169ef31dc5b4286e8e0778186fbe, type: 3}
+  skySprite: {fileID: 21300000, guid: be08bbd567513a44d9c8f4eeaab93e20, type: 3}
+  skyForeSprite: {fileID: 21300000, guid: fbc3d7f2d9da13e4689647ce2c013ffb, type: 3}
+  skyDaySprite: {fileID: 21300000, guid: 22e3ebc0b1309f1459aa126020db2ff8, type: 3}
+  terrainDeepSprite: {fileID: 21300000, guid: be08bbd567513a44d9c8f4eeaab93e20, type: 3}
+  terrainForeSprite: {fileID: 21300000, guid: fbc3d7f2d9da13e4689647ce2c013ffb, type: 3}
+  maxActiveClouds: 14
+  maxActiveLowClouds: 6
+  cloudCategories:
+  - categoryId: grande
+    displayName: "C\xFAmulos Grandes (Hero Clouds)"
+    sprites:
+    - {fileID: 21300000, guid: 95bbf0017375cbc4c8a9bd79f85d9d37, type: 3}
+    spawnWeight: 0.2
+    minSpeed: 20
+    maxSpeed: 38
+    minScale: 1
+    maxScale: 1.35
+    minAltitude: 60
+    maxAltitude: 450
+    minOpacity: 0.75
+    maxOpacity: 0.95
+    parallaxMult: 0.18
+    isForeground: 0
+    allowInLowLayer: 0
+  - categoryId: mediana
+    displayName: "C\xFAmulos Medianos (Cuerpo Principal)"
+    sprites:
+    - {fileID: 21300000, guid: cb77d7e942cca7240992002cdaacabcc, type: 3}
+    - {fileID: 21300000, guid: 9e4bc745c882fec42a7a8025a0003cf5, type: 3}
+    - {fileID: 21300000, guid: 7f0945afd346e31449ce3adab977f16f, type: 3}
+    - {fileID: 21300000, guid: 70b7c09cb26f72247a29ef5f4756b552, type: 3}
+    - {fileID: 21300000, guid: 866cb0f80170f4c4f9c0cebd31b5423e, type: 3}
+    spawnWeight: 0.4
+    minSpeed: 35
+    maxSpeed: 65
+    minScale: 0.85
+    maxScale: 1.2
+    minAltitude: 100
+    maxAltitude: 580
+    minOpacity: 0.7
+    maxOpacity: 0.9
+    parallaxMult: 0.25
+    isForeground: 0
+    allowInLowLayer: 0
+  - categoryId: "peque\xF1a"
+    displayName: "Jirones R\xE1pidos y Peque\xF1os"
+    sprites:
+    - {fileID: 21300000, guid: 21535e2d85f399f41a9f070143454475, type: 3}
+    - {fileID: 21300000, guid: 3515afb34a1c51543ad2616ef016ff83, type: 3}
+    spawnWeight: 0.2
+    minSpeed: 65
+    maxSpeed: 110
+    minScale: 0.75
+    maxScale: 1.1
+    minAltitude: 150
+    maxAltitude: 650
+    minOpacity: 0.55
+    maxOpacity: 0.8
+    parallaxMult: 0.35
+    isForeground: 1
+    allowInLowLayer: 1
+  - categoryId: debil
+    displayName: "Estratos Tenues y Velo Atmosf\xE9rico"
+    sprites:
+    - {fileID: 21300000, guid: 475bba206e62d9e41b294fe97f9d1aed, type: 3}
+    - {fileID: 21300000, guid: 981d23b122ff345459db5cd70bf6365d, type: 3}
+    - {fileID: 21300000, guid: 50d2f4b1d50e37a4590390859769fce7, type: 3}
+    - {fileID: 21300000, guid: 725651283b510624a9e0000746f37819, type: 3}
+    spawnWeight: 0.25
+    minSpeed: 15
+    maxSpeed: 32
+    minScale: 1.1
+    maxScale: 1.55
+    minAltitude: 30
+    maxAltitude: 350
+    minOpacity: 0.3
+    maxOpacity: 0.6
+    parallaxMult: 0.12
+    isForeground: 0
+    allowInLowLayer: 1
   windShiftBannerSprite: {fileID: 0}
   windShiftAudio: {fileID: 0}
