@@ -569,7 +569,7 @@
 
 .log-text {
     font-size: 12px;
-    color: var(--muted);
+    color: #e0e8f2;
     white-space: normal;
     margin-top: 4px;
     overflow: hidden;
@@ -880,10 +880,10 @@
     top: 76px;
     width: 440px;
     height: 320px;
-    background-color: rgba(16, 24, 34, 0.96);
+    background-color: rgba(13, 19, 27, 0.98);
     border-radius: 14px;
     border-width: 1.5px;
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(240, 173, 78, 0.45);
     padding: 12px 16px;
     flex-direction: column;
 }

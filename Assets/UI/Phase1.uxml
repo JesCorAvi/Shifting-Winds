@@ -27,6 +27,43 @@
         <ui:VisualElement name="ground" class="ground" />
         <ui:VisualElement name="clouds-container" class="clouds-container" picking-mode="Ignore" />
 
+        <ui:VisualElement name="ship" class="ship">
+            <ui:VisualElement name="ship-propeller" class="ship-propeller" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-balloon" class="ship-balloon" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-interior-hull" class="ship-interior-hull" picking-mode="Ignore" />
+            <ui:VisualElement name="room-layer" class="layer" />
+            <ui:VisualElement name="ship-exterior-cover" class="ship-exterior-cover" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-perspective-masts" class="ship-perspective-masts" picking-mode="Ignore" />
+            <ui:VisualElement name="exterior-stations-layer" class="layer" picking-mode="Ignore">
+                <ui:VisualElement name="prop-mast" class="ship-prop-mast" picking-mode="Ignore" />
+                <ui:VisualElement name="station-helm" class="exterior-station station-helm">
+                    <ui:VisualElement name="prop-wheel" class="ship-prop-wheel" picking-mode="Ignore" />
+                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
+                        <ui:Label name="station-helm-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
+                        <ui:Label name="station-helm-title" class="station-badge-title" text="TIMÓN" picking-mode="Ignore" />
+                        <ui:Label name="station-helm-cap" class="station-badge-cap" text="0/1" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="station-mast" class="exterior-station station-mast">
+                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
+                        <ui:Label name="station-mast-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
+                        <ui:Label name="station-mast-title" class="station-badge-title" text="MÁSTIL" picking-mode="Ignore" />
+                        <ui:Label name="station-mast-cap" class="station-badge-cap" text="0/2" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="station-vigia" class="exterior-station station-vigia">
+                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
+                        <ui:Label name="station-vigia-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
+                        <ui:Label name="station-vigia-title" class="station-badge-title" text="VIGÍA" picking-mode="Ignore" />
+                        <ui:Label name="station-vigia-cap" class="station-badge-cap" text="0/1" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="crew-deck" class="layer" />
+        </ui:VisualElement>
+        <ui:VisualElement name="fore-wind-container" class="fore-wind-container" picking-mode="Ignore" />
+
+        <!-- ==================== CAPA DE INTERFAZ HUD (Siempre sobre el dirigible) ==================== -->
         <ui:VisualElement name="top-bar" class="top-bar-floating" picking-mode="Ignore">
             <!-- Píldora Superior Izquierda: Recursos Compactos (Badge + Número) -->
             <ui:VisualElement name="top-left-pill" class="hud-pill top-left-pill" picking-mode="Position">
@@ -101,42 +138,6 @@
         <ui:VisualElement name="view-mode-pill" class="view-mode-pill hidden" picking-mode="Ignore">
             <ui:Label name="view-mode-label" text="MODO NAVEGACIÓN EXTERIOR" class="view-mode-label" />
         </ui:VisualElement>
-
-        <ui:VisualElement name="ship" class="ship">
-            <ui:VisualElement name="ship-propeller" class="ship-propeller" picking-mode="Ignore" />
-            <ui:VisualElement name="ship-balloon" class="ship-balloon" picking-mode="Ignore" />
-            <ui:VisualElement name="ship-interior-hull" class="ship-interior-hull" picking-mode="Ignore" />
-            <ui:VisualElement name="room-layer" class="layer" />
-            <ui:VisualElement name="ship-exterior-cover" class="ship-exterior-cover" picking-mode="Ignore" />
-            <ui:VisualElement name="ship-perspective-masts" class="ship-perspective-masts" picking-mode="Ignore" />
-            <ui:VisualElement name="exterior-stations-layer" class="layer" picking-mode="Ignore">
-                <ui:VisualElement name="prop-mast" class="ship-prop-mast" picking-mode="Ignore" />
-                <ui:VisualElement name="station-helm" class="exterior-station station-helm">
-                    <ui:VisualElement name="prop-wheel" class="ship-prop-wheel" picking-mode="Ignore" />
-                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
-                        <ui:Label name="station-helm-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
-                        <ui:Label name="station-helm-title" class="station-badge-title" text="TIMÓN" picking-mode="Ignore" />
-                        <ui:Label name="station-helm-cap" class="station-badge-cap" text="0/1" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="station-mast" class="exterior-station station-mast">
-                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
-                        <ui:Label name="station-mast-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
-                        <ui:Label name="station-mast-title" class="station-badge-title" text="MÁSTIL" picking-mode="Ignore" />
-                        <ui:Label name="station-mast-cap" class="station-badge-cap" text="0/2" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="station-vigia" class="exterior-station station-vigia">
-                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
-                        <ui:Label name="station-vigia-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
-                        <ui:Label name="station-vigia-title" class="station-badge-title" text="VIGÍA" picking-mode="Ignore" />
-                        <ui:Label name="station-vigia-cap" class="station-badge-cap" text="0/1" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="crew-deck" class="layer" />
-        </ui:VisualElement>
-        <ui:VisualElement name="fore-wind-container" class="fore-wind-container" picking-mode="Ignore" />
 
         <ui:VisualElement name="bottom-bar" class="bottom-bar-floating" picking-mode="Ignore">
             <!-- Esquina Inferior Izquierda: Tripulación + Inspector Contextual -->
@@ -787,7 +788,7 @@
 
                 <!-- Pie de Menú: Versión e Idioma Rápido -->
                 <ui:VisualElement class="main-menu-footer">
-                    <ui:Label name="menu-version" text="v0.9.4 Prototipo • Antigravity Engine" class="main-menu-version" />
+                    <ui:Label name="menu-version" text="v0.9.4 Prototipo" class="main-menu-version" />
                     <ui:Button name="menu-btn-quick-lang" text="ES / EN" class="btn secondary menu-quick-lang-btn" />
                 </ui:VisualElement>
             </ui:VisualElement>

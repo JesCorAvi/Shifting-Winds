@@ -2012,8 +2012,8 @@ MonoBehaviour:
     english: "{0} \u2022 Turn {1} \u2022 {2} crew"
     spanish: "{0} \u2022 Turno {1} \u2022 {2} tripulantes"
   - key: menu.version
-    english: "v0.9.4 Prototype \u2022 Antigravity Engine"
-    spanish: "v0.9.4 Prototipo \u2022 Antigravity Engine"
+    english: "v0.9.4 Prototype"
+    spanish: "v0.9.4 Prototipo"
   - key: menu.tagline
     english: Sail the skies, guide your crew, and endure the shifting currents.
     spanish: "Surca los cielos, gu\xEDa a tu tripulaci\xF3n y sobrevive a las corrientes
