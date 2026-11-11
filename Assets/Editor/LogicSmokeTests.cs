@@ -271,6 +271,19 @@ namespace ShiftingWinds.Editor
                 int score = stats.Score(20);
                 Check(score > 0, "score is positive");
                 Check(stats.Score(30) > score, "score grows with turns");
+
+                // Verificación de plantillas del Asistente de Eventos
+                var window = ScriptableObject.CreateInstance<EventManagerEditorWindow>();
+                var presetEvt = ScriptableObject.CreateInstance<RelationshipEventDefinition>();
+                for (int p = 0; p <= 4; p++)
+                {
+                    window.ApplyPreset(presetEvt, p);
+                    Check(!string.IsNullOrEmpty(presetEvt.titleSpanish), $"preset {p} sets spanish title");
+                    Check(!string.IsNullOrEmpty(presetEvt.titleEnglish), $"preset {p} sets english title");
+                    Check(presetEvt.options != null && presetEvt.options.Count > 0, $"preset {p} sets options");
+                }
+                Object.DestroyImmediate(presetEvt);
+                Object.DestroyImmediate(window);
             }
             finally
             {

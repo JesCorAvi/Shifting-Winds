@@ -505,6 +505,11 @@ namespace ShiftingWinds
             return resolution;
         }
 
+        public static string DescribeEffects(EventOutcome outcome)
+        {
+            return DescribeEffects(outcome, null, null, null);
+        }
+
         public static string DescribeEffects(EventOutcome outcome, CrewMember involved)
         {
             return DescribeEffects(outcome, involved, null, null);

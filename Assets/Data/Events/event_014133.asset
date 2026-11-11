@@ -1,0 +1,336 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd440105891dc47469bf2ec73b646131, type: 3}
+  m_Name: event_014133
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.RelationshipEventDefinition
+  eventId: relationship_breakup
+  category: 3
+  titleKey: event.relationship_breakup.title
+  descriptionKey: event.relationship_breakup.desc
+  titleEnglish: 'An Unexpected Spark: {0} & {1}'
+  titleSpanish: 'Una Chispa Inesperada: {0} y {1}'
+  descriptionEnglish: While working under harsh conditions, {0} and {1} unexpectedly
+    see a different side of each other. The frost begins to melt.
+  descriptionSpanish: Trabajando bajo duras condiciones, {0} y {1} descubren una
+    faceta inesperada del otro. El hielo comienza a derretirse.
+  minTurn: 1
+  maxTurn: 0
+  cooldownTurns: 4
+  weight: 1
+  isOneShot: 0
+  minLivingCrew: 1
+  maxLivingCrew: 0
+  requireInjuredCrew: 0
+  requireHighTraumaCrew: 0
+  requireTraitInCrew: 0
+  requiredCrewTrait: 8
+  requireLowFood: 0
+  maxFoodThreshold: 4
+  requireHighFood: 0
+  minFoodThreshold: 15
+  requireLowMaterials: 0
+  maxMaterialsThreshold: 3
+  requireLowIntegrity: 0
+  maxIntegrityThreshold: 40
+  navigationState: 0
+  requireSpecificBiome: 0
+  requiredBiome: 0
+  minThreatTier: 0
+  maxThreatTier: 0
+  requiresBuiltRoom: 0
+  requiredRoom: 0
+  options:
+  - labelKey: 
+    labelEnglish: Acknowledge the connection and forgive
+    labelSpanish: "Reconocer la conexi\xF3n y perdonar"
+    requiredTrait: 8
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: Against all odds, old grudges wash away in an intense surge of
+        affection.
+      textSpanish: "Contra todo pron\xF3stico, viejos rencores se desvanecen en una
+        intensa ola de afecto sincero."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 1
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 1
+      targetRelationshipTier: 4
+      forcedExactAffinity: 80
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 25
+      pairHealth: 0
+      pairEnergy: 0
+  - labelKey: 
+    labelEnglish: Call a temporary truce
+    labelSpanish: Pactar una tregua neutral
+    requiredTrait: 8
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: They shake hands and agree to put animosity aside for the ship's
+        survival.
+      textSpanish: "Se dan la mano y acuerdan dejar a un lado la animadversi\xF3n
+        por el bien del barco."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 1
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 1
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+  requireSpecificTier: 1
+  requiredTier: 4
+  allowMultipleTiers: 1
+  allowedTiers: 0000000001000000
+  requiresSharingRoom: 0
+  boostingTraits: 
+  boostingTraitMultiplier: 1.5

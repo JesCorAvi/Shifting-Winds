@@ -2387,3 +2387,60 @@ MonoBehaviour:
   - key: event.effect.pair_affinity
     english: Couple bond {0}
     spanish: "V\xEDnculo de pareja {0}"
+  - key: event.ship_event_014038.title
+    english: Ration Discovery
+    spanish: Descubrimiento de Provisiones
+  - key: event.ship_event_014038.desc
+    english: A sealed crate of edible provisions was found beneath the floorboards.
+    spanish: "Se ha encontrado un caj\xF3n sellado con v\xEDveres comestibles bajo
+      las tablas del suelo."
+  - key: event.ship_event_014038.opt1.label
+    english: Inspect and distribute food
+    spanish: Inspeccionar y repartir comida
+  - key: event.ship_event_014038.opt1.default
+    english: The supplies are in good condition. The crew enjoys an unexpected meal.
+    spanish: "Las provisiones est\xE1n en buen estado. La tripulaci\xF3n disfruta
+      de un fest\xEDn inesperado."
+  - key: event.ship_event_014049.title
+    english: Ration Discovery
+    spanish: Descubrimiento de Provisiones
+  - key: event.ship_event_014049.desc
+    english: A sealed crate of edible provisions was found beneath the floorboards.
+    spanish: "Se ha encontrado un caj\xF3n sellado con v\xEDveres comestibles bajo
+      las tablas del suelo."
+  - key: event.ship_event_014049.opt1.label
+    english: Inspect and distribute food
+    spanish: Inspeccionar y repartir comida
+  - key: event.ship_event_014049.opt1.default
+    english: The supplies are in good condition. The crew enjoys an unexpected meal.
+    spanish: "Las provisiones est\xE1n en buen estado. La tripulaci\xF3n disfruta
+      de un fest\xEDn inesperado."
+  - key: event.relationship_breakup.title
+    english: 'Bitter Estrangement: {0} & {1}'
+    spanish: 'Distanciamiento Amargo: {0} y {1}'
+  - key: event.relationship_breakup.desc
+    english: Tension between {0} and {1} reaches a boiling point over shared duties.
+      Words are exchanged that cannot be taken back.
+    spanish: "La tensi\xF3n entre {0} y {1} llega a un punto cr\xEDtico durante sus
+      labores. Se dicen cosas hirientes que no se pueden retirar."
+  - key: event.relationship_breakup.opt1.label
+    english: Accept the distance and part ways
+    spanish: Aceptar el distanciamiento y separarse
+  - key: event.relationship_breakup.opt1.default
+    english: They decide to keep their distance. The warmth that once bonded them
+      turns into enmity.
+    spanish: "Deciden mantener la distancia. El v\xEDnculo que una vez los uni\xF3
+      se enfr\xEDa hasta convertirse en enemistad."
+  - key: event.relationship_breakup.opt2.label
+    english: Try to intervene and de-escalate
+    spanish: "Intentar mediar para calmar los \xE1nimos"
+  - key: event.relationship_breakup.opt2.default
+    english: A calm intervention prevents disaster. They agree to disagree, stepping
+      back into tense rivalry.
+    spanish: "Una intervenci\xF3n sosegada evita el desastre. Acuerdan discrepar,
+      retrocediendo a una tensa rivalidad."
+  - key: event.relationship_breakup.opt2.fail
+    english: The attempt to mediate backfires horribly. Accusations fly and deep
+      resentment takes root.
+    spanish: "El intento de mediar empeora todo dr\xE1sticamente. Vuelan acusaciones
+      y nace un profundo resentimiento."
