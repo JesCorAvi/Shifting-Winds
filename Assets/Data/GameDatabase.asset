@@ -125,6 +125,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: a6ed066c4b44ecf459a7cc1725c075d7, type: 3}
   - {fileID: 21300000, guid: 1f446815941ff0b40a92e178fa7d9ef2, type: 3}
   fishingRodSprite: {fileID: 21300000, guid: 5a3519ce55c2eb94aa8d1fef8395ab30, type: 3}
+  fishingBaitSprite: {fileID: 0}
   maxActiveClouds: 14
   maxActiveLowClouds: 6
   cloudCategories:

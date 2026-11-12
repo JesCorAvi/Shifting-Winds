@@ -40,6 +40,25 @@ MonoBehaviour:
   healthLossNoEnergy: 3
   healthRecovery: 2
   healthRecoveryThreshold: 50
+  secondsPerDay: 180
+  secondsPerCycle: 60
+  criticalHungerThreshold: 25
+  criticalEnergyThreshold: 20
+  nightEnergyRestThreshold: 45
+  eatingDuration: 10
+  eatingHungerRestore: 80
+  hungerRecoveryPerSecond: 8
+  sleepEnergyRecoveryPerSecond: 4
+  affinityRatePerSecond: 0.08
+  workEnergyCostPerSecond: 0.5
+  idleEnergyRecoveryPerSecond: 0.2
+  hungerDecayPerSecond: 0.35
+  aiPriorityEvaluationInterval: 1.5
+  minEventIntervalSeconds: 45
+  maxEventIntervalSeconds: 120
+  minWindShiftHours: 8
+  maxWindShiftHours: 16
+  windShiftWarningHours: 2
   foodBasePerWorker: 2.2
   foodPerStrength: 0.25
   repairBasePerWorker: 1.4
