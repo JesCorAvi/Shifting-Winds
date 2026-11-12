@@ -241,7 +241,7 @@ namespace ShiftingWinds
                 : string.Empty;
         }
 
-        private static void ReplenishNodes(GameState state, List<string> log)
+        public static void ReplenishNodes(GameState state, List<string> log)
         {
             for (int i = 0; i < state.Map.Nodes.Count && i < state.MapNodes.Count; i++)
             {

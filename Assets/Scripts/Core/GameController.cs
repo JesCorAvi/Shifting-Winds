@@ -8,7 +8,7 @@ namespace ShiftingWinds
     /// Punto de entrada de las acciones del jugador. Contiene el estado y
     /// notifica a la UI; las reglas concretas viven en los sistemas.
     /// </summary>
-    public class GameController : MonoBehaviour
+    public partial class GameController : MonoBehaviour
     {
         public static GameController Instance { get; private set; }
 
@@ -62,6 +62,7 @@ namespace ShiftingWinds
             PendingEvent = null;
             LastEventResolution = null;
             ResetLootResult();
+            SimulationTime?.SetPausedByModal(false);
             pendingLooters.Clear();
             pendingLootNodeIndex = -1;
             debugEventCursor = 0;
@@ -279,6 +280,7 @@ namespace ShiftingWinds
             PendingEvent = null;
             LastEventResolution = null;
             ResetLootResult();
+            SimulationTime?.SetPausedByModal(false);
 
             if (wasLoot && !State.IsGameOver && State.Map != null && State.Map.IsLanded)
                 TryTriggerLootDanger();
@@ -547,6 +549,7 @@ namespace ShiftingWinds
             PendingEvent = null;
             LastEventResolution = null;
             ResetLootResult();
+            SimulationTime?.SetPausedByModal(false);
             pendingLooters.Clear();
             pendingLootNodeIndex = -1;
             debugEventCursor = 0;
@@ -612,6 +615,11 @@ namespace ShiftingWinds
             }
         }
 
+        public void CheckTurnEvent()
+        {
+            TryTriggerEvent();
+        }
+
         private void TryTriggerEvent()
         {
             if (EventSystem.TryTriggerTurnEvent(State, eventPool, out EventDefinition evt, out CrewMember pA, out CrewMember pB))
@@ -650,6 +658,7 @@ namespace ShiftingWinds
             PendingEvent = evt;
             LastEventResolution = null;
             ResetLootResult();
+            SimulationTime?.SetPausedByModal(true);
 
             string title;
             if (pairA != null && pairB != null)

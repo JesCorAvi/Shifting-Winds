@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 22e3ebc0b1309f1459aa126020db2ff8
+guid: d57607b7f5627f24db93d59dea11c454
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3709521566398532326
-    second: fondo_cielo_dia_2083x1000_v01_0
+      213: 5031442615729995789
+    second: fondo_tierra_lateral_hierba_v01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fondo_cielo_dia_2083x1000_v01_0
+      name: fondo_tierra_lateral_hierba_v01_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 2083
-        height: 1000
+        height: 185
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6eac5d3f53eda7330800000000000000
-      internalID: 3709521566398532326
+      spriteID: d00495ab66643d540800000000000000
+      internalID: 5031442615729995789
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fondo_cielo_dia_2083x1000_v01_0: 3709521566398532326
+      fondo_tierra_lateral_hierba_v01_0: 5031442615729995789
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

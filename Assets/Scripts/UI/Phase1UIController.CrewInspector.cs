@@ -113,6 +113,7 @@ namespace ShiftingWinds
             SetBar(inspectorEnergyFill, inspectorEnergyVal, crew.Energy);
             SetBar(inspectorMoraleFill, inspectorMoraleVal, crew.Morale);
             SetBar(inspectorHealthFill, inspectorHealthVal, crew.Health);
+            UpdateCrewJobsUI(crew);
         }
 
         public void OpenCarnet(CrewMember crew)
@@ -181,6 +182,7 @@ namespace ShiftingWinds
             SetBar(carnetEnergyFill, carnetEnergyValue, crew.Energy);
             SetBar(carnetMoraleFill, carnetMoraleValue, crew.Morale);
             SetBar(carnetHealthFill, carnetHealthValue, crew.Health);
+            UpdateCrewJobsUI(crew);
 
             carnetRestButton.SetEnabled(true);
             carnetUnassignButton.SetEnabled(crew.AssignedRoom != null);

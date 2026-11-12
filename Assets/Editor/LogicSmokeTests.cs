@@ -284,6 +284,77 @@ namespace ShiftingWinds.Editor
                 }
                 Object.DestroyImmediate(presetEvt);
                 Object.DestroyImmediate(window);
+
+                // ==================== SMOKE TESTS: TIEMPO REAL Y PRIORIDADES AUTÓNOMAS (ESTILO KENSHI) ====================
+                // 1. Fallback de prioridades Kenshi
+                CrewMember testWorker1 = state.Crew[0];
+                CrewMember testWorker2 = state.Crew[1];
+
+                if (testWorker1.AssignedRoom != null) testWorker1.AssignedRoom.Unassign(testWorker1);
+                if (testWorker2.AssignedRoom != null) testWorker2.AssignedRoom.Unassign(testWorker2);
+                testWorker1.ActivityState = CrewActivityState.Idle;
+                testWorker2.ActivityState = CrewActivityState.Idle;
+
+                testWorker1.JobPriorities = new List<CrewJobType> { CrewJobType.Helm, CrewJobType.Repair };
+                testWorker2.JobPriorities = new List<CrewJobType> { CrewJobType.Helm, CrewJobType.Repair };
+
+                state.Integrity = 80f; // Forzar que Reparación requiera trabajo
+                CrewAutonomousAISystem.EvaluateJobPriorities(testWorker1, state, config);
+                CrewAutonomousAISystem.EvaluateJobPriorities(testWorker2, state, config);
+
+                Check(testWorker1.AssignedRoom == state.ExteriorHelm && testWorker1.CurrentJob == CrewJobType.Helm, "Kenshi Priority 1: worker1 claimed ExteriorHelm");
+                Check(testWorker2.AssignedRoom != null && testWorker2.AssignedRoom.Type == RoomType.Workshop && testWorker2.CurrentJob == CrewJobType.Repair, "Kenshi Priority 2 Fallback: worker2 fell back to Workshop because Helm was full");
+
+                // 2. Interrupción por Supervivencia: Hambre y Sueño
+                // Prueba de Hambre crítica (< 25%)
+                testWorker2.Hunger = 15f;
+                state.Food = 5;
+                CrewAutonomousAISystem.Update(state, 0.1f);
+                Check(testWorker2.ActivityState == CrewActivityState.WalkingToKitchen, "critical hunger interrupts work and routes worker to kitchen");
+                Check(testWorker2.TargetRoom != null && testWorker2.TargetRoom.Type == RoomType.Kitchen, "target room set to kitchen");
+
+                // Simular llegada a cocina y empezar a comer
+                testWorker2.ActivityTimer = 0f;
+                CrewAutonomousAISystem.Update(state, 0.1f);
+                Check(testWorker2.ActivityState == CrewActivityState.Eating, "worker entered eating state at kitchen");
+                Check(state.Food == 4, "worker consumed 1 global food ration");
+
+                // Simular fin de comida
+                testWorker2.ActivityTimer = 0f;
+                CrewAutonomousAISystem.Update(state, 0.1f);
+                Check(testWorker2.Hunger > 15f, "hunger recovered after meal");
+
+                // Prueba de Energía crítica (< 20%)
+                testWorker1.Energy = 10f;
+                CrewAutonomousAISystem.Update(state, 0.1f);
+                Check(testWorker1.ActivityState == CrewActivityState.WalkingToCabin, "critical energy interrupts work and routes worker to beds");
+                Check(testWorker1.TargetRoom != null && testWorker1.TargetRoom.Type == RoomType.Beds, "target room set to beds");
+
+                testWorker1.ActivityTimer = 0f;
+                CrewAutonomousAISystem.Update(state, 0.1f);
+                Check(testWorker1.ActivityState == CrewActivityState.Sleeping, "worker entered sleeping state in cabin");
+
+                // Simular descanso completo (100%)
+                testWorker1.Energy = 99.8f;
+                CrewAutonomousAISystem.Update(state, 0.1f);
+                Check(testWorker1.Energy >= 100f, "energy fully restored to 100%");
+                Check(testWorker1.ActivityState != CrewActivityState.Sleeping, "worker woke up and released bed");
+
+                // 3. Persistencia de Prioridades y Tiempo Real
+                testWorker1.JobPriorities = new List<CrewJobType> { CrewJobType.Cook, CrewJobType.Scout, CrewJobType.Sail };
+                testWorker1.ActivityState = CrewActivityState.Working;
+                testWorker1.CurrentJob = CrewJobType.Cook;
+
+                SaveSystem.Save(state, 3);
+                GameState loaded = GameState.Create(database);
+                bool loadSuccess = SaveSystem.Load(loaded, database, 3);
+                Check(loadSuccess, "game loaded from slot 3");
+                Check(loaded.Crew.Count >= 2, "loaded crew count");
+                Check(loaded.Crew[0].JobPriorities != null && loaded.Crew[0].JobPriorities.Count == 3, "loaded crew has 3 job priorities");
+                Check(loaded.Crew[0].JobPriorities[0] == CrewJobType.Cook, "first job priority is Cook");
+                Check(loaded.Crew[0].JobPriorities[1] == CrewJobType.Scout, "second job priority is Scout");
+                Check(loaded.Crew[0].JobPriorities[2] == CrewJobType.Sail, "third job priority is Sail");
+                Check(loaded.Crew[0].ActivityState == CrewActivityState.Working, "loaded crew preserved working activity state");
             }
             finally
             {

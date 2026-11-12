@@ -57,7 +57,6 @@ namespace ShiftingWinds
         private VisualElement skyForeTile1;
         private float skyBgScrollX = 0f;
         private float skyDeepScrollX = 0f;
-        private float skyForeScrollX = 0f;
         private VisualElement groundElement;
         private VisualElement windShiftModal;
         private Label windShiftEyebrow;
@@ -160,6 +159,15 @@ namespace ShiftingWinds
             AnimateEnvironment(dt);
             AnimateTokens(dt);
 
+            if (!isMainMenuActive && controller != null && controller.State != null)
+            {
+                UpdateTopBarHUD(controller.State);
+                if (controller.SelectedCrew != null && crewInspectorDrawer != null && !crewInspectorDrawer.ClassListContains("hidden"))
+                {
+                    UpdateCrewInspector(controller.SelectedCrew, true);
+                }
+            }
+
             if (pauseToastTimer > 0f)
             {
                 pauseToastTimer -= dt;
@@ -227,7 +235,15 @@ namespace ShiftingWinds
 
             if (!IsAnyModalOpen() && !isTyping)
             {
-                if (Keyboard.current.numpadPlusKey.wasPressedThisFrame || Keyboard.current.pageUpKey.wasPressedThisFrame)
+                if (Keyboard.current.spaceKey.wasPressedThisFrame)
+                    controller.ToggleSimulationPause();
+                else if (Keyboard.current.digit1Key.wasPressedThisFrame || Keyboard.current.numpad1Key.wasPressedThisFrame)
+                    controller.SetSimulationSpeed(SimulationSpeed.Normal);
+                else if (Keyboard.current.digit2Key.wasPressedThisFrame || Keyboard.current.numpad2Key.wasPressedThisFrame)
+                    controller.SetSimulationSpeed(SimulationSpeed.Fast);
+                else if (Keyboard.current.digit3Key.wasPressedThisFrame || Keyboard.current.numpad3Key.wasPressedThisFrame)
+                    controller.SetSimulationSpeed(SimulationSpeed.Ultra);
+                else if (Keyboard.current.numpadPlusKey.wasPressedThisFrame || Keyboard.current.pageUpKey.wasPressedThisFrame)
                     AdjustZoom(0.12f);
                 else if (Keyboard.current.numpadMinusKey.wasPressedThisFrame || Keyboard.current.pageDownKey.wasPressedThisFrame)
                     AdjustZoom(-0.12f);

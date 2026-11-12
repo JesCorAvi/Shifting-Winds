@@ -87,10 +87,11 @@ namespace ShiftingWinds
                 }
 
                 Vector2 target;
-                bool isAssigned = token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.IsBuilt;
-                bool isExteriorStation = isAssigned && (token.Crew.AssignedRoom.Type == RoomType.ExteriorHelm 
-                                                    || token.Crew.AssignedRoom.Type == RoomType.Mast 
-                                                    || token.Crew.AssignedRoom.Type == RoomType.CrowNest);
+                RoomState activeRoom = token.Crew.AssignedRoom ?? token.Crew.TargetRoom;
+                bool isAssigned = activeRoom != null && activeRoom.IsBuilt;
+                bool isExteriorStation = isAssigned && (activeRoom.Type == RoomType.ExteriorHelm 
+                                                    || activeRoom.Type == RoomType.Mast 
+                                                    || activeRoom.Type == RoomType.CrowNest);
 
                 // Si el cocinero está en una fase activa de pesca (desplazándose o pescando en cubierta),
                 // la máquina de estados de pesca gestiona de forma exclusiva su posición suave, rotación y kit,
@@ -165,9 +166,9 @@ namespace ShiftingWinds
                         token.Root.style.opacity = 1f;
                     }
 
-                    if (isAssigned)
+                    if (isAssigned && activeRoom != null)
                     {
-                        RoomState room = token.Crew.AssignedRoom;
+                        RoomState room = activeRoom;
                         int workerIndex = room.Workers.IndexOf(token.Crew);
                         if (workerIndex < 0)
                             workerIndex = 0;
@@ -256,15 +257,41 @@ namespace ShiftingWinds
                         token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                         if (token.StatusIcon != null) token.StatusIcon.text = "";
                     }
-                    else if (isAssigned)
+                    else if (token.Crew.ActivityState == CrewActivityState.Sleeping || (isAssigned && activeRoom.Type == RoomType.Beds))
                     {
-                        RoomType type = token.Crew.AssignedRoom.Definition.type;
+                        if (token.StatusIcon != null)
+                        {
+                            token.StatusIcon.text = "💤";
+                            token.StatusIcon.style.top = -18f + Mathf.Sin(now * 2.2f + i) * 3f;
+                        }
+                        float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
+                        token.Character.style.scale = new Scale(new Vector2(1f, 1f));
+                        token.Character.style.rotate = new Rotate(Angle.Degrees(-82f));
+                        token.Root.style.left = token.CurrentLeft + 8f;
+                        token.Root.style.top = token.CurrentTop + 18f + breath;
+                    }
+                    else if (token.Crew.ActivityState == CrewActivityState.Eating)
+                    {
+                        if (token.StatusIcon != null)
+                        {
+                            token.StatusIcon.text = "🍲";
+                            token.StatusIcon.style.top = -18f;
+                        }
+                        float munchHop = Mathf.Abs(Mathf.Sin(now * 6f + i)) * 2f;
+                        token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                        token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(now * 6f + i) * 3f));
+                        token.Root.style.left = token.CurrentLeft;
+                        token.Root.style.top = token.CurrentTop - munchHop;
+                    }
+                    else if (isAssigned && activeRoom != null)
+                    {
+                        RoomType type = activeRoom.Definition.type;
                         switch (type)
                         {
                             case RoomType.Beds:
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "";
+                                    token.StatusIcon.text = "💤";
                                     token.StatusIcon.style.top = -18f + Mathf.Sin(now * 2.2f + i) * 3f;
                                 }
                                 float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
@@ -411,90 +438,25 @@ namespace ShiftingWinds
             if (evt.button != 0 || token.Crew == null)
                 return;
 
-            token.Pressed = true;
-            token.Moved = false;
             token.HideFishingKit();
             ResetCookFishingRoutine(token.Crew);
-            token.PointerId = evt.pointerId;
-            token.StartPointer = evt.position;
-            token.StartLeft = token.CurrentLeft;
-            token.StartTop = token.CurrentTop;
-            token.Root.CapturePointer(evt.pointerId);
-            token.Root.BringToFront();
+            controller.SelectCrew(token.Crew);
+            OpenCarnet(token.Crew);
             evt.StopPropagation();
         }
 
         private void OnTokenPointerMove(PointerMoveEvent evt, CrewTokenUI token)
         {
-            if (!token.Pressed || !token.Root.HasPointerCapture(token.PointerId))
-                return;
-
-            Vector2 pointer = evt.position;
-            Vector2 delta = (pointer - token.StartPointer) / (currentZoom > 0.05f ? currentZoom : 1f);
-            if (!token.Moved && delta.sqrMagnitude < 36f)
-                return;
-
-            token.Moved = true;
-            token.CurrentLeft = token.StartLeft + delta.x;
-            token.CurrentTop = token.StartTop + delta.y;
-            token.Root.pickingMode = PickingMode.Ignore;
-            token.Root.AddToClassList("dragging");
-            token.Root.style.left = token.CurrentLeft;
-            token.Root.style.top = token.CurrentTop;
-            evt.StopPropagation();
+            // Drag and drop deshabilitado: La asignación es 100% autónoma por cola de prioridades estilo Kenshi
         }
 
         private void OnTokenPointerUp(PointerUpEvent evt, CrewTokenUI token)
         {
-            if (!token.Pressed)
+            if (evt.button != 0 || token.Crew == null)
                 return;
 
-            token.Pressed = false;
-            token.Root.RemoveFromClassList("dragging");
-            if (token.Root.HasPointerCapture(token.PointerId))
-                token.Root.ReleasePointer(token.PointerId);
-
-            if (token.Moved)
-            {
-                int slotIndex = FindRoomSlotUnder(evt.position);
-                token.Root.pickingMode = PickingMode.Position;
-
-                if (slotIndex >= 0 && controller.State != null && token.Crew != null)
-                {
-                    controller.SelectCrew(token.Crew);
-                    if (slotIndex >= 100)
-                    {
-                        int extIndex = slotIndex - 100;
-                        if (extIndex >= 0 && extIndex < controller.State.ExteriorStations.Count)
-                            controller.AssignSelectedCrew(controller.State.ExteriorStations[extIndex]);
-                    }
-                    else if (slotIndex < controller.State.Rooms.Count)
-                    {
-                        controller.AssignSelectedCrew(controller.State.Rooms[slotIndex]);
-                    }
-                }
-                else
-                {
-                    token.CurrentLeft = token.DeckLeft;
-                    token.CurrentTop = token.DeckTop;
-                    token.TargetLeft = token.DeckLeft;
-                    token.TargetTop = token.DeckTop;
-                    token.NextWanderTime = Time.time + 1f;
-                    token.Root.style.left = token.CurrentLeft;
-                    token.Root.style.top = token.CurrentTop;
-                }
-            }
-            else
-            {
-                token.Root.pickingMode = PickingMode.Position;
-                if (token.Crew != null)
-                {
-                    controller.SelectCrew(token.Crew);
-                    OpenCarnet(token.Crew);
-                }
-            }
-
-            token.Moved = false;
+            controller.SelectCrew(token.Crew);
+            OpenCarnet(token.Crew);
             evt.StopPropagation();
         }
 
@@ -504,13 +466,6 @@ namespace ShiftingWinds
             token.Moved = false;
             token.Root.pickingMode = PickingMode.Position;
             token.Root.RemoveFromClassList("dragging");
-            if (!token.MotionInitialized)
-            {
-                token.CurrentLeft = token.DeckLeft;
-                token.CurrentTop = token.DeckTop;
-            }
-            token.Root.style.left = token.CurrentLeft;
-            token.Root.style.top = token.CurrentTop;
         }
     }
 }

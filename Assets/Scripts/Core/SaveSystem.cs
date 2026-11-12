@@ -258,6 +258,13 @@ namespace ShiftingWinds
                             }
                         }
 
+                        if (c.JobPriorities != null)
+                        {
+                            foreach (CrewJobType j in c.JobPriorities)
+                                sc.jobPriorities.Add(j.ToString());
+                        }
+                        sc.activityState = c.ActivityState.ToString();
+
                         data.crew.Add(sc);
                     }
                 }
@@ -468,6 +475,25 @@ namespace ShiftingWinds
                                     c.CustomTraits.Add(td);
                             }
                         }
+                    }
+
+                    c.JobPriorities.Clear();
+                    if (sc.jobPriorities != null && sc.jobPriorities.Count > 0)
+                    {
+                        foreach (string jStr in sc.jobPriorities)
+                        {
+                            if (System.Enum.TryParse<CrewJobType>(jStr, out CrewJobType parsedJob))
+                                c.JobPriorities.Add(parsedJob);
+                        }
+                    }
+                    if (c.JobPriorities.Count == 0)
+                    {
+                        c.SetDefaultJobPriorities();
+                    }
+
+                    if (!string.IsNullOrEmpty(sc.activityState) && System.Enum.TryParse<CrewActivityState>(sc.activityState, out CrewActivityState parsedAct))
+                    {
+                        c.ActivityState = parsedAct;
                     }
 
                     // Invalida la caché de sprites para que se generen en alta resolución con filtrado bilineal

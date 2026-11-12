@@ -372,6 +372,34 @@ namespace ShiftingWinds
             list.Add(E("custom.outfit.sailor", "Heavy Sailor Coat", "Capote Marinero"));
             list.Add(E("custom.outfit.scrap", "Riveted Scrap Armor", "Armadura de Chatarra"));
             list.Add(E("custom.outfit.wanderer", "Rugged Scavenger Vest", "Chaleco de Vagabundo"));
+
+            // Controles de tiempo real continuo
+            list.Add(E("speed.paused", "PAUSED", "EN PAUSA"));
+            list.Add(E("speed.normal", "NORMAL (1x)", "NORMAL (1x)"));
+            list.Add(E("speed.fast", "FAST (2x)", "RÁPIDO (2x)"));
+            list.Add(E("speed.ultra", "ULTRA (3x)", "ULTRA (3x)"));
+
+            // Tareas y Trabajos Kenshi
+            list.Add(E("job.helm", "Helm", "Timón"));
+            list.Add(E("job.repair", "Workshop", "Taller"));
+            list.Add(E("job.cook", "Kitchen", "Cocina"));
+            list.Add(E("job.sail", "Mast", "Mástil"));
+            list.Add(E("job.scout", "Lookout", "Vigía"));
+            list.Add(E("job.recreation", "Recreation", "Recreación"));
+
+            // Estados de actividad autónoma
+            list.Add(E("activity.idle", "Idle on deck", "Inactivo en cubierta"));
+            list.Add(E("activity.walking_station", "Walking: {0}", "Caminando: {0}"));
+            list.Add(E("activity.working", "Working: {0}", "Trabajando: {0}"));
+            list.Add(E("activity.walking_kitchen", "Going to eat in Kitchen", "Yendo a comer a la Cocina"));
+            list.Add(E("activity.eating", "Eating in Kitchen", "Comiendo en Cocina"));
+            list.Add(E("activity.walking_cabin", "Going to sleep in Cabin", "Yendo a dormir a Camarotes"));
+            list.Add(E("activity.sleeping", "Sleeping in Cabin", "Durmiendo en Camarotes"));
+            list.Add(E("assignment.station", "Station", "Estación"));
+
+            // Interfaz de trabajos (Jobs UI)
+            list.Add(E("ui.jobs.title", "JOBS & PRIORITIES", "PRIORIDADES DE TRABAJO"));
+            list.Add(E("ui.jobs.add_job", "ADD JOB TO QUEUE:", "AÑADIR TAREA A LA COLA:"));
         }
     }
 }

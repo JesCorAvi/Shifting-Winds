@@ -154,6 +154,7 @@
                             <ui:VisualElement class="inspector-name-col" picking-mode="Ignore">
                                 <ui:Label name="inspector-name" text="Nombre" class="inspector-title" picking-mode="Ignore" />
                                 <ui:Label name="inspector-assignment" text="En cubierta" class="inspector-subtitle" picking-mode="Ignore" />
+                                <ui:Label name="inspector-activity-badge" text="Inactivo" class="inspector-activity-badge" picking-mode="Ignore" />
                             </ui:VisualElement>
                         </ui:VisualElement>
                         <ui:Button name="inspector-close" text="X" class="icon-button inspector-close-btn" />
@@ -192,6 +193,9 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
 
+                    <!-- Panel de Trabajos y Prioridades Kenshi -->
+                    <ui:VisualElement name="inspector-jobs-container" class="inspector-jobs-container" picking-mode="Position" />
+
                     <!-- Acciones contextuales del tripulante -->
                     <ui:VisualElement class="inspector-actions" picking-mode="Position">
                         <ui:Button name="rest-button" text="DESCANSAR" class="btn secondary action-inspector-btn" />
@@ -215,8 +219,20 @@
                     <ui:Button name="view-toggle-btn" text="VISTA" class="zoom-btn view-toggle-btn" />
                 </ui:VisualElement>
                 <ui:VisualElement class="nav-actions-pod hud-pill" picking-mode="Position">
-                    <ui:Button name="advance-button" text="AVANZAR TURNO ❯" class="btn primary advance-button-hero" />
+                    <ui:VisualElement name="speed-controls-group" class="speed-controls-group">
+                        <ui:Button name="speed-pause-btn" text="⏸" class="speed-pill-btn" />
+                        <ui:Button name="speed-1x-btn" text="▶ 1x" class="speed-pill-btn speed-btn-active" />
+                        <ui:Button name="speed-2x-btn" text="▶▶ 2x" class="speed-pill-btn" />
+                        <ui:Button name="speed-3x-btn" text="▶▶▶ 3x" class="speed-pill-btn" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="cycle-progress-container" class="cycle-progress-container">
+                        <ui:VisualElement class="cycle-progress-bar">
+                            <ui:VisualElement name="cycle-progress-fill" class="cycle-progress-fill" />
+                        </ui:VisualElement>
+                        <ui:Label name="cycle-time-label" text="60s" class="cycle-time-label" />
+                    </ui:VisualElement>
                     <ui:Button name="map-button" text="MAPA Y VIENTOS" class="btn secondary map-button-sub" />
+                    <ui:Button name="advance-button" text="❯" class="btn primary advance-button-compact hidden" style="display: none;" />
                 </ui:VisualElement>
             </ui:VisualElement>
 
@@ -249,6 +265,7 @@
                     <ui:VisualElement class="carnet-info">
                         <ui:Label name="carnet-name" text="Name" class="carnet-name" />
                         <ui:Label name="carnet-assignment" text="Assignment" class="carnet-assignment" />
+                        <ui:Label name="carnet-activity-badge" text="Inactivo" class="inspector-activity-badge" />
                         <ui:VisualElement name="carnet-shift" class="carnet-shift">
                             <ui:VisualElement class="carnet-shift-row">
                                 <ui:Label text="S" class="carnet-shift-letter" />
@@ -302,6 +319,8 @@
                         <ui:Label name="carnet-health-value" text="0" class="bar-value" />
                     </ui:VisualElement>
                 </ui:VisualElement>
+                <!-- Panel de Trabajos y Prioridades Kenshi en Carnet -->
+                <ui:VisualElement name="carnet-jobs-container" class="carnet-jobs-container" picking-mode="Position" />
                 <ui:VisualElement class="carnet-actions">
                     <ui:Button name="carnet-rest" text="REST" class="btn secondary carnet-btn-first" />
                     <ui:Button name="carnet-customize" text="CUSTOMIZE" class="btn secondary" />

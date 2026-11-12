@@ -28,6 +28,14 @@ namespace ShiftingWinds
         private Label threatLabel;
         private Label threatValue;
 
+        // Controles de tiempo real continuo
+        private Button speedPauseBtn;
+        private Button speed1xBtn;
+        private Button speed2xBtn;
+        private Button speed3xBtn;
+        private VisualElement cycleProgressFill;
+        private Label cycleTimeLabel;
+
         #endregion
 
         #region TopBar HUD Logic
@@ -58,6 +66,7 @@ namespace ShiftingWinds
             UpdateLocationChip(state);
             UpdateMapButton(state);
             UpdateThreatChip(state);
+            UpdateSpeedControls(state);
         }
 
         private void UpdateLocationChip(GameState state)
@@ -137,6 +146,61 @@ namespace ShiftingWinds
                 label.AddToClassList("value-danger");
             else if (value < warnBelow)
                 label.AddToClassList("value-warn");
+        }
+
+        private void BindSpeedControls(VisualElement root)
+        {
+            if (root == null)
+                return;
+
+            speedPauseBtn = root.Q<Button>("speed-pause-btn");
+            speed1xBtn = root.Q<Button>("speed-1x-btn");
+            speed2xBtn = root.Q<Button>("speed-2x-btn");
+            speed3xBtn = root.Q<Button>("speed-3x-btn");
+            cycleProgressFill = root.Q<VisualElement>("cycle-progress-fill");
+            cycleTimeLabel = root.Q<Label>("cycle-time-label");
+
+            if (speedPauseBtn != null)
+                speedPauseBtn.clicked += () => controller.SetSimulationSpeed(SimulationSpeed.Paused);
+            if (speed1xBtn != null)
+                speed1xBtn.clicked += () => controller.SetSimulationSpeed(SimulationSpeed.Normal);
+            if (speed2xBtn != null)
+                speed2xBtn.clicked += () => controller.SetSimulationSpeed(SimulationSpeed.Fast);
+            if (speed3xBtn != null)
+                speed3xBtn.clicked += () => controller.SetSimulationSpeed(SimulationSpeed.Ultra);
+        }
+
+        private void UpdateSpeedControls(GameState state)
+        {
+            if (controller == null)
+                return;
+
+            SimulationSpeed current = controller.SimulationSpeed;
+            bool isPaused = controller.SimulationTime != null && (controller.SimulationTime.IsPausedByModal || current == SimulationSpeed.Paused);
+
+            SetButtonActive(speedPauseBtn, isPaused);
+            SetButtonActive(speed1xBtn, !isPaused && current == SimulationSpeed.Normal);
+            SetButtonActive(speed2xBtn, !isPaused && current == SimulationSpeed.Fast);
+            SetButtonActive(speed3xBtn, !isPaused && current == SimulationSpeed.Ultra);
+
+            if (controller.SimulationTime != null && state != null && state.Config != null)
+            {
+                float progress = controller.SimulationTime.CycleProgress(state.Config);
+                if (cycleProgressFill != null)
+                    cycleProgressFill.style.width = Length.Percent(progress * 100f);
+
+                if (cycleTimeLabel != null)
+                {
+                    float remainingSecs = Mathf.Max(0f, state.Config.secondsPerCycle - controller.SimulationTime.CycleTimer);
+                    cycleTimeLabel.text = $"{Mathf.CeilToInt(remainingSecs)}s";
+                }
+            }
+        }
+
+        private static void SetButtonActive(Button btn, bool active)
+        {
+            if (btn == null) return;
+            btn.EnableInClassList("speed-btn-active", active);
         }
 
         #endregion

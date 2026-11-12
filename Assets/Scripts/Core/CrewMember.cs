@@ -19,6 +19,14 @@ namespace ShiftingWinds
         public bool IsOnExpedition;
         public int ExpeditionTurnsRemaining;
 
+        // Máquina de estados autónomos y prioridades estilo Kenshi
+        public List<CrewJobType> JobPriorities = new List<CrewJobType>();
+        public CrewActivityState ActivityState = CrewActivityState.Idle;
+        public CrewJobType? CurrentJob;
+        public RoomState TargetRoom;
+        public float ActivityTimer = 0f;
+        public float ReevaluateTimer = 0f;
+
         public string CustomFirstName;
         public string CustomSurname;
         public CrewAppearance Appearance;
@@ -59,6 +67,8 @@ namespace ShiftingWinds
                 CustomSurname = string.Empty;
                 Appearance = CrewAppearance.CreateRandom(library);
             }
+
+            SetDefaultJobPriorities();
         }
 
         public string FirstName => !string.IsNullOrEmpty(CustomFirstName) ? CustomFirstName : (Definition != null ? Definition.crewName : "Tripulante");
@@ -115,6 +125,83 @@ namespace ShiftingWinds
                     return Localization.T("assignment.expedition", ExpeditionTurnsRemaining);
                 return AssignedRoom == null || !AssignedRoom.IsBuilt ? Localization.T("assignment.deck") : AssignedRoom.DisplayName;
             }
+        }
+
+        public string ActivityLabel
+        {
+            get
+            {
+                if (IsOnExpedition)
+                    return Localization.T("assignment.expedition", ExpeditionTurnsRemaining);
+
+                switch (ActivityState)
+                {
+                    case CrewActivityState.Eating:
+                        return Localization.T("activity.eating");
+                    case CrewActivityState.WalkingToKitchen:
+                        return Localization.T("activity.walking_kitchen");
+                    case CrewActivityState.Sleeping:
+                        return Localization.T("activity.sleeping");
+                    case CrewActivityState.WalkingToCabin:
+                        return Localization.T("activity.walking_cabin");
+                    case CrewActivityState.WalkingToStation:
+                        string stationName = TargetRoom != null ? TargetRoom.DisplayName : (AssignedRoom != null ? AssignedRoom.DisplayName : Localization.T("assignment.station"));
+                        return Localization.T("activity.walking_station", stationName);
+                    case CrewActivityState.Working:
+                        string workRoom = AssignedRoom != null ? AssignedRoom.DisplayName : Localization.T("assignment.station");
+                        return Localization.T("activity.working", workRoom);
+                    case CrewActivityState.Idle:
+                    default:
+                        return Localization.T("activity.idle");
+                }
+            }
+        }
+
+        public void SetDefaultJobPriorities()
+        {
+            if (JobPriorities == null)
+                JobPriorities = new List<CrewJobType>();
+            else
+                JobPriorities.Clear();
+
+            JobPriorities.Add(CrewJobType.Helm);
+            JobPriorities.Add(CrewJobType.Repair);
+            JobPriorities.Add(CrewJobType.Cook);
+            JobPriorities.Add(CrewJobType.Sail);
+            JobPriorities.Add(CrewJobType.Scout);
+            JobPriorities.Add(CrewJobType.Recreation);
+        }
+
+        public void AddJob(CrewJobType job)
+        {
+            if (JobPriorities == null)
+                JobPriorities = new List<CrewJobType>();
+            if (!JobPriorities.Contains(job))
+                JobPriorities.Add(job);
+        }
+
+        public bool RemoveJob(CrewJobType job)
+        {
+            if (JobPriorities == null) return false;
+            return JobPriorities.Remove(job);
+        }
+
+        public void MoveJobUp(int index)
+        {
+            if (JobPriorities == null || index <= 0 || index >= JobPriorities.Count)
+                return;
+            CrewJobType temp = JobPriorities[index];
+            JobPriorities[index] = JobPriorities[index - 1];
+            JobPriorities[index - 1] = temp;
+        }
+
+        public void MoveJobDown(int index)
+        {
+            if (JobPriorities == null || index < 0 || index >= JobPriorities.Count - 1)
+                return;
+            CrewJobType temp = JobPriorities[index];
+            JobPriorities[index] = JobPriorities[index + 1];
+            JobPriorities[index + 1] = temp;
         }
 
         public IReadOnlyList<TraitDefinition> Traits =>

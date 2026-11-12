@@ -335,75 +335,58 @@ namespace ShiftingWinds
                 skyElement.style.top = Mathf.Lerp(0f, -680f, smoothElevation);
             }
 
-            // Desplazamiento continuo horizontal cíclico y efecto Parallax multícapa:
+            // Desplazamiento continuo horizontal cíclico (sin parallax entre capas de terreno):
             // 0. Capa de Cielo Diurno Panorámico (fondo_cielo_dia_2083x1000_v01): desplazamiento atmosférico sereno
             float baseBgSpeed = isTraveling ? 35f : (isLanded ? 0f : 12f);
             float bgScrollSpeed = baseBgSpeed * (isLanded ? 1f : speedMult);
             skyBgScrollX -= bgScrollSpeed * dt;
-            if (skyBgScrollX <= -4000f)
-                skyBgScrollX += 4000f;
+            if (skyBgScrollX <= -2083f)
+                skyBgScrollX += 2083f;
             else if (skyBgScrollX > 0f)
-                skyBgScrollX -= 4000f;
+                skyBgScrollX -= 2083f;
 
             if (skyBgTrack != null)
             {
                 skyBgTrack.style.left = skyBgScrollX + currentPanOffset.x * 0.02f;
             }
 
-            // 1. Capa Lejana / Profunda (fondo_fondo): movimiento suave y majestuoso
-            float baseDeepSpeed = isTraveling ? 75f : (isLanded ? 0f : 26f);
-            float deepScrollSpeed = baseDeepSpeed * (isLanded ? 1f : speedMult);
-            skyDeepScrollX -= deepScrollSpeed * dt;
-            if (skyDeepScrollX <= -4000f)
-                skyDeepScrollX += 4000f;
+            // 1. Velocidad unificada de terreno (lateral de abajo y aéreo isométrico avanzan a la misma velocidad exacta)
+            // Calibrada a un ritmo agradable y un poco más pausado que la antigua vista aérea: 120 px/s en crucero, 240 px/s en viaje
+            float baseTerrainSpeed = isTraveling ? 240f : (isLanded ? 0f : 120f);
+            float terrainScrollSpeed = baseTerrainSpeed * (isLanded ? 1f : speedMult);
+            skyDeepScrollX -= terrainScrollSpeed * dt;
+            if (skyDeepScrollX <= -2083f)
+                skyDeepScrollX += 2083f;
             else if (skyDeepScrollX > 0f)
-                skyDeepScrollX -= 4000f;
+                skyDeepScrollX -= 2083f;
+
+            flightGroundScrollX = skyDeepScrollX; // Sincronización perfecta entre ambas perspectivas
 
             if (skyDeepTrack != null)
             {
-                skyDeepTrack.style.left = skyDeepScrollX + currentPanOffset.x * 0.04f;
+                skyDeepTrack.style.left = skyDeepScrollX + currentPanOffset.x * 0.15f;
             }
 
-            // 2. Capa Cercana / Relieve (fondo_frente): desplazamiento más veloz y balanceo atmosférico desfasado
-            float baseForeSpeed = isTraveling ? 180f : (isLanded ? 0f : 68f);
-            float foreScrollSpeed = baseForeSpeed * (isLanded ? 1f : speedMult);
-            skyForeScrollX -= foreScrollSpeed * dt;
-            if (skyForeScrollX <= -4000f)
-                skyForeScrollX += 4000f;
-            else if (skyForeScrollX > 0f)
-                skyForeScrollX -= 4000f;
-
-            if (skyForeTrack != null)
-            {
-                float foreWave = Mathf.Sin(now * 0.65f) * 1.5f;
-                skyForeTrack.style.left = skyForeScrollX + currentPanOffset.x * 0.12f;
-                skyForeTrack.style.top = foreWave;
-            }
-
-            // Capa de Suelo en Vuelo Exterior con scrolling continuo y sombra del dirigible
+            // Capa de Suelo en Vuelo Exterior (fondo_tierra_isometrico_hierba_v01) con scrolling continuo y sombra del dirigible
             if (flightGroundLayer != null && !isLanded)
             {
-                // Entra desde abajo físicamente hasta ocupar ~78% de la pantalla (cámara picada a 45º)
-                float groundTargetTop = Mathf.Lerp(1080f, 220f, smoothElevation);
-                flightGroundLayer.style.top = groundTargetTop + currentPanOffset.y * 0.15f;
-                flightGroundLayer.style.opacity = 1.0f; // Opacidad constante y sólida una vez entra en encuadre
-
-                // Desplazamiento continuo horizontal (de derecha a izquierda, opuesto al avance)
-                float scrollSpeed = (isTraveling ? 340f : 170f) * speedMult;
-                flightGroundScrollX -= scrollSpeed * dt;
-                if (flightGroundScrollX <= -2048f)
-                    flightGroundScrollX += 2048f;
+                // En modo interior (smoothElevation = 0): 100% oculto.
+                // En modo exterior (smoothElevation = 1): visible al fondo (bottom: 0, 452px exactos).
+                flightGroundLayer.style.opacity = smoothElevation;
+                flightGroundLayer.style.display = (smoothElevation > 0.01f) ? DisplayStyle.Flex : DisplayStyle.None;
+                flightGroundLayer.style.top = StyleKeyword.Null;
+                flightGroundLayer.style.bottom = 0f;
 
                 if (flightGroundTrack != null)
                 {
                     flightGroundTrack.style.left = flightGroundScrollX + currentPanOffset.x * 0.15f;
                 }
 
-                // Sombra suave proyectada sobre el suelo en perspectiva 45º
+                // Sombra suave proyectada sobre el suelo isométrico (ubicada sobre la hierba a Y local ~35px)
                 if (shipGroundShadow != null)
                 {
                     float shadowX = (ReferenceWidth - 580f) * 0.5f + (currentPanOffset.x * 0.85f);
-                    float shadowY = 320f + (currentShipFloatingTop - 80f) * 0.45f + (currentPanOffset.y * 0.15f);
+                    float shadowY = 35f + (currentShipFloatingTop - 80f) * 0.25f + (currentPanOffset.y * 0.15f);
                     float shadowSway = 1.0f + Mathf.Sin(now * 1.3f) * 0.04f;
                     shipGroundShadow.style.left = shadowX;
                     shipGroundShadow.style.top = shadowY;
@@ -415,6 +398,7 @@ namespace ShiftingWinds
             else if (flightGroundLayer != null)
             {
                 flightGroundLayer.style.opacity = 0f;
+                flightGroundLayer.style.display = DisplayStyle.None;
             }
 
             // Transición vertical fluida: al elevarse la cámara, la nave se desplaza hacia abajo en el encuadre

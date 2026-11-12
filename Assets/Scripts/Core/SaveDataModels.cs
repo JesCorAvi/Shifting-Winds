@@ -44,6 +44,8 @@ namespace ShiftingWinds
         public string gameOverReason = "";
         public bool isInitialEmbarkationPending = false;
         public int lastEventTurn = -999;
+        public float cycleTimer = 0f;
+        public int simulationSpeed = 1;
 
         public List<SavedCrewData> crew = new List<SavedCrewData>();
         public List<SavedRoomData> rooms = new List<SavedRoomData>();
@@ -76,6 +78,8 @@ namespace ShiftingWinds
         public CrewAppearance appearance;
         public List<string> customTraitIds = new List<string>();
         public string definitionId;
+        public List<string> jobPriorities = new List<string>();
+        public string activityState = "Idle";
     }
 
     [Serializable]

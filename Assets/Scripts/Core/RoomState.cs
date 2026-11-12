@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace ShiftingWinds
 {
@@ -33,6 +34,8 @@ namespace ShiftingWinds
         }
 
         public bool IsFull => Workers.Count >= Capacity;
+        public int AvailableSlots => Mathf.Max(0, Capacity - Workers.Count);
+        public bool CanAcceptWorker => IsBuilt && !IsFull;
 
         public string DisplayName
         {

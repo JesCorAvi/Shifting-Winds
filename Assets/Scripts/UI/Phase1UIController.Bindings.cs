@@ -28,6 +28,7 @@ namespace ShiftingWinds
             helpText = root.Q<Label>("help-text");
 
             advanceButton = root.Q<Button>("advance-button");
+            BindSpeedControls(root);
             restButton = root.Q<Button>("rest-button");
             unassignButton = root.Q<Button>("unassign-button");
             debugButton = root.Q<Button>("debug-button");
@@ -43,6 +44,7 @@ namespace ShiftingWinds
             inspectorInitials = root.Q<Label>("inspector-initials");
             inspectorName = root.Q<Label>("inspector-name");
             inspectorAssignment = root.Q<Label>("inspector-assignment");
+            BindJobsUI(root);
             inspectorClose = root.Q<Button>("inspector-close");
             if (inspectorClose != null)
                 inspectorClose.clicked += () => controller.SelectCrew(null);

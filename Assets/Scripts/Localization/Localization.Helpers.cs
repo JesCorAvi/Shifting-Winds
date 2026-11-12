@@ -59,6 +59,67 @@ namespace ShiftingWinds
             return entries.ContainsKey(key) ? T(key) : biome.description;
         }
 
+        public static string JobName(CrewJobType job)
+        {
+            switch (job)
+            {
+                case CrewJobType.Helm:
+                    return T("job.helm");
+                case CrewJobType.Repair:
+                    return T("job.repair");
+                case CrewJobType.Cook:
+                    return T("job.cook");
+                case CrewJobType.Sail:
+                    return T("job.sail");
+                case CrewJobType.Scout:
+                    return T("job.scout");
+                case CrewJobType.Recreation:
+                    return T("job.recreation");
+                default:
+                    return job.ToString();
+            }
+        }
+
+        public static string ActivityName(CrewActivityState activity)
+        {
+            switch (activity)
+            {
+                case CrewActivityState.Idle:
+                    return T("activity.idle");
+                case CrewActivityState.WalkingToStation:
+                    return T("activity.walking_station");
+                case CrewActivityState.Working:
+                    return T("activity.working");
+                case CrewActivityState.WalkingToKitchen:
+                    return T("activity.walking_kitchen");
+                case CrewActivityState.Eating:
+                    return T("activity.eating");
+                case CrewActivityState.WalkingToCabin:
+                    return T("activity.walking_cabin");
+                case CrewActivityState.Sleeping:
+                    return T("activity.sleeping");
+                default:
+                    return activity.ToString();
+            }
+        }
+
+        public static string SpeedName(SimulationSpeed speed)
+        {
+            switch (speed)
+            {
+                case SimulationSpeed.Paused:
+                    return T("speed.paused");
+                case SimulationSpeed.Normal:
+                    return T("speed.normal");
+                case SimulationSpeed.Fast:
+                    return T("speed.fast");
+                case SimulationSpeed.Ultra:
+                    return T("speed.ultra");
+                default:
+                    return speed.ToString();
+            }
+        }
+
         public static string WindPatternName(WindPatternDefinition pattern)
         {
             if (pattern == null)

@@ -43,6 +43,28 @@ namespace ShiftingWinds
         public float healthRecovery = 2f;
         public float healthRecoveryThreshold = 50f;
 
+        [Header("Simulación en Tiempo Real (Reloj Continuo y Ciclos)")]
+        [Tooltip("Duración en segundos reales de 1 ciclo/día de simulación a velocidad normal (1x).")]
+        [Min(5f)] public float secondsPerCycle = 60f;
+        [Tooltip("Umbral de hambre crítica (< 25%) que activa la interrupción de supervivencia para ir a comer.")]
+        [Range(5f, 50f)] public float criticalHungerThreshold = 25f;
+        [Tooltip("Umbral de energía crítica (< 20%) que activa la interrupción de descanso para ir a dormir a camarotes.")]
+        [Range(5f, 50f)] public float criticalEnergyThreshold = 20f;
+        [Tooltip("Tiempo en segundos que tarda un tripulante en comer en la cocina.")]
+        [Min(1f)] public float eatingDuration = 4f;
+        [Tooltip("Hambre recuperada al comer una ración en la cocina.")]
+        [Min(5f)] public float eatingHungerRestore = 45f;
+        [Tooltip("Tasa de recuperación de energía por segundo al dormir en camarotes.")]
+        [Min(1f)] public float sleepEnergyRecoveryPerSecond = 20f;
+        [Tooltip("Consumo de energía por segundo mientras se trabaja en un puesto.")]
+        [Min(0f)] public float workEnergyCostPerSecond = 0.5f;
+        [Tooltip("Recuperación pasiva de energía por segundo cuando el tripulante está inactivo en cubierta.")]
+        [Min(0f)] public float idleEnergyRecoveryPerSecond = 0.2f;
+        [Tooltip("Decaimiento de hambre por segundo en tiempo real.")]
+        [Min(0f)] public float hungerDecayPerSecond = 0.35f;
+        [Tooltip("Intervalo en segundos para reevaluar la cola de prioridades estilo Kenshi.")]
+        [Min(0.5f)] public float aiPriorityEvaluationInterval = 1.5f;
+
         [Header("Producción")]
         public float foodBasePerWorker = 2.2f;
         public float foodPerStrength = 0.25f;

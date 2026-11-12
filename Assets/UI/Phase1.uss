@@ -44,13 +44,13 @@
     position: absolute;
     left: 0;
     top: 0;
-    width: 8000px;
+    width: 4166px;
     height: 100%;
     flex-direction: row;
 }
 
 .sky-bg-tile {
-    width: 4000px;
+    width: 2083px;
     height: 100%;
     -unity-background-scale-mode: stretch-to-fill;
 }
@@ -58,24 +58,25 @@
 .sky-deep-track {
     position: absolute;
     left: 0;
-    top: 0;
-    width: 8000px;
-    height: 100%;
+    bottom: 0;
+    width: 4166px;
+    height: 185px;
     flex-direction: row;
 }
 
 .sky-fore-track {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 8000px;
-    height: 100%;
-    flex-direction: row;
+    display: none;
 }
 
 .sky-tile {
-    width: 4000px;
+    width: 2083px;
     height: 100%;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.sky-deep-tile {
+    width: 2083px;
+    height: 185px;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
@@ -84,24 +85,25 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: 1080px;
-    height: 900px;
-    overflow: hidden;
-    opacity: 1;
+    bottom: 0;
+    height: 452px;
+    overflow: visible;
+    opacity: 0;
+    display: none;
 }
 
 .flight-ground-track {
     position: absolute;
     left: 0;
-    top: 0;
-    width: 4096px;
-    height: 100%;
+    bottom: 0;
+    width: 4166px;
+    height: 452px;
     flex-direction: row;
 }
 
 .flight-ground-tile {
-    width: 2048px;
-    height: 100%;
+    width: 2083px;
+    height: 452px;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
@@ -2989,7 +2991,7 @@
 /* --- Hélice Giratoria de Nave --- */
 .ship-propeller {
     position: absolute;
-    left: -19px;
+    left: 42px;
     top: 405px;
     width: 140px;
     height: 140px;
@@ -3893,6 +3895,205 @@
     background-color: rgba(255, 255, 255, 0.7);
     pointer-events: none;
 }
+
+/* ==================== CONTROLES DE TIEMPO REAL CONTINUO ==================== */
+.speed-controls-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 3px;
+    margin-right: 4px;
+}
+
+.speed-pill-btn {
+    font-size: 11px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    background-color: rgba(20, 26, 32, 0.85);
+    color: rgba(220, 230, 240, 0.9);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.15);
+    cursor: link;
+    transition-duration: 0.12s;
+}
+
+.speed-pill-btn:hover {
+    background-color: rgba(40, 52, 68, 0.95);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.speed-btn-active {
+    background-color: #d97818;
+    color: #ffffff;
+    border-color: #ffbf66;
+    -unity-font-style: bold;
+}
+
+.cycle-progress-container {
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    margin-left: 2px;
+    margin-right: 6px;
+}
+
+.cycle-progress-bar {
+    width: 48px;
+    height: 8px;
+    background-color: rgba(0, 0, 0, 0.55);
+    border-radius: 4px;
+    overflow: hidden;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.cycle-progress-fill {
+    height: 100%;
+    background-color: #38b6d8;
+    border-radius: 3px;
+}
+
+.cycle-time-label {
+    font-size: 10px;
+    color: rgba(210, 230, 245, 0.85);
+    -unity-font-style: bold;
+    min-width: 22px;
+}
+
+/* ==================== PANEL DE TRABAJOS Y PRIORIDADES KENSHI ==================== */
+.inspector-activity-badge {
+    font-size: 10px;
+    color: #6ce096;
+    background-color: rgba(15, 45, 25, 0.7);
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-top: 3px;
+    align-self: flex-start;
+    -unity-font-style: bold;
+    border-width: 1px;
+    border-color: rgba(108, 224, 150, 0.3);
+}
+
+.inspector-jobs-container {
+    margin-top: 6px;
+    margin-bottom: 4px;
+    padding: 6px 8px;
+    background-color: rgba(12, 16, 22, 0.85);
+    border-radius: 5px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.carnet-jobs-container {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    background-color: rgba(12, 16, 22, 0.85);
+    border-radius: 5px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.jobs-header-title {
+    font-size: 10px;
+    -unity-font-style: bold;
+    color: #ffd280;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.jobs-list {
+    flex-direction: column;
+    gap: 3px;
+    max-height: 140px;
+}
+
+.job-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px;
+    background-color: rgba(24, 30, 40, 0.75);
+    border-radius: 3px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.job-row-active {
+    background-color: rgba(25, 65, 35, 0.8);
+    border-color: #55dd88;
+}
+
+.job-priority-num {
+    font-size: 10px;
+    -unity-font-style: bold;
+    color: #e0b060;
+    width: 16px;
+}
+
+.job-name {
+    font-size: 10px;
+    color: #e6eef5;
+    flex-grow: 1;
+}
+
+.job-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+}
+
+.job-btn-move {
+    font-size: 8px;
+    padding: 1px 4px;
+    min-width: 16px;
+    min-height: 16px;
+    background-color: rgba(35, 45, 60, 0.85);
+    color: #e0e8f0;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.job-btn-delete {
+    font-size: 9px;
+    padding: 1px 4px;
+    min-width: 16px;
+    min-height: 16px;
+    background-color: rgba(120, 25, 25, 0.8);
+    color: #ffcccc;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: rgba(255, 80, 80, 0.35);
+}
+
+.jobs-add-section {
+    margin-top: 5px;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.jobs-add-label {
+    font-size: 8px;
+    color: rgba(160, 180, 200, 0.7);
+    letter-spacing: 0.5px;
+}
+
+.jobs-add-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.job-add-pill-btn {
+    font-size: 8px;
+    padding: 1px 5px;
+    background-color: rgba(25, 35, 48, 0.75);
+    color: #a8cce0;
+    border-radius: 3px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
 
 
 

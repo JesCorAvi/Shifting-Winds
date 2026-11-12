@@ -48,7 +48,7 @@ namespace ShiftingWinds
             tex.filterMode = FilterMode.Bilinear;
             tex.wrapMode = TextureWrapMode.Clamp;
             Color32[] cols = new Color32[size * size];
-            Color32 clear = new Color32(0, 0, 0, 0);
+            Color32 clear = new Color32(235, 190, 110, 0);
             for (int i = 0; i < cols.Length; i++) cols[i] = clear;
 
             int cx = size / 2, cy = size / 2;

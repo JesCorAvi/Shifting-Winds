@@ -1,0 +1,432 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace ShiftingWinds
+{
+    /// <summary>
+    /// Motor de Inteligencia Artificial Autónoma para tripulantes (estilo Kenshi).
+    /// Controla la máquina de estados de supervivencia, el consumo continuo de necesidades,
+    /// la cola ordenada de prioridades de trabajo y las interrupciones biológicas de máxima prioridad.
+    /// </summary>
+    public static class CrewAutonomousAISystem
+    {
+        private static float continuousFoodAccumulator = 0f;
+
+        /// <summary>
+        /// Actualiza la simulación continua de todos los tripulantes autónomos vivos.
+        /// </summary>
+        public static void Update(GameState state, float dt)
+        {
+            if (state == null || state.Config == null || dt <= 0f)
+                return;
+
+            GameConfig config = state.Config;
+            List<CrewMember> crewList = state.Crew;
+            if (crewList == null || crewList.Count == 0)
+                return;
+
+            for (int i = 0; i < crewList.Count; i++)
+            {
+                CrewMember crew = crewList[i];
+                if (crew == null || !crew.IsAlive || crew.IsOnExpedition)
+                    continue;
+
+                UpdateCrewNeeds(crew, state, config, dt);
+                UpdateCrewStateMachine(crew, state, config, dt);
+            }
+
+            UpdateContinuousProduction(state, config, dt);
+        }
+
+        /// <summary>
+        /// Desgaste continuo de necesidades (hambre, energía, moral y salud) según la actividad actual.
+        /// </summary>
+        private static void UpdateCrewNeeds(CrewMember crew, GameState state, GameConfig config, float dt)
+        {
+            // Decaimiento continuo de hambre (salvo mientras come)
+            if (crew.ActivityState != CrewActivityState.Eating)
+            {
+                float hungerDecay = config.hungerDecayPerSecond * dt;
+                if (crew.HasTrait(TraitId.Gymrat))
+                    hungerDecay *= 1.15f;
+                crew.Hunger = Mathf.Clamp(crew.Hunger - hungerDecay, 0f, 100f);
+            }
+
+            // Gasto / recuperación de energía según actividad
+            switch (crew.ActivityState)
+            {
+                case CrewActivityState.Working:
+                    float workEnergyCost = config.workEnergyCostPerSecond * dt;
+                    if (crew.HasTrait(TraitId.Manitas))
+                        workEnergyCost *= 0.85f;
+                    crew.Energy = Mathf.Clamp(crew.Energy - workEnergyCost, 0f, 100f);
+                    break;
+
+                case CrewActivityState.Sleeping:
+                    float sleepRecovery = config.sleepEnergyRecoveryPerSecond * dt;
+                    crew.Energy = Mathf.Clamp(crew.Energy + sleepRecovery, 0f, 100f);
+                    crew.Trauma = Mathf.Clamp(crew.Trauma - (config.traumaRecoveryRest / config.secondsPerCycle) * dt, 0f, 100f);
+                    break;
+
+                case CrewActivityState.Idle:
+                case CrewActivityState.Eating:
+                    float idleRecovery = config.idleEnergyRecoveryPerSecond * dt;
+                    crew.Energy = Mathf.Clamp(crew.Energy + idleRecovery, 0f, 100f);
+                    break;
+            }
+
+            // Decaimiento continuo de moral
+            float moraleDecay = (config.moraleBaseDecay / config.secondsPerCycle) * dt;
+            if (crew.Hunger < config.criticalHungerThreshold || crew.Energy < config.criticalEnergyThreshold)
+                moraleDecay += (config.moraleLowNeedPenalty / config.secondsPerCycle) * dt;
+
+            if (crew.HasTrait(TraitId.Optimista))
+                moraleDecay -= (config.optimistMoraleBonus / config.secondsPerCycle) * dt;
+            else if (crew.HasTrait(TraitId.Pesimista))
+                moraleDecay += (config.pessimistMoralePenalty / config.secondsPerCycle) * dt;
+
+            crew.Morale = Mathf.Clamp(crew.Morale - moraleDecay, 0f, 100f);
+
+            // Daño por inanición o agotamiento extremo
+            if (crew.Hunger <= 0f)
+            {
+                float damage = (config.healthLossNoFood / config.secondsPerCycle) * dt;
+                crew.Health = Mathf.Clamp(crew.Health - damage, 0f, crew.MaxHealth);
+            }
+
+            if (crew.Energy <= 0f)
+            {
+                float damage = (config.healthLossNoEnergy / config.secondsPerCycle) * dt;
+                crew.Health = Mathf.Clamp(crew.Health - damage, 0f, crew.MaxHealth);
+            }
+
+            // Regeneración de salud si está bien alimentado y descansado
+            if (crew.Hunger > config.healthRecoveryThreshold && crew.Energy > config.healthRecoveryThreshold && crew.Health < crew.MaxHealth)
+            {
+                float heal = (config.healthRecovery / config.secondsPerCycle) * dt;
+                crew.Health = Mathf.Clamp(crew.Health + heal, 0f, crew.MaxHealth);
+            }
+        }
+
+        /// <summary>
+        /// Máquina de estados autónomos con prioridad de supervivencia (Hambre y Sueño) sobre el trabajo.
+        /// </summary>
+        private static void UpdateCrewStateMachine(CrewMember crew, GameState state, GameConfig config, float dt)
+        {
+            // 1. Estados transicionales activos con temporizador
+            if (crew.ActivityState == CrewActivityState.WalkingToKitchen)
+            {
+                crew.ActivityTimer -= dt;
+                if (crew.ActivityTimer <= 0f)
+                {
+                    // Llegó a la cocina: consumir 1 ración global y comenzar a comer
+                    if (state.Food > 0)
+                    {
+                        state.Food--;
+                        crew.ActivityState = CrewActivityState.Eating;
+                        crew.ActivityTimer = config.eatingDuration;
+                    }
+                    else
+                    {
+                        // No hay comida disponible: volver a Idle y reevaluar
+                        crew.ActivityState = CrewActivityState.Idle;
+                        EvaluateJobPriorities(crew, state, config);
+                    }
+                }
+                return;
+            }
+
+            if (crew.ActivityState == CrewActivityState.Eating)
+            {
+                crew.ActivityTimer -= dt;
+                // Restaurar hambre gradualmente mientras dura la comida
+                float restoreRate = (config.eatingHungerRestore / Mathf.Max(0.5f, config.eatingDuration)) * dt;
+                crew.Hunger = Mathf.Clamp(crew.Hunger + restoreRate, 0f, 100f);
+
+                if (crew.ActivityTimer <= 0f)
+                {
+                    // Terminó de comer: liberar cocina y reevaluar prioridades de trabajo
+                    if (crew.AssignedRoom != null && crew.AssignedRoom.Type == RoomType.Kitchen)
+                    {
+                        // Si estaba solo de paso para comer y no es su puesto permanente, liberar
+                        if (crew.CurrentJob != CrewJobType.Cook)
+                            crew.AssignedRoom.Unassign(crew);
+                    }
+                    crew.ActivityState = CrewActivityState.Idle;
+                    EvaluateJobPriorities(crew, state, config);
+                }
+                return;
+            }
+
+            if (crew.ActivityState == CrewActivityState.WalkingToCabin)
+            {
+                crew.ActivityTimer -= dt;
+                if (crew.ActivityTimer <= 0f)
+                {
+                    crew.ActivityState = CrewActivityState.Sleeping;
+                }
+                return;
+            }
+
+            if (crew.ActivityState == CrewActivityState.Sleeping)
+            {
+                // Dormir hasta recuperar el 100% de energía
+                if (crew.Energy >= 99.5f)
+                {
+                    crew.Energy = 100f;
+                    // Despertar y liberar la cama
+                    if (crew.AssignedRoom != null && crew.AssignedRoom.Type == RoomType.Beds)
+                        crew.AssignedRoom.Unassign(crew);
+
+                    crew.ActivityState = CrewActivityState.Idle;
+                    EvaluateJobPriorities(crew, state, config);
+                }
+                return;
+            }
+
+            // 2. Comprobación de Interrupción de Supervivencia: HAMBRE CRÍTICA (< 25%)
+            if (crew.Hunger < config.criticalHungerThreshold && state.Food > 0)
+            {
+                RoomState kitchen = state.GetFirstBuiltRoom(RoomType.Kitchen);
+                if (kitchen != null)
+                {
+                    // Interrumpir trabajo o caminata hacia estación actual
+                    if (crew.AssignedRoom != null && crew.AssignedRoom != kitchen)
+                        crew.AssignedRoom.Unassign(crew);
+
+                    crew.TargetRoom = kitchen;
+                    crew.ActivityState = CrewActivityState.WalkingToKitchen;
+                    crew.ActivityTimer = 1.0f; // 1 segundo de caminata a la cocina
+                    return;
+                }
+            }
+
+            // 3. Comprobación de Interrupción de Supervivencia: ENERGÍA CRÍTICA (< 20%)
+            if (crew.Energy < config.criticalEnergyThreshold)
+            {
+                RoomState beds = state.GetFirstBedsWithSpace();
+                if (beds != null)
+                {
+                    // Interrumpir trabajo o caminata hacia estación actual
+                    if (crew.AssignedRoom != null && crew.AssignedRoom != beds)
+                        crew.AssignedRoom.Unassign(crew);
+
+                    beds.Assign(crew);
+                    crew.TargetRoom = beds;
+                    crew.ActivityState = CrewActivityState.WalkingToCabin;
+                    crew.ActivityTimer = 1.0f; // 1 segundo de caminata a camarotes
+                    return;
+                }
+            }
+
+            // 4. Desplazamiento a la estación de trabajo
+            if (crew.ActivityState == CrewActivityState.WalkingToStation)
+            {
+                crew.ActivityTimer -= dt;
+                if (crew.ActivityTimer <= 0f)
+                {
+                    crew.ActivityState = CrewActivityState.Working;
+                }
+                return;
+            }
+
+            // 4. Reevaluación periódica de la Cola de Prioridades estilo Kenshi
+            crew.ReevaluateTimer -= dt;
+            if (crew.ReevaluateTimer <= 0f || crew.ActivityState == CrewActivityState.Idle)
+            {
+                crew.ReevaluateTimer = config.aiPriorityEvaluationInterval;
+                EvaluateJobPriorities(crew, state, config);
+            }
+        }
+
+        /// <summary>
+        /// Evalúa la lista ordenada de prioridades de un tripulante del índice 0 en adelante (Kenshi Loop).
+        /// </summary>
+        public static void EvaluateJobPriorities(CrewMember crew, GameState state, GameConfig config)
+        {
+            if (crew == null || !crew.IsAlive || crew.IsOnExpedition)
+                return;
+
+            // Asegurar cola de trabajos inicial si está vacía
+            if (crew.JobPriorities == null || crew.JobPriorities.Count == 0)
+                crew.SetDefaultJobPriorities();
+
+            int currentPriorityIndex = int.MaxValue;
+            if (crew.CurrentJob.HasValue && crew.ActivityState == CrewActivityState.Working)
+            {
+                currentPriorityIndex = crew.JobPriorities.IndexOf(crew.CurrentJob.Value);
+                if (currentPriorityIndex < 0)
+                    currentPriorityIndex = int.MaxValue;
+            }
+
+            for (int i = 0; i < crew.JobPriorities.Count; i++)
+            {
+                CrewJobType candidateJob = crew.JobPriorities[i];
+                RoomType targetType = candidateJob.ToRoomType();
+
+                // Si ya estamos trabajando en esta tarea y sigue siendo válida, mantenernos en ella
+                if (crew.ActivityState == CrewActivityState.Working && crew.CurrentJob == candidateJob)
+                {
+                    if (JobRequiresWork(candidateJob, state) && crew.AssignedRoom != null && crew.AssignedRoom.IsBuilt)
+                        return; // Continuar en su puesto actual
+                }
+
+                // Si la tarea candidata no requiere trabajo (ej. casco 100% para Taller), pasar a la siguiente
+                if (!JobRequiresWork(candidateJob, state))
+                    continue;
+
+                // Buscar sala construida del tipo requerido con hueco disponible
+                RoomState availableRoom = FindAvailableRoomForJob(state, targetType, crew);
+                if (availableRoom != null)
+                {
+                    // Si ya estamos en un trabajo de mayor o igual prioridad, no cambiar hacia peor prioridad
+                    if (i >= currentPriorityIndex && crew.ActivityState == CrewActivityState.Working)
+                        return;
+
+                    // Promoción o asignación a nueva tarea prioritaria
+                    if (crew.AssignedRoom != null)
+                        crew.AssignedRoom.Unassign(crew);
+
+                    availableRoom.Assign(crew);
+                    crew.CurrentJob = candidateJob;
+                    crew.TargetRoom = availableRoom;
+                    crew.ActivityState = CrewActivityState.WalkingToStation;
+                    crew.ActivityTimer = 1.0f; // Tiempo de desplazamiento a la estación
+                    return;
+                }
+            }
+
+            // Si ninguna tarea de la cola está disponible, quedar en reposo en cubierta (Idle)
+            if (crew.ActivityState == CrewActivityState.Working)
+            {
+                if (crew.AssignedRoom != null)
+                    crew.AssignedRoom.Unassign(crew);
+
+                crew.CurrentJob = null;
+                crew.TargetRoom = null;
+                crew.ActivityState = CrewActivityState.Idle;
+            }
+        }
+
+        /// <summary>
+        /// Comprueba si una tarea requiere trabajo activo o si ya está saturada/completa (ej. Casco al 100%).
+        /// </summary>
+        private static bool JobRequiresWork(CrewJobType job, GameState state)
+        {
+            switch (job)
+            {
+                case CrewJobType.Repair:
+                    // Si el casco ya está al 100%, la reparación no es prioritaria
+                    return state.Integrity < (state.Config != null ? state.Config.maxIntegrity : 100f);
+
+                case CrewJobType.Helm:
+                case CrewJobType.Cook:
+                case CrewJobType.Sail:
+                case CrewJobType.Scout:
+                case CrewJobType.Recreation:
+                default:
+                    return true;
+            }
+        }
+
+        /// <summary>
+        /// Encuentra una sala o estación construida que tenga slots libres para un tripulante.
+        /// </summary>
+        private static RoomState FindAvailableRoomForJob(GameState state, RoomType type, CrewMember crew)
+        {
+            // Primero revisar estaciones exteriores
+            if (state.ExteriorStations != null)
+            {
+                for (int i = 0; i < state.ExteriorStations.Count; i++)
+                {
+                    RoomState station = state.ExteriorStations[i];
+                    if (station != null && station.IsBuilt && station.Type == type)
+                    {
+                        if (station.Workers.Contains(crew) || station.CanAcceptWorker)
+                            return station;
+                    }
+                }
+            }
+
+            // Revisar salas interiores
+            if (state.Rooms != null)
+            {
+                for (int i = 0; i < state.Rooms.Count; i++)
+                {
+                    RoomState room = state.Rooms[i];
+                    if (room != null && room.IsBuilt && room.Type == type)
+                    {
+                        if (room.Workers.Contains(crew) || room.CanAcceptWorker)
+                            return room;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Producción continua en tiempo real de Comida (Cocina) y Reparación del Casco (Taller).
+        /// </summary>
+        private static void UpdateContinuousProduction(GameState state, GameConfig config, float dt)
+        {
+            float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
+
+            // 1. Producción de Comida en Cocinas
+            float totalFoodPerSecond = 0f;
+            foreach (RoomState kitchen in state.BuiltRooms(RoomType.Kitchen))
+            {
+                if (kitchen == null) continue;
+                for (int i = 0; i < kitchen.Workers.Count; i++)
+                {
+                    CrewMember worker = kitchen.Workers[i];
+                    if (worker == null || !worker.IsAlive || worker.ActivityState != CrewActivityState.Working)
+                        continue;
+
+                    float baseAmount = config.foodBasePerWorker + worker.Strength * config.foodPerStrength;
+                    float workerRate = (baseAmount * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker)) / cycleSecs;
+
+                    if (worker.HasTrait(TraitId.Gymrat))
+                        workerRate *= config.gymratWorkMultiplier;
+
+                    totalFoodPerSecond += workerRate;
+                }
+            }
+
+            continuousFoodAccumulator += totalFoodPerSecond * dt;
+            if (continuousFoodAccumulator >= 1f)
+            {
+                int gained = Mathf.FloorToInt(continuousFoodAccumulator);
+                state.Food += gained;
+                continuousFoodAccumulator -= gained;
+            }
+
+            // 2. Reparación continua en Talleres
+            if (state.Integrity < config.maxIntegrity)
+            {
+                float totalRepairPerSecond = 0f;
+                foreach (RoomState workshop in state.BuiltRooms(RoomType.Workshop))
+                {
+                    if (workshop == null) continue;
+                    for (int i = 0; i < workshop.Workers.Count; i++)
+                    {
+                        CrewMember worker = workshop.Workers[i];
+                        if (worker == null || !worker.IsAlive || worker.ActivityState != CrewActivityState.Working)
+                            continue;
+
+                        float baseRepair = config.repairBasePerWorker + worker.Strength * config.repairPerStrength;
+                        float workerRate = (baseRepair * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker)) / cycleSecs;
+
+                        if (worker.HasTrait(TraitId.Manitas))
+                            workerRate *= config.manitasRepairMultiplier;
+
+                        totalRepairPerSecond += workerRate;
+                    }
+                }
+
+                state.Integrity = Mathf.Clamp(state.Integrity + totalRepairPerSecond * dt, 0f, config.maxIntegrity);
+            }
+        }
+    }
+}
