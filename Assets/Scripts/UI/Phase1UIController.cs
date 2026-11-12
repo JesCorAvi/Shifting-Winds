@@ -102,6 +102,7 @@ namespace ShiftingWinds
             RegisterStaticCallbacks();
             ApplyBackgroundArt();
             ApplyLocalization();
+            InitializeCookFishing();
 
             controller.StateChanged += Refresh;
             Localization.LanguageChanged += OnLanguageChanged;
@@ -139,6 +140,7 @@ namespace ShiftingWinds
             Localization.LanguageChanged -= OnLanguageChanged;
             SaveSystem.OnGameSaved -= OnGameSavedHandler;
             CloudSpriteGenerator.ClearCache();
+            HideAllFishingVisuals();
         }
 
         private void OnLanguageChanged()

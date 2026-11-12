@@ -12,10 +12,8 @@ namespace ShiftingWinds
         [Header("Datos")]
         public GameDatabase database;
 
-        [Header("Referencias de escena (opcionales; se autodetectan)")]
+        [Header("Referencias de escena (opcionales)")]
         public CameraController cameraController;
-        public SpriteRenderer shipHullRenderer;
-        public SpriteRenderer skyRenderer;
 
         [Header("UI Toolkit")]
         public Phase1UIController uiController;
@@ -76,61 +74,35 @@ namespace ShiftingWinds
         {
             if (cameraController == null)
                 cameraController = FindFirstObjectByType<CameraController>();
-
-            if (shipHullRenderer == null)
-            {
-                GameObject ship = GameObject.Find("FlyingShip");
-                if (ship != null)
-                    shipHullRenderer = ship.GetComponent<SpriteRenderer>();
-            }
-
-            if (skyRenderer == null)
-            {
-                GameObject sky = GameObject.Find("SkyBackground");
-                if (sky != null)
-                    skyRenderer = sky.GetComponent<SpriteRenderer>();
-            }
-
-            if (cameraController != null && cameraController.backgroundRenderer == null && skyRenderer != null)
-                cameraController.backgroundRenderer = skyRenderer;
         }
 
         private void ApplyArt()
         {
-            if (database.shipHullSprite != null && shipHullRenderer != null)
-                shipHullRenderer.sprite = database.shipHullSprite;
-
-            if (database.skySprite != null && skyRenderer != null)
-                skyRenderer.sprite = database.skySprite;
+            // El arte completo (cielo, nubes, barco, salas) se renderiza en UI Toolkit
+            // a través de Phase1UIController utilizando las texturas y datos de GameDatabase.
         }
 
         private void ConfigureCamera()
         {
-            if (cameraController == null)
-                return;
+            Camera camera = cameraController != null ? cameraController.GetComponent<Camera>() : null;
+            if (camera == null)
+                camera = Camera.main ?? FindFirstObjectByType<Camera>();
 
-            cameraController.panButton = 1;
-            cameraController.minZoom = 3.5f;
-            cameraController.maxZoom = 6.5f;
-
-            Camera camera = cameraController.GetComponent<Camera>();
             if (camera != null)
             {
                 camera.orthographic = true;
                 camera.orthographicSize = 6f;
+                camera.transform.position = new Vector3(0f, 0f, -10f);
             }
 
-            cameraController.transform.position = new Vector3(0f, 0f, -10f);
+            if (cameraController != null)
+            {
+                cameraController.enabled = false;
+            }
         }
 
         private void HideWorldRendering()
         {
-            if (shipHullRenderer != null)
-                shipHullRenderer.enabled = false;
-
-            if (skyRenderer != null)
-                skyRenderer.enabled = false;
-
             if (cameraController != null)
                 cameraController.enabled = false;
         }

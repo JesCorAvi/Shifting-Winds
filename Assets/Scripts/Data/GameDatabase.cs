@@ -75,6 +75,14 @@ namespace ShiftingWinds
         [Tooltip("Capa de terreno frontal / relieve cercano con parallax a destiempo (fondo_frente).")]
         public Sprite terrainForeSprite;
 
+        [Header("Fauna Voladora y Pesca de Cubierta (Sustituible)")]
+        [Tooltip("Sprite principal provisional o final de la bestia voladora que el cocinero pesca.")]
+        public Sprite defaultFlyingBeastSprite;
+        [Tooltip("Lista de variantes de bestias voladoras y aves celestes sustituibles en el gestor de assets.")]
+        public List<Sprite> flyingBeastSprites = new List<Sprite>();
+        [Tooltip("Sprite de la caña de pescar del cocinero.")]
+        public Sprite fishingRodSprite;
+
         [Header("Sistema de Nubes Vivas y Tasas de Spawneo")]
         [Tooltip("Número máximo de nubes en la atmósfera general.")]
         public int maxActiveClouds = 14;
@@ -125,6 +133,23 @@ namespace ShiftingWinds
 
             int idx = UnityEngine.Random.Range(0, outCategory.sprites.Count);
             return outCategory.sprites[idx];
+        }
+
+        public Sprite GetRandomFlyingBeastSprite()
+        {
+            if (flyingBeastSprites != null && flyingBeastSprites.Count > 0)
+            {
+                List<Sprite> valid = new List<Sprite>();
+                for (int i = 0; i < flyingBeastSprites.Count; i++)
+                {
+                    if (flyingBeastSprites[i] != null) valid.Add(flyingBeastSprites[i]);
+                }
+                if (valid.Count > 0)
+                {
+                    return valid[UnityEngine.Random.Range(0, valid.Count)];
+                }
+            }
+            return defaultFlyingBeastSprite;
         }
 
         [Header("Efectos de Anuncio Épico de Viento")]

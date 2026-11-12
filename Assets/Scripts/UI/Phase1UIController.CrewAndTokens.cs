@@ -81,6 +81,8 @@ namespace ShiftingWinds
                     if (token.StatusIcon != null) token.StatusIcon.text = "";
                     token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(now * 9f) * 8f));
                     token.Character.style.scale = new Scale(new Vector2(1.12f, 1.12f));
+                    token.HideFishingKit();
+                    ResetCookFishingRoutine(token.Crew);
                     continue;
                 }
 
@@ -89,6 +91,15 @@ namespace ShiftingWinds
                 bool isExteriorStation = isAssigned && (token.Crew.AssignedRoom.Type == RoomType.ExteriorHelm 
                                                     || token.Crew.AssignedRoom.Type == RoomType.Mast 
                                                     || token.Crew.AssignedRoom.Type == RoomType.CrowNest);
+
+                // Si el cocinero está en una fase activa de pesca (desplazándose o pescando en cubierta),
+                // la máquina de estados de pesca gestiona de forma exclusiva su posición suave, rotación y kit,
+                // evitando conflictos con el bucle estándar de salas y evitando teletransportes al hacer Refresh.
+                if (!isMainMenuActive && isAssigned && token.Crew.AssignedRoom.Type == RoomType.Kitchen && IsCookInActiveFishingRoutine(token.Crew))
+                {
+                    UpdateActiveCookFishingToken(token, now, smoothElevation, deckElevationShift);
+                    continue;
+                }
 
                 if (isMainMenuActive)
                 {
@@ -264,17 +275,36 @@ namespace ShiftingWinds
                                 break;
 
                             case RoomType.Kitchen:
-                                float chopHop = Mathf.Abs(Mathf.Sin(now * 7f + i)) * 2.8f;
-                                float chopTilt = Mathf.Sin(now * 7f + i) * 3f;
-                                if (token.StatusIcon != null)
+                                token.HideFishingKit();
+                                CookRoutineData cookData = GetOrCreateCookRoutine(token.Crew, token.Crew.AssignedRoom.Workers.IndexOf(token.Crew));
+                                if (cookData != null && cookData.phase == CookFishingPhase.CookingCatch)
                                 {
-                                    token.StatusIcon.text = "";
-                                    token.StatusIcon.style.top = -16f - chopHop;
+                                    float prepHop = Mathf.Abs(Mathf.Sin(now * 9f + i)) * 3.4f;
+                                    float prepTilt = Mathf.Sin(now * 9f + i) * 4f;
+                                    if (token.StatusIcon != null)
+                                    {
+                                        token.StatusIcon.text = "🔥";
+                                        token.StatusIcon.style.top = -18f - prepHop;
+                                    }
+                                    token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                    token.Character.style.rotate = new Rotate(Angle.Degrees(prepTilt));
+                                    token.Root.style.left = token.CurrentLeft;
+                                    token.Root.style.top = token.CurrentTop - prepHop;
                                 }
-                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
-                                token.Character.style.rotate = new Rotate(Angle.Degrees(chopTilt));
-                                token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop - chopHop;
+                                else
+                                {
+                                    float chopHop = Mathf.Abs(Mathf.Sin(now * 7f + i)) * 2.8f;
+                                    float chopTilt = Mathf.Sin(now * 7f + i) * 3f;
+                                    if (token.StatusIcon != null)
+                                    {
+                                        token.StatusIcon.text = "";
+                                        token.StatusIcon.style.top = -16f - chopHop;
+                                    }
+                                    token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                    token.Character.style.rotate = new Rotate(Angle.Degrees(chopTilt));
+                                    token.Root.style.left = token.CurrentLeft;
+                                    token.Root.style.top = token.CurrentTop - chopHop;
+                                }
                                 break;
 
                             case RoomType.Workshop:
@@ -372,6 +402,8 @@ namespace ShiftingWinds
                     }
                 }
             }
+
+            UpdateCookFishingRoutines(dt, smoothElevation, deckElevationShift);
         }
 
         private void OnTokenPointerDown(PointerDownEvent evt, CrewTokenUI token)
@@ -381,6 +413,8 @@ namespace ShiftingWinds
 
             token.Pressed = true;
             token.Moved = false;
+            token.HideFishingKit();
+            ResetCookFishingRoutine(token.Crew);
             token.PointerId = evt.pointerId;
             token.StartPointer = evt.position;
             token.StartLeft = token.CurrentLeft;

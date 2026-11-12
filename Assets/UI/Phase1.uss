@@ -3811,6 +3811,89 @@
     -unity-font-style: bold;
 }
 
+/* =========================================================================
+   SISTEMA DE PESCA Y FAUNA VOLADORA DESDE CUBIERTA (COCINERO)
+   ========================================================================= */
+.token-fishing-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.cook-fishing-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.fishing-rod {
+    position: absolute;
+    height: 4px;
+    border-radius: 2px;
+    background-color: #8c5a2b;
+    -unity-background-scale-mode: stretch-to-fill;
+    pointer-events: none;
+}
+
+.fishing-line {
+    position: absolute;
+    height: 2px;
+    background-color: rgba(230, 245, 255, 0.95);
+    border-radius: 1px;
+    pointer-events: none;
+}
+
+.fishing-hook {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: #f5af2d;
+    border-width: 1px;
+    border-color: #ffffff;
+    pointer-events: none;
+}
+
+.token-fishing-catch {
+    position: absolute;
+    left: 10px;
+    top: -26px;
+    font-size: 14px;
+    color: #6ef0aa;
+    -unity-font-style: bold;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+}
+
+.fishing-beast {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+    pointer-events: none;
+}
+
+.kitchen-prep-beast {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+    pointer-events: none;
+}
+
+.fishing-puff {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+}
+
 
 
 

@@ -11,6 +11,14 @@ namespace ShiftingWinds
         public readonly Label StatusIcon;
         public CrewMember Crew { get; private set; }
 
+        // Kit de pesca anclado directamente al token del tripulante
+        public readonly VisualElement FishingContainer;
+        public readonly VisualElement FishingRod;
+        public readonly VisualElement FishingLine;
+        public readonly VisualElement FishingLineSub;
+        public readonly VisualElement FishingHook;
+        public readonly Label FishingCatchFloat;
+
         public float FacingDirection = 1f;
         public float DeckLeft;
         public float DeckTop;
@@ -41,8 +49,52 @@ namespace ShiftingWinds
             if (StatusIcon != null)
                 StatusIcon.pickingMode = PickingMode.Ignore;
 
+            // Elementos visuales de pesca anclados en jerarquía local para heredar zoom, escala y paneo
+            FishingContainer = new VisualElement { name = "token-fishing-container" };
+            FishingContainer.AddToClassList("token-fishing-container");
+            FishingContainer.pickingMode = PickingMode.Ignore;
+
+            FishingLine = new VisualElement { name = "token-fishing-line" };
+            FishingLine.AddToClassList("fishing-line");
+            FishingLine.pickingMode = PickingMode.Ignore;
+
+            FishingLineSub = new VisualElement { name = "token-fishing-line-sub" };
+            FishingLineSub.AddToClassList("fishing-line");
+            FishingLineSub.pickingMode = PickingMode.Ignore;
+
+            FishingHook = new VisualElement { name = "token-fishing-hook" };
+            FishingHook.AddToClassList("fishing-hook");
+            FishingHook.pickingMode = PickingMode.Ignore;
+
+            FishingRod = new VisualElement { name = "token-fishing-rod" };
+            FishingRod.AddToClassList("fishing-rod");
+            FishingRod.pickingMode = PickingMode.Ignore;
+
+            FishingCatchFloat = new Label { name = "token-fishing-catch" };
+            FishingCatchFloat.AddToClassList("token-fishing-catch");
+            FishingCatchFloat.pickingMode = PickingMode.Ignore;
+
+            FishingContainer.Add(FishingLine);
+            FishingContainer.Add(FishingLineSub);
+            FishingContainer.Add(FishingHook);
+            FishingContainer.Add(FishingRod);
+            FishingContainer.Add(FishingCatchFloat);
+
+            Root.Add(FishingContainer);
+            HideFishingKit();
+
             Phase1UIController.SetChildrenPickingIgnore(root);
             root.pickingMode = PickingMode.Position;
+        }
+
+        public void HideFishingKit()
+        {
+            if (FishingContainer != null) FishingContainer.style.display = DisplayStyle.None;
+            if (FishingRod != null) FishingRod.style.display = DisplayStyle.None;
+            if (FishingLine != null) FishingLine.style.display = DisplayStyle.None;
+            if (FishingLineSub != null) FishingLineSub.style.display = DisplayStyle.None;
+            if (FishingHook != null) FishingHook.style.display = DisplayStyle.None;
+            if (FishingCatchFloat != null) FishingCatchFloat.style.display = DisplayStyle.None;
         }
 
         public void SetCrew(CrewMember crew, bool selected)
@@ -50,6 +102,7 @@ namespace ShiftingWinds
             Crew = crew;
             if (crew == null || crew.IsOnExpedition)
             {
+                HideFishingKit();
                 Root.style.display = DisplayStyle.None;
                 return;
             }

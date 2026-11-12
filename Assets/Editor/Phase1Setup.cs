@@ -161,6 +161,12 @@ namespace ShiftingWinds.Editor
             database.shipBalloonSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipBalloon.png");
             database.shipInteriorHullSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipInteriorHull.png");
             database.shipExteriorCoverSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipExteriorCover.png");
+            Sprite beast01 = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Beasts/FlyingBeast_01.png");
+            Sprite beast02 = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Beasts/FlyingBeast_02.png");
+            Sprite rodSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Beasts/FishingRod.png");
+            database.defaultFlyingBeastSprite = beast01;
+            database.flyingBeastSprites = new List<Sprite> { beast01, beast02 };
+            database.fishingRodSprite = rodSprite;
             Sprite fondoFondo = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/fondo_fondo.png");
             database.skySprite = fondoFondo != null ? fondoFondo : AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Ilustracion_sin_titulo.png");
             database.skyForeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/fondo_frente.png");
@@ -254,18 +260,19 @@ namespace ShiftingWinds.Editor
             Camera camera = cameraObject != null ? cameraObject.GetComponent<Camera>() : null;
 
             GameObject shipObject = GameObject.Find("FlyingShip");
-            SpriteRenderer shipRenderer = shipObject != null ? shipObject.GetComponent<SpriteRenderer>() : null;
+            if (shipObject != null)
+                Object.DestroyImmediate(shipObject);
 
             GameObject skyObject = GameObject.Find("SkyBackground");
-            SpriteRenderer skyRenderer = skyObject != null ? skyObject.GetComponent<SpriteRenderer>() : null;
+            if (skyObject != null)
+                Object.DestroyImmediate(skyObject);
 
             if (cameraController != null)
             {
                 cameraController.panButton = 1;
                 cameraController.minZoom = 3.5f;
                 cameraController.maxZoom = 6.5f;
-                if (cameraController.backgroundRenderer == null)
-                    cameraController.backgroundRenderer = skyRenderer;
+                cameraController.enabled = false;
                 EditorUtility.SetDirty(cameraController);
             }
 
@@ -275,18 +282,6 @@ namespace ShiftingWinds.Editor
                 camera.orthographicSize = 6f;
                 cameraObject.transform.position = new Vector3(0f, 0f, -10f);
                 EditorUtility.SetDirty(camera);
-            }
-
-            if (shipRenderer != null)
-            {
-                shipRenderer.sortingOrder = 0;
-                EditorUtility.SetDirty(shipRenderer);
-            }
-
-            if (skyRenderer != null)
-            {
-                skyRenderer.sortingOrder = -10;
-                EditorUtility.SetDirty(skyRenderer);
             }
 
             GameObject root = GameObject.Find("GameRoot");
@@ -299,8 +294,6 @@ namespace ShiftingWinds.Editor
 
             bootstrap.database = database;
             bootstrap.cameraController = cameraController;
-            bootstrap.shipHullRenderer = shipRenderer;
-            bootstrap.skyRenderer = skyRenderer;
 
             GameObject uiRoot = GameObject.Find("UIRoot");
             if (uiRoot == null)

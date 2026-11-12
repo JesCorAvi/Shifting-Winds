@@ -60,6 +60,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="crew-deck" class="layer" />
+            <ui:VisualElement name="cook-fishing-layer" class="layer" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="fore-wind-container" class="fore-wind-container" picking-mode="Ignore" />
 
