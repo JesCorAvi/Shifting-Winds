@@ -167,9 +167,14 @@ namespace ShiftingWinds.Editor
             database.defaultFlyingBeastSprite = beast01;
             database.flyingBeastSprites = new List<Sprite> { beast01, beast02 };
             database.fishingRodSprite = rodSprite;
-            Sprite fondoFondo = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/fondo_fondo.png");
-            database.skySprite = fondoFondo != null ? fondoFondo : AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Ilustracion_sin_titulo.png");
-            database.skyForeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/fondo_frente.png");
+            database.skyDaySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Cielo/fondo_cielo_dia_2083x1000_v02.png");
+            database.oceanSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Océano/oceano_v01.png");
+            database.mountain1Sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Montañas/montaña_v01.png");
+            database.mountain2Sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Montañas/montaña_v02.png");
+            database.mountain3Sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Montañas/montaña_v03.png");
+            database.mistSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Neblina/neblina_v01.png");
+            database.groundPrairieSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/fondo tierra lateral hierba/fondo_tierra_lateral_hierba_v02.png");
+            database.cloudGroundShadowSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipGroundShadow.png");
             EditorUtility.SetDirty(database);
 
             AssetDatabase.SaveAssets();

@@ -16,15 +16,10 @@ namespace ShiftingWinds
         private float currentShipTilt = 0f;
         private float simulatedEnvTime = 0f;
 
-        // Capas de Suelo en Vuelo Exterior y Sombra a Gran Altitud
-        private VisualElement flightGroundLayer;
-        private VisualElement flightGroundTrack;
-        private VisualElement flightGroundTile0;
-        private VisualElement flightGroundTile1;
+        // Sombra del Dirigible y Nubes Bajas
         private VisualElement shipGroundShadow;
         private VisualElement lowCloudsContainer;
         private readonly List<CloudItem> lowCloudItems = new List<CloudItem>();
-        private float flightGroundScrollX = 0f;
 
         #region Animaciones de Ambiente y Personajes
 
@@ -35,9 +30,16 @@ namespace ShiftingWinds
             if (foreWindContainer != null) foreWindContainer.Clear();
             cloudItems.Clear();
 
+            if (cloudShadowsContainer != null)
+            {
+                cloudShadowsContainer.Clear();
+                if (shipGroundShadow != null)
+                    cloudShadowsContainer.Add(shipGroundShadow);
+            }
+
             int cloudCount = (database != null && database.maxActiveClouds > 0) ? database.maxActiveClouds : 14;
 
-            // 1. Capa de Nubes Vivas del Cielo
+            // 1. Capa de Nubes Vivas del Cielo y sus Sombras en el Suelo
             for (int i = 0; i < cloudCount; i++)
             {
                 CloudCategory cat = null;
@@ -80,9 +82,32 @@ namespace ShiftingWinds
                 float pMult = (cat != null) ? cat.parallaxMult : 0.25f;
 
                 cloudsContainer.Add(el);
+
+                // Sombra de la nube proyectada sobre la pradera frontal
+                VisualElement shadowEl = null;
+                if (cloudShadowsContainer != null)
+                {
+                    shadowEl = new VisualElement();
+                    shadowEl.AddToClassList("cloud-ground-shadow");
+                    shadowEl.pickingMode = PickingMode.Ignore;
+                    Sprite shadowSp = (database != null) ? database.CloudGroundShadow : null;
+                    if (shadowSp != null)
+                        shadowEl.style.backgroundImage = new StyleBackground(shadowSp);
+
+                    float shadowW = Mathf.Clamp(w * 0.55f, 180f, 420f);
+                    float shadowH = Mathf.Clamp(shadowW * 0.15f, 20f, 42f);
+                    shadowEl.style.width = shadowW;
+                    shadowEl.style.height = shadowH;
+                    shadowEl.style.opacity = 0.40f;
+                    shadowEl.style.left = startX + (w - shadowW) * 0.5f;
+                    shadowEl.style.bottom = 8f;
+                    cloudShadowsContainer.Add(shadowEl);
+                }
+
                 cloudItems.Add(new CloudItem
                 {
                     Element = el,
+                    ShadowElement = shadowEl,
                     X = startX,
                     Y = startY,
                     Width = w,
@@ -251,6 +276,14 @@ namespace ShiftingWinds
                             item.ParallaxMult = newCat.parallaxMult;
                             item.IsForeground = newCat.isForeground;
                             item.Y = UnityEngine.Random.Range(newCat.minAltitude, newCat.maxAltitude);
+
+                            if (item.ShadowElement != null)
+                            {
+                                float sW = Mathf.Clamp(item.Width * 0.55f, 180f, 420f);
+                                float sH = Mathf.Clamp(sW * 0.15f, 20f, 42f);
+                                item.ShadowElement.style.width = sW;
+                                item.ShadowElement.style.height = sH;
+                            }
                         }
                     }
                 }
@@ -260,6 +293,24 @@ namespace ShiftingWinds
                 float cloudElevationShift = cameraElevation * (item.IsForeground ? 55f : 30f);
                 item.Element.style.left = item.X + currentPanOffset.x * parallaxMult;
                 item.Element.style.top = item.Y + wave + currentPanOffset.y * parallaxMult + cloudElevationShift;
+
+                if (item.ShadowElement != null)
+                {
+                    if (isLanded)
+                    {
+                        item.ShadowElement.style.opacity = 0f;
+                    }
+                    else
+                    {
+                        float baseOp = Mathf.Clamp(item.TargetOpacity * 0.45f, 0.25f, 0.45f);
+                        item.ShadowElement.style.opacity = baseOp;
+                        float sW = Mathf.Clamp(item.Width * 0.55f, 180f, 420f);
+                        float shadowCenterX = item.X + (item.Width - sW) * 0.5f;
+                        item.ShadowElement.style.left = shadowCenterX + currentPanOffset.x * 0.20f;
+                        float normAlt = Mathf.Clamp01((item.Y - 50f) / 550f);
+                        item.ShadowElement.style.bottom = Mathf.Lerp(4f, 14f, normAlt);
+                    }
+                }
             }
 
             // Actualizar nubes bajas en profundidad (por debajo del casco pero sobre el suelo)
@@ -334,10 +385,10 @@ namespace ShiftingWinds
             float smoothElevation = cameraElevation * cameraElevation * (3f - 2f * cameraElevation);
             exteriorHullOpacity = smoothElevation;
 
-            // Inclinación de la cámara (tilt down a 45º): el cielo se desplaza físicamente hacia arriba saliendo del plano
+            // Enfoque visual estable: el encuadre mantiene el horizonte y la pradera en perspectiva
             if (skyElement != null)
             {
-                skyElement.style.top = Mathf.Lerp(0f, -680f, smoothElevation);
+                skyElement.style.top = Mathf.Lerp(0f, -25f, smoothElevation);
             }
 
             // Tinte atmosférico circadiano según la hora del día (Amanecer, Día, Atardecer, Noche)
@@ -348,12 +399,12 @@ namespace ShiftingWinds
             if (skyBgTrack != null)
                 skyBgTrack.style.unityBackgroundImageTintColor = skyTint;
             if (skyDeepTrack != null)
-                skyDeepTrack.style.unityBackgroundImageTintColor = Color.Lerp(skyTint, Color.white, 0.30f);
-            if (flightGroundTrack != null)
-                flightGroundTrack.style.unityBackgroundImageTintColor = Color.Lerp(skyTint, Color.white, 0.30f);
+                skyDeepTrack.style.unityBackgroundImageTintColor = Color.Lerp(skyTint, Color.white, 0.25f);
+            if (skyForeTrack != null)
+                skyForeTrack.style.unityBackgroundImageTintColor = Color.Lerp(skyTint, Color.white, 0.40f);
 
-            // Desplazamiento continuo horizontal cíclico (sin parallax entre capas de terreno):
-            // 0. Capa de Cielo Diurno Panorámico (fondo_cielo_dia_2083x1000_v01): desplazamiento atmosférico sereno
+            // Desplazamiento continuo horizontal cíclico con doble capa de parallax:
+            // 0. Capa de Cielo Diurno Panorámico: desplazamiento atmosférico sereno
             float baseBgSpeed = isTraveling ? 35f : (isLanded ? 0f : 12f);
             float bgScrollSpeed = baseBgSpeed * (isLanded ? 1f : speedMult);
             skyBgScrollX -= bgScrollSpeed * simDt;
@@ -367,55 +418,47 @@ namespace ShiftingWinds
                 skyBgTrack.style.left = skyBgScrollX + currentPanOffset.x * 0.02f;
             }
 
-            // 1. Velocidad unificada de terreno (lateral de abajo y aéreo isométrico avanzan a la misma velocidad exacta)
-            // Calibrada a un ritmo agradable y un poco más pausado que la antigua vista aérea: 120 px/s en crucero, 240 px/s en viaje
-            float baseTerrainSpeed = isTraveling ? 240f : (isLanded ? 0f : 120f);
-            float terrainScrollSpeed = baseTerrainSpeed * (isLanded ? 1f : speedMult);
-            skyDeepScrollX -= terrainScrollSpeed * simDt;
+            // 1. Fondo Trasero (Back Parallax: Océano, Montañas, Neblina)
+            // Desplazamiento lento y majestuoso en el horizonte lejano
+            float baseDeepSpeed = isTraveling ? 50f : (isLanded ? 0f : 20f);
+            float deepScrollSpeed = baseDeepSpeed * (isLanded ? 1f : speedMult);
+            skyDeepScrollX -= deepScrollSpeed * simDt;
             if (skyDeepScrollX <= -2083f)
                 skyDeepScrollX += 2083f;
             else if (skyDeepScrollX > 0f)
                 skyDeepScrollX -= 2083f;
 
-            flightGroundScrollX = skyDeepScrollX; // Sincronización perfecta entre ambas perspectivas
-
             if (skyDeepTrack != null)
             {
-                skyDeepTrack.style.left = skyDeepScrollX + currentPanOffset.x * 0.15f;
+                skyDeepTrack.style.left = skyDeepScrollX + currentPanOffset.x * 0.08f;
             }
 
-            // Capa de Suelo en Vuelo Exterior (fondo_tierra_isometrico_hierba_v01) con scrolling continuo y sombra del dirigible
-            if (flightGroundLayer != null && !isLanded)
+            // 2. Fondo Frontal (Front Parallax: Tierra con hierba y arbustos)
+            // Desplazamiento más rápido en primer plano para relieve y velocidad
+            float baseForeSpeed = isTraveling ? 220f : (isLanded ? 0f : 95f);
+            float foreScrollSpeed = baseForeSpeed * (isLanded ? 1f : speedMult);
+            skyForeScrollX -= foreScrollSpeed * simDt;
+            if (skyForeScrollX <= -2083f)
+                skyForeScrollX += 2083f;
+            else if (skyForeScrollX > 0f)
+                skyForeScrollX -= 2083f;
+
+            if (skyForeTrack != null)
             {
-                // En modo interior (smoothElevation = 0): 100% oculto.
-                // En modo exterior (smoothElevation = 1): visible al fondo (bottom: 0, 452px exactos).
-                flightGroundLayer.style.opacity = smoothElevation;
-                flightGroundLayer.style.display = (smoothElevation > 0.01f) ? DisplayStyle.Flex : DisplayStyle.None;
-                flightGroundLayer.style.top = StyleKeyword.Null;
-                flightGroundLayer.style.bottom = 0f;
-
-                if (flightGroundTrack != null)
-                {
-                    flightGroundTrack.style.left = flightGroundScrollX + currentPanOffset.x * 0.15f;
-                }
-
-                // Sombra suave proyectada sobre el suelo isométrico (ubicada sobre la hierba a Y local ~35px)
-                if (shipGroundShadow != null)
-                {
-                    float shadowX = (ReferenceWidth - 580f) * 0.5f + (currentPanOffset.x * 0.85f);
-                    float shadowY = 35f + (currentShipFloatingTop - 80f) * 0.25f + (currentPanOffset.y * 0.15f);
-                    float shadowSway = 1.0f + Mathf.Sin(now * 1.3f) * 0.04f;
-                    shipGroundShadow.style.left = shadowX;
-                    shipGroundShadow.style.top = shadowY;
-                    shipGroundShadow.style.scale = new Scale(new Vector2(shadowSway * 1.15f, shadowSway * 0.95f));
-                    shipGroundShadow.style.rotate = new Rotate(Angle.Degrees(currentShipTilt * 0.6f));
-                    shipGroundShadow.style.opacity = smoothElevation * 0.72f;
-                }
+                skyForeTrack.style.left = skyForeScrollX + currentPanOffset.x * 0.20f;
             }
-            else if (flightGroundLayer != null)
+
+            // Sombra suave proyectada del dirigible sobre la pradera
+            if (shipGroundShadow != null)
             {
-                flightGroundLayer.style.opacity = 0f;
-                flightGroundLayer.style.display = DisplayStyle.None;
+                float shadowX = (ReferenceWidth - 520f) * 0.5f + (currentPanOffset.x * 0.20f);
+                float shadowBottom = 8f + (currentShipFloatingTop - 80f) * 0.08f;
+                float shadowSway = 1.0f + Mathf.Sin(now * 1.3f) * 0.04f;
+                shipGroundShadow.style.left = shadowX;
+                shipGroundShadow.style.bottom = Mathf.Clamp(shadowBottom, 4f, 20f);
+                shipGroundShadow.style.scale = new Scale(new Vector2(shadowSway * 1.10f, shadowSway * 0.95f));
+                shipGroundShadow.style.rotate = new Rotate(Angle.Degrees(currentShipTilt * 0.5f));
+                shipGroundShadow.style.opacity = isLanded ? 0.80f : 0.65f;
             }
 
             // Transición vertical fluida: al elevarse la cámara, la nave se desplaza hacia abajo en el encuadre

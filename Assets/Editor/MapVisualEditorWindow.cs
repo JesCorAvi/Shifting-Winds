@@ -16,18 +16,18 @@ namespace ShiftingWinds.Editor
     /// </summary>
     public class MapVisualEditorWindow : EditorWindow
     {
-        [MenuItem("Shifting Winds/Editor Visual de Nodos y Vientos %#w", priority = 0)]
+        [MenuItem("Shifting Winds/Shifting Winds Studio (Centro de Control) %#w", priority = 0)]
         public static void Open()
         {
-            MapVisualEditorWindow window = GetWindow<MapVisualEditorWindow>("Editor Integral", true);
+            MapVisualEditorWindow window = GetWindow<MapVisualEditorWindow>("Shifting Winds Studio", true);
             window.minSize = new Vector2(1050f, 680f);
             window.Show();
         }
 
-        [MenuItem("Shifting Winds/Gestor Global de Assets (Todos los Assets) %#a", priority = 1)]
+        [MenuItem("Shifting Winds/Shifting Winds Studio (Acceso a Assets) %#a", priority = 1)]
         public static void OpenAssetManager()
         {
-            MapVisualEditorWindow window = GetWindow<MapVisualEditorWindow>("Editor Integral", true);
+            MapVisualEditorWindow window = GetWindow<MapVisualEditorWindow>("Shifting Winds Studio", true);
             window.minSize = new Vector2(1050f, 680f);
             window.activeTab = 2; // Pestaña del Gestor Global de Assets
             window.Show();
@@ -70,6 +70,7 @@ namespace ShiftingWinds.Editor
         private readonly string[] assetCategoryLabels = new string[]
         {
             "Nave y Fondos",
+            "Fauna y Pesca",
             "Partes de Personajes",
             "Salas del Barco",
             "Biomas y Paisajes",
@@ -859,21 +860,24 @@ private void DrawMapCanvasTab()
                     DrawShipAndWorldAssets();
                     break;
                 case 1:
-                    DrawCharacterCustomizationTab();
+                    DrawFaunaAndFishingTab();
                     break;
                 case 2:
-                    DrawRoomAssets();
+                    DrawCharacterCustomizationTab();
                     break;
                 case 3:
-                    DrawBiomeAssets();
+                    DrawRoomAssets();
                     break;
                 case 4:
-                    DrawMapNodeAssets();
+                    DrawBiomeAssets();
                     break;
                 case 5:
-                    DrawEventAssets();
+                    DrawMapNodeAssets();
                     break;
                 case 6:
+                    DrawEventAssets();
+                    break;
+                case 7:
                     DrawTraitAssets();
                     break;
             }
@@ -885,22 +889,51 @@ private void DrawMapCanvasTab()
         {
             Rect r = GUILayoutUtility.GetRect(width, height, GUILayout.Width(width), GUILayout.Height(height));
             EditorGUI.DrawRect(r, new Color(0.10f, 0.14f, 0.18f, 1f));
-            if (sprite != null && sprite.texture != null)
+
+            if (sprite == null)
             {
-                Texture2D tex = sprite.texture;
-                Rect tr = sprite.rect;
-                // En el sistema de coordenadas de GUI de Unity, Y=0 está arriba, mientras que en texturas Y=0 está abajo
-                Rect uv = new Rect(
-                    tr.x / Mathf.Max(1f, tex.width),
-                    (tex.height - tr.y - tr.height) / Mathf.Max(1f, tex.height),
-                    tr.width / Mathf.Max(1f, tex.width),
-                    tr.height / Mathf.Max(1f, tex.height)
-                );
-                GUI.DrawTextureWithTexCoords(r, tex, uv, true);
+                GUI.Label(r, "Sin Sprite", EditorStyles.centeredGreyMiniLabel);
+                return;
+            }
+
+            Texture2D preview = AssetPreview.GetAssetPreview(sprite);
+            if (preview != null)
+            {
+                EditorGUI.DrawTextureTransparent(r, preview, ScaleMode.ScaleToFit);
             }
             else
             {
-                GUI.Label(r, "Sin Sprite", EditorStyles.centeredGreyMiniLabel);
+                // Si el preview aún se está generando de forma asíncrona, solicitamos repaint
+                if (AssetPreview.IsLoadingAssetPreview(sprite.GetInstanceID()))
+                {
+                    Repaint();
+                }
+
+                // Fallback directo con coordenadas UV corregidas
+                if (sprite.texture != null)
+                {
+                    Texture2D tex = sprite.texture;
+                    Rect tr = sprite.rect;
+                    Rect uv = new Rect(
+                        tr.x / Mathf.Max(1f, tex.width),
+                        tr.y / Mathf.Max(1f, tex.height),
+                        tr.width / Mathf.Max(1f, tex.width),
+                        tr.height / Mathf.Max(1f, tex.height)
+                    );
+                    GUI.DrawTextureWithTexCoords(r, tex, uv, true);
+                }
+                else
+                {
+                    Texture2D mini = AssetPreview.GetMiniThumbnail(sprite);
+                    if (mini != null)
+                    {
+                        GUI.DrawTexture(r, mini, ScaleMode.ScaleToFit);
+                    }
+                    else
+                    {
+                        GUI.Label(r, "Cargando...", EditorStyles.centeredGreyMiniLabel);
+                    }
+                }
             }
         }
 
@@ -918,7 +951,7 @@ private void DrawMapCanvasTab()
             spriteRef = (Sprite)EditorGUILayout.ObjectField("Sprite Asignado:", spriteRef, typeof(Sprite), false);
             if (spriteRef != null)
             {
-                EditorGUILayout.LabelField($"Textura: {spriteRef.rect.width}x{spriteRef.rect.height} px | Formato: {spriteRef.texture.format}", EditorStyles.miniLabel);
+                EditorGUILayout.LabelField($"Textura: {spriteRef.rect.width:F0}x{spriteRef.rect.height:F0} px | Formato: {spriteRef.texture.format}", EditorStyles.miniLabel);
                 if (GUILayout.Button("Seleccionar en Proyecto", GUILayout.Width(180)))
                 {
                     Selection.activeObject = spriteRef;
@@ -995,20 +1028,38 @@ private void DrawMapCanvasTab()
 
             // 3. Cielo general (Fondo Cielo Diurno)
             DrawAssetCard("Cielo Diurno Panorámico (Cielo)",
-                "Textura de la bóveda celeste diurna (fondo_cielo_dia_2083x1000_v01).",
+                "Textura de la bóveda celeste diurna (fondo_cielo_dia_2083x1000_v02).",
                 ref database.skyDaySprite, 180, 80);
 
-            // 3b. Terreno Profundo (Fondo Fondo)
-            DrawAssetCard("Terreno Lejano / Horizonte Profundo (fondo_fondo)",
-                "Capa lejana del relieve que avanza de manera cíclica a velocidad de fondo.",
-                ref database.terrainDeepSprite, 180, 80);
-            if (database.terrainDeepSprite != null) database.skySprite = database.terrainDeepSprite;
+            // 3b. Fondo Trasero (Océano, Montañas, Neblina)
+            DrawAssetCard("Océano (Horizonte)",
+                "Franja del mar al horizonte (oceano_v01).",
+                ref database.oceanSprite, 180, 80);
 
-            // 3c. Terreno Cercano (Fondo Frente)
-            DrawAssetCard("Terreno Frente / Relieve Cercano (fondo_frente)",
-                "Capa intermedia con transparencia que produce efecto parallax a diferente velocidad y cadencia.",
-                ref database.terrainForeSprite, 180, 80);
-            if (database.terrainForeSprite != null) database.skyForeSprite = database.terrainForeSprite;
+            DrawAssetCard("Montaña 1 (Derecha)",
+                "Relieve montañoso derecho (montaña_v01).",
+                ref database.mountain1Sprite, 180, 80);
+
+            DrawAssetCard("Montaña 2 (Centro)",
+                "Relieve montañoso central (montaña_v02).",
+                ref database.mountain2Sprite, 180, 80);
+
+            DrawAssetCard("Montaña 3 (Izquierda)",
+                "Relieve montañoso izquierdo (montaña_v03).",
+                ref database.mountain3Sprite, 180, 80);
+
+            DrawAssetCard("Neblina (Base)",
+                "Capa de neblina suave en la base de las montañas (neblina_v01).",
+                ref database.mistSprite, 180, 80);
+
+            // 3c. Fondo Frontal (Pradera)
+            DrawAssetCard("Pradera / Hierba y Arbustos (Frente)",
+                "Capa de pradera en primer plano con parallax más rápido (fondo_tierra_lateral_hierba_v02).",
+                ref database.groundPrairieSprite, 180, 80);
+
+            DrawAssetCard("Sombra de Nubes en Suelo",
+                "Sprite de sombra difusa achatada proyectada en la pradera.",
+                ref database.cloudGroundShadowSprite, 180, 80);
 
             // 3d. Colección de Nubes Vivas y Tasas de Spawneo
             EditorGUILayout.Space(6);
@@ -1121,16 +1172,89 @@ private void DrawMapCanvasTab()
             }
         }
 
+        // -------------------------------------------------------------------------
+        // 2. FAUNA Y PESCA DE CUBIERTA
+        // -------------------------------------------------------------------------
+        private void DrawFaunaAndFishingTab()
+        {
+            assetMasterScroll = EditorGUILayout.BeginScrollView(assetMasterScroll);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("🦅 Fauna Voladora y Pesca desde Cubierta", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Bestias celestes y equipo de pesca de cubierta. El cocinero sube periódicamente a pescar presas voladoras para abastecer la cocina del dirigible.", MessageType.Info);
+            EditorGUILayout.Space(6);
+
+            Undo.RecordObject(database, "Modificar Assets de Pesca y Fauna");
+
+            // 1. Caña de pescar
+            DrawAssetCard("Caña de Pescar del Cocinero",
+                "Sprite de la caña sostenida por el cocinero en cubierta durante la animación de lance y recogida.",
+                ref database.fishingRodSprite, 180, 70);
+
+            // 2. Cebo / Anzuelo / Flotador
+            DrawAssetCard("Cebo, Anzuelo y Flotador de Pesca",
+                "Sprite opcional para el cebo o flotador en la punta del sedal (si se deja vacío, se usa el flotador redondo estándar).",
+                ref database.fishingBaitSprite, 180, 70);
+
+            // 3. Bestia voladora principal
+            DrawAssetCard("Bestia Voladora Principal (Default)",
+                "Sprite principal provisional o final de la bestia voladora que sobrevuela el cielo y pica en el anzuelo.",
+                ref database.defaultFlyingBeastSprite, 180, 70);
+
+            EditorGUILayout.Space(8);
+
+            // 4. Catálogo de variantes de bestias
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Catálogo de Variantes de Bestias Voladoras y Aves (Caza Aleatoria):", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Lista de especies celestes que pueden picar aleatoriamente cuando el cocinero pesca.", MessageType.None);
+            EditorGUILayout.Space(4);
+
+            if (database.flyingBeastSprites == null)
+                database.flyingBeastSprites = new List<Sprite>();
+
+            for (int fb = 0; fb < database.flyingBeastSprites.Count; fb++)
+            {
+                EditorGUILayout.BeginHorizontal();
+                EditorGUILayout.LabelField($"Bestia #{fb + 1}", GUILayout.Width(70));
+                DrawSpriteThumbnail(database.flyingBeastSprites[fb], 48, 48);
+                database.flyingBeastSprites[fb] = (Sprite)EditorGUILayout.ObjectField(database.flyingBeastSprites[fb], typeof(Sprite), false, GUILayout.Width(220));
+                if (GUILayout.Button("✕", GUILayout.Width(26), GUILayout.Height(20)))
+                {
+                    database.flyingBeastSprites.RemoveAt(fb);
+                    break;
+                }
+                EditorGUILayout.EndHorizontal();
+                EditorGUILayout.Space(2);
+            }
+
+            if (GUILayout.Button("+ Añadir Variante de Bestia Voladora", GUILayout.Height(26)))
+            {
+                database.flyingBeastSprites.Add(null);
+            }
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.EndScrollView();
+
+            if (GUI.changed)
+            {
+                EditorUtility.SetDirty(database);
+            }
+        }
+
         private void RebindWorldClouds(GameDatabase db)
         {
             if (db == null) return;
             Undo.RecordObject(db, "Recargar Nubes del Mundo");
 
-            db.skyDaySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Cielo/fondo_cielo_dia_2083x1000_v01.png");
-            db.terrainDeepSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Terreno/fondo_fondo.png");
-            db.skySprite = db.terrainDeepSprite;
-            db.terrainForeSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Terreno/fondo_frente.png");
-            db.skyForeSprite = db.terrainForeSprite;
+            db.skyDaySprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Cielo/fondo_cielo_dia_2083x1000_v02.png");
+            db.oceanSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Océano/oceano_v01.png");
+            db.mountain1Sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Montañas/montaña_v01.png");
+            db.mountain2Sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Montañas/montaña_v02.png");
+            db.mountain3Sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Montañas/montaña_v03.png");
+            db.mistSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/Neblina/neblina_v01.png");
+            db.groundPrairieSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/World/Entorno/fondo tierra lateral hierba/fondo_tierra_lateral_hierba_v02.png");
+            db.cloudGroundShadowSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ShipGroundShadow.png");
 
             if (db.cloudCategories == null) db.cloudCategories = new List<CloudCategory>();
             db.cloudCategories.Clear();

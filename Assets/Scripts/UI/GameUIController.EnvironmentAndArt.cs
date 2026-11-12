@@ -24,6 +24,52 @@ namespace ShiftingWinds
         private Label stationMastTitle;
         private Label stationVigiaTitle;
 
+        private void ApplyLandscapeSprites()
+        {
+            if (database == null) return;
+
+            Sprite skyDay = database.SkyDay;
+            if (skyBgTile0 != null) skyBgTile0.style.backgroundImage = skyDay != null ? new StyleBackground(skyDay) : StyleKeyword.None;
+            if (skyBgTile1 != null) skyBgTile1.style.backgroundImage = skyDay != null ? new StyleBackground(skyDay) : StyleKeyword.None;
+
+            Sprite ocean = database.Ocean;
+            if (oceanTile0 != null) oceanTile0.style.backgroundImage = ocean != null ? new StyleBackground(ocean) : StyleKeyword.None;
+            if (oceanTile1 != null) oceanTile1.style.backgroundImage = ocean != null ? new StyleBackground(ocean) : StyleKeyword.None;
+
+            Sprite m3 = database.Mountain3;
+            if (mountain3Tile0 != null) mountain3Tile0.style.backgroundImage = m3 != null ? new StyleBackground(m3) : StyleKeyword.None;
+            if (mountain3Tile1 != null) mountain3Tile1.style.backgroundImage = m3 != null ? new StyleBackground(m3) : StyleKeyword.None;
+
+            Sprite m2 = database.Mountain2;
+            if (mountain2Tile0 != null) mountain2Tile0.style.backgroundImage = m2 != null ? new StyleBackground(m2) : StyleKeyword.None;
+            if (mountain2Tile1 != null) mountain2Tile1.style.backgroundImage = m2 != null ? new StyleBackground(m2) : StyleKeyword.None;
+
+            Sprite m1 = database.Mountain1;
+            if (mountain1Tile0 != null) mountain1Tile0.style.backgroundImage = m1 != null ? new StyleBackground(m1) : StyleKeyword.None;
+            if (mountain1Tile1 != null) mountain1Tile1.style.backgroundImage = m1 != null ? new StyleBackground(m1) : StyleKeyword.None;
+
+            Sprite mist = database.Mist;
+            if (mistTile0 != null) mistTile0.style.backgroundImage = mist != null ? new StyleBackground(mist) : StyleKeyword.None;
+            if (mistTile1 != null) mistTile1.style.backgroundImage = mist != null ? new StyleBackground(mist) : StyleKeyword.None;
+
+            Sprite prairie = database.GroundPrairie;
+            if (skyForeTile0 != null) skyForeTile0.style.backgroundImage = prairie != null ? new StyleBackground(prairie) : StyleKeyword.None;
+            if (skyForeTile1 != null) skyForeTile1.style.backgroundImage = prairie != null ? new StyleBackground(prairie) : StyleKeyword.None;
+
+            Sprite shadow = database.CloudGroundShadow;
+            if (shipGroundShadow != null && shadow != null)
+                shipGroundShadow.style.backgroundImage = new StyleBackground(shadow);
+
+            if (cloudItems != null && shadow != null)
+            {
+                for (int i = 0; i < cloudItems.Count; i++)
+                {
+                    if (cloudItems[i] != null && cloudItems[i].ShadowElement != null)
+                        cloudItems[i].ShadowElement.style.backgroundImage = new StyleBackground(shadow);
+                }
+            }
+        }
+
         private void ApplyBackgroundArt()
         {
             if (controller != null && controller.State != null)
@@ -32,13 +78,7 @@ namespace ShiftingWinds
                 return;
             }
 
-            Sprite deepSky = (database != null) ? database.TerrainDeep : null;
-            Sprite foreSky = (database != null) ? database.TerrainFore : null;
-
-            if (skyDeepTile0 != null && deepSky != null) skyDeepTile0.style.backgroundImage = new StyleBackground(deepSky);
-            if (skyDeepTile1 != null && deepSky != null) skyDeepTile1.style.backgroundImage = new StyleBackground(deepSky);
-            if (skyForeTile0 != null) skyForeTile0.style.backgroundImage = (foreSky != null) ? new StyleBackground(foreSky) : StyleKeyword.None;
-            if (skyForeTile1 != null) skyForeTile1.style.backgroundImage = (foreSky != null) ? new StyleBackground(foreSky) : StyleKeyword.None;
+            ApplyLandscapeSprites();
 
             VisualElement sky = root.Q<VisualElement>("sky");
             if (sky != null) sky.style.backgroundImage = StyleKeyword.None;
@@ -61,16 +101,6 @@ namespace ShiftingWinds
             else if (database != null && database.shipHullSprite != null)
             {
                 shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
-            }
-
-            if (database != null && database.flightGroundAerialSprite != null)
-            {
-                if (flightGroundTile0 != null) flightGroundTile0.style.backgroundImage = new StyleBackground(database.flightGroundAerialSprite);
-                if (flightGroundTile1 != null) flightGroundTile1.style.backgroundImage = new StyleBackground(database.flightGroundAerialSprite);
-            }
-            if (shipGroundShadow != null && database != null && database.shipGroundShadowSprite != null)
-            {
-                shipGroundShadow.style.backgroundImage = new StyleBackground(database.shipGroundShadowSprite);
             }
 
             Sprite coverSprite = database != null 
@@ -175,48 +205,13 @@ namespace ShiftingWinds
                     groundElement.RemoveFromClassList("is-visible");
             }
 
-            Sprite skyDay = (database != null) ? database.SkyDay : null;
-            if (skyDay != null)
-            {
-                if (skyBgTile0 != null) skyBgTile0.style.backgroundImage = new StyleBackground(skyDay);
-                if (skyBgTile1 != null) skyBgTile1.style.backgroundImage = new StyleBackground(skyDay);
-            }
-            else
-            {
-                if (skyBgTile0 != null) skyBgTile0.style.backgroundImage = StyleKeyword.None;
-                if (skyBgTile1 != null) skyBgTile1.style.backgroundImage = StyleKeyword.None;
-            }
+            ApplyLandscapeSprites();
 
-            if (deepSky != null)
+            // Override with biome if landed
+            if (isLanded && deepSky != null)
             {
                 if (skyDeepTile0 != null) skyDeepTile0.style.backgroundImage = new StyleBackground(deepSky);
                 if (skyDeepTile1 != null) skyDeepTile1.style.backgroundImage = new StyleBackground(deepSky);
-            }
-            else
-            {
-                if (skyDeepTile0 != null) skyDeepTile0.style.backgroundImage = StyleKeyword.None;
-                if (skyDeepTile1 != null) skyDeepTile1.style.backgroundImage = StyleKeyword.None;
-            }
-
-            if (foreSky != null)
-            {
-                if (skyForeTile0 != null) skyForeTile0.style.backgroundImage = new StyleBackground(foreSky);
-                if (skyForeTile1 != null) skyForeTile1.style.backgroundImage = new StyleBackground(foreSky);
-            }
-            else
-            {
-                if (skyForeTile0 != null) skyForeTile0.style.backgroundImage = StyleKeyword.None;
-                if (skyForeTile1 != null) skyForeTile1.style.backgroundImage = StyleKeyword.None;
-            }
-
-            if (database != null && database.flightGroundAerialSprite != null)
-            {
-                if (flightGroundTile0 != null) flightGroundTile0.style.backgroundImage = new StyleBackground(database.flightGroundAerialSprite);
-                if (flightGroundTile1 != null) flightGroundTile1.style.backgroundImage = new StyleBackground(database.flightGroundAerialSprite);
-            }
-            if (shipGroundShadow != null && database != null && database.shipGroundShadowSprite != null)
-            {
-                shipGroundShadow.style.backgroundImage = new StyleBackground(database.shipGroundShadowSprite);
             }
 
             sky.style.backgroundImage = StyleKeyword.None;

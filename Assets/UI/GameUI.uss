@@ -58,14 +58,70 @@
 .sky-deep-track {
     position: absolute;
     left: 0;
-    bottom: 0;
+    bottom: 35px;
     width: 4166px;
-    height: 185px;
+    height: 280px;
     flex-direction: row;
 }
 
+.sky-deep-tile {
+    position: relative;
+    width: 2083px;
+    height: 280px;
+}
+
+.ocean-layer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 2083px;
+    height: 117px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.mountain-layer {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.mountain-3 {
+    left: 66px;
+    bottom: 39px;
+    width: 741px;
+    height: 148px;
+}
+
+.mountain-2 {
+    left: 813px;
+    bottom: 52px;
+    width: 424px;
+    height: 94px;
+}
+
+.mountain-1 {
+    left: 1219px;
+    bottom: 19px;
+    width: 813px;
+    height: 202px;
+}
+
+.mist-layer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 2083px;
+    height: 184px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
 .sky-fore-track {
-    display: none;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 4166px;
+    height: 95px;
+    flex-direction: row;
+    display: flex;
 }
 
 .sky-tile {
@@ -74,46 +130,39 @@
     -unity-background-scale-mode: stretch-to-fill;
 }
 
-.sky-deep-tile {
+.sky-fore-tile {
     width: 2083px;
-    height: 185px;
+    height: 95px;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
-/* --- Capa de Suelo en Vuelo Exterior (Aerial Scrolling Ground & Shadow) --- */
-.flight-ground-layer {
+/* --- Sombras de Nubes Proyectadas en Suelo y Sombra del Barco --- */
+.cloud-shadows-container {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 452px;
-    overflow: visible;
-    opacity: 0;
-    display: none;
+    height: 95px;
+    overflow: hidden;
+    pointer-events: none;
 }
 
-.flight-ground-track {
+.cloud-ground-shadow {
     position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 4166px;
-    height: 452px;
-    flex-direction: row;
-}
-
-.flight-ground-tile {
-    width: 2083px;
-    height: 452px;
-    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0.40;
+    transform-origin: 50% 50%;
+    pointer-events: none;
 }
 
 .ship-ground-shadow {
     position: absolute;
-    width: 580px;
-    height: 290px;
+    width: 520px;
+    height: 52px;
     -unity-background-scale-mode: scale-to-fit;
-    opacity: 0;
+    opacity: 0.65;
     transform-origin: 50% 50%;
+    pointer-events: none;
 }
 
 .low-clouds-container {

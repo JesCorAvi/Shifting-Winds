@@ -68,12 +68,28 @@ namespace ShiftingWinds
         public Sprite skyForeSprite;
 
         [Header("Atmósfera y Mundo (Cielo, Terrenos y Nubes Vivas)")]
-        [Tooltip("Capa de cielo superior/lejana (fondo_cielo_dia_2083x1000_v01).")]
+        [Tooltip("Capa de cielo superior/lejana (fondo_cielo_dia_2083x1000_v02).")]
         public Sprite skyDaySprite;
-        [Tooltip("Capa de terreno profundo / horizonte lejano (fondo_fondo).")]
+        [Tooltip("Capa de terreno profundo / horizonte lejano.")]
         public Sprite terrainDeepSprite;
-        [Tooltip("Capa de terreno frontal / relieve cercano con parallax a destiempo (fondo_frente).")]
+        [Tooltip("Capa de terreno frontal / relieve cercano con parallax a destiempo.")]
         public Sprite terrainForeSprite;
+
+        [Header("Capas de Entorno y Paisaje (Assets/Sprites/World/Entorno)")]
+        [Tooltip("Franja de océano en el horizonte lejano (oceano_v01).")]
+        public Sprite oceanSprite;
+        [Tooltip("Montaña 1 - derecha (montaña_v01).")]
+        public Sprite mountain1Sprite;
+        [Tooltip("Montaña 2 - centro (montaña_v02).")]
+        public Sprite mountain2Sprite;
+        [Tooltip("Montaña 3 - izquierda (montaña_v03).")]
+        public Sprite mountain3Sprite;
+        [Tooltip("Capa de neblina suave en la base de las montañas (neblina_v01).")]
+        public Sprite mistSprite;
+        [Tooltip("Capa frontal de tierra con hierba y arbustos (fondo_tierra_lateral_hierba_v02).")]
+        public Sprite groundPrairieSprite;
+        [Tooltip("Sprite para la sombra proyectada de las nubes en el suelo.")]
+        public Sprite cloudGroundShadowSprite;
 
         [Header("Fauna Voladora y Pesca de Cubierta (Sustituible)")]
         [Tooltip("Sprite principal provisional o final de la bestia voladora que el cocinero pesca.")]
@@ -82,6 +98,8 @@ namespace ShiftingWinds
         public List<Sprite> flyingBeastSprites = new List<Sprite>();
         [Tooltip("Sprite de la caña de pescar del cocinero.")]
         public Sprite fishingRodSprite;
+        [Tooltip("Sprite opcional para el cebo, anzuelo o flotador de pesca.")]
+        public Sprite fishingBaitSprite;
 
         [Header("Sistema de Nubes Vivas y Tasas de Spawneo")]
         [Tooltip("Número máximo de nubes en la atmósfera general.")]
@@ -92,8 +110,16 @@ namespace ShiftingWinds
         public List<CloudCategory> cloudCategories = new List<CloudCategory>();
 
         public Sprite SkyDay => skyDaySprite;
+        public Sprite Ocean => oceanSprite;
+        public Sprite Mountain1 => mountain1Sprite;
+        public Sprite Mountain2 => mountain2Sprite;
+        public Sprite Mountain3 => mountain3Sprite;
+        public Sprite Mist => mistSprite;
+        public Sprite FishingBait => fishingBaitSprite;
+        public Sprite GroundPrairie => (groundPrairieSprite != null) ? groundPrairieSprite : terrainForeSprite;
+        public Sprite CloudGroundShadow => (cloudGroundShadowSprite != null) ? cloudGroundShadowSprite : shipGroundShadowSprite;
         public Sprite TerrainDeep => (terrainDeepSprite != null) ? terrainDeepSprite : skySprite;
-        public Sprite TerrainFore => (terrainForeSprite != null) ? terrainForeSprite : skyForeSprite;
+        public Sprite TerrainFore => (groundPrairieSprite != null) ? groundPrairieSprite : ((terrainForeSprite != null) ? terrainForeSprite : skyForeSprite);
 
         public CloudCategory GetRandomCloudCategory(bool lowLayerOnly = false)
         {

@@ -579,6 +579,25 @@ namespace ShiftingWinds
             {
                 token.FishingLine.style.display = DisplayStyle.Flex;
                 token.FishingHook.style.display = DisplayStyle.Flex;
+                Sprite baitSprite = database != null ? database.FishingBait : null;
+                if (baitSprite != null)
+                {
+                    token.FishingHook.style.backgroundImage = new StyleBackground(baitSprite);
+                    token.FishingHook.style.backgroundColor = Color.clear;
+                    token.FishingHook.style.borderTopColor = Color.clear;
+                    token.FishingHook.style.borderRightColor = Color.clear;
+                    token.FishingHook.style.borderBottomColor = Color.clear;
+                    token.FishingHook.style.borderLeftColor = Color.clear;
+                }
+                else
+                {
+                    token.FishingHook.style.backgroundImage = StyleKeyword.None;
+                    token.FishingHook.style.backgroundColor = new Color(0.96f, 0.69f, 0.18f);
+                    token.FishingHook.style.borderTopColor = Color.white;
+                    token.FishingHook.style.borderRightColor = Color.white;
+                    token.FishingHook.style.borderBottomColor = Color.white;
+                    token.FishingHook.style.borderLeftColor = Color.white;
+                }
 
                 float fullDropY = isDeckView ? 82f : 66f;
                 float currentDropY = fullDropY * lineExtendT;

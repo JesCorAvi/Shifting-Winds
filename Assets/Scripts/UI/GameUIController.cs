@@ -57,6 +57,18 @@ namespace ShiftingWinds
         private VisualElement skyForeTile1;
         private float skyBgScrollX = 0f;
         private float skyDeepScrollX = 0f;
+        private float skyForeScrollX = 0f;
+        private VisualElement cloudShadowsContainer;
+        private VisualElement oceanTile0;
+        private VisualElement oceanTile1;
+        private VisualElement mountain3Tile0;
+        private VisualElement mountain3Tile1;
+        private VisualElement mountain2Tile0;
+        private VisualElement mountain2Tile1;
+        private VisualElement mountain1Tile0;
+        private VisualElement mountain1Tile1;
+        private VisualElement mistTile0;
+        private VisualElement mistTile1;
         private VisualElement groundElement;
         private VisualElement windShiftModal;
         private Label windShiftEyebrow;

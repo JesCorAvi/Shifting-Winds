@@ -131,8 +131,8 @@ namespace ShiftingWinds
             if (shipExteriorCover != null)
             {
                 shipExteriorCover.pickingMode = PickingMode.Ignore;
-                Sprite coverSprite = database != null 
-                    ? (database.shipPerspectiveHullSprite != null ? database.shipPerspectiveHullSprite : database.shipExteriorCoverSprite) 
+                Sprite coverSprite = database != null
+                    ? (database.shipPerspectiveHullSprite != null ? database.shipPerspectiveHullSprite : database.shipExteriorCoverSprite)
                     : null;
                 if (coverSprite != null)
                     shipExteriorCover.style.backgroundImage = new StyleBackground(coverSprite);
@@ -149,27 +149,32 @@ namespace ShiftingWinds
             propFlatMast = root.Q<VisualElement>("prop-mast");
             crewDeck = root.Q<VisualElement>("crew-deck");
 
-            flightGroundLayer = root.Q<VisualElement>("flight-ground-layer");
-            flightGroundTrack = root.Q<VisualElement>("flight-ground-track");
-            flightGroundTile0 = root.Q<VisualElement>("flight-ground-tile-0");
-            flightGroundTile1 = root.Q<VisualElement>("flight-ground-tile-1");
+            cloudShadowsContainer = root.Q<VisualElement>("cloud-shadows-container");
+            oceanTile0 = root.Q<VisualElement>("ocean-tile-0");
+            oceanTile1 = root.Q<VisualElement>("ocean-tile-1");
+            mountain3Tile0 = root.Q<VisualElement>("mountain3-tile-0");
+            mountain3Tile1 = root.Q<VisualElement>("mountain3-tile-1");
+            mountain2Tile0 = root.Q<VisualElement>("mountain2-tile-0");
+            mountain2Tile1 = root.Q<VisualElement>("mountain2-tile-1");
+            mountain1Tile0 = root.Q<VisualElement>("mountain1-tile-0");
+            mountain1Tile1 = root.Q<VisualElement>("mountain1-tile-1");
+            mistTile0 = root.Q<VisualElement>("mist-tile-0");
+            mistTile1 = root.Q<VisualElement>("mist-tile-1");
+
+
+
             shipGroundShadow = root.Q<VisualElement>("ship-ground-shadow");
             lowCloudsContainer = root.Q<VisualElement>("low-clouds-container");
 
-            if (database != null && database.flightGroundAerialSprite != null)
+            if (shipGroundShadow != null && database != null && database.CloudGroundShadow != null)
             {
-                if (flightGroundTile0 != null) flightGroundTile0.style.backgroundImage = new StyleBackground(database.flightGroundAerialSprite);
-                if (flightGroundTile1 != null) flightGroundTile1.style.backgroundImage = new StyleBackground(database.flightGroundAerialSprite);
+                shipGroundShadow.style.backgroundImage = new StyleBackground(database.CloudGroundShadow);
             }
-            if (shipGroundShadow != null && database != null && database.shipGroundShadowSprite != null)
-            {
-                shipGroundShadow.style.backgroundImage = new StyleBackground(database.shipGroundShadowSprite);
-            }
-
             cloudsContainer = root.Q<VisualElement>("clouds-container");
             foreWindContainer = root.Q<VisualElement>("fore-wind-container");
             if (cloudsContainer != null) cloudsContainer.pickingMode = PickingMode.Ignore;
             if (foreWindContainer != null) foreWindContainer.pickingMode = PickingMode.Ignore;
+            if (cloudShadowsContainer != null) cloudShadowsContainer.pickingMode = PickingMode.Ignore;
             InitCloudEnvironment();
 
             zoomControls = root.Q<VisualElement>("zoom-controls");

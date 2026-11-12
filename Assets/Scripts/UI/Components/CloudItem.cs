@@ -17,5 +17,7 @@ namespace ShiftingWinds
         public bool IsWindStreak;
         public bool IsForeground;
         public CloudCategory Category;
+        public VisualElement ShadowElement;
+        public float ShadowY;
     }
 }

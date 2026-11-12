@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 87032e5bb3af5ef4494a49bdc3f55ac4
+guid: c08d3baae0b610f4697e4e27e154c1d6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5152412230606194593
-    second: fondo_tierra_isometrico_hierba_v01_0
+      213: 981433090685387232
+    second: neblina_v01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +72,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fondo_tierra_isometrico_hierba_v01_0
+      name: neblina_v01_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 2083
-        height: 452
+        height: 184
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f58f65aff54fe78b0800000000000000
-      internalID: -5152412230606194593
+      spriteID: 0e1cd153230ce9d00800000000000000
+      internalID: 981433090685387232
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fondo_tierra_isometrico_hierba_v01_0: -5152412230606194593
+      neblina_v01_0: 981433090685387232
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
