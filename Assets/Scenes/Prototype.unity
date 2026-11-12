@@ -148,7 +148,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1fa10a29e69e6d54abbb0b99b7819660, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.Phase1UIController
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.GameUIController
   document: {fileID: 84887687}
   roomSlotTemplate: {fileID: 9197481963319205126, guid: 92674dba837edc04894eb15715e3f408, type: 3}
   crewCardTemplate: {fileID: 9197481963319205126, guid: b1a1adfbcb5e1eb41b5317d677673c20, type: 3}

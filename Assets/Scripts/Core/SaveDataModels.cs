@@ -46,6 +46,11 @@ namespace ShiftingWinds
         public int lastEventTurn = -999;
         public float cycleTimer = 0f;
         public int simulationSpeed = 1;
+        public float timeOfDayNormalized = 0.25f;
+        public float eventDirectorTimer = 60f;
+        public float windShiftTimerHours = 0f;
+        public float hoursUntilWindShift = 12f;
+        public bool windShiftWarningEmitted = false;
 
         public List<SavedCrewData> crew = new List<SavedCrewData>();
         public List<SavedRoomData> rooms = new List<SavedRoomData>();
@@ -118,6 +123,8 @@ namespace ShiftingWinds
         public int travelToNode;
         public int travelTotalTurns;
         public int travelTurnsRemaining;
+        public float travelTotalDurationSeconds;
+        public float travelRemainingSeconds;
 
         public List<SavedNodeStateData> nodeStates = new List<SavedNodeStateData>();
 

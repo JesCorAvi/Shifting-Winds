@@ -60,11 +60,11 @@ namespace ShiftingWinds
             {
                 Badge.style.display = DisplayStyle.Flex;
                 if (BadgeIcon != null)
-                    BadgeIcon.text = Phase1UIController.GetRoomIcon(definition.type);
+                    BadgeIcon.text = GameUIController.GetRoomIcon(definition.type);
                 if (BadgeName != null)
                     BadgeName.text = Localization.RoomName(definition.type).ToUpperInvariant();
                 if (BadgeCount != null)
-                    BadgeCount.text = Phase1UIController.FormatCapacityDots(room.Workers.Count, room.Capacity);
+                    BadgeCount.text = GameUIController.FormatCapacityDots(room.Workers.Count, room.Capacity);
 
                 Badge.EnableInClassList("full", room.IsFull);
             }

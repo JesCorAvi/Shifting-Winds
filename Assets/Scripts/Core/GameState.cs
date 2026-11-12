@@ -46,6 +46,53 @@ namespace ShiftingWinds
         public string ShipName = "Céfiro Errante";
         public bool IsInitialEmbarkationPending = true;
 
+        // ==================== RELOJ CIRCADIANO (24H) Y SISTEMAS ASÍNCRONOS ====================
+        /// <summary>
+        /// Progreso normalizado del día actual (0.0f a 1.0f).
+        /// 0.0f = 00:00 (Medianoche), 0.25f = 06:00 (Amanecer / Inicio del Día 1), 0.5f = 12:00 (Mediodía), 0.75f = 18:00 (Ocaso).
+        /// </summary>
+        public float DayTimeNormalized = 0.25f;
+        public float EventDirectorTimer = 60f;
+        public float WindShiftTimerHours = 0f;
+        public float HoursUntilWindShift = 12f;
+        public bool WindShiftWarningEmitted = false;
+
+        public float InGameHour => (DayTimeNormalized * 24f) % 24f;
+        public int CurrentHour => Mathf.FloorToInt(InGameHour) % 24;
+        public int CurrentMinute => Mathf.FloorToInt((InGameHour * 60f) % 60f);
+        public string FormattedTime => $"{CurrentHour:D2}:{CurrentMinute:D2}";
+
+        public SolarPhase SolarPhase
+        {
+            get
+            {
+                float h = InGameHour;
+                if (h >= 5f && h < 8f) return SolarPhase.Dawn;
+                if (h >= 8f && h < 18f) return SolarPhase.Day;
+                if (h >= 18f && h < 22f) return SolarPhase.Dusk;
+                return SolarPhase.Night;
+            }
+        }
+
+        public bool IsNight => SolarPhase == SolarPhase.Night;
+
+        public string SolarPhaseSymbol
+        {
+            get
+            {
+                switch (SolarPhase)
+                {
+                    case SolarPhase.Dawn: return "🌅";
+                    case SolarPhase.Day: return "☀️";
+                    case SolarPhase.Dusk: return "🌇";
+                    case SolarPhase.Night: return "🌙";
+                    default: return "☀️";
+                }
+            }
+        }
+
+        public bool IsWindShiftImminent => (HoursUntilWindShift - WindShiftTimerHours) <= (Config != null ? Config.windShiftWarningHours : 2f);
+
         public static GameState Create(GameDatabase database)
         {
             if (database != null && database.characterLibrary != null)

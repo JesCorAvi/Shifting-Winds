@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace ShiftingWinds
 {
-    public partial class Phase1UIController
+    public partial class GameUIController
     {
         // Capas y elementos de Ambiente, Nubes y Viento
         private VisualElement cloudsContainer;
@@ -14,6 +14,7 @@ namespace ShiftingWinds
         private float propellerAngle = 0f;
         private float currentShipFloatingTop = 80f;
         private float currentShipTilt = 0f;
+        private float simulatedEnvTime = 0f;
 
         // Capas de Suelo en Vuelo Exterior y Sombra a Gran Altitud
         private VisualElement flightGroundLayer;
@@ -188,7 +189,7 @@ namespace ShiftingWinds
             }
         }
 
-        private void AnimateEnvironment(float dt)
+        private void AnimateEnvironment(float simDt, float unscaledDt)
         {
             if (shipElement == null || controller == null || controller.State == null)
                 return;
@@ -198,26 +199,30 @@ namespace ShiftingWinds
             bool isTraveling = state.Map != null && state.Map.Travel != null;
 
             float speedMult = isTraveling ? 2.6f : (isLanded ? 0.25f : 1.0f);
-            float now = Time.time;
 
-            // Suavizado dinámico del paneo de cámara
-            currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, dt * 14f);
+            if (simDt > 0f)
+                simulatedEnvTime += simDt;
+
+            float now = isMainMenuActive ? Time.time : simulatedEnvTime;
+
+            // Suavizado dinámico del paneo de cámara (utiliza unscaledDt para responder al ratón aun en pausa)
+            currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, unscaledDt * 14f);
 
             // Actualizar nubes y corrientes de viento con efecto parallax al panear
             for (int i = 0; i < cloudItems.Count; i++)
             {
                 CloudItem item = cloudItems[i];
-                item.X -= item.BaseSpeed * speedMult * dt;
+                item.X -= item.BaseSpeed * speedMult * simDt;
                 float wave = Mathf.Sin(now * 0.9f + item.WavePhase) * item.WaveAmp;
 
                 if (isLanded && item.IsWindStreak)
                 {
-                    item.Element.style.opacity = Mathf.Lerp(item.Element.resolvedStyle.opacity, 0f, dt * 4f);
+                    item.Element.style.opacity = Mathf.Lerp(item.Element.resolvedStyle.opacity, 0f, unscaledDt * 4f);
                 }
                 else
                 {
                     float targetOp = item.TargetOpacity;
-                    item.Element.style.opacity = Mathf.Lerp(item.Element.resolvedStyle.opacity, targetOp, dt * 4f);
+                    item.Element.style.opacity = Mathf.Lerp(item.Element.resolvedStyle.opacity, targetOp, unscaledDt * 4f);
                 }
 
                 if (item.X < -item.Width - 60f)
@@ -261,7 +266,7 @@ namespace ShiftingWinds
             for (int i = 0; i < lowCloudItems.Count; i++)
             {
                 CloudItem item = lowCloudItems[i];
-                item.X -= item.BaseSpeed * speedMult * 1.35f * dt;
+                item.X -= item.BaseSpeed * speedMult * 1.35f * simDt;
                 float wave = Mathf.Sin(now * 0.85f + item.WavePhase) * item.WaveAmp;
 
                 if (item.X < -item.Width - 60f)
@@ -321,11 +326,11 @@ namespace ShiftingWinds
                 }
             }
 
-            currentShipFloatingTop = Mathf.Lerp(currentShipFloatingTop, targetTop, dt * 8f);
-            currentShipTilt = Mathf.Lerp(currentShipTilt, targetTilt, dt * 8f);
+            currentShipFloatingTop = Mathf.Lerp(currentShipFloatingTop, targetTop, unscaledDt * 8f);
+            currentShipTilt = Mathf.Lerp(currentShipTilt, targetTilt, unscaledDt * 8f);
 
             // Interpolación suave de la elevación de cámara (crane move upwards & tilt down)
-            cameraElevation = Mathf.Lerp(cameraElevation, isMainMenuActive ? 0f : targetElevation, dt * 8.5f);
+            cameraElevation = Mathf.Lerp(cameraElevation, isMainMenuActive ? 0f : targetElevation, unscaledDt * 8.5f);
             float smoothElevation = cameraElevation * cameraElevation * (3f - 2f * cameraElevation);
             exteriorHullOpacity = smoothElevation;
 
@@ -335,11 +340,23 @@ namespace ShiftingWinds
                 skyElement.style.top = Mathf.Lerp(0f, -680f, smoothElevation);
             }
 
+            // Tinte atmosférico circadiano según la hora del día (Amanecer, Día, Atardecer, Noche)
+            float inGameHour = (controller != null && controller.State != null) ? controller.State.InGameHour : 12f;
+            Color skyTint = ComputeCircadianSkyTint(inGameHour);
+            if (skyElement != null)
+                skyElement.style.unityBackgroundImageTintColor = skyTint;
+            if (skyBgTrack != null)
+                skyBgTrack.style.unityBackgroundImageTintColor = skyTint;
+            if (skyDeepTrack != null)
+                skyDeepTrack.style.unityBackgroundImageTintColor = Color.Lerp(skyTint, Color.white, 0.30f);
+            if (flightGroundTrack != null)
+                flightGroundTrack.style.unityBackgroundImageTintColor = Color.Lerp(skyTint, Color.white, 0.30f);
+
             // Desplazamiento continuo horizontal cíclico (sin parallax entre capas de terreno):
             // 0. Capa de Cielo Diurno Panorámico (fondo_cielo_dia_2083x1000_v01): desplazamiento atmosférico sereno
             float baseBgSpeed = isTraveling ? 35f : (isLanded ? 0f : 12f);
             float bgScrollSpeed = baseBgSpeed * (isLanded ? 1f : speedMult);
-            skyBgScrollX -= bgScrollSpeed * dt;
+            skyBgScrollX -= bgScrollSpeed * simDt;
             if (skyBgScrollX <= -2083f)
                 skyBgScrollX += 2083f;
             else if (skyBgScrollX > 0f)
@@ -354,7 +371,7 @@ namespace ShiftingWinds
             // Calibrada a un ritmo agradable y un poco más pausado que la antigua vista aérea: 120 px/s en crucero, 240 px/s en viaje
             float baseTerrainSpeed = isTraveling ? 240f : (isLanded ? 0f : 120f);
             float terrainScrollSpeed = baseTerrainSpeed * (isLanded ? 1f : speedMult);
-            skyDeepScrollX -= terrainScrollSpeed * dt;
+            skyDeepScrollX -= terrainScrollSpeed * simDt;
             if (skyDeepScrollX <= -2083f)
                 skyDeepScrollX += 2083f;
             else if (skyDeepScrollX > 0f)
@@ -411,7 +428,7 @@ namespace ShiftingWinds
             shipElement.style.rotate = new Rotate(Angle.Degrees(currentShipTilt + elevationTilt));
 
             // Escala imponente sin alejarse: la nave conserva su tamaño completo (~1.0x)
-            currentZoom = Mathf.Lerp(currentZoom, targetZoom, dt * 10f);
+            currentZoom = Mathf.Lerp(currentZoom, targetZoom, unscaledDt * 10f);
             float displayScale = currentZoom * Mathf.Lerp(1.0f, 0.96f, smoothElevation);
             shipElement.style.scale = new Scale(new Vector2(displayScale, displayScale));
 
@@ -529,9 +546,36 @@ namespace ShiftingWinds
             if (shipPropeller != null)
             {
                 float spinSpeed = isTraveling ? 2800f : (isLanded ? 100f : 1400f);
-                propellerAngle = (propellerAngle + spinSpeed * dt) % 360f;
+                propellerAngle = (propellerAngle + spinSpeed * simDt) % 360f;
                 shipPropeller.style.rotate = new Rotate(Angle.Degrees(propellerAngle));
             }
+        }
+
+        private Color ComputeCircadianSkyTint(float inGameHour)
+        {
+            // Amanecer: 05:00 - 08:00
+            if (inGameHour >= 5f && inGameHour < 8f)
+            {
+                float t = (inGameHour - 5f) / 3f;
+                Color nightCol = new Color(0.35f, 0.40f, 0.65f, 1f);
+                Color dawnCol = new Color(1.0f, 0.84f, 0.70f, 1f);
+                return Color.Lerp(nightCol, dawnCol, t);
+            }
+            // Pleno día: 08:00 - 18:00
+            if (inGameHour >= 8f && inGameHour < 18f)
+            {
+                return Color.white;
+            }
+            // Atardecer: 18:00 - 22:00
+            if (inGameHour >= 18f && inGameHour < 22f)
+            {
+                float t = (inGameHour - 18f) / 4f;
+                Color duskCol = new Color(0.95f, 0.68f, 0.55f, 1f);
+                Color nightCol = new Color(0.35f, 0.40f, 0.65f, 1f);
+                return Color.Lerp(duskCol, nightCol, t);
+            }
+            // Noche cerrada: 22:00 - 05:00
+            return new Color(0.35f, 0.40f, 0.65f, 1f);
         }
 
         #endregion

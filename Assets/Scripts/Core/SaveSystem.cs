@@ -182,7 +182,12 @@ namespace ShiftingWinds
                     isGameOver = state.IsGameOver,
                     gameOverReason = state.GameOverReason,
                     isInitialEmbarkationPending = state.IsInitialEmbarkationPending,
-                    lastEventTurn = state.LastEventTurn
+                    lastEventTurn = state.LastEventTurn,
+                    timeOfDayNormalized = state.DayTimeNormalized,
+                    eventDirectorTimer = state.EventDirectorTimer,
+                    windShiftTimerHours = state.WindShiftTimerHours,
+                    hoursUntilWindShift = state.HoursUntilWindShift,
+                    windShiftWarningEmitted = state.WindShiftWarningEmitted
                 };
 
                 // Guardar salas interiores
@@ -304,6 +309,8 @@ namespace ShiftingWinds
                         data.map.travelToNode = state.Map.Travel.ToNodeIndex;
                         data.map.travelTotalTurns = state.Map.Travel.TotalTurns;
                         data.map.travelTurnsRemaining = state.Map.Travel.TurnsRemaining;
+                        data.map.travelTotalDurationSeconds = state.Map.Travel.TotalDurationSeconds;
+                        data.map.travelRemainingSeconds = state.Map.Travel.RemainingSeconds;
                     }
 
                     if (state.Map.Nodes != null)
@@ -405,6 +412,11 @@ namespace ShiftingWinds
                 state.GameOverReason = data.gameOverReason;
                 state.IsInitialEmbarkationPending = data.isInitialEmbarkationPending;
                 state.LastEventTurn = data.lastEventTurn;
+                state.DayTimeNormalized = data.timeOfDayNormalized > 0f ? data.timeOfDayNormalized : 0.25f;
+                state.EventDirectorTimer = data.eventDirectorTimer > 0f ? data.eventDirectorTimer : 60f;
+                state.WindShiftTimerHours = data.windShiftTimerHours;
+                state.HoursUntilWindShift = data.hoursUntilWindShift > 0f ? data.hoursUntilWindShift : 12f;
+                state.WindShiftWarningEmitted = data.windShiftWarningEmitted;
 
                 // Restaurar Salas Interiores
                 for (int i = 0; i < state.Rooms.Count; i++)
@@ -486,11 +498,6 @@ namespace ShiftingWinds
                                 c.JobPriorities.Add(parsedJob);
                         }
                     }
-                    if (c.JobPriorities.Count == 0)
-                    {
-                        c.SetDefaultJobPriorities();
-                    }
-
                     if (!string.IsNullOrEmpty(sc.activityState) && System.Enum.TryParse<CrewActivityState>(sc.activityState, out CrewActivityState parsedAct))
                     {
                         c.ActivityState = parsedAct;
@@ -561,12 +568,18 @@ namespace ShiftingWinds
 
                     if (data.map.hasTravel)
                     {
+                        float cycleSecs = (state.Config != null) ? state.Config.secondsPerCycle : 60f;
+                        float totalSecs = data.map.travelTotalDurationSeconds > 0f ? data.map.travelTotalDurationSeconds : data.map.travelTotalTurns * cycleSecs;
+                        float remSecs = data.map.travelRemainingSeconds > 0f ? data.map.travelRemainingSeconds : data.map.travelTurnsRemaining * cycleSecs;
+
                         state.Map.Travel = new MapTravel
                         {
                             FromNodeIndex = data.map.travelFromNode,
                             ToNodeIndex = data.map.travelToNode,
                             TotalTurns = data.map.travelTotalTurns,
-                            TurnsRemaining = data.map.travelTurnsRemaining
+                            TurnsRemaining = data.map.travelTurnsRemaining,
+                            TotalDurationSeconds = totalSecs,
+                            RemainingSeconds = remSecs
                         };
                     }
                     else

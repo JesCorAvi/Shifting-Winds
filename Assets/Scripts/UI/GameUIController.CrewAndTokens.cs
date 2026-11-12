@@ -4,8 +4,10 @@ using UnityEngine.UIElements;
 
 namespace ShiftingWinds
 {
-    public partial class Phase1UIController
+    public partial class GameUIController
     {
+        private float simulatedTokenTime = 0f;
+
         private void UpdateCrewTokens(GameState state)
         {
             int crewCount = Mathf.Min(state.Crew.Count, crewTokens.Count);
@@ -57,7 +59,10 @@ namespace ShiftingWinds
                 return;
             }
 
-            float now = Time.time;
+            if (dt > 0f)
+                simulatedTokenTime += dt;
+
+            float now = isMainMenuActive ? Time.time : simulatedTokenTime;
             Vector2 tokenSize = TokenSize;
             float shipCenter = ShipSize.x * 0.5f;
             float deckY = CanvasToShipUi(GetDeckCanvasPosition(0)).y;
@@ -447,7 +452,7 @@ namespace ShiftingWinds
 
         private void OnTokenPointerMove(PointerMoveEvent evt, CrewTokenUI token)
         {
-            // Drag and drop deshabilitado: La asignación es 100% autónoma por cola de prioridades estilo Kenshi
+            // Drag and drop deshabilitado: La asignación es 100% autónoma por cola de prioridades
         }
 
         private void OnTokenPointerUp(PointerUpEvent evt, CrewTokenUI token)

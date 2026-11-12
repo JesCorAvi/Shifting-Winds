@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace ShiftingWinds
 {
-    public partial class Phase1UIController
+    public partial class GameUIController
     {
         // Capas Desacopladas del Dirigible (Perspectiva 2.5D Picada)
         private VisualElement shipBalloon;

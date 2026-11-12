@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 namespace ShiftingWinds
 {
-    public partial class Phase1UIController
+    public partial class GameUIController
     {
         private CrewMember inspectedCrew;
 
@@ -137,6 +137,7 @@ namespace ShiftingWinds
         {
             Hide(carnetModal);
             inspectedCrew = null;
+            lastJobsCarnetCrew = null;
         }
 
         private void RefreshCarnet()
@@ -311,7 +312,7 @@ namespace ShiftingWinds
                     VisualElement centerMark = new VisualElement();
                     centerMark.AddToClassList("relation-center-mark");
 
-                    // Aguja / rombo indicador al estilo medidor de Karma/Honor de RDR2
+                    // Aguja / rombo indicador del medidor de afinidad bipolar
                     VisualElement indicator = new VisualElement();
                     indicator.AddToClassList("relation-indicator");
                     float indicatorPos = Mathf.Clamp((affinity + 100f) / 200f * 100f, 0f, 100f);

@@ -1752,7 +1752,7 @@
 }
 
 .relation-fill-bipolar.positive-friend {
-    background-color: #1e88e5; /* Azul RDR2 */
+    background-color: #1e88e5; /* Azul leal */
 }
 
 .relation-fill-bipolar.positive-love {
@@ -3954,12 +3954,13 @@
 
 .cycle-time-label {
     font-size: 10px;
-    color: rgba(210, 230, 245, 0.85);
+    color: rgba(210, 230, 245, 0.95);
     -unity-font-style: bold;
-    min-width: 22px;
+    min-width: 58px;
+    -unity-text-align: middle-center;
 }
 
-/* ==================== PANEL DE TRABAJOS Y PRIORIDADES KENSHI ==================== */
+/* ==================== PANEL DE TRABAJOS Y PRIORIDADES AUTÓNOMAS ==================== */
 .inspector-activity-badge {
     font-size: 10px;
     color: #6ce096;
@@ -4084,15 +4085,45 @@
     gap: 3px;
 }
 
-.job-add-pill-btn {
-    font-size: 8px;
-    padding: 1px 5px;
-    background-color: rgba(25, 35, 48, 0.75);
-    color: #a8cce0;
-    border-radius: 3px;
-    border-width: 1px;
-    border-color: rgba(255, 255, 255, 0.1);
+.job-empty-label {
+    font-size: 9px;
+    -unity-font-style: italic;
+    color: rgba(180, 200, 220, 0.6);
+    padding: 6px 4px;
+    -unity-text-align: middle-center;
 }
+
+.job-btn-move:hover {
+    background-color: rgba(55, 75, 100, 0.95);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.job-btn-move:active {
+    background-color: #2a3a50;
+    scale: 0.95 0.95;
+}
+
+.job-btn-delete:hover {
+    background-color: rgba(180, 35, 35, 0.95);
+    border-color: rgba(255, 120, 120, 0.6);
+}
+
+.job-btn-delete:active {
+    background-color: #551010;
+    scale: 0.95 0.95;
+}
+
+.job-add-pill-btn:hover {
+    background-color: rgba(40, 60, 85, 0.9);
+    border-color: rgba(160, 210, 255, 0.4);
+    color: #ffffff;
+}
+
+.job-add-pill-btn:active {
+    background-color: #1a2838;
+    scale: 0.96 0.96;
+}
+
 
 
 

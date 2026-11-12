@@ -46,8 +46,45 @@ namespace ShiftingWinds
             return state?.Map != null ? state.Map.TurnsUntilWindShift : 3;
         }
 
+        public static float GetHoursUntilShift(GameState state)
+        {
+            if (state == null) return 12f;
+            return Mathf.Max(0f, state.HoursUntilWindShift - state.WindShiftTimerHours);
+        }
+
         /// <summary>
-        /// Comprueba y avanza el ciclo de vientos.
+        /// Hace avanzar de forma inmediata el patrón de vientos meteorológicos al siguiente disponible.
+        /// </summary>
+        public static void AdvanceWindPattern(GameState state, List<string> log)
+        {
+            if (state == null || state.Map == null)
+                return;
+
+            List<WindPatternDefinition> patterns = GetPatterns(state);
+            int count = Mathf.Max(1, patterns.Count);
+
+            state.Map.WindPatternIndex = (state.Map.WindPatternIndex + 1) % count;
+            state.Map.TurnsUntilWindShift = Random.Range(3, 6);
+            state.Map.WindShiftOccurredThisTurn = true;
+
+            // Restablecer temporizadores asíncronos
+            state.WindShiftTimerHours = 0f;
+            float minHours = state.Config != null ? state.Config.minWindShiftHours : 8f;
+            float maxHours = state.Config != null ? state.Config.maxWindShiftHours : 16f;
+            state.HoursUntilWindShift = Random.Range(minHours, maxHours);
+            state.WindShiftWarningEmitted = false;
+
+            WindPatternDefinition newPattern = GetActivePattern(state);
+            if (newPattern != null)
+            {
+                state.Map.LastShiftPatternName = newPattern.patternName;
+                state.Map.LastShiftSubtitle = newPattern.dramaticSubtitle;
+                log?.Add(Localization.T("log.wind_shift", newPattern.patternName));
+            }
+        }
+
+        /// <summary>
+        /// Comprueba y avanza el ciclo de vientos por turno (compatibilidad legado).
         /// REGLA: Si la nave está viajando, el viento NO cambia (se congela el temporizador).
         /// </summary>
         public static void ResolveTurn(GameState state, List<string> log)
@@ -65,21 +102,7 @@ namespace ShiftingWinds
 
             if (state.Map.TurnsUntilWindShift <= 0)
             {
-                List<WindPatternDefinition> patterns = GetPatterns(state);
-                int count = Mathf.Max(1, patterns.Count);
-
-                state.Map.WindPatternIndex = (state.Map.WindPatternIndex + 1) % count;
-                // Entre 3 y 5 turnos estables
-                state.Map.TurnsUntilWindShift = Random.Range(3, 6);
-                state.Map.WindShiftOccurredThisTurn = true;
-
-                WindPatternDefinition newPattern = GetActivePattern(state);
-                if (newPattern != null)
-                {
-                    state.Map.LastShiftPatternName = newPattern.patternName;
-                    state.Map.LastShiftSubtitle = newPattern.dramaticSubtitle;
-                    log?.Add(Localization.T("log.wind_shift", newPattern.patternName));
-                }
+                AdvanceWindPattern(state, log);
             }
         }
 

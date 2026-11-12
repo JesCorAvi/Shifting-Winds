@@ -43,27 +43,47 @@ namespace ShiftingWinds
         public float healthRecovery = 2f;
         public float healthRecoveryThreshold = 50f;
 
-        [Header("Simulación en Tiempo Real (Reloj Continuo y Ciclos)")]
-        [Tooltip("Duración en segundos reales de 1 ciclo/día de simulación a velocidad normal (1x).")]
+        [Header("Simulación en Tiempo Real (Reloj Circadiano de 24 Horas)")]
+        [Tooltip("Duración en segundos reales de 1 día completo (24h) de simulación a velocidad normal (1x).")]
+        [Min(10f)] public float secondsPerDay = 180f;
+        [Tooltip("Duración en segundos reales de 1 ciclo estándar de viaje o producción (por defecto 1/3 de día).")]
         [Min(5f)] public float secondsPerCycle = 60f;
         [Tooltip("Umbral de hambre crítica (< 25%) que activa la interrupción de supervivencia para ir a comer.")]
         [Range(5f, 50f)] public float criticalHungerThreshold = 25f;
         [Tooltip("Umbral de energía crítica (< 20%) que activa la interrupción de descanso para ir a dormir a camarotes.")]
         [Range(5f, 50f)] public float criticalEnergyThreshold = 20f;
+        [Tooltip("Umbral de energía durante la noche (< 45%) para retirarse a dormir a los camarotes de forma autónoma.")]
+        [Range(20f, 70f)] public float nightEnergyRestThreshold = 45f;
         [Tooltip("Tiempo en segundos que tarda un tripulante en comer en la cocina.")]
-        [Min(1f)] public float eatingDuration = 4f;
+        [Min(1f)] public float eatingDuration = 10f;
         [Tooltip("Hambre recuperada al comer una ración en la cocina.")]
-        [Min(5f)] public float eatingHungerRestore = 45f;
-        [Tooltip("Tasa de recuperación de energía por segundo al dormir en camarotes.")]
-        [Min(1f)] public float sleepEnergyRecoveryPerSecond = 20f;
+        [Min(5f)] public float eatingHungerRestore = 80f;
+        [Tooltip("Tasa de recuperación progresiva de hambre por segundo al comer en la cocina.")]
+        [Min(0.5f)] public float hungerRecoveryPerSecond = 8f;
+        [Tooltip("Tasa de recuperación progresiva de energía por segundo al dormir en camarotes.")]
+        [Min(0.5f)] public float sleepEnergyRecoveryPerSecond = 4f;
+        [Tooltip("Tasa de cambio de afinidad continua por segundo entre tripulantes que comparten sala.")]
+        [Min(0.005f)] public float affinityRatePerSecond = 0.08f;
         [Tooltip("Consumo de energía por segundo mientras se trabaja en un puesto.")]
         [Min(0f)] public float workEnergyCostPerSecond = 0.5f;
         [Tooltip("Recuperación pasiva de energía por segundo cuando el tripulante está inactivo en cubierta.")]
         [Min(0f)] public float idleEnergyRecoveryPerSecond = 0.2f;
         [Tooltip("Decaimiento de hambre por segundo en tiempo real.")]
         [Min(0f)] public float hungerDecayPerSecond = 0.35f;
-        [Tooltip("Intervalo en segundos para reevaluar la cola de prioridades estilo Kenshi.")]
+        [Tooltip("Intervalo en segundos para reevaluar la cola de prioridades autónomas.")]
         [Min(0.5f)] public float aiPriorityEvaluationInterval = 1.5f;
+
+        [Header("Director Narrativo y Meteorología Asíncrona")]
+        [Tooltip("Tiempo mínimo en segundos de simulación entre comprobaciones aleatorias de eventos narrativos.")]
+        [Min(10f)] public float minEventIntervalSeconds = 45f;
+        [Tooltip("Tiempo máximo en segundos de simulación entre comprobaciones aleatorias de eventos narrativos.")]
+        [Min(20f)] public float maxEventIntervalSeconds = 120f;
+        [Tooltip("Horas de juego mínimas entre giros meteorológicos en las corrientes de viento.")]
+        [Min(2f)] public float minWindShiftHours = 8f;
+        [Tooltip("Horas de juego máximas entre giros meteorológicos en las corrientes de viento.")]
+        [Min(4f)] public float maxWindShiftHours = 16f;
+        [Tooltip("Horas de juego de antelación para emitir una alerta de cambio inminente de corrientes.")]
+        [Min(0.5f)] public float windShiftWarningHours = 2f;
 
         [Header("Producción")]
         public float foodBasePerWorker = 2.2f;
@@ -95,7 +115,7 @@ namespace ShiftingWinds
         [Min(1)] public int firstEventTurn = 2;
         [Min(0)] public int eventMinGapTurns = 2;
 
-        [Header("Afinidad y Estados Bipolares (Estilo RDR2)")]
+        [Header("Afinidad y Convivencia")]
         [Tooltip("Puntos requeridos para alcanzar Amor (muy bueno, derecha extrema).")]
         [Range(0f, 100f)] public float loveThreshold = 50f;
         [Tooltip("Puntos requeridos para alcanzar Amistad (bueno, derecha).")]

@@ -285,13 +285,17 @@ namespace ShiftingWinds.Editor
                 Object.DestroyImmediate(presetEvt);
                 Object.DestroyImmediate(window);
 
-                // ==================== SMOKE TESTS: TIEMPO REAL Y PRIORIDADES AUTÓNOMAS (ESTILO KENSHI) ====================
-                // 1. Fallback de prioridades Kenshi
+                // ==================== SMOKE TESTS: TIEMPO REAL, RELOJ CIRCADIANO Y PRIORIDADES AUTÓNOMAS ====================
+                state.IsInitialEmbarkationPending = false;
+
+                // 1. Fallback de prioridades autónomas
                 CrewMember testWorker1 = state.Crew[0];
                 CrewMember testWorker2 = state.Crew[1];
 
                 if (testWorker1.AssignedRoom != null) testWorker1.AssignedRoom.Unassign(testWorker1);
                 if (testWorker2.AssignedRoom != null) testWorker2.AssignedRoom.Unassign(testWorker2);
+                Check(state.Crew[0].JobPriorities != null && state.Crew[0].JobPriorities.Count == 0, "crew starts with empty job queue by default");
+
                 testWorker1.ActivityState = CrewActivityState.Idle;
                 testWorker2.ActivityState = CrewActivityState.Idle;
 
@@ -302,10 +306,10 @@ namespace ShiftingWinds.Editor
                 CrewAutonomousAISystem.EvaluateJobPriorities(testWorker1, state, config);
                 CrewAutonomousAISystem.EvaluateJobPriorities(testWorker2, state, config);
 
-                Check(testWorker1.AssignedRoom == state.ExteriorHelm && testWorker1.CurrentJob == CrewJobType.Helm, "Kenshi Priority 1: worker1 claimed ExteriorHelm");
-                Check(testWorker2.AssignedRoom != null && testWorker2.AssignedRoom.Type == RoomType.Workshop && testWorker2.CurrentJob == CrewJobType.Repair, "Kenshi Priority 2 Fallback: worker2 fell back to Workshop because Helm was full");
+                Check(testWorker1.AssignedRoom == state.ExteriorHelm && testWorker1.CurrentJob == CrewJobType.Helm, "Autonomous Priority 1: worker1 claimed ExteriorHelm");
+                Check(testWorker2.AssignedRoom != null && testWorker2.AssignedRoom.Type == RoomType.Workshop && testWorker2.CurrentJob == CrewJobType.Repair, "Autonomous Priority 2 Fallback: worker2 fell back to Workshop because Helm was full");
 
-                // 2. Interrupción por Supervivencia: Hambre y Sueño
+                // 2. Interrupción por Supervivencia: Hambre y Sueño Progresivos
                 // Prueba de Hambre crítica (< 25%)
                 testWorker2.Hunger = 15f;
                 state.Food = 5;
@@ -319,10 +323,15 @@ namespace ShiftingWinds.Editor
                 Check(testWorker2.ActivityState == CrewActivityState.Eating, "worker entered eating state at kitchen");
                 Check(state.Food == 4, "worker consumed 1 global food ration");
 
-                // Simular fin de comida
-                testWorker2.ActivityTimer = 0f;
+                // Comer progresivo: 1 segundo recupera ~8 puntos de hambre, sin llenar instantáneamente al 100%
+                CrewAutonomousAISystem.Update(state, 1.0f);
+                Check(testWorker2.Hunger > 15f && testWorker2.Hunger < 95f, "hunger recovered progressively (not instant 100%)");
+                Check(testWorker2.ActivityState == CrewActivityState.Eating, "worker stays in eating state while recovering");
+
+                // Finalizar comida al alcanzar umbral >= 95%
+                testWorker2.Hunger = 96f;
                 CrewAutonomousAISystem.Update(state, 0.1f);
-                Check(testWorker2.Hunger > 15f, "hunger recovered after meal");
+                Check(testWorker2.ActivityState != CrewActivityState.Eating, "worker finished eating upon reaching satisfied hunger");
 
                 // Prueba de Energía crítica (< 20%)
                 testWorker1.Energy = 10f;
@@ -334,16 +343,68 @@ namespace ShiftingWinds.Editor
                 CrewAutonomousAISystem.Update(state, 0.1f);
                 Check(testWorker1.ActivityState == CrewActivityState.Sleeping, "worker entered sleeping state in cabin");
 
+                // Dormir progresivo: 1 segundo recupera ~4 puntos de energía
+                CrewAutonomousAISystem.Update(state, 1.0f);
+                Check(testWorker1.Energy > 10f && testWorker1.Energy < 50f, "energy recovered progressively (not instant 100%)");
+                Check(testWorker1.ActivityState == CrewActivityState.Sleeping, "worker stays sleeping while recovering energy");
+
                 // Simular descanso completo (100%)
                 testWorker1.Energy = 99.8f;
                 CrewAutonomousAISystem.Update(state, 0.1f);
                 Check(testWorker1.Energy >= 100f, "energy fully restored to 100%");
                 Check(testWorker1.ActivityState != CrewActivityState.Sleeping, "worker woke up and released bed");
 
-                // 3. Persistencia de Prioridades y Tiempo Real
+                // 3. Reloj Circadiano de 24 Horas y Fases Solares
+                state.DayTimeNormalized = 0.25f; // 06:00 AM
+                Check(state.CurrentHour == 6 && state.CurrentMinute == 0, "circadian hour is 06:00 at normalized 0.25");
+                Check(state.FormattedTime == "06:00", "formatted time is 06:00");
+                Check(state.SolarPhase == SolarPhase.Dawn, "solar phase is Dawn at 06:00");
+                Check(state.SolarPhaseSymbol == "🌅", "solar symbol is dawn at 06:00");
+
+                state.DayTimeNormalized = 0.50f; // 12:00 PM
+                Check(state.CurrentHour == 12 && state.SolarPhase == SolarPhase.Day, "solar phase is Day at 12:00");
+                Check(state.SolarPhaseSymbol == "☀️", "solar symbol is day at 12:00");
+
+                state.DayTimeNormalized = 0.80f; // 19:12
+                Check(state.CurrentHour == 19 && state.SolarPhase == SolarPhase.Dusk, "solar phase is Dusk at 19:12");
+
+                state.DayTimeNormalized = 0.95f; // 22:48
+                Check(state.CurrentHour == 22 && state.SolarPhase == SolarPhase.Night, "solar phase is Night at 22:48");
+                Check(state.IsNight, "IsNight is true during night hours");
+                Check(state.SolarPhaseSymbol == "🌙", "solar symbol is night at 22:48");
+
+                // 4. Descanso Nocturno Permisivo (< 45% de energía)
+                testWorker2.Energy = 40f; // No es crítica (< 20%), pero en noche (< 45%) debe ir a dormir
+                CrewAutonomousAISystem.Update(state, 0.1f);
+                Check(testWorker2.ActivityState == CrewActivityState.WalkingToCabin, "night permissive threshold sends tired worker to sleep");
+
+                // 5. Transición Orgánica de Día al Amanecer (06:00 AM)
+                int turnBeforeDawn = state.Turn;
+                state.DayTimeNormalized = 0.2495f; // Justo antes de las 06:00 AM (0.2500)
+                SimulationTimeSystem simTime = new SimulationTimeSystem();
+                simTime.UpdateSimulation(state, 1.0f, null);
+                Check(state.Turn == turnBeforeDawn + 1, "day advanced organically upon crossing 06:00 AM Dawn");
+
+                // 6. Viaje en Tiempo Real y Cuenta Atrás en Segundos
+                state.Map.IsLanded = false;
+                bool travelOk = MapSystem.TryStartTravel(state, 1, out string travelMsg);
+                Check(travelOk && state.Map.Travel != null, "travel started to node 1");
+                Check(state.Map.Travel.TotalDurationSeconds > 0f, "travel total duration initialized in seconds");
+                Check(state.Map.Travel.RemainingSeconds == state.Map.Travel.TotalDurationSeconds, "travel remaining seconds initialized");
+
+                float initialRemaining = state.Map.Travel.RemainingSeconds;
+                float eventTimerBefore = state.EventDirectorTimer;
+                simTime.UpdateSimulation(state, 2.0f, null);
+                Check(state.Map.Travel.RemainingSeconds < initialRemaining, "travel remaining seconds counts down with continuous simulation update");
+                Check(state.EventDirectorTimer < eventTimerBefore, "async event director timer counts down");
+
+                // 7. Persistencia de Prioridades, Reloj Circadiano y Viaje
                 testWorker1.JobPriorities = new List<CrewJobType> { CrewJobType.Cook, CrewJobType.Scout, CrewJobType.Sail };
                 testWorker1.ActivityState = CrewActivityState.Working;
                 testWorker1.CurrentJob = CrewJobType.Cook;
+                state.DayTimeNormalized = 0.65f;
+                state.HoursUntilWindShift = 10f;
+                state.WindShiftTimerHours = 4.5f;
 
                 SaveSystem.Save(state, 3);
                 GameState loaded = GameState.Create(database);
@@ -355,6 +416,9 @@ namespace ShiftingWinds.Editor
                 Check(loaded.Crew[0].JobPriorities[1] == CrewJobType.Scout, "second job priority is Scout");
                 Check(loaded.Crew[0].JobPriorities[2] == CrewJobType.Sail, "third job priority is Sail");
                 Check(loaded.Crew[0].ActivityState == CrewActivityState.Working, "loaded crew preserved working activity state");
+                Check(loaded.Map.Travel != null && loaded.Map.Travel.RemainingSeconds > 0f, "loaded map travel preserved continuous countdown");
+                Check(Mathf.Abs(loaded.DayTimeNormalized - 0.65f) < 0.01f, "loaded circadian time preserved");
+                Check(Mathf.Abs(loaded.WindShiftTimerHours - 4.5f) < 0.01f, "loaded wind shift timer preserved");
             }
             finally
             {

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Los 5 estados de relación en la escala bipolar de afinidad y convivencia (Estilo RDR2).
+    /// Los 5 estados de relación en la escala bipolar de afinidad y convivencia.
     /// Enemigos (izquierda, muy malo) <-> Rivalidad <-> Neutral <-> Amistad <-> Amor (derecha, muy bueno).
     /// </summary>
     public enum RelationshipTier

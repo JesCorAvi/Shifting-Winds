@@ -83,7 +83,7 @@ namespace ShiftingWinds
             Root.Add(FishingContainer);
             HideFishingKit();
 
-            Phase1UIController.SetChildrenPickingIgnore(root);
+            GameUIController.SetChildrenPickingIgnore(root);
             root.pickingMode = PickingMode.Position;
         }
 

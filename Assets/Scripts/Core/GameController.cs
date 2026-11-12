@@ -620,6 +620,11 @@ namespace ShiftingWinds
             TryTriggerEvent();
         }
 
+        public void CheckNarrativeEvent()
+        {
+            TryTriggerEvent();
+        }
+
         private void TryTriggerEvent()
         {
             if (EventSystem.TryTriggerTurnEvent(State, eventPool, out EventDefinition evt, out CrewMember pA, out CrewMember pB))
@@ -667,6 +672,7 @@ namespace ShiftingWinds
                 title = Localization.T(evt.titleKey);
 
             AddLog(Localization.T("log.event", title));
+            NotifyStateChanged();
         }
 
         /// <summary>

@@ -128,7 +128,7 @@ namespace ShiftingWinds.Editor
 
             if (database == null || config == null || localization == null)
             {
-                Phase1Setup.SetupPhase1();
+                PrototypeSetup.SetupPrototype();
                 database = AssetDatabase.LoadAssetAtPath<GameDatabase>("Assets/Data/GameDatabase.asset");
                 config = AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/Data/GameConfig.asset");
                 localization = AssetDatabase.LoadAssetAtPath<LocalizationDatabase>("Assets/Data/Localization.asset");
@@ -142,7 +142,7 @@ namespace ShiftingWinds.Editor
                 EditorGUILayout.HelpBox("Base de datos no encontrada. Pulsa el botón para inicializar los datos del proyecto.", MessageType.Warning);
                 if (GUILayout.Button("Inicializar Base de Datos", GUILayout.Height(35)))
                 {
-                    Phase1Setup.SetupPhase1();
+                    PrototypeSetup.SetupPrototype();
                     LoadAssets();
                 }
                 return;
@@ -422,7 +422,7 @@ private void DrawMapCanvasTab()
                 }
                 else
                 {
-                    string symbol = Phase1UIController.GetBiomeSymbol(node.biome);
+                    string symbol = GameUIController.GetBiomeSymbol(node.biome);
                     GUIStyle symbolStyle = new GUIStyle(EditorStyles.boldLabel)
                     {
                         alignment = TextAnchor.MiddleCenter,

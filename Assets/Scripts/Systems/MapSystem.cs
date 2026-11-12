@@ -139,12 +139,17 @@ namespace ShiftingWinds
             int travelTurns = WindSystem.CalculateTravelTurns(
                 state, state.Map.CurrentNodeIndex, destinationIndex, out bool isFavorable);
 
+            float cycleSecs = (state.Config != null) ? state.Config.secondsPerCycle : 60f;
+            float totalSecs = travelTurns * cycleSecs;
+
             state.Map.Travel = new MapTravel
             {
                 FromNodeIndex = state.Map.CurrentNodeIndex,
                 ToNodeIndex = destinationIndex,
                 TotalTurns = travelTurns,
-                TurnsRemaining = travelTurns
+                TurnsRemaining = travelTurns,
+                TotalDurationSeconds = totalSecs,
+                RemainingSeconds = totalSecs
             };
 
             string destName = GetNodeName(state, destinationIndex);

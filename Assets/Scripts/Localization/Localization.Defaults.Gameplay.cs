@@ -350,6 +350,8 @@ namespace ShiftingWinds
             list.Add(E("log.recruit_none", "No more survivors available in the prototype.", "No quedan supervivientes disponibles en el prototipo."));
             list.Add(E("log.recruit", "{0} has joined the crew.", "{0} se ha unido a la tripulación."));
             list.Add(E("log.turn", "— Turn {0} —", "— Turno {0} —"));
+            list.Add(E("log.new_day", "— Day {0} Dawns —", "— Amanece el Día {0} —"));
+            list.Add(E("log.wind_shift_imminent", "Notice: Atmospheric pressure fluctuates. Wind shift imminent!", "Aviso: La presión atmosférica fluctúa. ¡Giro de vientos inminente!"));
             list.Add(E("log.kitchen", "Kitchen: +{0} food.", "Cocina: +{0} comida."));
             list.Add(E("log.rations", "Rations distributed: {0}. Food left: {1}.", "Raciones repartidas: {0}. Comida restante: {1}."));
             list.Add(E("log.no_food", "No food for {0} crew member(s). Hunger rises.", "Sin comida para {0} tripulante(s). El hambre aprieta."));

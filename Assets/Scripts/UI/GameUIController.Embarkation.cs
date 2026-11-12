@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 namespace ShiftingWinds
 {
-    public partial class Phase1UIController
+    public partial class GameUIController
     {
         #region Embarkation Fields & Data
 

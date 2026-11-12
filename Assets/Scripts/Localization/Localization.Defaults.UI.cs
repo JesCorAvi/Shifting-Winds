@@ -76,6 +76,11 @@ namespace ShiftingWinds
 
             // HUD y Recursos
             list.Add(E("ui.turn", "Turn {0}", "Turno {0}"));
+            list.Add(E("ui.day", "Day {0}", "Día {0}"));
+            list.Add(E("ui.solar.dawn", "Dawn", "Amanecer"));
+            list.Add(E("ui.solar.day", "Day", "Día"));
+            list.Add(E("ui.solar.dusk", "Dusk", "Atardecer"));
+            list.Add(E("ui.solar.night", "Night", "Noche"));
             list.Add(E("ui.food", "FOOD", "COMIDA"));
             list.Add(E("ui.food.abbr", "FOD", "COM"));
             list.Add(E("view.mode_exterior", "EXTERIOR FLIGHT MODE", "MODO NAVEGACIÓN EXTERIOR"));
@@ -379,7 +384,7 @@ namespace ShiftingWinds
             list.Add(E("speed.fast", "FAST (2x)", "RÁPIDO (2x)"));
             list.Add(E("speed.ultra", "ULTRA (3x)", "ULTRA (3x)"));
 
-            // Tareas y Trabajos Kenshi
+            // Tareas y Trabajos Autónomos
             list.Add(E("job.helm", "Helm", "Timón"));
             list.Add(E("job.repair", "Workshop", "Taller"));
             list.Add(E("job.cook", "Kitchen", "Cocina"));
@@ -400,6 +405,14 @@ namespace ShiftingWinds
             // Interfaz de trabajos (Jobs UI)
             list.Add(E("ui.jobs.title", "JOBS & PRIORITIES", "PRIORIDADES DE TRABAJO"));
             list.Add(E("ui.jobs.add_job", "ADD JOB TO QUEUE:", "AÑADIR TAREA A LA COLA:"));
+            list.Add(E("ui.jobs.empty", "No jobs assigned. Add tasks below.", "Sin tareas asignadas. Añade tareas abajo."));
+
+            // Viaje en tiempo real
+            list.Add(E("ui.location.traveling_countdown", "{0} — Arrival: {1} ({2}%)", "{0} — Llegada: {1} ({2}%)"));
+            list.Add(E("ui.map.traveling_time", "TRAVELING · {0}", "VIAJANDO · {0}"));
+            list.Add(E("ui.map.status.traveling_time", "Under way to {0} · ETA {1} ({2} turns).", "En camino a {0} · Llegada en {1} ({2} turnos)."));
+            list.Add(E("ui.map.tooltip.in_flight_time", "In flight to {0}\nETA: {1} ({2} turns)", "En vuelo hacia {0}\nLlegada estimada en {1} ({2} turnos)"));
+            list.Add(E("ui.map.tooltip.route_time", "{0} {1} ({2} · ~{3})", "{0} {1} ({2} · ~{3})"));
         }
     }
 }

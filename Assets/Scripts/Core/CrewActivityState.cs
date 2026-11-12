@@ -1,7 +1,7 @@
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Estados de actividad autónoma en tiempo real de los tripulantes (estilo Kenshi).
+    /// Estados de actividad autónoma en tiempo real de los tripulantes.
     /// </summary>
     public enum CrewActivityState
     {

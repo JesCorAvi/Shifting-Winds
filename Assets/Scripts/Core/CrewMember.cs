@@ -19,7 +19,7 @@ namespace ShiftingWinds
         public bool IsOnExpedition;
         public int ExpeditionTurnsRemaining;
 
-        // Máquina de estados autónomos y prioridades estilo Kenshi
+        // Máquina de estados autónomos y cola de prioridades
         public List<CrewJobType> JobPriorities = new List<CrewJobType>();
         public CrewActivityState ActivityState = CrewActivityState.Idle;
         public CrewJobType? CurrentJob;
@@ -68,7 +68,8 @@ namespace ShiftingWinds
                 Appearance = CrewAppearance.CreateRandom(library);
             }
 
-            SetDefaultJobPriorities();
+            // Las tareas por defecto empiezan vacías: el jugador las asigna desde la UI
+            JobPriorities = new List<CrewJobType>();
         }
 
         public string FirstName => !string.IsNullOrEmpty(CustomFirstName) ? CustomFirstName : (Definition != null ? Definition.crewName : "Tripulante");

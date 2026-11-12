@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace ShiftingWinds
 {
-    public partial class Phase1UIController
+    public partial class GameUIController
     {
         // Sistema de Cámara, Elevación y Zoom de la Nave
         private float currentZoom = 1.0f;

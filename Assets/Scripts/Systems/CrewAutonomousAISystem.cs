@@ -5,7 +5,7 @@ using UnityEngine;
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Motor de Inteligencia Artificial Autónoma para tripulantes (estilo Kenshi).
+    /// Motor de Inteligencia Artificial Autónoma para tripulantes.
     /// Controla la máquina de estados de supervivencia, el consumo continuo de necesidades,
     /// la cola ordenada de prioridades de trabajo y las interrupciones biológicas de máxima prioridad.
     /// </summary>
@@ -37,6 +37,7 @@ namespace ShiftingWinds
             }
 
             UpdateContinuousProduction(state, config, dt);
+            UpdateRoomAffinity(state, config, dt);
         }
 
         /// <summary>
@@ -65,6 +66,8 @@ namespace ShiftingWinds
 
                 case CrewActivityState.Sleeping:
                     float sleepRecovery = config.sleepEnergyRecoveryPerSecond * dt;
+                    if (state.IsNight)
+                        sleepRecovery *= 1.10f; // Mejor descanso y recuperación en el sosiego nocturno
                     crew.Energy = Mathf.Clamp(crew.Energy + sleepRecovery, 0f, 100f);
                     crew.Trauma = Mathf.Clamp(crew.Trauma - (config.traumaRecoveryRest / config.secondsPerCycle) * dt, 0f, 100f);
                     break;
@@ -140,16 +143,16 @@ namespace ShiftingWinds
             if (crew.ActivityState == CrewActivityState.Eating)
             {
                 crew.ActivityTimer -= dt;
-                // Restaurar hambre gradualmente mientras dura la comida
-                float restoreRate = (config.eatingHungerRestore / Mathf.Max(0.5f, config.eatingDuration)) * dt;
-                crew.Hunger = Mathf.Clamp(crew.Hunger + restoreRate, 0f, 100f);
+                // Restaurar hambre gradualmente segundo a segundo (~8 puntos/seg)
+                float restoreRate = config.hungerRecoveryPerSecond > 0f ? config.hungerRecoveryPerSecond : 8f;
+                crew.Hunger = Mathf.Clamp(crew.Hunger + restoreRate * dt, 0f, 100f);
 
-                if (crew.ActivityTimer <= 0f)
+                // Permanece comiendo con el icono 🍲 hasta que su barra llegue al 95-100% o expire el tiempo
+                if (crew.Hunger >= 95f || crew.ActivityTimer <= 0f)
                 {
-                    // Terminó de comer: liberar cocina y reevaluar prioridades de trabajo
+                    // Terminó de comer: liberar cocina si no es cocinero de oficio y reevaluar
                     if (crew.AssignedRoom != null && crew.AssignedRoom.Type == RoomType.Kitchen)
                     {
-                        // Si estaba solo de paso para comer y no es su puesto permanente, liberar
                         if (crew.CurrentJob != CrewJobType.Cook)
                             crew.AssignedRoom.Unassign(crew);
                     }
@@ -202,8 +205,10 @@ namespace ShiftingWinds
                 }
             }
 
-            // 3. Comprobación de Interrupción de Supervivencia: ENERGÍA CRÍTICA (< 20%)
-            if (crew.Energy < config.criticalEnergyThreshold)
+            // 3. Comprobación de Interrupción de Descanso (Energía)
+            // Durante la noche (22:00 a 06:00), el umbral de descanso es más permisivo (< 45%) para dormir
+            float energyThreshold = state.IsNight ? config.nightEnergyRestThreshold : config.criticalEnergyThreshold;
+            if (crew.Energy < energyThreshold)
             {
                 RoomState beds = state.GetFirstBedsWithSpace();
                 if (beds != null)
@@ -231,7 +236,7 @@ namespace ShiftingWinds
                 return;
             }
 
-            // 4. Reevaluación periódica de la Cola de Prioridades estilo Kenshi
+            // 5. Reevaluación periódica de la Cola de Prioridades Autónomas
             crew.ReevaluateTimer -= dt;
             if (crew.ReevaluateTimer <= 0f || crew.ActivityState == CrewActivityState.Idle)
             {
@@ -241,16 +246,30 @@ namespace ShiftingWinds
         }
 
         /// <summary>
-        /// Evalúa la lista ordenada de prioridades de un tripulante del índice 0 en adelante (Kenshi Loop).
+        /// Evalúa la lista ordenada de prioridades de un tripulante del índice 0 en adelante (Bucle de Prioridades Autónomas).
         /// </summary>
         public static void EvaluateJobPriorities(CrewMember crew, GameState state, GameConfig config)
         {
             if (crew == null || !crew.IsAlive || crew.IsOnExpedition)
                 return;
 
-            // Asegurar cola de trabajos inicial si está vacía
-            if (crew.JobPriorities == null || crew.JobPriorities.Count == 0)
-                crew.SetDefaultJobPriorities();
+            // Inicializar cola si es nula
+            if (crew.JobPriorities == null)
+                crew.JobPriorities = new List<CrewJobType>();
+
+            // Si el tripulante no tiene tareas asignadas en su cola, permanece Idle
+            if (crew.JobPriorities.Count == 0)
+            {
+                if (crew.ActivityState == CrewActivityState.Working || crew.ActivityState == CrewActivityState.WalkingToStation)
+                {
+                    if (crew.AssignedRoom != null)
+                        crew.AssignedRoom.Unassign(crew);
+                    crew.ActivityState = CrewActivityState.Idle;
+                    crew.CurrentJob = null;
+                    crew.TargetRoom = null;
+                }
+                return;
+            }
 
             int currentPriorityIndex = int.MaxValue;
             if (crew.CurrentJob.HasValue && crew.ActivityState == CrewActivityState.Working)
@@ -426,6 +445,60 @@ namespace ShiftingWinds
                 }
 
                 state.Integrity = Mathf.Clamp(state.Integrity + totalRepairPerSecond * dt, 0f, config.maxIntegrity);
+            }
+        }
+
+        /// <summary>
+        /// Evolución suave y continua de afinidad entre tripulantes que comparten sala en tiempo real.
+        /// Reducida drásticamente en un ~85-90% (~0.08 puntos/segundo) para que los vínculos tarden minutos en forjarse.
+        /// </summary>
+        private static void UpdateRoomAffinity(GameState state, GameConfig config, float dt)
+        {
+            if (state == null || config == null || dt <= 0f)
+                return;
+
+            float baseRate = config.affinityRatePerSecond > 0f ? config.affinityRatePerSecond : 0.08f;
+
+            // Recorrer todas las salas habitadas (interiores y exteriores)
+            List<RoomState> allRooms = new List<RoomState>();
+            if (state.Rooms != null)
+                allRooms.AddRange(state.Rooms);
+            if (state.ExteriorStations != null)
+                allRooms.AddRange(state.ExteriorStations);
+
+            for (int r = 0; r < allRooms.Count; r++)
+            {
+                RoomState room = allRooms[r];
+                if (room == null || !room.IsBuilt || room.Workers.Count < 2)
+                    continue;
+
+                for (int i = 0; i < room.Workers.Count; i++)
+                {
+                    CrewMember a = room.Workers[i];
+                    if (a == null || !a.IsAlive || a.IsOnExpedition)
+                        continue;
+
+                    for (int j = i + 1; j < room.Workers.Count; j++)
+                    {
+                        CrewMember b = room.Workers[j];
+                        if (b == null || !b.IsAlive || b.IsOnExpedition)
+                            continue;
+
+                        // Modulación sutil por rasgos
+                        float synergy = 1f;
+                        if (a.HasTrait(TraitId.Extrovertido) || b.HasTrait(TraitId.Extrovertido))
+                            synergy += 0.25f;
+                        if (a.HasTrait(TraitId.Introvertido) || b.HasTrait(TraitId.Introvertido))
+                            synergy -= 0.15f;
+                        if (a.HasTrait(TraitId.Optimista) || b.HasTrait(TraitId.Optimista))
+                            synergy += 0.15f;
+                        if (a.HasTrait(TraitId.Pesimista) || b.HasTrait(TraitId.Pesimista))
+                            synergy -= 0.15f;
+
+                        float delta = baseRate * synergy * dt;
+                        RelationshipSystem.Adjust(state, a, b, delta, null);
+                    }
+                }
             }
         }
     }

@@ -16,7 +16,7 @@ namespace ShiftingWinds
         public CameraController cameraController;
 
         [Header("UI Toolkit")]
-        public Phase1UIController uiController;
+        public GameUIController uiController;
 
         private GameController controller;
 
@@ -29,7 +29,7 @@ namespace ShiftingWinds
         {
             if (database == null)
             {
-                Debug.LogError("[ShiftingWinds] GameBootstrap sin GameDatabase. Ejecuta 'Shifting Winds/Setup del prototipo' o asigna el asset en el Inspector.");
+                Debug.LogError("[ShiftingWinds] GameBootstrap sin GameDatabase. Ejecuta 'Shifting Winds/Resetear o Regenerar Prototipo' o asigna el asset en el Inspector.");
                 return;
             }
 
@@ -53,11 +53,11 @@ namespace ShiftingWinds
             controller.Initialize(database);
 
             if (uiController == null)
-                uiController = FindFirstObjectByType<Phase1UIController>();
+                uiController = FindFirstObjectByType<GameUIController>();
 
             if (uiController == null)
             {
-                Debug.LogError("[ShiftingWinds] No hay Phase1UIController en la escena. Ejecuta 'Shifting Winds/Setup del prototipo'.");
+                Debug.LogError("[ShiftingWinds] No hay GameUIController en la escena. Ejecuta 'Shifting Winds/Resetear o Regenerar Prototipo'.");
                 return;
             }
 
@@ -79,7 +79,7 @@ namespace ShiftingWinds
         private void ApplyArt()
         {
             // El arte completo (cielo, nubes, barco, salas) se renderiza en UI Toolkit
-            // a través de Phase1UIController utilizando las texturas y datos de GameDatabase.
+            // a través de GameUIController utilizando las texturas y datos de GameDatabase.
         }
 
         private void ConfigureCamera()

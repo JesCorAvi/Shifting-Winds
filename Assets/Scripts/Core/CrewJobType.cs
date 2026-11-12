@@ -1,7 +1,7 @@
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Tipos de tareas/trabajos que los tripulantes pueden tener en su cola de prioridades estilo Kenshi.
+    /// Tipos de tareas/trabajos que los tripulantes pueden tener en su cola de prioridades autónomas.
     /// </summary>
     public enum CrewJobType
     {

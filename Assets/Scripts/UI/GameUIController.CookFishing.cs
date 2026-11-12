@@ -17,7 +17,7 @@ namespace ShiftingWinds
         CookingCatch            // Picando la captura en la tabla de cocina antes de volver al ciclo normal
     }
 
-    public partial class Phase1UIController
+    public partial class GameUIController
     {
         private class CookRoutineData
         {

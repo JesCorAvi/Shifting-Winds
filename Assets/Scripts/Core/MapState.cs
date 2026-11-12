@@ -30,6 +30,8 @@ namespace ShiftingWinds
         public int ToNodeIndex;
         public int TotalTurns;
         public int TurnsRemaining;
+        public float TotalDurationSeconds;
+        public float RemainingSeconds;
     }
 
     public class MapNodeState

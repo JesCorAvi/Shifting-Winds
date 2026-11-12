@@ -9,17 +9,17 @@ using UnityEngine.UIElements;
 namespace ShiftingWinds.Editor
 {
     /// <summary>
-    /// Crea los assets de datos del prototipo y prepara la escena Prototype.unity
-    /// conservando la escena SampleScene. Es idempotente: se puede volver a ejecutar.
+    /// Prepara los assets de datos del prototipo y configura la escena Prototype.unity.
+    /// Es idempotente: se puede volver a ejecutar de forma segura.
     /// </summary>
-    public static class Phase1Setup
+    public static class PrototypeSetup
     {
         private const string ScenePath = "Assets/Scenes/Prototype.unity";
         private const string SampleScenePath = "Assets/Scenes/SampleScene.unity";
         private const string DataRoot = "Assets/Data";
 
         [MenuItem("Shifting Winds/Resetear o Regenerar Prototipo", priority = 100)]
-        public static void SetupPhase1()
+        public static void SetupPrototype()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
@@ -175,14 +175,14 @@ namespace ShiftingWinds.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            AssetDatabase.ImportAsset("Assets/UI/Phase1Theme.tss", ImportAssetOptions.ForceUpdate);
-            AssetDatabase.ImportAsset("Assets/UI/Phase1.uxml", ImportAssetOptions.ForceUpdate);
+            AssetDatabase.ImportAsset("Assets/UI/GameUITheme.tss", ImportAssetOptions.ForceUpdate);
+            AssetDatabase.ImportAsset("Assets/UI/GameUI.uxml", ImportAssetOptions.ForceUpdate);
             AssetDatabase.ImportAsset("Assets/UI/RoomSlot.uxml", ImportAssetOptions.ForceUpdate);
             AssetDatabase.ImportAsset("Assets/UI/CrewCard.uxml", ImportAssetOptions.ForceUpdate);
             AssetDatabase.ImportAsset("Assets/UI/CrewToken.uxml", ImportAssetOptions.ForceUpdate);
             AssetDatabase.ImportAsset("Assets/UI/BuildRow.uxml", ImportAssetOptions.ForceUpdate);
 
-            VisualTreeAsset mainUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/Phase1.uxml");
+            VisualTreeAsset mainUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/GameUI.uxml");
             VisualTreeAsset roomTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/RoomSlot.uxml");
             VisualTreeAsset cardTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/CrewCard.uxml");
             VisualTreeAsset tokenTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/CrewToken.uxml");
@@ -199,12 +199,12 @@ namespace ShiftingWinds.Editor
             PrepareScene(database, mainUxml, panelSettings, roomTemplate, cardTemplate, tokenTemplate, buildRowTemplate);
             Selection.activeObject = database;
             EditorGUIUtility.PingObject(database);
-            Debug.Log("[ShiftingWinds] Prototipo completo (Fases 1-4) preparado con UI Toolkit. Abre Assets/Scenes/Prototype.unity y pulsa Play.");
+            Debug.Log("[ShiftingWinds] Prototipo preparado con UI Toolkit. Abre Assets/Scenes/Prototype.unity y pulsa Play.");
         }
 
         private static PanelSettings GetOrCreatePanelSettings()
         {
-            const string panelPath = "Assets/UI/Phase1PanelSettings.asset";
+            const string panelPath = "Assets/UI/GameUIPanelSettings.asset";
             PanelSettings panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(panelPath);
             if (panel == null)
             {
@@ -212,11 +212,11 @@ namespace ShiftingWinds.Editor
                 AssetDatabase.CreateAsset(panel, panelPath);
             }
 
-            ThemeStyleSheet theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>("Assets/UI/Phase1Theme.tss");
+            ThemeStyleSheet theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>("Assets/UI/GameUITheme.tss");
             if (theme != null)
                 panel.themeStyleSheet = theme;
             else
-                Debug.LogWarning("[ShiftingWinds] No se encontró Phase1Theme.tss; la UI usará estilos propios, pero los controles pueden carecer del tema por defecto.");
+                Debug.LogWarning("[ShiftingWinds] No se encontró GameUITheme.tss; la UI usará estilos propios.");
 
             panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
             panel.referenceResolution = new Vector2Int(1920, 1080);
@@ -307,9 +307,9 @@ namespace ShiftingWinds.Editor
             document.visualTreeAsset = mainUxml;
             document.sortingOrder = 0;
 
-            Phase1UIController uiController = uiRoot.GetComponent<Phase1UIController>();
+            GameUIController uiController = uiRoot.GetComponent<GameUIController>();
             if (uiController == null)
-                uiController = uiRoot.AddComponent<Phase1UIController>();
+                uiController = uiRoot.AddComponent<GameUIController>();
             uiController.document = document;
             uiController.roomSlotTemplate = roomTemplate;
             uiController.crewCardTemplate = cardTemplate;
@@ -643,5 +643,14 @@ namespace ShiftingWinds.Editor
                 current = next;
             }
         }
+    }
+
+    /// <summary>
+    /// Alias legacy para compatibilidad con scripts o invocaciones existentes.
+    /// </summary>
+    [System.Obsolete("Utiliza PrototypeSetup en su lugar.")]
+    public static class Phase1Setup
+    {
+        public static void SetupPhase1() => PrototypeSetup.SetupPrototype();
     }
 }

@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace ShiftingWinds
 {
-    public partial class Phase1UIController
+    public partial class GameUIController
     {
         private int selectedMapNode = -1;
 
@@ -92,10 +92,17 @@ namespace ShiftingWinds
 
             if (state.Map.Travel != null)
             {
+                MapTravel travel = state.Map.Travel;
+                float remSec = Mathf.Max(0f, travel.RemainingSeconds);
+                int minutes = Mathf.FloorToInt(remSec / 60f);
+                int seconds = Mathf.FloorToInt(remSec % 60f);
+                string timeStr = $"{minutes:00}:{seconds:00}";
+
                 mapStatus.text = Localization.T(
-                    "ui.map.status.traveling",
+                    "ui.map.status.traveling_time",
                     MapSystem.GetTravelDestinationName(state),
-                    state.Map.Travel.TurnsRemaining);
+                    timeStr,
+                    travel.TurnsRemaining);
             }
             else if (state.Map.IsExpeditionActive)
             {
@@ -378,7 +385,12 @@ namespace ShiftingWinds
                 }
                 else if (state.Map.Travel != null)
                 {
-                    mapTooltipTravel.text = Localization.T("ui.map.tooltip.in_flight", MapSystem.GetTravelDestinationName(state), state.Map.Travel.TurnsRemaining);
+                    MapTravel travel = state.Map.Travel;
+                    float remSec = Mathf.Max(0f, travel.RemainingSeconds);
+                    int minutes = Mathf.FloorToInt(remSec / 60f);
+                    int seconds = Mathf.FloorToInt(remSec % 60f);
+                    string timeStr = $"{minutes:00}:{seconds:00}";
+                    mapTooltipTravel.text = Localization.T("ui.map.tooltip.in_flight_time", MapSystem.GetTravelDestinationName(state), timeStr, travel.TurnsRemaining);
                 }
                 else
                 {
@@ -387,7 +399,11 @@ namespace ShiftingWinds
                     {
                         string favText = route.isFavorable ? Localization.T("wind.favorable") : Localization.T("wind.unfavorable");
                         string turnWord = route.travelTurns == 1 ? Localization.T("ui.map.turn") : Localization.T("ui.map.turns");
-                        mapTooltipTravel.text = Localization.T("ui.map.tooltip.route", route.travelTurns, turnWord, favText);
+                        float routeSecs = route.travelTurns * (state.Config != null ? state.Config.secondsPerCycle : 60f);
+                        int rm = Mathf.FloorToInt(routeSecs / 60f);
+                        int rs = Mathf.FloorToInt(routeSecs % 60f);
+                        string timeEst = $"{rm:00}:{rs:00}";
+                        mapTooltipTravel.text = Localization.T("ui.map.tooltip.route_time", route.travelTurns, turnWord, favText, timeEst);
                     }
                     else
                     {
@@ -486,10 +502,11 @@ namespace ShiftingWinds
                         routeButton.AddToClassList("map-route");
                         if (destination == selectedMapNode)
                             routeButton.AddToClassList("selected");
-                        routeButton.text = Localization.T(
-                            "ui.map.route",
-                            MapSystem.GetNodeName(state, destination),
-                            route.travelTurns);
+                        float routeSecs = route.travelTurns * (state.Config != null ? state.Config.secondsPerCycle : 60f);
+                        int rm = Mathf.FloorToInt(routeSecs / 60f);
+                        int rs = Mathf.FloorToInt(routeSecs % 60f);
+                        string timeEst = $"{rm:00}:{rs:00}";
+                        routeButton.text = $"{MapSystem.GetNodeName(state, destination)} ({route.travelTurns} · {timeEst})";
                         mapRoutes.Add(routeButton);
                     }
                 }
@@ -508,6 +525,17 @@ namespace ShiftingWinds
                     ? WindSystem.GetRoute(state, state.Map.CurrentNodeIndex, displayIndex)
                     : null;
                 mapSail.SetEnabled(selectedRoute != null);
+                if (selectedRoute != null)
+                {
+                    float sailSecs = selectedRoute.travelTurns * (state.Config != null ? state.Config.secondsPerCycle : 60f);
+                    int sm = Mathf.FloorToInt(sailSecs / 60f);
+                    int ss = Mathf.FloorToInt(sailSecs % 60f);
+                    mapSail.text = $"{Localization.T("ui.button.sail")} ({sm:00}:{ss:00})";
+                }
+                else
+                {
+                    mapSail.text = Localization.T("ui.button.sail");
+                }
             }
 
             if (landed)

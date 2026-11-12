@@ -92,7 +92,7 @@ namespace ShiftingWinds
             {
                 Initials.style.display = hasPortrait ? DisplayStyle.None : DisplayStyle.Flex;
                 Initials.text = crew.Definition != null ? crew.Definition.Initials : "?";
-                Initials.style.color = Phase1UIController.GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
+                Initials.style.color = GameUIController.GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
             }
 
             if (Name != null) Name.text = crew.FullName;
@@ -116,9 +116,9 @@ namespace ShiftingWinds
             if (MoraleLabel != null) MoraleLabel.text = Localization.T("ui.carnet.morale");
             if (HealthLabel != null) HealthLabel.text = Localization.T("ui.carnet.health");
 
-            if (HungerFill != null) Phase1UIController.SetBar(HungerFill, HungerValue, crew.Hunger);
-            if (EnergyFill != null) Phase1UIController.SetBar(EnergyFill, EnergyValue, crew.Energy);
-            if (MoraleFill != null) Phase1UIController.SetBar(MoraleFill, MoraleValue, crew.Morale);
+            if (HungerFill != null) GameUIController.SetBar(HungerFill, HungerValue, crew.Hunger);
+            if (EnergyFill != null) GameUIController.SetBar(EnergyFill, EnergyValue, crew.Energy);
+            if (MoraleFill != null) GameUIController.SetBar(MoraleFill, MoraleValue, crew.Morale);
             if (HealthFill != null)
             {
                 float hpNorm = Mathf.Clamp01(crew.Health / 100f);

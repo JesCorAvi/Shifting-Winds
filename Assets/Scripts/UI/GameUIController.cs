@@ -9,11 +9,11 @@ using UnityEngine.UIElements;
 namespace ShiftingWinds
 {
     /// <summary>
-    /// Controlador de la interfaz UI Toolkit. El árbol visual vive en
-    /// Assets/UI/Phase1.uxml y los estilos en Phase1.uss; aquí solo se enlazan
-    /// datos, eventos, relaciones y referencias de arte sustituibles.
+    /// Controlador principal de la interfaz UI Toolkit en tiempo real.
+    /// Gestiona HUD, tripulantes, salas, mapa de vientos, eventos y modales de juego.
     /// </summary>
-    public partial class Phase1UIController : MonoBehaviour
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, null, null, "Phase1UIController")]
+    public partial class GameUIController : MonoBehaviour
     {
         [Header("Referencias UI Toolkit")]
         public UIDocument document;
@@ -91,7 +91,7 @@ namespace ShiftingWinds
             root = document != null ? document.rootVisualElement : null;
             if (root == null)
             {
-                Debug.LogError("[Phase1UI] UIDocument sin rootVisualElement. Revisa el UIDocument y el PanelSettings.");
+                Debug.LogError("[GameUI] UIDocument sin rootVisualElement. Revisa el UIDocument y el PanelSettings.");
                 return;
             }
 
@@ -156,12 +156,22 @@ namespace ShiftingWinds
                 return;
 
             float dt = Time.deltaTime;
-            AnimateEnvironment(dt);
-            AnimateTokens(dt);
+            float simSpeed = (controller != null && !isMainMenuActive) ? controller.SpeedMultiplier : 1f;
+            float simDt = dt * simSpeed;
+            AnimateEnvironment(simDt, dt);
+            AnimateTokens(simDt);
 
             if (!isMainMenuActive && controller != null && controller.State != null)
             {
                 UpdateTopBarHUD(controller.State);
+                if (controller.HasPendingEvent && !IsOpen(eventModal))
+                {
+                    UpdateEventModal(controller.State);
+                }
+                if (IsOpen(mapModal) && controller.State.Map != null && controller.State.Map.Travel != null)
+                {
+                    RefreshMap();
+                }
                 if (controller.SelectedCrew != null && crewInspectorDrawer != null && !crewInspectorDrawer.ClassListContains("hidden"))
                 {
                     UpdateCrewInspector(controller.SelectedCrew, true);
@@ -412,7 +422,7 @@ namespace ShiftingWinds
         {
             if (asset == null)
             {
-                Debug.LogError("[Phase1UI] Falta una plantilla UXML en Phase1UIController.");
+                Debug.LogError("[GameUI] Falta una plantilla UXML en GameUIController.");
                 return new VisualElement();
             }
 
@@ -482,4 +492,10 @@ namespace ShiftingWinds
 
         #endregion
     }
+
+    /// <summary>
+    /// Alias de compatibilidad retroactiva para scripts o referencias legacy a Phase1UIController.
+    /// </summary>
+    [Obsolete("Utiliza GameUIController en su lugar.")]
+    public class Phase1UIController : GameUIController { }
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <Style src="Phase1.uss" />
+    <Style src="GameUI.uss" />
     <ui:VisualElement name="app" class="app">
         <ui:VisualElement name="sky" class="sky" picking-mode="Ignore">
             <ui:VisualElement name="sky-bg-track" class="sky-bg-track" picking-mode="Ignore">
@@ -193,7 +193,7 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
 
-                    <!-- Panel de Trabajos y Prioridades Kenshi -->
+                    <!-- Panel de Trabajos y Prioridades Autónomas -->
                     <ui:VisualElement name="inspector-jobs-container" class="inspector-jobs-container" picking-mode="Position" />
 
                     <!-- Acciones contextuales del tripulante -->
@@ -319,7 +319,7 @@
                         <ui:Label name="carnet-health-value" text="0" class="bar-value" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <!-- Panel de Trabajos y Prioridades Kenshi en Carnet -->
+                <!-- Panel de Trabajos y Prioridades Autónomas en Carnet -->
                 <ui:VisualElement name="carnet-jobs-container" class="carnet-jobs-container" picking-mode="Position" />
                 <ui:VisualElement class="carnet-actions">
                     <ui:Button name="carnet-rest" text="REST" class="btn secondary carnet-btn-first" />

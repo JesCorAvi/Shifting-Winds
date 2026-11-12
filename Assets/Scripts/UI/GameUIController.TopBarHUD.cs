@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace ShiftingWinds
 {
-    public partial class Phase1UIController
+    public partial class GameUIController
     {
         #region TopBar HUD Fields
 
@@ -46,7 +46,7 @@ namespace ShiftingWinds
                 return;
 
             if (turnLabel != null)
-                turnLabel.text = Localization.T("ui.turn", state.Turn);
+                turnLabel.text = Localization.T("ui.day", state.Turn);
             if (foodValue != null)
                 foodValue.text = state.Food.ToString();
             if (materialValue != null)
@@ -76,10 +76,18 @@ namespace ShiftingWinds
 
             if (state.Map.Travel != null)
             {
-                locationValue.text = Localization.T(
-                    "ui.location.traveling",
-                    MapSystem.GetTravelDestinationName(state),
-                    state.Map.Travel.TurnsRemaining);
+                MapTravel travel = state.Map.Travel;
+                float remSec = Mathf.Max(0f, travel.RemainingSeconds);
+                int minutes = Mathf.FloorToInt(remSec / 60f);
+                int seconds = Mathf.FloorToInt(remSec % 60f);
+                string timeStr = $"{minutes:00}:{seconds:00}";
+
+                float totalSec = travel.TotalDurationSeconds > 0f ? travel.TotalDurationSeconds : Mathf.Max(1f, travel.TotalTurns * 60f);
+                float progress = Mathf.Clamp01(1f - (remSec / totalSec));
+                int pct = Mathf.RoundToInt(progress * 100f);
+
+                string dest = MapSystem.GetTravelDestinationName(state);
+                locationValue.text = Localization.T("ui.location.traveling_countdown", dest, timeStr, pct);
             }
             else if (state.Map.IsExpeditionActive)
             {
@@ -102,7 +110,12 @@ namespace ShiftingWinds
 
             if (state.Map.Travel != null)
             {
-                mapButton.text = Localization.T("ui.map.traveling", state.Map.Travel.TurnsRemaining);
+                MapTravel travel = state.Map.Travel;
+                float remSec = Mathf.Max(0f, travel.RemainingSeconds);
+                int minutes = Mathf.FloorToInt(remSec / 60f);
+                int seconds = Mathf.FloorToInt(remSec % 60f);
+                string timeStr = $"{minutes:00}:{seconds:00}";
+                mapButton.text = Localization.T("ui.map.traveling_time", timeStr);
             }
             else if (state.Map.IsExpeditionActive)
             {
@@ -185,14 +198,29 @@ namespace ShiftingWinds
 
             if (controller.SimulationTime != null && state != null && state.Config != null)
             {
-                float progress = controller.SimulationTime.CycleProgress(state.Config);
-                if (cycleProgressFill != null)
-                    cycleProgressFill.style.width = Length.Percent(progress * 100f);
-
-                if (cycleTimeLabel != null)
+                if (state.Map != null && state.Map.Travel != null)
                 {
-                    float remainingSecs = Mathf.Max(0f, state.Config.secondsPerCycle - controller.SimulationTime.CycleTimer);
-                    cycleTimeLabel.text = $"{Mathf.CeilToInt(remainingSecs)}s";
+                    MapTravel travel = state.Map.Travel;
+                    float total = travel.TotalDurationSeconds > 0f ? travel.TotalDurationSeconds : Mathf.Max(1f, travel.TotalTurns * state.Config.secondsPerCycle);
+                    float travelProgress = Mathf.Clamp01(1f - (travel.RemainingSeconds / total));
+
+                    if (cycleProgressFill != null)
+                        cycleProgressFill.style.width = Length.Percent(travelProgress * 100f);
+
+                    if (cycleTimeLabel != null)
+                        cycleTimeLabel.text = $"{state.SolarPhaseSymbol} {state.FormattedTime} • {Mathf.CeilToInt(travel.RemainingSeconds)}s";
+                }
+                else
+                {
+                    float dayProgress = state.DayTimeNormalized;
+                    if (cycleProgressFill != null)
+                        cycleProgressFill.style.width = Length.Percent(dayProgress * 100f);
+
+                    if (cycleTimeLabel != null)
+                    {
+                        string alertMarker = state.IsWindShiftImminent ? " ⚠️" : "";
+                        cycleTimeLabel.text = $"{state.SolarPhaseSymbol} {state.FormattedTime}{alertMarker}";
+                    }
                 }
             }
         }
