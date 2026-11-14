@@ -21,10 +21,18 @@ namespace ShiftingWinds
         private VisualElement lowCloudsContainer;
         private readonly List<CloudItem> lowCloudItems = new List<CloudItem>();
 
+        // Astros en Órbita y Fondo Estelar
+        private VisualElement celestialContainer;
+        private VisualElement sunElement;
+        private VisualElement moonElement;
+        private VisualElement starfieldElement;
+        private VisualElement godRaysElement;
+
         #region Animaciones de Ambiente y Personajes
 
         private void InitCloudEnvironment()
         {
+            InitCelestialEnvironment();
             if (cloudsContainer == null) return;
             cloudsContainer.Clear();
             if (foreWindContainer != null) foreWindContainer.Clear();
@@ -233,10 +241,17 @@ namespace ShiftingWinds
             // Suavizado dinámico del paneo de cámara (utiliza unscaledDt para responder al ratón aun en pausa)
             currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, unscaledDt * 14f);
 
+            // Evaluación del ciclo solar atmosférico multicapa
+            float inGameHour = state != null ? state.InGameHour : 12f;
+            GameConfig cfg = (state != null && state.Config != null) ? state.Config : (database != null ? database.config : null);
+            SolarLayerTints tints = AtmosphericLightingSystem.EvaluateSolarTints(inGameHour, cfg);
+            RimLightingTints rim = AtmosphericGradientSystem.EvaluateRimLighting(inGameHour, cfg);
+
             // Actualizar nubes y corrientes de viento con efecto parallax al panear
             for (int i = 0; i < cloudItems.Count; i++)
             {
                 CloudItem item = cloudItems[i];
+                item.Element.style.unityBackgroundImageTintColor = item.IsForeground ? rim.cloudsHighlightTint : tints.cloudsTint;
                 item.X -= item.BaseSpeed * speedMult * simDt;
                 float wave = Mathf.Sin(now * 0.9f + item.WavePhase) * item.WaveAmp;
 
@@ -317,6 +332,7 @@ namespace ShiftingWinds
             for (int i = 0; i < lowCloudItems.Count; i++)
             {
                 CloudItem item = lowCloudItems[i];
+                item.Element.style.unityBackgroundImageTintColor = rim.cloudsBaseTint;
                 item.X -= item.BaseSpeed * speedMult * 1.35f * simDt;
                 float wave = Mathf.Sin(now * 0.85f + item.WavePhase) * item.WaveAmp;
 
@@ -391,17 +407,33 @@ namespace ShiftingWinds
                 skyElement.style.top = Mathf.Lerp(0f, -25f, smoothElevation);
             }
 
-            // Tinte atmosférico circadiano según la hora del día (Amanecer, Día, Atardecer, Noche)
-            float inGameHour = (controller != null && controller.State != null) ? controller.State.InGameHour : 12f;
-            Color skyTint = ComputeCircadianSkyTint(inGameHour);
-            if (skyElement != null)
-                skyElement.style.unityBackgroundImageTintColor = skyTint;
-            if (skyBgTrack != null)
-                skyBgTrack.style.unityBackgroundImageTintColor = skyTint;
-            if (skyDeepTrack != null)
-                skyDeepTrack.style.unityBackgroundImageTintColor = Color.Lerp(skyTint, Color.white, 0.25f);
-            if (skyForeTrack != null)
-                skyForeTrack.style.unityBackgroundImageTintColor = Color.Lerp(skyTint, Color.white, 0.40f);
+            // Tinte y degradado atmosférico circadiano multicapa (Cielo, Nubes, Paisaje, Casco exterior y Salas)
+            // Capa 1: Degradado rico no lineal de 3 paradas en el cielo
+            Sprite dynamicGrad = AtmosphericGradientSystem.GetOrCreateSkyGradientSprite(inGameHour, cfg);
+            if (dynamicGrad != null)
+            {
+                if (skyBgTile0 != null) { skyBgTile0.style.backgroundImage = new StyleBackground(dynamicGrad); skyBgTile0.style.unityBackgroundImageTintColor = Color.white; }
+                if (skyBgTile1 != null) { skyBgTile1.style.backgroundImage = new StyleBackground(dynamicGrad); skyBgTile1.style.unityBackgroundImageTintColor = Color.white; }
+            }
+            else
+            {
+                if (skyBgTile0 != null) skyBgTile0.style.unityBackgroundImageTintColor = tints.skyTint;
+                if (skyBgTile1 != null) skyBgTile1.style.unityBackgroundImageTintColor = tints.skyTint;
+            }
+            if (skyElement != null) skyElement.style.unityBackgroundImageTintColor = tints.skyTint;
+            if (skyBgTrack != null) skyBgTrack.style.unityBackgroundImageTintColor = Color.white;
+
+            // Astros en Órbita (Sol y Luna), Rayos Crepusculares y Fondo Estelar
+            UpdateCelestialOrbitAndLighting(state, cfg, inGameHour, tints, rim);
+
+            // Capa 3: Paisaje de fondo y montañas con Rim Lighting
+            ApplyLandscapeAtmosphericTint(rim);
+
+            // Capa 4: Casco Exterior, Globo, Mástiles y Estaciones de Cubierta
+            ApplyShipExteriorAtmosphericTint(tints.shipHullTint);
+
+            // Contraste Interior/Exterior: Salas construidas (cálidas) vs bahías vacías
+            ApplyRoomsAtmosphericTint(tints.builtRoomTint, tints.unbuiltRoomTint);
 
             // Desplazamiento continuo horizontal cíclico con doble capa de parallax:
             // 0. Capa de Cielo Diurno Panorámico: desplazamiento atmosférico sereno
@@ -594,31 +626,149 @@ namespace ShiftingWinds
             }
         }
 
-        private Color ComputeCircadianSkyTint(float inGameHour)
+        private void InitCelestialEnvironment()
         {
-            // Amanecer: 05:00 - 08:00
-            if (inGameHour >= 5f && inGameHour < 8f)
+            if (root == null) return;
+            if (celestialContainer == null) celestialContainer = root.Q<VisualElement>("celestial-container");
+            if (sunElement == null) sunElement = root.Q<VisualElement>("sun");
+            if (moonElement == null) moonElement = root.Q<VisualElement>("moon");
+            if (starfieldElement == null) starfieldElement = root.Q<VisualElement>("starfield");
+            if (godRaysElement == null) godRaysElement = root.Q<VisualElement>("god-rays");
+
+            if (celestialContainer != null) celestialContainer.pickingMode = PickingMode.Ignore;
+            if (starfieldElement != null)
             {
-                float t = (inGameHour - 5f) / 3f;
-                Color nightCol = new Color(0.35f, 0.40f, 0.65f, 1f);
-                Color dawnCol = new Color(1.0f, 0.84f, 0.70f, 1f);
-                return Color.Lerp(nightCol, dawnCol, t);
+                starfieldElement.pickingMode = PickingMode.Ignore;
+                Sprite starSp = CelestialOrbitSystem.GetOrCreateStarfieldSprite(database != null ? database.Starfield : null);
+                if (starSp != null) starfieldElement.style.backgroundImage = new StyleBackground(starSp);
             }
-            // Pleno día: 08:00 - 18:00
-            if (inGameHour >= 8f && inGameHour < 18f)
+            if (sunElement != null)
             {
-                return Color.white;
+                sunElement.pickingMode = PickingMode.Ignore;
+                Sprite sunSp = CelestialOrbitSystem.GetOrCreateSunSprite(database != null ? database.Sun : null);
+                if (sunSp != null) sunElement.style.backgroundImage = new StyleBackground(sunSp);
             }
-            // Atardecer: 18:00 - 22:00
-            if (inGameHour >= 18f && inGameHour < 22f)
+            if (moonElement != null)
             {
-                float t = (inGameHour - 18f) / 4f;
-                Color duskCol = new Color(0.95f, 0.68f, 0.55f, 1f);
-                Color nightCol = new Color(0.35f, 0.40f, 0.65f, 1f);
-                return Color.Lerp(duskCol, nightCol, t);
+                moonElement.pickingMode = PickingMode.Ignore;
+                Sprite moonSp = CelestialOrbitSystem.GetOrCreateMoonSprite(database != null ? database.Moon : null);
+                if (moonSp != null) moonElement.style.backgroundImage = new StyleBackground(moonSp);
             }
-            // Noche cerrada: 22:00 - 05:00
-            return new Color(0.35f, 0.40f, 0.65f, 1f);
+            if (godRaysElement != null)
+            {
+                godRaysElement.pickingMode = PickingMode.Ignore;
+                Sprite godSp = CelestialOrbitSystem.GetOrCreateGodRaysSprite();
+                if (godSp != null) godRaysElement.style.backgroundImage = new StyleBackground(godSp);
+            }
+        }
+
+        private void UpdateCelestialOrbitAndLighting(GameState state, GameConfig cfg, float inGameHour, SolarLayerTints tints, RimLightingTints rim)
+        {
+            float dayNorm = state != null ? state.DayTimeNormalized : (inGameHour / 24f);
+            float zenY = cfg != null ? cfg.orbitZenithY : 90f;
+            float horY = cfg != null ? cfg.orbitHorizonY : 580f;
+            float sunSc = cfg != null ? cfg.sunScale : 1.0f;
+            float moonSc = cfg != null ? cfg.moonScale : 0.85f;
+            float godRaysInt = cfg != null ? cfg.godRaysIntensity : 0.85f;
+
+            // 1. Sol
+            if (sunElement != null)
+            {
+                CelestialOrbitSystem.CalculateSunOrbit(dayNorm, ReferenceWidth, horY, zenY, out Vector2 sunPos, out float sunVis);
+
+                float sunBaseSize = 120f;
+                float sunW = sunBaseSize * sunSc;
+                float sunH = sunBaseSize * sunSc;
+                float sunCenterX = sunPos.x + currentPanOffset.x * 0.03f;
+                float sunCenterY = sunPos.y + currentPanOffset.y * 0.03f;
+
+                sunElement.style.width = sunW;
+                sunElement.style.height = sunH;
+                sunElement.style.left = sunCenterX - (sunW * 0.5f);
+                sunElement.style.top = sunCenterY - (sunH * 0.5f);
+                sunElement.style.scale = new Scale(Vector2.one);
+                sunElement.style.opacity = sunVis;
+                sunElement.style.display = sunVis > 0.005f ? DisplayStyle.Flex : DisplayStyle.None;
+
+                // God-Rays: Rayos de luz crepusculares exactamente anclados al centro del Sol
+                if (godRaysElement != null)
+                {
+                    bool isCrepuscular = (inGameHour >= 5.0f && inGameHour <= 8.5f) || (inGameHour >= 17.5f && inGameHour <= 21.0f);
+                    float raysAlpha = isCrepuscular ? (sunVis * godRaysInt) : 0f;
+
+                    float raysBaseSize = 360f;
+                    float raysW = raysBaseSize * sunSc;
+                    float raysH = raysBaseSize * sunSc;
+
+                    godRaysElement.style.width = raysW;
+                    godRaysElement.style.height = raysH;
+                    godRaysElement.style.left = sunCenterX - (raysW * 0.5f);
+                    godRaysElement.style.top = sunCenterY - (raysH * 0.5f);
+                    godRaysElement.style.opacity = raysAlpha;
+                    godRaysElement.style.display = raysAlpha > 0.005f ? DisplayStyle.Flex : DisplayStyle.None;
+                }
+            }
+
+            // 2. Luna
+            if (moonElement != null)
+            {
+                CelestialOrbitSystem.CalculateMoonOrbit(dayNorm, ReferenceWidth, horY, zenY, out Vector2 moonPos, out float moonVis);
+                moonElement.style.left = moonPos.x - (90f * moonSc * 0.5f) + currentPanOffset.x * 0.03f;
+                moonElement.style.top = moonPos.y - (90f * moonSc * 0.5f) + currentPanOffset.y * 0.03f;
+                moonElement.style.scale = new Scale(new Vector2(moonSc, moonSc));
+                moonElement.style.opacity = moonVis;
+                moonElement.style.display = moonVis > 0.005f ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+
+            // 3. Estrellas
+            if (starfieldElement != null)
+            {
+                float starVis = CelestialOrbitSystem.CalculateStarfieldVisibility(dayNorm);
+                starfieldElement.style.opacity = starVis;
+                starfieldElement.style.display = starVis > 0.01f ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+        }
+
+        private void ApplyLandscapeAtmosphericTint(RimLightingTints rim)
+        {
+            Color baseTint = rim.mountainsBaseTint;
+            Color highlightTint = rim.mountainsHighlightTint;
+
+            if (skyDeepTrack != null) skyDeepTrack.style.unityBackgroundImageTintColor = baseTint;
+            if (skyForeTrack != null) skyForeTrack.style.unityBackgroundImageTintColor = baseTint;
+            if (oceanTile0 != null) oceanTile0.style.unityBackgroundImageTintColor = baseTint;
+            if (oceanTile1 != null) oceanTile1.style.unityBackgroundImageTintColor = baseTint;
+            if (mountain3Tile0 != null) mountain3Tile0.style.unityBackgroundImageTintColor = highlightTint;
+            if (mountain3Tile1 != null) mountain3Tile1.style.unityBackgroundImageTintColor = highlightTint;
+            if (mountain2Tile0 != null) mountain2Tile0.style.unityBackgroundImageTintColor = highlightTint;
+            if (mountain2Tile1 != null) mountain2Tile1.style.unityBackgroundImageTintColor = highlightTint;
+            if (mountain1Tile0 != null) mountain1Tile0.style.unityBackgroundImageTintColor = baseTint;
+            if (mountain1Tile1 != null) mountain1Tile1.style.unityBackgroundImageTintColor = baseTint;
+            if (mistTile0 != null) mistTile0.style.unityBackgroundImageTintColor = highlightTint;
+            if (mistTile1 != null) mistTile1.style.unityBackgroundImageTintColor = highlightTint;
+            if (skyForeTile0 != null) skyForeTile0.style.unityBackgroundImageTintColor = baseTint;
+            if (skyForeTile1 != null) skyForeTile1.style.unityBackgroundImageTintColor = baseTint;
+            if (groundElement != null && groundElement.ClassListContains("is-visible"))
+                groundElement.style.unityBackgroundImageTintColor = baseTint;
+        }
+
+        private void ApplyShipExteriorAtmosphericTint(Color tint)
+        {
+            if (shipBalloon != null) shipBalloon.style.unityBackgroundImageTintColor = tint;
+            if (shipExteriorCover != null) shipExteriorCover.style.unityBackgroundImageTintColor = tint;
+            if (shipPerspectiveMasts != null) shipPerspectiveMasts.style.unityBackgroundImageTintColor = tint;
+            if (propFlatMast != null) propFlatMast.style.unityBackgroundImageTintColor = tint;
+            if (exteriorStationsLayer != null) exteriorStationsLayer.style.unityBackgroundImageTintColor = tint;
+            if (shipPropeller != null) shipPropeller.style.unityBackgroundImageTintColor = tint;
+        }
+
+        private void ApplyRoomsAtmosphericTint(Color builtTint, Color unbuiltTint)
+        {
+            if (roomSlots == null) return;
+            for (int i = 0; i < roomSlots.Count; i++)
+            {
+                if (roomSlots[i] != null) roomSlots[i].ApplyAtmosphericTint(builtTint, unbuiltTint);
+            }
         }
 
         #endregion

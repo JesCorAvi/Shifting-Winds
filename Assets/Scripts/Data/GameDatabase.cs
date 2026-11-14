@@ -74,6 +74,12 @@ namespace ShiftingWinds
         public Sprite terrainDeepSprite;
         [Tooltip("Capa de terreno frontal / relieve cercano con parallax a destiempo.")]
         public Sprite terrainForeSprite;
+        [Tooltip("Sprite opcional del Sol (si es nulo, se genera procedimentalmente con halo en runtime).")]
+        public Sprite sunSprite;
+        [Tooltip("Sprite opcional de la Luna (si es nulo, se genera procedimentalmente como creciente plateada en runtime).")]
+        public Sprite moonSprite;
+        [Tooltip("Sprite opcional de fondo estrellado (si es nulo, se genera procedimentalmente en runtime).")]
+        public Sprite starfieldSprite;
 
         [Header("Capas de Entorno y Paisaje (Assets/Sprites/World/Entorno)")]
         [Tooltip("Franja de océano en el horizonte lejano (oceano_v01).")]
@@ -120,6 +126,9 @@ namespace ShiftingWinds
         public Sprite CloudGroundShadow => (cloudGroundShadowSprite != null) ? cloudGroundShadowSprite : shipGroundShadowSprite;
         public Sprite TerrainDeep => (terrainDeepSprite != null) ? terrainDeepSprite : skySprite;
         public Sprite TerrainFore => (groundPrairieSprite != null) ? groundPrairieSprite : ((terrainForeSprite != null) ? terrainForeSprite : skyForeSprite);
+        public Sprite Sun => sunSprite;
+        public Sprite Moon => moonSprite;
+        public Sprite Starfield => starfieldSprite;
 
         public CloudCategory GetRandomCloudCategory(bool lowLayerOnly = false)
         {

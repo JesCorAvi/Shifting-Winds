@@ -190,5 +190,16 @@ namespace ShiftingWinds
                     return Localization.RoomDescription(room.Definition.type);
             }
         }
+
+        /// <summary>
+        /// Aplica el tinte atmosférico independiente a la bahía según si está construida (iluminada por dentro)
+        /// o vacía/en construcción (oscurecida en la noche).
+        /// </summary>
+        public void ApplyAtmosphericTint(Color builtTint, Color unbuiltTint)
+        {
+            if (Root == null) return;
+            bool isBuilt = CurrentRoom != null && CurrentRoom.IsBuilt;
+            Root.style.unityBackgroundImageTintColor = isBuilt ? builtTint : unbuiltTint;
+        }
     }
 }

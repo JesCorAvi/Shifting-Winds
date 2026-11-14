@@ -380,6 +380,11 @@ namespace ShiftingWinds
             skyForeTile0 = root.Q<VisualElement>("sky-fore-tile-0");
             skyForeTile1 = root.Q<VisualElement>("sky-fore-tile-1");
             groundElement = root.Q<VisualElement>("ground");
+            celestialContainer = root.Q<VisualElement>("celestial-container");
+            sunElement = root.Q<VisualElement>("sun");
+            moonElement = root.Q<VisualElement>("moon");
+            starfieldElement = root.Q<VisualElement>("starfield");
+            godRaysElement = root.Q<VisualElement>("god-rays");
             windShiftModal = root.Q<VisualElement>("wind-shift-modal");
             windShiftEyebrow = root.Q<Label>("wind-shift-eyebrow");
             windShiftTitle = root.Q<Label>("wind-shift-title");

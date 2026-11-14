@@ -103,11 +103,11 @@ namespace ShiftingWinds
                 inspectorInitials.style.color = GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
             }
 
-            if (inspectorStatS != null) inspectorStatS.text = crew.Strength.ToString();
-            if (inspectorStatH != null) inspectorStatH.text = crew.Health.ToString("0");
-            if (inspectorStatI != null) inspectorStatI.text = crew.Intelligence.ToString();
-            if (inspectorStatF != null) inspectorStatF.text = crew.Faith.ToString();
-            if (inspectorStatT != null) inspectorStatT.text = crew.Trauma.ToString("0");
+            if (inspectorStatS != null) inspectorStatS.text = Mathf.RoundToInt(crew.Strength).ToString();
+            if (inspectorStatH != null) inspectorStatH.text = Mathf.RoundToInt(crew.Health).ToString();
+            if (inspectorStatI != null) inspectorStatI.text = Mathf.RoundToInt(crew.Intelligence).ToString();
+            if (inspectorStatF != null) inspectorStatF.text = Mathf.RoundToInt(crew.Faith).ToString();
+            if (inspectorStatT != null) inspectorStatT.text = Mathf.RoundToInt(crew.Trauma).ToString();
 
             SetBar(inspectorHungerFill, inspectorHungerVal, crew.Hunger);
             SetBar(inspectorEnergyFill, inspectorEnergyVal, crew.Energy);
@@ -166,11 +166,11 @@ namespace ShiftingWinds
 
             carnetName.text = crew.FullName;
             carnetAssignment.text = Localization.T("ui.carnet.assignment", crew.AssignmentLabel);
-            carnetStatS.text = crew.Strength.ToString();
-            carnetStatH.text = crew.Health.ToString("0");
-            carnetStatI.text = crew.Intelligence.ToString();
-            carnetStatF.text = crew.Faith.ToString();
-            carnetStatT.text = crew.Trauma.ToString("0");
+            carnetStatS.text = Mathf.RoundToInt(crew.Strength).ToString();
+            carnetStatH.text = Mathf.RoundToInt(crew.Health).ToString();
+            carnetStatI.text = Mathf.RoundToInt(crew.Intelligence).ToString();
+            carnetStatF.text = Mathf.RoundToInt(crew.Faith).ToString();
+            carnetStatT.text = Mathf.RoundToInt(crew.Trauma).ToString();
 
             string traits = BuildTraits(crew);
             carnetTraits.text = string.IsNullOrEmpty(traits)

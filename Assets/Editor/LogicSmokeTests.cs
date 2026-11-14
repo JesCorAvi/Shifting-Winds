@@ -430,6 +430,12 @@ namespace ShiftingWinds.Editor
 
                 // 8. Nuevas Instalaciones, Bahías, Psique, Duelo y Averías
                 RunFacilitiesSmokeTests(state, database);
+
+                // 9. Ciclo Solar Atmosférico Multicapa (Amanecer, Día, Atardecer, Noche)
+                RunAtmosphericLightingSmokeTests(config);
+
+                // 10. Astros en Órbita (Sol y Luna) y Degradados Ricos del Cielo
+                RunCelestialAndGradientSmokeTests(config);
             }
             finally
             {
@@ -488,6 +494,117 @@ namespace ShiftingWinds.Editor
             crew.maxHealth = 100;
             crew.traits = new List<TraitDefinition>();
             return crew;
+        }
+
+        private static void RunAtmosphericLightingSmokeTests(GameConfig config)
+        {
+            Check(config != null, "config is present for atmospheric smoke tests");
+            if (config == null) return;
+
+            // 1. Verificación de configuración inicial de colores
+            Check(config.skyTintDawn.a >= 0.99f && config.skyTintDay.a >= 0.99f && config.skyTintDusk.a >= 0.99f && config.skyTintNight.a >= 0.99f, "all sky tints have full opacity");
+            Check(config.skyTintDay.b > config.skyTintDay.r, "day sky is predominantly blue");
+            Check(config.skyTintDawn.r > config.skyTintDawn.b, "dawn sky is warm pink/peach");
+            Check(config.skyTintDusk.r > config.skyTintDusk.b, "dusk sky is warm orange/amber");
+            Check(config.skyTintNight.r < 0.25f && config.skyTintNight.g < 0.25f, "night sky is deep dark navy");
+
+            // 2. Evaluación en picos solares
+            SolarLayerTints dawn = AtmosphericLightingSystem.EvaluateSolarTints(6.5f, config);
+            Check(Mathf.Abs(dawn.skyTint.r - config.skyTintDawn.r) < 0.01f, "evaluated dawn matches peak dawn sky tint");
+
+            SolarLayerTints day = AtmosphericLightingSystem.EvaluateSolarTints(12.0f, config);
+            Check(Mathf.Abs(day.skyTint.r - config.skyTintDay.r) < 0.01f, "evaluated day matches midday sky tint");
+            Check(day.cloudsTint == Color.white, "clouds are pure white at midday");
+            Check(day.mountainsTint == Color.white, "mountains are natural green/white at midday");
+            Check(day.builtRoomTint == Color.white && day.unbuiltRoomTint == Color.white, "rooms have full day lighting");
+
+            SolarLayerTints dusk = AtmosphericLightingSystem.EvaluateSolarTints(19.5f, config);
+            Check(Mathf.Abs(dusk.skyTint.r - config.skyTintDusk.r) < 0.01f, "evaluated dusk matches peak dusk sky tint");
+
+            SolarLayerTints night = AtmosphericLightingSystem.EvaluateSolarTints(1.0f, config);
+            Check(Mathf.Abs(night.skyTint.r - config.skyTintNight.r) < 0.01f, "evaluated night matches peak night sky tint");
+            Check(night.builtRoomTint == config.builtRoomNightTint, "built rooms maintain warm interior lighting at night");
+            Check(night.unbuiltRoomTint == config.unbuiltRoomNightTint, "unbuilt rooms are darkened at night");
+
+            // 3. Contraste interior vs exterior en la noche
+            Check(night.builtRoomTint.r > night.unbuiltRoomTint.r, "interior built rooms are brighter than unbuilt bays at night");
+
+            // 4. Interpolación suave en transiciones
+            SolarLayerTints transition = AtmosphericLightingSystem.EvaluateSolarTints(5.5f, config);
+            Check(transition.skyTint.r > config.skyTintNight.r && transition.skyTint.r < config.skyTintDawn.r, "transition at 05:30 smoothly interpolates between night and dawn");
+
+            Debug.Log("[ShiftingWinds][SmokeTest] Verificaciones de Ciclo Solar Atmosférico completadas con éxito.");
+        }
+
+        private static void RunCelestialAndGradientSmokeTests(GameConfig config)
+        {
+            Check(config != null, "config is present for celestial smoke tests");
+            if (config == null) return;
+
+            // 1. Órbita del Sol: Cenit al mediodía (0.50), oculto de noche (0.0)
+            CelestialOrbitSystem.CalculateSunOrbit(0.50f, 1920f, 580f, 90f, out Vector2 sunNoon, out float sunNoonVis);
+            Check(Mathf.Abs(sunNoon.y - 90f) < 1f, "sun is at zenith altitude at midday");
+            Check(sunNoonVis >= 0.95f, "sun has full visibility at midday");
+
+            CelestialOrbitSystem.CalculateSunOrbit(0.0f, 1920f, 580f, 90f, out Vector2 sunNight, out float sunNightVis);
+            Check(sunNightVis == 0f, "sun is completely hidden at midnight");
+
+            // 2. Órbita de la Luna: Cenit a medianoche (0.0), oculta al mediodía (0.50)
+            CelestialOrbitSystem.CalculateMoonOrbit(0.0f, 1920f, 580f, 90f, out Vector2 moonMid, out float moonMidVis);
+            Check(moonMidVis >= 0.95f, "moon has full visibility at midnight");
+
+            CelestialOrbitSystem.CalculateMoonOrbit(0.50f, 1920f, 580f, 90f, out Vector2 moonNoon, out float moonNoonVis);
+            Check(moonNoonVis == 0f, "moon is completely hidden at midday");
+
+            // 3. Fondo de Estrellas: visible de noche, oculto de día
+            float starsNight = CelestialOrbitSystem.CalculateStarfieldVisibility(0.0f);
+            Check(starsNight >= 0.85f, "starfield is visible during the night");
+
+            float starsDay = CelestialOrbitSystem.CalculateStarfieldVisibility(0.50f);
+            Check(starsDay == 0f, "starfield is hidden during the day");
+
+            // 4. Generación procedimental de texturas en memoria sin assets externos
+            CelestialOrbitSystem.ClearCache();
+            Sprite sunSp = CelestialOrbitSystem.GetOrCreateSunSprite(null);
+            Check(sunSp != null && sunSp.texture != null, "procedural sun sprite and texture are generated in memory");
+            Check(sunSp.texture.wrapMode == TextureWrapMode.Clamp, "sun texture has wrapMode Clamp");
+            Check(sunSp.texture.filterMode == FilterMode.Bilinear, "sun texture has filterMode Bilinear");
+            Color sunCenter = sunSp.texture.GetPixel(sunSp.texture.width / 2, sunSp.texture.height / 2);
+            Check(sunCenter.a >= 0.99f && sunCenter.r >= 0.99f && sunCenter.g >= 0.98f, "sun center has warm white color #FFFDF2");
+            Color sunCorner = sunSp.texture.GetPixel(0, 0);
+            Check(sunCorner.a == 0f, "sun texture edge is 100% transparent");
+
+            Sprite moonSp = CelestialOrbitSystem.GetOrCreateMoonSprite(null);
+            Check(moonSp != null && moonSp.texture != null, "procedural moon sprite is generated in memory");
+
+            Sprite starSp = CelestialOrbitSystem.GetOrCreateStarfieldSprite(null);
+            Check(starSp != null && starSp.texture != null, "procedural starfield sprite is generated in memory");
+
+            Sprite godSp = CelestialOrbitSystem.GetOrCreateGodRaysSprite();
+            Check(godSp != null && godSp.texture != null, "procedural god rays sprite is generated in memory");
+            Check(godSp.texture.wrapMode == TextureWrapMode.Clamp, "god rays texture has wrapMode Clamp");
+            Check(godSp.texture.filterMode == FilterMode.Bilinear, "god rays texture has filterMode Bilinear");
+            Color raysCorner = godSp.texture.GetPixel(0, 0);
+            Check(raysCorner.a == 0f, "god rays texture corner is 100% transparent");
+            // Pixel a 0.90f de distancia radial debe tener alpha = 0.0f
+            int r90x = (int)(godSp.texture.width * 0.5f + godSp.texture.width * 0.5f * 0.90f);
+            Color raysAt90 = godSp.texture.GetPixel(r90x, godSp.texture.height / 2);
+            Check(raysAt90.a == 0f, "god rays falloff reaches exact alpha = 0 before radius 0.88f");
+
+            // 5. Degradado atmosférico rico no lineal
+            SkyGradientColors duskGrad = AtmosphericGradientSystem.EvaluateSkyGradient(19.5f, config);
+            Check(duskGrad.horizonColor.r > 0.85f, "dusk sky horizon has fiery warm orange/gold tone");
+            Check(duskGrad.topColor.b > duskGrad.topColor.r, "dusk sky zenith is deep indigo/purple (image_1.png)");
+
+            Sprite gradSp = AtmosphericGradientSystem.GetOrCreateSkyGradientSprite(19.5f, config);
+            Check(gradSp != null && gradSp.texture != null, "procedural sky gradient texture is generated in memory");
+            Check(gradSp.texture.height == 128, "sky gradient has 128 vertical steps for smooth non-linear interpolation");
+
+            // 6. Volumen de luz (Rim Lighting) en atardecer
+            RimLightingTints duskRim = AtmosphericGradientSystem.EvaluateRimLighting(19.5f, config);
+            Check(duskRim.cloudsHighlightTint.r > duskRim.cloudsBaseTint.r, "clouds have warm golden highlight vs violet base during dusk");
+
+            Debug.Log("[ShiftingWinds][SmokeTest] Verificaciones de Astros en Órbita y Degradados Ricos completadas con éxito.");
         }
 
         private static void Check(bool condition, string label)

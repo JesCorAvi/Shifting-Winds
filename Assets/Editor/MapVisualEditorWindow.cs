@@ -1031,6 +1031,19 @@ private void DrawMapCanvasTab()
                 "Textura de la bóveda celeste diurna (fondo_cielo_dia_2083x1000_v02).",
                 ref database.skyDaySprite, 180, 80);
 
+            // 3a. Astros y Bóveda Celeste (Sol, Luna y Estrellas)
+            DrawAssetCard("Sol (Astro Diurno)",
+                "Sprite del Sol con halo cálido. Si está vacío, se genera procedimentalmente en memoria.",
+                ref database.sunSprite, 100, 100);
+
+            DrawAssetCard("Luna (Astro Nocturno)",
+                "Sprite de la Luna creciente con halo plateado. Si está vacío, se genera procedimentalmente en memoria.",
+                ref database.moonSprite, 100, 100);
+
+            DrawAssetCard("Fondo de Estrellas (Bóveda Nocturna)",
+                "Fondo estrellado con estrellas de magnitud variable. Si está vacío, se genera procedimentalmente en memoria.",
+                ref database.starfieldSprite, 180, 80);
+
             // 3b. Fondo Trasero (Océano, Montañas, Neblina)
             DrawAssetCard("Océano (Horizonte)",
                 "Franja del mar al horizonte (oceano_v01).",
@@ -2548,9 +2561,133 @@ private void DrawEconomyTab()
             config.roomBreakdownMaterialCost = EditorGUILayout.IntSlider("Coste Materiales por reparación", config.roomBreakdownMaterialCost, 1, 15);
             EditorGUILayout.EndVertical();
 
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Ciclo Solar y Tintes Atmosféricos (4 Capas)", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Colores de tinte independientes por capa (Cielo, Nubes, Montañas/Fondo, Casco/Salas) interpolados suavemente con el reloj circadiano de 24h.", MessageType.None);
+
+            EditorGUILayout.Space(2);
+            EditorGUILayout.LabelField("Capa 1 — Cielo (Base Blanca / Luminancia)", EditorStyles.miniBoldLabel);
+            config.skyTintDawn = EditorGUILayout.ColorField("Amanecer (Dawn)", config.skyTintDawn);
+            config.skyTintDay = EditorGUILayout.ColorField("Día (Day)", config.skyTintDay);
+            config.skyTintDusk = EditorGUILayout.ColorField("Atardecer (Dusk)", config.skyTintDusk);
+            config.skyTintNight = EditorGUILayout.ColorField("Noche (Night)", config.skyTintNight);
+
+            EditorGUILayout.Space(3);
+            EditorGUILayout.LabelField("Capa 2 — Nubes", EditorStyles.miniBoldLabel);
+            config.cloudsTintDawn = EditorGUILayout.ColorField("Amanecer (Dawn)", config.cloudsTintDawn);
+            config.cloudsTintDay = EditorGUILayout.ColorField("Día (Day)", config.cloudsTintDay);
+            config.cloudsTintDusk = EditorGUILayout.ColorField("Atardecer (Dusk)", config.cloudsTintDusk);
+            config.cloudsTintNight = EditorGUILayout.ColorField("Noche (Night)", config.cloudsTintNight);
+
+            EditorGUILayout.Space(3);
+            EditorGUILayout.LabelField("Capa 3 — Montañas y Paisaje", EditorStyles.miniBoldLabel);
+            config.mountainsTintDawn = EditorGUILayout.ColorField("Amanecer (Dawn)", config.mountainsTintDawn);
+            config.mountainsTintDay = EditorGUILayout.ColorField("Día (Day)", config.mountainsTintDay);
+            config.mountainsTintDusk = EditorGUILayout.ColorField("Atardecer (Dusk)", config.mountainsTintDusk);
+            config.mountainsTintNight = EditorGUILayout.ColorField("Noche (Night)", config.mountainsTintNight);
+
+            EditorGUILayout.Space(3);
+            EditorGUILayout.LabelField("Capa 4 — Casco Exterior, Globo y Cubierta", EditorStyles.miniBoldLabel);
+            config.shipHullTintDawn = EditorGUILayout.ColorField("Amanecer (Dawn)", config.shipHullTintDawn);
+            config.shipHullTintDay = EditorGUILayout.ColorField("Día (Day)", config.shipHullTintDay);
+            config.shipHullTintDusk = EditorGUILayout.ColorField("Atardecer (Dusk)", config.shipHullTintDusk);
+            config.shipHullTintNight = EditorGUILayout.ColorField("Noche (Night)", config.shipHullTintNight);
+
+            EditorGUILayout.Space(3);
+            EditorGUILayout.LabelField("Contraste Interior / Exterior en Noche", EditorStyles.miniBoldLabel);
+            config.builtRoomNightTint = EditorGUILayout.ColorField("Salas Construidas (Luz Interior)", config.builtRoomNightTint);
+            config.unbuiltRoomNightTint = EditorGUILayout.ColorField("Bahías Vacías (Oscuro)", config.unbuiltRoomNightTint);
+
+            EditorGUILayout.Space(6);
+            EditorGUILayout.LabelField("Degradados Ricos del Cielo (3 Paradas: Cenit / Medio / Horizonte)", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("Gradiente vertical no lineal en memoria (horizonte cálido 38% inferior, cenit 62% superior).", MessageType.None);
+
+            EditorGUILayout.LabelField("Amanecer (Dawn) — Cenit / Medio / Horizonte", EditorStyles.miniBoldLabel);
+            config.skyDawnTop = EditorGUILayout.ColorField("Dawn Cenit (Violeta)", config.skyDawnTop);
+            config.skyDawnMid = EditorGUILayout.ColorField("Dawn Medio (Rosa/Magenta)", config.skyDawnMid);
+            config.skyDawnHorizon = EditorGUILayout.ColorField("Dawn Horizonte (Oro)", config.skyDawnHorizon);
+
+            EditorGUILayout.Space(2);
+            EditorGUILayout.LabelField("Día (Day) — Cenit / Medio / Horizonte", EditorStyles.miniBoldLabel);
+            config.skyDayTop = EditorGUILayout.ColorField("Day Cenit (Azul Intenso)", config.skyDayTop);
+            config.skyDayMid = EditorGUILayout.ColorField("Day Medio (Azul Celeste)", config.skyDayMid);
+            config.skyDayHorizon = EditorGUILayout.ColorField("Day Horizonte (Claro)", config.skyDayHorizon);
+
+            EditorGUILayout.Space(2);
+            EditorGUILayout.LabelField("Atardecer (Dusk) — Cenit / Medio / Horizonte", EditorStyles.miniBoldLabel);
+            config.skyDuskTop = EditorGUILayout.ColorField("Dusk Cenit (Azul-Púrpura)", config.skyDuskTop);
+            config.skyDuskMid = EditorGUILayout.ColorField("Dusk Medio (Fucsia/Magenta)", config.skyDuskMid);
+            config.skyDuskHorizon = EditorGUILayout.ColorField("Dusk Horizonte (Naranja/Oro)", config.skyDuskHorizon);
+
+            EditorGUILayout.Space(2);
+            EditorGUILayout.LabelField("Noche (Night) — Cenit / Medio / Horizonte", EditorStyles.miniBoldLabel);
+            config.skyNightTop = EditorGUILayout.ColorField("Night Cenit (Negro Espacial)", config.skyNightTop);
+            config.skyNightMid = EditorGUILayout.ColorField("Night Medio (Azul Noche)", config.skyNightMid);
+            config.skyNightHorizon = EditorGUILayout.ColorField("Night Horizonte (Azul Suave)", config.skyNightHorizon);
+
+            EditorGUILayout.Space(6);
+            EditorGUILayout.LabelField("Astros en Órbita y Efectos Ópticos (Sol, Luna, Rayos, Rim Lighting)", EditorStyles.boldLabel);
+            config.sunScale = EditorGUILayout.Slider("Escala del Sol", config.sunScale, 0.4f, 2.5f);
+            config.moonScale = EditorGUILayout.Slider("Escala de la Luna", config.moonScale, 0.4f, 2.5f);
+            config.orbitZenithY = EditorGUILayout.Slider("Altura Órbita Cenit (Y px)", config.orbitZenithY, -50f, 300f);
+            config.orbitHorizonY = EditorGUILayout.Slider("Altura Órbita Horizonte (Y px)", config.orbitHorizonY, 350f, 850f);
+            config.rimLightIntensity = EditorGUILayout.Slider("Intensidad Rim Lighting (Bordes)", config.rimLightIntensity, 0f, 2.5f);
+            config.godRaysIntensity = EditorGUILayout.Slider("Intensidad God-Rays (Crepúsculo)", config.godRaysIntensity, 0f, 2.0f);
+
+            EditorGUILayout.Space(6);
+            EditorGUILayout.LabelField("Previsualización Rápida en Vivo (PlayMode)", EditorStyles.miniBoldLabel);
+            if (Application.isPlaying)
+            {
+                GameController ctrl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+                if (ctrl != null && ctrl.State != null)
+                {
+                    float currentH = ctrl.State.InGameHour;
+                    EditorGUI.BeginChangeCheck();
+                    float newH = EditorGUILayout.Slider($"Hora en Vivo: {ctrl.State.FormattedTime} ({currentH:F1}h)", currentH, 0f, 24f);
+                    if (EditorGUI.EndChangeCheck())
+                    {
+                        ctrl.State.DayTimeNormalized = (newH % 24f) / 24f;
+                    }
+                }
+            }
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("🌅 Amanecer (06:30)"))
+            {
+                SetStudioPreviewHour(6.5f);
+            }
+            if (GUILayout.Button("☀️ Día (12:00)"))
+            {
+                SetStudioPreviewHour(12.0f);
+            }
+            if (GUILayout.Button("🌇 Atardecer (19:30)"))
+            {
+                SetStudioPreviewHour(19.5f);
+            }
+            if (GUILayout.Button("🌙 Noche (01:00)"))
+            {
+                SetStudioPreviewHour(1.0f);
+            }
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.EndVertical();
+
             if (GUI.changed)
             {
                 EditorUtility.SetDirty(config);
+            }
+        }
+
+        private void SetStudioPreviewHour(float hour)
+        {
+            if (Application.isPlaying)
+            {
+                GameController ctrl = UnityEngine.Object.FindFirstObjectByType<GameController>();
+                if (ctrl != null && ctrl.State != null)
+                {
+                    ctrl.State.DayTimeNormalized = (hour % 24f) / 24f;
+                }
             }
         }
 

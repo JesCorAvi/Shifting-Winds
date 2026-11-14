@@ -295,5 +295,81 @@ namespace ShiftingWinds
         public float roomBreakdownRepairDuration = 8f;
         [Tooltip("Coste en Materiales consumidos al reparar una avería localizada.")]
         public int roomBreakdownMaterialCost = 3;
+
+        [Header("Ciclo Solar y Tintes Atmosféricos (4 Capas)")]
+        [Tooltip("Capa 1: Tinte de Cielo en Amanecer (Rosa / Melocotón).")]
+        public Color skyTintDawn = new Color(1.0f, 0.68f, 0.55f, 1f);
+        [Tooltip("Capa 1: Tinte de Cielo en Día (Azul cielo original).")]
+        public Color skyTintDay = new Color(0.48f, 0.72f, 0.96f, 1f);
+        [Tooltip("Capa 1: Tinte de Cielo en Atardecer (Naranja intenso / Ámbar rojizo).")]
+        public Color skyTintDusk = new Color(0.98f, 0.44f, 0.20f, 1f);
+        [Tooltip("Capa 1: Tinte de Cielo en Noche (Azul marino muy oscuro).")]
+        public Color skyTintNight = new Color(0.08f, 0.11f, 0.20f, 1f);
+
+        [Tooltip("Capa 2: Tinte de Nubes en Amanecer (Rosado / Coral cálido).")]
+        public Color cloudsTintDawn = new Color(1.0f, 0.82f, 0.76f, 1f);
+        [Tooltip("Capa 2: Tinte de Nubes en Día (Blanco puro).")]
+        public Color cloudsTintDay = Color.white;
+        [Tooltip("Capa 2: Tinte de Nubes en Atardecer (Naranja / Dorado rojizo).")]
+        public Color cloudsTintDusk = new Color(1.0f, 0.65f, 0.45f, 1f);
+        [Tooltip("Capa 2: Tinte de Nubes en Noche (Azul grisáceo oscuro).")]
+        public Color cloudsTintNight = new Color(0.28f, 0.32f, 0.44f, 1f);
+
+        [Tooltip("Capa 3: Tinte de Montañas/Fondo en Amanecer (Cálido rosado / violáceo suave).")]
+        public Color mountainsTintDawn = new Color(0.90f, 0.75f, 0.78f, 1f);
+        [Tooltip("Capa 3: Tinte de Montañas/Fondo en Día (Blanco puro, verde natural).")]
+        public Color mountainsTintDay = Color.white;
+        [Tooltip("Capa 3: Tinte de Montañas/Fondo en Atardecer (Ámbar / Púrpura contraluz).")]
+        public Color mountainsTintDusk = new Color(0.70f, 0.45f, 0.42f, 1f);
+        [Tooltip("Capa 3: Tinte de Montañas/Fondo en Noche (Azul marino / Púrpura profundo).")]
+        public Color mountainsTintNight = new Color(0.16f, 0.18f, 0.28f, 1f);
+
+        [Tooltip("Capa 4: Tinte del Casco Exterior/Globo en Amanecer.")]
+        public Color shipHullTintDawn = new Color(1.0f, 0.94f, 0.88f, 1f);
+        [Tooltip("Capa 4: Tinte del Casco Exterior/Globo en Día.")]
+        public Color shipHullTintDay = Color.white;
+        [Tooltip("Capa 4: Tinte del Casco Exterior/Globo en Atardecer.")]
+        public Color shipHullTintDusk = new Color(0.96f, 0.80f, 0.70f, 1f);
+        [Tooltip("Capa 4: Tinte del Casco Exterior/Globo en Noche.")]
+        public Color shipHullTintNight = new Color(0.50f, 0.55f, 0.68f, 1f);
+
+        [Tooltip("Iluminación cálida interior para salas construidas durante la noche.")]
+        public Color builtRoomNightTint = new Color(1.0f, 0.98f, 0.92f, 1f);
+        [Tooltip("Oscurecimiento nocturno para bahías vacías sin construir.")]
+        public Color unbuiltRoomNightTint = new Color(0.55f, 0.60f, 0.72f, 1f);
+
+        [Header("Astros en Órbita y Degradados Atmosféricos Ricos")]
+        [Tooltip("Escala relativa del Sol en pantalla.")]
+        [Range(0.5f, 2.5f)] public float sunScale = 1.0f;
+        [Tooltip("Escala relativa de la Luna en pantalla.")]
+        [Range(0.5f, 2.5f)] public float moonScale = 1.0f;
+        [Tooltip("Altura Y en pantalla del cenit de la órbita (punto más alto a mediodía).")]
+        public float orbitZenithY = 120f;
+        [Tooltip("Altura Y en pantalla donde los astros tocan el horizonte tras las montañas.")]
+        public float orbitHorizonY = 560f;
+        [Tooltip("Intensidad del volumen de luz y borde encendido (Rim Lighting) en nubes y montañas.")]
+        [Range(0f, 2f)] public float rimLightIntensity = 1.0f;
+        [Tooltip("Intensidad del haz de rayos de sol (God-Rays) al amanecer y atardecer.")]
+        [Range(0f, 1f)] public float godRaysIntensity = 0.35f;
+
+        [Header("Degradado de Cielo de 3 Paradas: Amanecer (Dawn)")]
+        public Color skyDawnTop = new Color(0.18f, 0.11f, 0.32f, 1f);
+        public Color skyDawnMid = new Color(0.85f, 0.30f, 0.52f, 1f);
+        public Color skyDawnHorizon = new Color(1.0f, 0.72f, 0.35f, 1f);
+
+        [Header("Degradado de Cielo de 3 Paradas: Mediodía (Day)")]
+        public Color skyDayTop = new Color(0.12f, 0.42f, 0.74f, 1f);
+        public Color skyDayMid = new Color(0.32f, 0.65f, 0.90f, 1f);
+        public Color skyDayHorizon = new Color(0.68f, 0.86f, 0.99f, 1f);
+
+        [Header("Degradado de Cielo de 3 Paradas: Atardecer (Dusk - image_1.png)")]
+        public Color skyDuskTop = new Color(0.13f, 0.11f, 0.30f, 1f);
+        public Color skyDuskMid = new Color(0.72f, 0.14f, 0.40f, 1f);
+        public Color skyDuskHorizon = new Color(1.0f, 0.44f, 0.08f, 1f);
+
+        [Header("Degradado de Cielo de 3 Paradas: Noche (Night)")]
+        public Color skyNightTop = new Color(0.03f, 0.04f, 0.09f, 1f);
+        public Color skyNightMid = new Color(0.07f, 0.09f, 0.18f, 1f);
+        public Color skyNightHorizon = new Color(0.12f, 0.15f, 0.28f, 1f);
     }
 }

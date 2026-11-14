@@ -7,6 +7,12 @@
                 <ui:VisualElement name="sky-bg-tile-0" class="sky-tile sky-bg-tile" picking-mode="Ignore" />
                 <ui:VisualElement name="sky-bg-tile-1" class="sky-tile sky-bg-tile" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:VisualElement name="starfield" class="starfield" picking-mode="Ignore" />
+            <ui:VisualElement name="celestial-container" class="celestial-container" picking-mode="Ignore">
+                <ui:VisualElement name="god-rays" class="god-rays" picking-mode="Ignore" />
+                <ui:VisualElement name="sun" class="sun" picking-mode="Ignore" />
+                <ui:VisualElement name="moon" class="moon" picking-mode="Ignore" />
+            </ui:VisualElement>
             <ui:VisualElement name="sky-deep-track" class="sky-deep-track" picking-mode="Ignore">
                 <ui:VisualElement name="sky-deep-tile-0" class="sky-tile sky-deep-tile" picking-mode="Ignore">
                     <ui:VisualElement name="ocean-tile-0" class="ocean-layer" picking-mode="Ignore" />

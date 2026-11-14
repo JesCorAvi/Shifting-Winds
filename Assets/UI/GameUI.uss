@@ -144,7 +144,6 @@
     bottom: 0;
     height: 95px;
     overflow: hidden;
-    pointer-events: none;
 }
 
 .cloud-ground-shadow {
@@ -152,7 +151,6 @@
     -unity-background-scale-mode: scale-to-fit;
     opacity: 0.40;
     transform-origin: 50% 50%;
-    pointer-events: none;
 }
 
 .ship-ground-shadow {
@@ -162,7 +160,6 @@
     -unity-background-scale-mode: scale-to-fit;
     opacity: 0.65;
     transform-origin: 50% 50%;
-    pointer-events: none;
 }
 
 .low-clouds-container {
@@ -3874,7 +3871,6 @@
     width: 100%;
     height: 100%;
     overflow: visible;
-    pointer-events: none;
 }
 
 .cook-fishing-layer {
@@ -3884,7 +3880,6 @@
     width: 100%;
     height: 100%;
     overflow: visible;
-    pointer-events: none;
 }
 
 .fishing-rod {
@@ -3893,7 +3888,6 @@
     border-radius: 2px;
     background-color: #8c5a2b;
     -unity-background-scale-mode: stretch-to-fill;
-    pointer-events: none;
 }
 
 .fishing-line {
@@ -3901,7 +3895,6 @@
     height: 2px;
     background-color: rgba(230, 245, 255, 0.95);
     border-radius: 1px;
-    pointer-events: none;
 }
 
 .fishing-hook {
@@ -4282,6 +4275,53 @@
     color: rgba(160, 185, 210, 0.5);
     padding: 4px 2px;
     -unity-text-align: middle-center;
+}
+
+/* =========================================================================
+   SISTEMA DE ASTROS EN ÓRBITA Y FONDOS CELESTES
+   ========================================================================= */
+
+.starfield {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 65%;
+    opacity: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.celestial-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.sun {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0;
+}
+
+.moon {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0;
+}
+
+.god-rays {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0;
 }
 
 

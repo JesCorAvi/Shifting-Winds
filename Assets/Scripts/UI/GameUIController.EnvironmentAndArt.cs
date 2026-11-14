@@ -28,7 +28,7 @@ namespace ShiftingWinds
         {
             if (database == null) return;
 
-            Sprite skyDay = database.SkyDay;
+            Sprite skyDay = AtmosphericTextureUtility.GetOrCreateNeutralSky(database != null ? database.SkyDay : null);
             if (skyBgTile0 != null) skyBgTile0.style.backgroundImage = skyDay != null ? new StyleBackground(skyDay) : StyleKeyword.None;
             if (skyBgTile1 != null) skyBgTile1.style.backgroundImage = skyDay != null ? new StyleBackground(skyDay) : StyleKeyword.None;
 

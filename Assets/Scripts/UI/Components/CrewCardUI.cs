@@ -105,11 +105,11 @@ namespace ShiftingWinds
                     Assignment.RemoveFromClassList("is-active");
             }
 
-            if (StatS != null) StatS.text = crew.Strength.ToString();
-            if (StatH != null) StatH.text = crew.Health.ToString("0");
-            if (StatI != null) StatI.text = crew.Intelligence.ToString();
-            if (StatF != null) StatF.text = crew.Faith.ToString();
-            if (StatT != null) StatT.text = crew.Trauma.ToString("0");
+            if (StatS != null) StatS.text = Mathf.RoundToInt(crew.Strength).ToString();
+            if (StatH != null) StatH.text = Mathf.RoundToInt(crew.Health).ToString();
+            if (StatI != null) StatI.text = Mathf.RoundToInt(crew.Intelligence).ToString();
+            if (StatF != null) StatF.text = Mathf.RoundToInt(crew.Faith).ToString();
+            if (StatT != null) StatT.text = Mathf.RoundToInt(crew.Trauma).ToString();
 
             if (HungerLabel != null) HungerLabel.text = Localization.T("ui.carnet.hunger");
             if (EnergyLabel != null) EnergyLabel.text = Localization.T("ui.carnet.energy");
