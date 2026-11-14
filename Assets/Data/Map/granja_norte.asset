@@ -16,12 +16,12 @@ MonoBehaviour:
   displayName: Granjas del Valle
   description: Antiguos silos de grano bajo el viento norte.
   biome: {fileID: 11400000, guid: 44e26b17ac3323e4a8593a43d89564c3, type: 2}
-  mapPosition: {x: -120, y: 210}
+  mapPosition: {x: -124, y: 224}
   icon: {fileID: 0}
   uniqueArtworkOverride: {fileID: 0}
   placeholderColor: {r: 0.5, g: 0.48, b: 0.22, a: 1}
   lootFood: 0
   lootMaterials: 0
   maxLootCharges: 0
-  replenishTurns: 0
+  replenishTurns: 1
   customExpeditionTurns: 0

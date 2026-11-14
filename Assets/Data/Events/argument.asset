@@ -29,7 +29,7 @@ MonoBehaviour:
   isOneShot: 0
   minLivingCrew: 2
   maxLivingCrew: 0
-  requireInjuredCrew: 0
+  requireInjuredCrew: 1
   requireHighTraumaCrew: 0
   requireTraitInCrew: 0
   requiredCrewTrait: 8
