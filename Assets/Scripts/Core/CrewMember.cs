@@ -15,9 +15,19 @@ namespace ShiftingWinds
         public float Energy;
         public float Morale;
         public float Trauma;
+        public float Faith;
         public RoomState AssignedRoom;
         public bool IsOnExpedition;
         public int ExpeditionTurnsRemaining;
+
+        // Cárcel, entrenamiento y estado psicológico
+        public bool IsImprisoned = false;
+        public float StudyProgress = 0f;
+        public float TrainProgress = 0f;
+        public bool IsFighting = false;
+        public CrewMember FightOpponent;
+        public bool FaithDroppingFromHunger = false;
+        public bool FaithDroppingFromShipDamage = false;
 
         // Máquina de estados autónomos y cola de prioridades
         public List<CrewJobType> JobPriorities = new List<CrewJobType>();
@@ -51,11 +61,16 @@ namespace ShiftingWinds
             Energy = config != null ? config.startingEnergy : 80f;
             Morale = config != null ? config.startingMorale : 70f;
             Trauma = definition != null ? Mathf.Clamp(definition.startingTrauma, 0f, 100f) : 0f;
+            Faith = config != null ? config.startingFaith : (definition != null ? Mathf.Clamp(definition.faith * 10f, 0f, 100f) : 80f);
 
             if (definition != null)
             {
                 CustomFirstName = definition.crewName;
                 CustomSurname = definition.surname;
+                BaseStrength = definition.strength;
+                BaseIntelligence = definition.intelligence;
+                BaseFaith = definition.faith;
+                BaseMaxHealth = definition.maxHealth;
                 if (definition.appearance != null)
                     Appearance = definition.appearance.Clone();
                 else
@@ -106,14 +121,23 @@ namespace ShiftingWinds
             cachedPortrait = CharacterSpriteGenerator.GeneratePortrait(Appearance, ResolvedLibrary);
             cachedCharacterToken = CharacterSpriteGenerator.GenerateCharacterToken(Appearance, ResolvedLibrary);
         }
-        public int Strength => Definition != null ? Definition.strength : BaseStrength;
-        public int Intelligence => Definition != null ? Definition.intelligence : BaseIntelligence;
-        public int Faith => Definition != null ? Definition.faith : BaseFaith;
+        public int Strength
+        {
+            get => BaseStrength;
+            set => BaseStrength = value;
+        }
+
+        public int Intelligence
+        {
+            get => BaseIntelligence;
+            set => BaseIntelligence = value;
+        }
+
         public float MaxHealth => Definition != null ? Definition.maxHealth : BaseMaxHealth;
         public bool IsAlive => Health > 0.01f;
 
         public bool IsWorking =>
-            !IsOnExpedition && AssignedRoom != null && AssignedRoom.IsBuilt && AssignedRoom.Definition.type != RoomType.Beds;
+            !IsImprisoned && !IsOnExpedition && AssignedRoom != null && AssignedRoom.IsBuilt && AssignedRoom.Definition.type != RoomType.Beds;
 
         public bool IsResting =>
             !IsOnExpedition && AssignedRoom != null && AssignedRoom.IsBuilt && AssignedRoom.Definition.type == RoomType.Beds;
@@ -122,6 +146,8 @@ namespace ShiftingWinds
         {
             get
             {
+                if (IsImprisoned)
+                    return Localization.T("activity.imprisoned");
                 if (IsOnExpedition)
                     return Localization.T("assignment.expedition", ExpeditionTurnsRemaining);
                 return AssignedRoom == null || !AssignedRoom.IsBuilt ? Localization.T("assignment.deck") : AssignedRoom.DisplayName;
@@ -132,6 +158,9 @@ namespace ShiftingWinds
         {
             get
             {
+                if (IsImprisoned)
+                    return Localization.T("activity.imprisoned");
+
                 if (IsOnExpedition)
                     return Localization.T("assignment.expedition", ExpeditionTurnsRemaining);
 
@@ -151,6 +180,24 @@ namespace ShiftingWinds
                     case CrewActivityState.Working:
                         string workRoom = AssignedRoom != null ? AssignedRoom.DisplayName : Localization.T("assignment.station");
                         return Localization.T("activity.working", workRoom);
+                    case CrewActivityState.WalkingToBrig:
+                        return Localization.T("activity.walking_brig");
+                    case CrewActivityState.Imprisoned:
+                        return Localization.T("activity.imprisoned");
+                    case CrewActivityState.WalkingToBreakdown:
+                        return Localization.T("activity.walking_breakdown");
+                    case CrewActivityState.RepairingBreakdown:
+                        return Localization.T("activity.repairing_breakdown");
+                    case CrewActivityState.Fighting:
+                        return Localization.T("activity.fighting");
+                    case CrewActivityState.Counseling:
+                        return Localization.T("activity.counseling");
+                    case CrewActivityState.BeingCounseled:
+                        return Localization.T("activity.being_counseled");
+                    case CrewActivityState.Studying:
+                        return Localization.T("activity.studying");
+                    case CrewActivityState.Training:
+                        return Localization.T("activity.training");
                     case CrewActivityState.Idle:
                     default:
                         return Localization.T("activity.idle");
@@ -339,6 +386,32 @@ namespace ShiftingWinds
             return Mathf.Clamp01(efficiency);
         }
 
+        public bool IsFaithCritical(GameConfig config)
+        {
+            float crit = config != null ? config.faithCriticalThreshold : 15f;
+            return Faith < crit;
+        }
+
+        public bool IsFaithModerate(GameConfig config)
+        {
+            float crit = config != null ? config.faithCriticalThreshold : 15f;
+            float mod = config != null ? config.faithModerateThreshold : 40f;
+            return Faith >= crit && Faith < mod;
+        }
+
+        public bool IsTraumaSevere(GameConfig config)
+        {
+            float sev = config != null ? config.traumaSevereThreshold : 85f;
+            return Trauma > sev;
+        }
+
+        public bool IsTraumaModerate(GameConfig config)
+        {
+            float mod = config != null ? config.traumaModerateThreshold : 50f;
+            float sev = config != null ? config.traumaSevereThreshold : 85f;
+            return Trauma > mod && Trauma <= sev;
+        }
+
         public void ClampValues()
         {
             Health = Mathf.Clamp(Health, 0f, MaxHealth);
@@ -346,6 +419,7 @@ namespace ShiftingWinds
             Energy = Mathf.Clamp(Energy, 0f, 100f);
             Morale = Mathf.Clamp(Morale, 0f, 100f);
             Trauma = Mathf.Clamp(Trauma, 0f, 100f);
+            Faith = Mathf.Clamp(Faith, 0f, 100f);
         }
     }
 }

@@ -114,6 +114,7 @@ namespace ShiftingWinds
             SetBar(inspectorMoraleFill, inspectorMoraleVal, crew.Morale);
             SetBar(inspectorHealthFill, inspectorHealthVal, crew.Health);
             UpdateCrewJobsUI(crew);
+            UpdateBrigButtonAndStatus(crewInspectorDrawer, crew);
         }
 
         public void OpenCarnet(CrewMember crew)
@@ -184,6 +185,7 @@ namespace ShiftingWinds
             SetBar(carnetMoraleFill, carnetMoraleValue, crew.Morale);
             SetBar(carnetHealthFill, carnetHealthValue, crew.Health);
             UpdateCrewJobsUI(crew);
+            UpdateBrigButtonAndStatus(carnetModal, crew);
 
             carnetRestButton.SetEnabled(true);
             carnetUnassignButton.SetEnabled(crew.AssignedRoom != null);
@@ -466,6 +468,143 @@ namespace ShiftingWinds
                 builder.Append(" · ").Append(worst.FirstName).Append(' ').Append(worstValue.ToString("+0;-0;0"));
 
             return builder.ToString();
+        }
+
+        private void UpdateBrigButtonAndStatus(VisualElement container, CrewMember crew)
+        {
+            if (container == null || crew == null || controller == null || controller.State == null)
+                return;
+
+            GameState state = controller.State;
+            GameConfig config = state.Config;
+
+            // 1. Botón Cárcel (Enviar a la Cárcel / Liberar)
+            Button brigBtn = container.Q<Button>("brig-action-btn");
+            if (brigBtn == null)
+            {
+                brigBtn = new Button();
+                brigBtn.name = "brig-action-btn";
+                brigBtn.style.marginTop = 6;
+                brigBtn.style.height = 28;
+                brigBtn.style.unityFontStyleAndWeight = FontStyle.Bold;
+                var targetSlot = container.Q<VisualElement>("inspector-action-slot") ?? container;
+                targetSlot.Add(brigBtn);
+            }
+
+            if (crew.IsImprisoned)
+            {
+                brigBtn.text = Localization.T("brig.btn_release");
+                brigBtn.SetEnabled(true);
+                brigBtn.tooltip = Localization.T("brig.tooltip_release");
+                brigBtn.clicked -= OnReleaseClicked;
+                brigBtn.clicked += OnReleaseClicked;
+            }
+            else
+            {
+                bool canImprison = state.HasBrigSpace && state.GetFirstBrigWithSpace() != null;
+                brigBtn.text = Localization.T("brig.btn_imprison");
+                brigBtn.SetEnabled(canImprison);
+                brigBtn.tooltip = canImprison ? Localization.T("brig.tooltip_imprison") : Localization.T("brig.tooltip_no_space");
+                brigBtn.clicked -= OnImprisonClicked;
+                brigBtn.clicked += OnImprisonClicked;
+            }
+
+            // 2. Contenedor de Badges e Iconos de Estado Psicológico
+            VisualElement badges = container.Q<VisualElement>("status-badges-container");
+            if (badges == null)
+            {
+                badges = new VisualElement();
+                badges.name = "status-badges-container";
+                badges.style.flexDirection = FlexDirection.Row;
+                badges.style.flexWrap = Wrap.Wrap;
+                badges.style.marginTop = 4;
+                var targetSlot = container.Q<VisualElement>("inspector-badges-slot") ?? container;
+                targetSlot.Add(badges);
+            }
+            badges.Clear();
+
+            if (crew.IsImprisoned)
+                AddStatusBadge(badges, "🔒", Localization.T("status.imprisoned"), Localization.T("status.imprisoned_desc"), new Color(0.4f, 0.4f, 0.45f));
+
+            if (crew.IsFaithCritical(config))
+                AddStatusBadge(badges, "⚡", Localization.T("status.faith_critical"), Localization.T("status.faith_critical_desc"), new Color(0.9f, 0.2f, 0.2f));
+            else if (crew.IsFaithModerate(config))
+                AddStatusBadge(badges, "⚡", Localization.T("status.faith_moderate"), Localization.T("status.faith_moderate_desc"), new Color(0.9f, 0.6f, 0.2f));
+
+            if (crew.IsTraumaSevere(config))
+                AddStatusBadge(badges, "🛑", Localization.T("status.trauma_severe"), Localization.T("status.trauma_severe_desc"), new Color(0.7f, 0.15f, 0.2f));
+            else if (crew.IsTraumaModerate(config))
+                AddStatusBadge(badges, "⚠️", Localization.T("status.trauma_moderate"), Localization.T("status.trauma_moderate_desc"), new Color(0.85f, 0.5f, 0.15f));
+
+            if (crew.ActivityState == CrewActivityState.Counseling || crew.ActivityState == CrewActivityState.BeingCounseled)
+                AddStatusBadge(badges, "🕊️", Localization.T("status.counseling"), Localization.T("status.counseling_desc"), new Color(0.2f, 0.7f, 0.6f));
+
+            if (crew.Trauma > 20f && state.ProcessedBereavementDeaths.Count > 0)
+                AddStatusBadge(badges, "🖤", Localization.T("status.mourning"), Localization.T("status.mourning_desc"), new Color(0.25f, 0.2f, 0.3f));
+
+            if (crew.FaithDroppingFromHunger)
+                AddStatusBadge(badges, "🍲", Localization.T("status.faith_drop_hunger"), Localization.T("status.faith_drop_hunger_desc"), new Color(0.85f, 0.45f, 0.15f));
+
+            if (crew.FaithDroppingFromShipDamage)
+                AddStatusBadge(badges, "🛠️", Localization.T("status.faith_drop_damage"), Localization.T("status.faith_drop_damage_desc"), new Color(0.85f, 0.25f, 0.2f));
+
+            if (crew.IsFighting)
+                AddStatusBadge(badges, "⚔️", Localization.T("status.fighting"), Localization.T("status.fighting_desc"), new Color(0.95f, 0.2f, 0.2f));
+
+            if (RoomSynergyAndFightsSystem.HasFriendSynergy(state, crew))
+                AddStatusBadge(badges, "✨", Localization.T("status.friend_synergy"), Localization.T("status.friend_synergy_desc"), new Color(0.2f, 0.8f, 0.4f));
+        }
+
+        private void OnImprisonClicked()
+        {
+            CrewMember crew = inspectedCrew ?? controller.SelectedCrew;
+            if (crew == null || controller.State == null) return;
+            if (controller.State.TryImprisonCrew(crew, out string msg))
+            {
+                controller.AddLog(msg);
+                Refresh();
+            }
+        }
+
+        private void OnReleaseClicked()
+        {
+            CrewMember crew = inspectedCrew ?? controller.SelectedCrew;
+            if (crew == null || controller.State == null) return;
+            controller.State.ReleaseCrew(crew);
+            controller.AddLog(Localization.T("brig.released", crew.FullName));
+            Refresh();
+        }
+
+        private static void AddStatusBadge(VisualElement parent, string symbol, string label, string tooltipText, Color bgColor)
+        {
+            VisualElement badge = new VisualElement();
+            badge.style.flexDirection = FlexDirection.Row;
+            badge.style.alignItems = Align.Center;
+            badge.style.backgroundColor = bgColor;
+            badge.style.paddingLeft = 4;
+            badge.style.paddingRight = 4;
+            badge.style.paddingTop = 2;
+            badge.style.paddingBottom = 2;
+            badge.style.marginRight = 3;
+            badge.style.marginBottom = 3;
+            badge.style.borderTopLeftRadius = 3;
+            badge.style.borderTopRightRadius = 3;
+            badge.style.borderBottomLeftRadius = 3;
+            badge.style.borderBottomRightRadius = 3;
+            badge.tooltip = tooltipText;
+
+            Label sym = new Label(symbol);
+            sym.style.fontSize = 11;
+            sym.style.marginRight = 3;
+            badge.Add(sym);
+
+            Label txt = new Label(label);
+            txt.style.fontSize = 10;
+            txt.style.color = Color.white;
+            txt.style.unityFontStyleAndWeight = FontStyle.Bold;
+            badge.Add(txt);
+
+            parent.Add(badge);
         }
     }
 }

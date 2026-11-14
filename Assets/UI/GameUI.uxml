@@ -255,7 +255,7 @@
                     <ui:Button name="build-close" text="X" class="icon-button" />
                 </ui:VisualElement>
                 <ui:Label name="build-subtitle" text="" class="build-subtitle" />
-                <ui:VisualElement name="build-rows" class="build-rows" />
+                <ui:ScrollView name="build-rows" class="build-rows" />
             </ui:VisualElement>
         </ui:VisualElement>
 

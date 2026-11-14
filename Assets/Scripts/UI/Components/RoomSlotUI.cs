@@ -15,6 +15,11 @@ namespace ShiftingWinds
         public readonly Button Action;
         public RoomState CurrentRoom { get; private set; }
 
+        private VisualElement breakdownOverlay;
+        private Label breakdownLabel;
+        private VisualElement repairProgressBar;
+        private VisualElement repairProgressFill;
+
         public RoomSlotUI(VisualElement root, int slotIndex)
         {
             Root = root;
@@ -25,6 +30,43 @@ namespace ShiftingWinds
             BadgeCount = root.Q<Label>("room-badge-count");
             Hit = root.Q<Button>("room-hit");
             Action = root.Q<Button>("room-action");
+
+            breakdownOverlay = root.Q<VisualElement>("room-breakdown-overlay");
+            if (breakdownOverlay == null)
+            {
+                breakdownOverlay = new VisualElement();
+                breakdownOverlay.name = "room-breakdown-overlay";
+                breakdownOverlay.style.position = Position.Absolute;
+                breakdownOverlay.style.left = 0;
+                breakdownOverlay.style.top = 0;
+                breakdownOverlay.style.right = 0;
+                breakdownOverlay.style.bottom = 0;
+                breakdownOverlay.style.backgroundColor = new Color(0.85f, 0.15f, 0.12f, 0.40f);
+                breakdownOverlay.style.alignItems = Align.Center;
+                breakdownOverlay.style.justifyContent = Justify.Center;
+                breakdownOverlay.pickingMode = PickingMode.Ignore;
+                breakdownOverlay.style.display = DisplayStyle.None;
+
+                breakdownLabel = new Label("¡AVERÍA!");
+                breakdownLabel.style.fontSize = 11;
+                breakdownLabel.style.unityFontStyleAndWeight = FontStyle.Bold;
+                breakdownLabel.style.color = Color.white;
+                breakdownOverlay.Add(breakdownLabel);
+
+                repairProgressBar = new VisualElement();
+                repairProgressBar.style.width = Length.Percent(70);
+                repairProgressBar.style.height = 4;
+                repairProgressBar.style.backgroundColor = new Color(0.2f, 0.2f, 0.2f, 0.8f);
+                repairProgressBar.style.marginTop = 3;
+
+                repairProgressFill = new VisualElement();
+                repairProgressFill.style.height = Length.Percent(100);
+                repairProgressFill.style.backgroundColor = new Color(0.95f, 0.75f, 0.2f, 1f);
+                repairProgressBar.Add(repairProgressFill);
+                breakdownOverlay.Add(repairProgressBar);
+
+                root.Add(breakdownOverlay);
+            }
         }
 
         public void SetRoom(RoomState room, GameState state, Sprite emptyRoomSprite)
@@ -40,6 +82,9 @@ namespace ShiftingWinds
 
                 if (Badge != null)
                     Badge.style.display = DisplayStyle.None;
+
+                if (breakdownOverlay != null)
+                    breakdownOverlay.style.display = DisplayStyle.None;
 
                 Action.style.display = DisplayStyle.Flex;
                 Action.SetEnabled(true);
@@ -67,6 +112,31 @@ namespace ShiftingWinds
                     BadgeCount.text = GameUIController.FormatCapacityDots(room.Workers.Count, room.Capacity);
 
                 Badge.EnableInClassList("full", room.IsFull);
+            }
+
+            if (breakdownOverlay != null)
+            {
+                if (room.IsBroken)
+                {
+                    breakdownOverlay.style.display = DisplayStyle.Flex;
+                    if (room.IsBeingRepaired)
+                    {
+                        if (repairProgressBar != null) repairProgressBar.style.display = DisplayStyle.Flex;
+                        float dur = (state != null && state.Config != null) ? state.Config.roomBreakdownRepairDuration : 8f;
+                        float pct = Mathf.Clamp01(room.RepairProgress / dur);
+                        if (repairProgressFill != null) repairProgressFill.style.width = Length.Percent(pct * 100f);
+                        if (breakdownLabel != null) breakdownLabel.text = Localization.T("breakdown.repairing_progress", (pct * 100f).ToString("0"));
+                    }
+                    else
+                    {
+                        if (repairProgressBar != null) repairProgressBar.style.display = DisplayStyle.None;
+                        if (breakdownLabel != null) breakdownLabel.text = Localization.T("breakdown.broken_label");
+                    }
+                }
+                else
+                {
+                    breakdownOverlay.style.display = DisplayStyle.None;
+                }
             }
         }
 
@@ -104,6 +174,18 @@ namespace ShiftingWinds
                     if (room.Workers.Count > 0)
                         return Localization.T("ui.room.helm_pilot", ((1f - state.Config.pilotWearMultiplier) * 100f).ToString("0"));
                     return Localization.T("ui.room.no_pilot");
+                case RoomType.Storage:
+                    return Localization.T("ui.room.storage_status", state.Food, state.MaxFood, state.Materials, state.MaxMaterials);
+                case RoomType.Library:
+                    return Localization.T("ui.room.library_status", room.Workers.Count);
+                case RoomType.Gym:
+                    return Localization.T("ui.room.gym_status", room.Workers.Count);
+                case RoomType.Brig:
+                    return Localization.T("ui.room.brig_status", room.Workers.Count, room.Capacity);
+                case RoomType.Cartographer:
+                    return Localization.T("ui.room.cartographer_status", (MapSystem.GetCartographerSpeedBonus(state) * 100f).ToString("0"));
+                case RoomType.Counselor:
+                    return Localization.T("ui.room.counselor_status", room.Workers.Count);
                 default:
                     return Localization.RoomDescription(room.Definition.type);
             }

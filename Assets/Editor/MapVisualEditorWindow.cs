@@ -1151,6 +1151,57 @@ private void DrawMapCanvasTab()
                 "Ilustración desplegable para la notificación de cambio de corrientes climáticas.",
                 ref database.windShiftBannerSprite, 180, 50);
 
+            EditorGUILayout.Space(8);
+            EditorGUILayout.LabelField("Iconos de Estado, Averías y Navegación (Sustituibles)", EditorStyles.boldLabel);
+
+            DrawAssetCard("Overlay de Sala Averiada",
+                "Overlay visual que cubre una sala cuando sufre una avería localizada.",
+                ref database.brokenRoomOverlaySprite, 100, 70);
+
+            DrawAssetCard("Icono de Reparación Activa",
+                "Icono o indicador cuando un operario del Taller está reparando una avería.",
+                ref database.repairingRoomIconSprite, 80, 80);
+
+            DrawAssetCard("Icono Fe Baja / Crítica (Rebeldía)",
+                "Indicador visual de desobediencia o rebeldía en el tripulante.",
+                ref database.faithLowIconSprite, 80, 80);
+
+            DrawAssetCard("Icono Trauma Alto / Severo (Bloqueo)",
+                "Indicador visual de colapso por trauma o encierro en cama.",
+                ref database.traumaHighIconSprite, 80, 80);
+
+            DrawAssetCard("Icono Prisionero / Cárcel",
+                "Indicador de tripulante encarcelado en la celda de contención.",
+                ref database.imprisonedIconSprite, 80, 80);
+
+            DrawAssetCard("Icono Sesión de Orientación",
+                "Indicador de tripulante recibiendo o dando orientación psicológica.",
+                ref database.counselingIconSprite, 80, 80);
+
+            DrawAssetCard("Icono Duelo por Pérdida",
+                "Indicador de tripulante en duelo tras la muerte de un allegado.",
+                ref database.mourningIconSprite, 80, 80);
+
+            DrawAssetCard("Icono Caída de Fe por Hambre",
+                "Indicador que advierte de la pérdida de Fe debido a la inanición.",
+                ref database.faithDropHungerIconSprite, 80, 80);
+
+            DrawAssetCard("Icono Caída de Fe por Barco Dañado",
+                "Indicador que advierte de la pérdida de Fe por daños en el casco o salas rotas.",
+                ref database.faithDropShipDamageIconSprite, 80, 80);
+
+            DrawAssetCard("Icono Pelea entre Rivales",
+                "Icono visual mostrado durante un altercado físico en una sala.",
+                ref database.rivalFightIconSprite, 80, 80);
+
+            DrawAssetCard("Icono Sinergia entre Amigos",
+                "Icono visual de bonificación de trabajo y ánimo al compartir sala.",
+                ref database.friendSynergyIconSprite, 80, 80);
+
+            DrawAssetCard("Flecha de Predicción de Viento",
+                "Indicador de rumbo anticipado en el mapa gracias al Cartógrafo.",
+                ref database.windPredictionArrowSprite, 80, 80);
+
             // 5. Audio de cambio de viento
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
             EditorGUILayout.LabelField("Fanfarria de Audio (Cambio de Vientos):", EditorStyles.boldLabel);
@@ -2398,6 +2449,103 @@ private void DrawEconomyTab()
             config.windCycleTurns = EditorGUILayout.IntSlider("Turnos base de rotación de viento", config.windCycleTurns, 1, 10);
             config.lootMaxParty = EditorGUILayout.IntSlider("Máximo tripulantes por expedición", config.lootMaxParty, 1, 5);
             config.landedDangerChance = EditorGUILayout.Slider("Peligro base al saquear", config.landedDangerChance, 0f, 1f);
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Almacenamiento y Capacidad", EditorStyles.boldLabel);
+            config.baseMaxFood = EditorGUILayout.IntSlider("Comida máxima base", config.baseMaxFood, 10, 200);
+            config.baseMaxMaterials = EditorGUILayout.IntSlider("Materiales máximos base", config.baseMaxMaterials, 10, 200);
+            config.storageFoodBonus = EditorGUILayout.IntSlider("Bonus Comida por Almacenamiento", config.storageFoodBonus, 5, 100);
+            config.storageMaterialsBonus = EditorGUILayout.IntSlider("Bonus Materiales por Almacenamiento", config.storageMaterialsBonus, 5, 100);
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Entrenamiento SHIFT (Biblioteca y Gimnasio)", EditorStyles.boldLabel);
+            config.libraryStudySecondsPerPoint = EditorGUILayout.Slider("Segundos estudio para +1 Inteligencia", config.libraryStudySecondsPerPoint, 5f, 120f);
+            config.gymTrainSecondsPerPoint = EditorGUILayout.Slider("Segundos entrenamiento para +1 Fuerza", config.gymTrainSecondsPerPoint, 5f, 120f);
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Cartógrafo y Predicción de Viento", EditorStyles.boldLabel);
+            config.cartographerTravelSpeedBonusPerInt = EditorGUILayout.Slider("Bonus velocidad viaje por Inteligencia", config.cartographerTravelSpeedBonusPerInt, 0.01f, 0.15f);
+            config.cartographerWindPredictionThreshold = EditorGUILayout.IntSlider("Inteligencia mínima predicción", config.cartographerWindPredictionThreshold, 1, 10);
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Estados Psicológicos (Fe y Trauma)", EditorStyles.boldLabel);
+            config.faithModerateThreshold = EditorGUILayout.Slider("Umbral Fe moderada (desobediencia)", config.faithModerateThreshold, 10f, 60f);
+            config.faithCriticalThreshold = EditorGUILayout.Slider("Umbral Fe crítica (rebeldía total)", config.faithCriticalThreshold, 5f, 30f);
+            config.faithDisobeyChance = EditorGUILayout.Slider("Probabilidad desobedecer (Fe moderada)", config.faithDisobeyChance, 0f, 1f);
+            config.traumaModerateThreshold = EditorGUILayout.Slider("Umbral Trauma moderado (cansancio)", config.traumaModerateThreshold, 30f, 80f);
+            config.traumaSevereThreshold = EditorGUILayout.Slider("Umbral Trauma severo (cama)", config.traumaSevereThreshold, 60f, 95f);
+            config.traumaEnergyDrainMultiplier = EditorGUILayout.Slider("Multiplicador cansancio por trauma", config.traumaEnergyDrainMultiplier, 1.1f, 3f);
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Tasas de Recuperación y Orientador", EditorStyles.boldLabel);
+            config.faithCriticalRecoveryRate = EditorGUILayout.Slider("Recuperación natural Fe crítica (/s)", config.faithCriticalRecoveryRate, 0.01f, 0.5f);
+            config.traumaSevereRecoveryRate = EditorGUILayout.Slider("Recuperación natural Trauma severo (/s)", config.traumaSevereRecoveryRate, 0.01f, 0.5f);
+            config.counselorFaithRecoveryRate = EditorGUILayout.Slider("Orientador: recuperación Fe (/s)", config.counselorFaithRecoveryRate, 0.1f, 2f);
+            config.counselorTraumaRecoveryRate = EditorGUILayout.Slider("Orientador: recuperación Trauma (/s)", config.counselorTraumaRecoveryRate, 0.1f, 2f);
+            config.faithPassiveRecoveryRate = EditorGUILayout.Slider("Recuperación pasiva Fe moderada (/s)", config.faithPassiveRecoveryRate, 0.05f, 1f);
+            config.traumaPassiveRecoveryRate = EditorGUILayout.Slider("Recuperación pasiva Trauma moderado (/s)", config.traumaPassiveRecoveryRate, 0.05f, 1f);
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Duelo por Muerte de un Allegado", EditorStyles.boldLabel);
+            config.bereavementBaseTrauma = EditorGUILayout.Slider("Trauma base por fallecimiento", config.bereavementBaseTrauma, 5f, 50f);
+            config.bereavementPartnerMultiplier = EditorGUILayout.Slider("Multiplicador Pareja/Amor", config.bereavementPartnerMultiplier, 1f, 4f);
+            config.bereavementFriendMultiplier = EditorGUILayout.Slider("Multiplicador Amigo", config.bereavementFriendMultiplier, 0.5f, 2f);
+            config.bereavementNeutralMultiplier = EditorGUILayout.Slider("Multiplicador Neutral", config.bereavementNeutralMultiplier, 0f, 1f);
+            config.bereavementRivalMultiplier = EditorGUILayout.Slider("Multiplicador Rival", config.bereavementRivalMultiplier, 0f, 1f);
+            config.bereavementMaxTrauma = EditorGUILayout.Slider("Tope máximo de trauma por duelo", config.bereavementMaxTrauma, 10f, 100f);
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Decaimiento de Fe (Hambre y Barco Dañado)", EditorStyles.boldLabel);
+            config.foodShortageThreshold = EditorGUILayout.IntSlider("Umbral escasez de comida", config.foodShortageThreshold, 0, 15);
+            config.integrityDamageThreshold = EditorGUILayout.Slider("Umbral integridad dañada", config.integrityDamageThreshold, 10f, 80f);
+            config.faithDecayRateHunger = EditorGUILayout.Slider("Caída de Fe por hambre (/s)", config.faithDecayRateHunger, 0.05f, 1f);
+            config.faithDecayRateShipDamage = EditorGUILayout.Slider("Caída de Fe por barco dañado (/s)", config.faithDecayRateShipDamage, 0.05f, 1f);
+            config.faithDecayRatePerBrokenRoom = EditorGUILayout.Slider("Caída extra por sala averiada (/s)", config.faithDecayRatePerBrokenRoom, 0.01f, 0.5f);
+            config.faithDecayMaxPerTick = EditorGUILayout.Slider("Tope máximo de caída Fe por segundo", config.faithDecayMaxPerTick, 0.1f, 2f);
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Sinergias de Amigos y Peleas de Rivales", EditorStyles.boldLabel);
+            config.friendSynergyBonus = EditorGUILayout.Slider("Bonus eficiencia amigos (+)", config.friendSynergyBonus, 0.05f, 0.5f);
+            config.friendSynergyMoraleRecovery = EditorGUILayout.Slider("Recuperación Moral amigos (/s)", config.friendSynergyMoraleRecovery, 0.01f, 0.5f);
+            config.rivalEfficiencyPenalty = EditorGUILayout.Slider("Penalización rivales (-)", config.rivalEfficiencyPenalty, 0.05f, 0.5f);
+            config.rivalFightInterval = EditorGUILayout.Slider("Intervalo chequeo pelea (s)", config.rivalFightInterval, 5f, 60f);
+            config.rivalFightChance = EditorGUILayout.Slider("Probabilidad de pelea", config.rivalFightChance, 0.05f, 1f);
+            config.rivalFightDuration = EditorGUILayout.Slider("Duración pelea (s)", config.rivalFightDuration, 2f, 20f);
+            config.rivalFightDamagePerSecond = EditorGUILayout.Slider("Daño Salud por segundo de pelea", config.rivalFightDamagePerSecond, 0.5f, 10f);
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space(6);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.LabelField("Averías Localizadas y Reparación", EditorStyles.boldLabel);
+            config.roomBreakdownChancePerCycle = EditorGUILayout.Slider("Probabilidad avería por ciclo", config.roomBreakdownChancePerCycle, 0.01f, 0.5f);
+            config.roomBreakdownIntegrityDrainPerSecond = EditorGUILayout.Slider("Drenaje integridad por sala averiada (/s)", config.roomBreakdownIntegrityDrainPerSecond, 0.05f, 1f);
+            config.roomBreakdownRepairDuration = EditorGUILayout.Slider("Tiempo reparación en persona (s)", config.roomBreakdownRepairDuration, 2f, 30f);
+            config.roomBreakdownMaterialCost = EditorGUILayout.IntSlider("Coste Materiales por reparación", config.roomBreakdownMaterialCost, 1, 15);
             EditorGUILayout.EndVertical();
 
             if (GUI.changed)

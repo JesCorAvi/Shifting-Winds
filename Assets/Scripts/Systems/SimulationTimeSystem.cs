@@ -85,6 +85,18 @@ namespace ShiftingWinds
             // 1. Simulación continua de tripulantes autónomos y colas de prioridades
             CrewAutonomousAISystem.Update(state, dt);
 
+            // 1b. Salud psicológica (Fe, Trauma, Orientador)
+            CrewMentalHealthSystem.Update(state, config, dt, controller);
+
+            // 1c. Sinergias de amigos y peleas de rivales en salas
+            RoomSynergyAndFightsSystem.Update(state, config, dt, controller);
+
+            // 1d. Estudio y entrenamiento SHIFT (Biblioteca y Gimnasio)
+            TrainingAndStudySystem.Update(state, config, dt, controller);
+
+            // 1e. Averías localizadas y reparaciones físicas del Taller
+            ShipBreakdownSystem.Update(state, config, dt, controller);
+
             // 2. Desgaste continuo de integridad del casco
             UpdateContinuousHullWear(state, config, dt);
 
@@ -227,7 +239,11 @@ namespace ShiftingWinds
             if (hasPilot)
                 wearRate *= config.pilotWearMultiplier;
 
-            state.Integrity = Mathf.Clamp(state.Integrity - wearRate * dt, 0f, config.maxIntegrity);
+            // Drenaje continuo extra por cada sala con avería localizada activa
+            int brokenCount = state.AllStations.Count(r => r != null && r.IsBuilt && r.IsBroken);
+            float breakdownWear = brokenCount * config.roomBreakdownIntegrityDrainPerSecond;
+
+            state.Integrity = Mathf.Clamp(state.Integrity - (wearRate + breakdownWear) * dt, 0f, config.maxIntegrity);
             state.CheckGameOver();
         }
 

@@ -82,7 +82,7 @@ namespace ShiftingWinds
 
         private const int RoomCount = 8;
         private const int CrewCardCount = 5;
-        private const int BuildRoomCount = 4;
+        private const int BuildRoomCount = 10;
         private const float ReferenceWidth = 1920f;
         private const float ReferenceHeight = 1080f;
         private const float MapCanvasWidth = 820f;

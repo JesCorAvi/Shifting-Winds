@@ -53,7 +53,18 @@ namespace ShiftingWinds
                 return;
             }
 
-            controller.AssignSelectedCrew(room);
+            if (controller.SelectedCrew != null)
+            {
+                controller.AssignSelectedCrew(room);
+            }
+            else if (room.Workers.Count > 0)
+            {
+                controller.SelectCrew(room.Workers[0]);
+            }
+            else
+            {
+                controller.AddLog(room.DisplayName + ": " + Localization.RoomDescription(room.Definition.type));
+            }
         }
 
         private void OnStationClicked(int stationIndex)
@@ -132,9 +143,26 @@ namespace ShiftingWinds
                 return;
 
             buildSubtitle.text = Localization.T("ui.build.subtitle", pendingBuildSlot + 1, controller.State.Materials);
+
+            int targetCount = (database != null && database.buildableRooms != null) ? database.buildableRooms.Count : buildRows.Count;
+            if (buildRowsContainer != null && buildRows.Count != targetCount)
+            {
+                buildRowsContainer.Clear();
+                buildRows.Clear();
+                for (int i = 0; i < targetCount; i++)
+                {
+                    VisualElement element = InstantiateRoot(buildRowTemplate, "build-row");
+                    element.name = $"build-row-{i}";
+                    buildRowsContainer.Add(element);
+                    BuildRowUI row = new BuildRowUI(element);
+                    row.BuildButton.clicked += () => TryBuild(row.Definition);
+                    buildRows.Add(row);
+                }
+            }
+
             for (int i = 0; i < buildRows.Count; i++)
             {
-                RoomDefinition definition = i < database.buildableRooms.Count ? database.buildableRooms[i] : null;
+                RoomDefinition definition = (database != null && database.buildableRooms != null && i < database.buildableRooms.Count) ? database.buildableRooms[i] : null;
                 buildRows[i].SetDefinition(definition, controller.State.Materials);
             }
         }

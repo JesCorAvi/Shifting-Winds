@@ -391,6 +391,11 @@ namespace ShiftingWinds
             list.Add(E("job.sail", "Mast", "Mástil"));
             list.Add(E("job.scout", "Lookout", "Vigía"));
             list.Add(E("job.recreation", "Recreation", "Recreación"));
+            list.Add(E("job.storage", "Storage", "Almacenamiento"));
+            list.Add(E("job.study", "Study", "Estudio"));
+            list.Add(E("job.train", "Train", "Entrenamiento"));
+            list.Add(E("job.counsel", "Counsel", "Orientación"));
+            list.Add(E("job.cartography", "Cartography", "Cartografía"));
 
             // Estados de actividad autónoma
             list.Add(E("activity.idle", "Idle on deck", "Inactivo en cubierta"));
@@ -400,12 +405,77 @@ namespace ShiftingWinds
             list.Add(E("activity.eating", "Eating in Kitchen", "Comiendo en Cocina"));
             list.Add(E("activity.walking_cabin", "Going to sleep in Cabin", "Yendo a dormir a Camarotes"));
             list.Add(E("activity.sleeping", "Sleeping in Cabin", "Durmiendo en Camarotes"));
+            list.Add(E("activity.walking_brig", "Escorted to Brig", "Yendo a la Cárcel"));
+            list.Add(E("activity.imprisoned", "Locked in Brig", "Encarcelado"));
+            list.Add(E("activity.walking_breakdown", "Walking to repair: {0}", "Yendo a reparar: {0}"));
+            list.Add(E("activity.repairing_breakdown", "Repairing breakdown: {0}", "Reparando avería: {0}"));
+            list.Add(E("activity.fighting", "Brawling in {0}", "Peleando en {0}"));
+            list.Add(E("activity.counseling", "Providing counseling", "Orientando a tripulante"));
+            list.Add(E("activity.being_counseled", "In counseling session", "En sesión de orientación"));
+            list.Add(E("activity.studying", "Studying in Library", "Estudiando en Biblioteca"));
+            list.Add(E("activity.training", "Training in Gymnasium", "Entrenando en Gimnasio"));
             list.Add(E("assignment.station", "Station", "Estación"));
+
+            // Estado de salas en UI
+            list.Add(E("ui.room.storage_status", "Food: {0}/{1} · Mats: {2}/{3}", "Comida: {0}/{1} · Mats: {2}/{3}"));
+            list.Add(E("ui.room.library_status", "Studying: {0} crew", "Estudiando: {0} tripulantes"));
+            list.Add(E("ui.room.gym_status", "Training: {0} crew", "Entrenando: {0} tripulantes"));
+            list.Add(E("ui.room.brig_status", "Inmates: {0}/{1}", "Presos: {0}/{1}"));
+            list.Add(E("ui.room.cartographer_status", "Travel speed: +{0}%", "Vel. viaje: +{0}%"));
+            list.Add(E("ui.room.counselor_status", "Active treatment: {0}", "En tratamiento: {0}"));
+
+            // Cárcel
+            list.Add(E("brig.btn_imprison", "SEND TO BRIG", "ENVIAR A LA CÁRCEL"));
+            list.Add(E("brig.btn_release", "RELEASE", "LIBERAR"));
+            list.Add(E("brig.tooltip_imprison", "Confine this crew member to suppress disruptive behavior.", "Encierra a este tripulante para contener conductas disruptivas."));
+            list.Add(E("brig.tooltip_release", "Release this crew member from confinement.", "Libera a este tripulante de su encierro."));
+            list.Add(E("brig.tooltip_no_space", "No operational Brig built or no vacant cell.", "No hay Cárcel operativa o no quedan celdas libres."));
+            list.Add(E("brig.cannot_assign_imprisoned", "{0} is confined in the Brig. Release them first.", "{0} está en la Cárcel. Libéralo primero."));
+
+            // Averías
+            list.Add(E("breakdown.broken_label", "BROKEN", "AVERIADA"));
+            list.Add(E("breakdown.repairing_progress", "REPAIRING ({0}%)", "REPARANDO ({0}%)"));
+            list.Add(E("breakdown.cannot_assign_broken", "{0} is broken and cannot accept workers.", "{0} está averiada y no admite trabajadores."));
+
+            // Estados psicológicos y badges
+            list.Add(E("status.imprisoned", "Imprisoned", "Encarcelado"));
+            list.Add(E("status.imprisoned_desc", "Confined to the Brig. Autonomy suspended.", "Encerrado en la Cárcel. Autonomía suspendida."));
+            list.Add(E("status.faith_critical", "Faith Crisis", "Crisis de Fe"));
+            list.Add(E("status.faith_critical_desc", "Completely ignores orders in Job Priorities.", "Ignora totalmente las tareas asignadas."));
+            list.Add(E("status.faith_moderate", "Low Faith", "Fe Baja"));
+            list.Add(E("status.faith_moderate_desc", "May occasionally disobey assigned job orders.", "Puede desobedecer ocasionalmente las tareas asignadas."));
+            list.Add(E("status.trauma_severe", "Severe Trauma", "Trauma Severo"));
+            list.Add(E("status.trauma_severe_desc", "Confined to bunks in deep psychological distress.", "Postrado en la cama por colapso psicológico."));
+            list.Add(E("status.trauma_moderate", "Moderate Trauma", "Trauma Moderado"));
+            list.Add(E("status.trauma_moderate_desc", "Drains energy significantly faster while working.", "Consume energía más rápido al trabajar."));
+            list.Add(E("status.counseling", "Counseling", "Orientación"));
+            list.Add(E("status.counseling_desc", "Receiving psychiatric therapy from the ship's counselor.", "En terapia psicológica con el orientador del dirigible."));
+            list.Add(E("status.mourning", "In Mourning", "De Luto"));
+            list.Add(E("status.mourning_desc", "Grieving the loss of a fallen companion.", "Afligido por la muerte de un compañero cercano."));
+            list.Add(E("status.faith_drop_hunger", "Starving", "Hambre Extrema"));
+            list.Add(E("status.faith_drop_hunger_desc", "Faith is eroding due to prolonged food scarcity.", "La Fe se erosiona por la escasez prolongada de comida."));
+            list.Add(E("status.faith_drop_damage", "Hull Critical", "Casco en Peligro"));
+            list.Add(E("status.faith_drop_damage_desc", "Faith is eroding due to catastrophic hull conditions.", "La Fe se erosiona por el estado crítico del casco."));
+            list.Add(E("status.fighting", "Brawling", "Peleando"));
+            list.Add(E("status.fighting_desc", "Engaged in a violent room brawl with a rival.", "Enzarzado en una violenta pelea de sala con un rival."));
+            list.Add(E("status.friend_synergy", "Synergy", "Sinergia"));
+            list.Add(E("status.friend_synergy_desc", "Cooperating with a friend: productivity and morale bonus.", "Trabajando con un amigo: bonificación de producción y moral."));
+
+            // Notificaciones varias
+            list.Add(E("ui.map.cartographer_prediction", "Next Wind Shift: {0}", "Próximo Viento: {0}"));
+            list.Add(E("storage.food_capped", "Food capacity reached ({0}). Production paused.", "Capacidad de comida alcanzada ({0}). Producción pausada."));
+            list.Add(E("storage.materials_capped", "Materials capacity reached ({0}).", "Capacidad de materiales alcanzada ({0})."));
+            list.Add(E("study.intelligence_up", "{0} gained +1 Intelligence!", "¡{0} ha ganado +1 Inteligencia!"));
+            list.Add(E("gym.strength_up", "{0} gained +1 Strength!", "¡{0} ha ganado +1 Fuerza!"));
 
             // Interfaz de trabajos (Jobs UI)
             list.Add(E("ui.jobs.title", "JOBS & PRIORITIES", "PRIORIDADES DE TRABAJO"));
-            list.Add(E("ui.jobs.add_job", "ADD JOB TO QUEUE:", "AÑADIR TAREA A LA COLA:"));
-            list.Add(E("ui.jobs.empty", "No jobs assigned. Add tasks below.", "Sin tareas asignadas. Añade tareas abajo."));
+            list.Add(E("ui.jobs.add_job", "+ Add Task to Queue...", "+ Añadir Tarea a la Cola..."));
+            list.Add(E("ui.jobs.hide_add", "▲ Hide Available Tasks", "▲ Ocultar Tareas Disponibles"));
+            list.Add(E("ui.jobs.available_header", "BUILT STATIONS ON AIRSHIP:", "ESTACIONES CONSTRUIDAS EN EL BARCO:"));
+            list.Add(E("ui.jobs.all_assigned", "All built tasks assigned", "Todas las tareas construidas asignadas"));
+            list.Add(E("ui.jobs.empty", "No jobs assigned. Crew member will rest on deck.", "Sin tareas asignadas. El tripulante descansará en cubierta."));
+            list.Add(E("ui.jobs.drag_tooltip", "Drag to reorder priority", "Arrastra para reordenar la prioridad"));
 
             // Viaje en tiempo real
             list.Add(E("ui.location.traveling_countdown", "{0} — Arrival: {1} ({2}%)", "{0} — Llegada: {1} ({2}%)"));

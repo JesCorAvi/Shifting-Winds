@@ -25,6 +25,18 @@ namespace ShiftingWinds
             list.Add(E("room.mast.desc", "Mast and rigging. Up to 2 sailors handle sails and speed up travel.", "Mástil y aparejos. Hasta 2 marineros operan el velamen y aceleran la navegación."));
             list.Add(E("room.crow_nest.name", "Crow's Nest", "Vigía"));
             list.Add(E("room.crow_nest.desc", "Lookout aloft. Scans the skies, warns of hazards, and spots valuable loot.", "Puesto de vigía en lo alto. Otea el horizonte, anticipa peligros y descubre mejor botín."));
+            list.Add(E("room.storage.name", "Storage Bay", "Almacenamiento"));
+            list.Add(E("room.storage.desc", "Expands maximum storage capacity for Food and Materials.", "Amplía la capacidad máxima de almacén para Comida y Materiales."));
+            list.Add(E("room.library.name", "Library", "Biblioteca"));
+            list.Add(E("room.library.desc", "Crew studying here permanently increases their Intelligence (SHIFT).", "Los tripulantes que estudian aquí aumentan su Inteligencia permanentemente."));
+            list.Add(E("room.gym.name", "Gymnasium", "Gimnasio"));
+            list.Add(E("room.gym.desc", "Crew training here permanently increases their Strength (SHIFT).", "Los tripulantes que entrenan aquí aumentan su Fuerza permanentemente."));
+            list.Add(E("room.brig.name", "Brig", "Cárcel"));
+            list.Add(E("room.brig.desc", "Containment cell for rebellious crew members. Disables autonomy until released.", "Celda de contención para tripulantes rebeldes. Anula su autonomía hasta su liberación."));
+            list.Add(E("room.cartographer.name", "Cartographer's Office", "Cartógrafo"));
+            list.Add(E("room.cartographer.desc", "Scales with Intelligence to speed up air travel and predict wind shift directions.", "Escala con Inteligencia para acelerar viajes aéreos y predecir la dirección del viento."));
+            list.Add(E("room.counselor.name", "Counselor's Quarters", "Orientador"));
+            list.Add(E("room.counselor.desc", "An assigned counselor rapidly treats critical Faith loss and severe Trauma.", "Un orientador asignado rehabilita con rapidez la Fe crítica y el Trauma severo."));
 
             // --- NODOS DE MAPA INICIALES ---
             list.Add(E("map.node.nest.name", "The Nest", "El Nido"));

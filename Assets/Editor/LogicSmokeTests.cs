@@ -9,7 +9,7 @@ namespace ShiftingWinds.Editor
     /// memoria y comprueban los sistemas principales desde el menú del editor.
     /// Valida biomas, 19 nodos, 4 patrones de viento, timonel y expediciones.
     /// </summary>
-    public static class LogicSmokeTests
+    public static partial class LogicSmokeTests
     {
         private static int failures;
 
@@ -43,7 +43,15 @@ namespace ShiftingWinds.Editor
                 RoomDefinition beds = MakeRoom(RoomType.Beds, "Beds", 3, 2, false);
                 RoomDefinition kitchen = MakeRoom(RoomType.Kitchen, "Kitchen", 0, 2, false);
                 RoomDefinition workshop = MakeRoom(RoomType.Workshop, "Workshop", 0, 2, false);
-                rooms.AddRange(new[] { beds, kitchen, workshop });
+                RoomDefinition recreation = MakeRoom(RoomType.Recreation, "Recreation", 0, 2, true);
+                RoomDefinition storage = MakeRoom(RoomType.Storage, "Storage", 0, 0, true);
+                RoomDefinition library = MakeRoom(RoomType.Library, "Library", 0, 2, true);
+                RoomDefinition gym = MakeRoom(RoomType.Gym, "Gym", 0, 2, true);
+                RoomDefinition brig = MakeRoom(RoomType.Brig, "Brig", 0, 2, true);
+                RoomDefinition cartographer = MakeRoom(RoomType.Cartographer, "Cartographer", 0, 2, true);
+                RoomDefinition counselor = MakeRoom(RoomType.Counselor, "Counselor", 0, 2, true);
+
+                rooms.AddRange(new[] { beds, kitchen, workshop, recreation, storage, library, gym, brig, cartographer, counselor });
 
                 CrewDefinition first = MakeCrew("Elena", "Nav");
                 CrewDefinition second = MakeCrew("Marco", "Eng");
@@ -53,7 +61,7 @@ namespace ShiftingWinds.Editor
                 database.traitCompatibility = traitMatrix;
                 database.config = config;
                 database.startingRooms = new List<RoomDefinition> { workshop, beds, kitchen };
-                database.buildableRooms = new List<RoomDefinition>();
+                database.buildableRooms = new List<RoomDefinition> { recreation, storage, library, gym, brig, cartographer, counselor };
                 database.crew = new List<CrewDefinition> { first, second };
                 database.traits = new List<TraitDefinition>();
                 database.biomes = biomes;
@@ -419,6 +427,9 @@ namespace ShiftingWinds.Editor
                 Check(loaded.Map.Travel != null && loaded.Map.Travel.RemainingSeconds > 0f, "loaded map travel preserved continuous countdown");
                 Check(Mathf.Abs(loaded.DayTimeNormalized - 0.65f) < 0.01f, "loaded circadian time preserved");
                 Check(Mathf.Abs(loaded.WindShiftTimerHours - 4.5f) < 0.01f, "loaded wind shift timer preserved");
+
+                // 8. Nuevas Instalaciones, Bahías, Psique, Duelo y Averías
+                RunFacilitiesSmokeTests(state, database);
             }
             finally
             {

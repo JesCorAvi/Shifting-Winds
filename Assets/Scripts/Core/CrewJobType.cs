@@ -10,7 +10,12 @@ namespace ShiftingWinds
         Cook = 3,
         Sail = 4,
         Scout = 5,
-        Recreation = 6
+        Recreation = 6,
+        Storage = 7,
+        Study = 8,
+        Train = 9,
+        Counsel = 10,
+        Cartography = 11
     }
 
     public static class CrewJobExtensions
@@ -31,6 +36,16 @@ namespace ShiftingWinds
                     return RoomType.CrowNest;
                 case CrewJobType.Recreation:
                     return RoomType.Recreation;
+                case CrewJobType.Storage:
+                    return RoomType.Storage;
+                case CrewJobType.Study:
+                    return RoomType.Library;
+                case CrewJobType.Train:
+                    return RoomType.Gym;
+                case CrewJobType.Counsel:
+                    return RoomType.Counselor;
+                case CrewJobType.Cartography:
+                    return RoomType.Cartographer;
                 default:
                     return RoomType.Workshop;
             }
@@ -52,6 +67,16 @@ namespace ShiftingWinds
                     return CrewJobType.Scout;
                 case RoomType.Recreation:
                     return CrewJobType.Recreation;
+                case RoomType.Storage:
+                    return CrewJobType.Storage;
+                case RoomType.Library:
+                    return CrewJobType.Study;
+                case RoomType.Gym:
+                    return CrewJobType.Train;
+                case RoomType.Counselor:
+                    return CrewJobType.Counsel;
+                case RoomType.Cartographer:
+                    return CrewJobType.Cartography;
                 default:
                     return null;
             }

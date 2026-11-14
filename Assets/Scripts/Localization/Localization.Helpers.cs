@@ -75,6 +75,16 @@ namespace ShiftingWinds
                     return T("job.scout");
                 case CrewJobType.Recreation:
                     return T("job.recreation");
+                case CrewJobType.Storage:
+                    return T("job.storage");
+                case CrewJobType.Study:
+                    return T("job.study");
+                case CrewJobType.Train:
+                    return T("job.train");
+                case CrewJobType.Counsel:
+                    return T("job.counsel");
+                case CrewJobType.Cartography:
+                    return T("job.cartography");
                 default:
                     return job.ToString();
             }
@@ -98,6 +108,24 @@ namespace ShiftingWinds
                     return T("activity.walking_cabin");
                 case CrewActivityState.Sleeping:
                     return T("activity.sleeping");
+                case CrewActivityState.WalkingToBrig:
+                    return T("activity.walking_brig");
+                case CrewActivityState.Imprisoned:
+                    return T("activity.imprisoned");
+                case CrewActivityState.WalkingToBreakdown:
+                    return T("activity.walking_breakdown");
+                case CrewActivityState.RepairingBreakdown:
+                    return T("activity.repairing_breakdown");
+                case CrewActivityState.Fighting:
+                    return T("activity.fighting");
+                case CrewActivityState.Counseling:
+                    return T("activity.counseling");
+                case CrewActivityState.BeingCounseled:
+                    return T("activity.being_counseled");
+                case CrewActivityState.Studying:
+                    return T("activity.studying");
+                case CrewActivityState.Training:
+                    return T("activity.training");
                 default:
                     return activity.ToString();
             }
@@ -176,6 +204,12 @@ namespace ShiftingWinds
                 case RoomType.ExteriorHelm: return "exterior_helm";
                 case RoomType.Mast: return "mast";
                 case RoomType.CrowNest: return "crow_nest";
+                case RoomType.Storage: return "storage";
+                case RoomType.Library: return "library";
+                case RoomType.Gym: return "gym";
+                case RoomType.Brig: return "brig";
+                case RoomType.Cartographer: return "cartographer";
+                case RoomType.Counselor: return "counselor";
                 default: return "workshop";
             }
         }

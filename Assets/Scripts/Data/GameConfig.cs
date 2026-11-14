@@ -23,6 +23,7 @@ namespace ShiftingWinds
         [Range(0f, 100f)] public float startingMorale = 70f;
         [Range(0f, 100f)] public float startingHealth = 100f;
         [Range(0f, 100f)] public float startingTrauma = 0f;
+        [Range(0f, 100f)] public float startingFaith = 80f;
 
         [Header("Consumo y necesidades por turno")]
         public int foodPerCrewPerTurn = 1;
@@ -185,5 +186,114 @@ namespace ShiftingWinds
         public float difficultyHullWearPerTier = 0.35f;
         [Range(0f, 0.2f)] public float difficultyEventChancePerTier = 0.04f;
         [Range(0f, 0.2f)] public float difficultyLandedDangerPerTier = 0.02f;
+
+        [Header("Almacenamiento y Capacidad de Recursos")]
+        [Tooltip("Capacidad base inicial de Comida del dirigible.")]
+        public int baseMaxFood = 50;
+        [Tooltip("Capacidad base inicial de Materiales del dirigible.")]
+        public int baseMaxMaterials = 60;
+        [Tooltip("Capacidad adicional de Comida otorgada por cada sala de Almacenamiento construida.")]
+        public int storageFoodBonus = 30;
+        [Tooltip("Capacidad adicional de Materiales otorgada por cada sala de Almacenamiento construida.")]
+        public int storageMaterialsBonus = 30;
+
+        [Header("Entrenamiento SHIFT (Biblioteca y Gimnasio)")]
+        [Tooltip("Segundos de estudio continuo requeridos en la Biblioteca para aumentar permanentemente +1 de Inteligencia.")]
+        [Min(5f)] public float libraryStudySecondsPerPoint = 30f;
+        [Tooltip("Segundos de entrenamiento continuo requeridos en el Gimnasio para aumentar permanentemente +1 de Fuerza.")]
+        [Min(5f)] public float gymTrainSecondsPerPoint = 30f;
+
+        [Header("Cartógrafo y Predicción de Viento")]
+        [Tooltip("Bonificación porcentual de reducción de tiempo de viaje por cada punto de Inteligencia del cartógrafo asignado.")]
+        [Range(0.01f, 0.15f)] public float cartographerTravelSpeedBonusPerInt = 0.04f;
+        [Tooltip("Inteligencia mínima requerida en el Cartógrafo para poder predecir y visualizar la dirección del próximo viento.")]
+        public int cartographerWindPredictionThreshold = 3;
+
+        [Header("Estados Psicológicos (Fe y Trauma)")]
+        [Tooltip("Umbral de Fe moderada (< 40%). Probabilidad de desobedecer órdenes de prioridad.")]
+        [Range(10f, 60f)] public float faithModerateThreshold = 40f;
+        [Tooltip("Umbral de Fe crítica (< 15%). Ignora el 100% de prioridades y trabaja solo en lo que quiere.")]
+        [Range(5f, 30f)] public float faithCriticalThreshold = 15f;
+        [Tooltip("Probabilidad de que un tripulante en Fe moderada desobedezca la cola de prioridades.")]
+        [Range(0f, 1f)] public float faithDisobeyChance = 0.40f;
+        [Tooltip("Margen de histéresis de Fe para evitar oscilaciones rápidas entre estados.")]
+        public float faithHysteresisMargin = 3f;
+
+        [Tooltip("Umbral de Trauma moderado (> 50%). Se cansa más rápido al trabajar.")]
+        [Range(30f, 80f)] public float traumaModerateThreshold = 50f;
+        [Tooltip("Umbral de Trauma severo (> 85%). Se encierra en Camas y no sale hasta ser tratado.")]
+        [Range(60f, 95f)] public float traumaSevereThreshold = 85f;
+        [Tooltip("Multiplicador de gasto de energía para tripulantes con trauma moderado.")]
+        public float traumaEnergyDrainMultiplier = 1.5f;
+        [Tooltip("Margen de histéresis de Trauma para evitar oscilaciones rápidas.")]
+        public float traumaHysteresisMargin = 3f;
+
+        [Header("Tasas de Recuperación Psicológica y Orientador")]
+        [Tooltip("Tasa de recuperación natural muy lenta por segundo en estado crítico de Fe.")]
+        public float faithCriticalRecoveryRate = 0.04f;
+        [Tooltip("Tasa de recuperación natural muy lenta por segundo en estado severo de Trauma.")]
+        public float traumaSevereRecoveryRate = 0.04f;
+        [Tooltip("Tasa de recuperación asistida por un Orientador activo para Fe crítica (hasta moderada).")]
+        public float counselorFaithRecoveryRate = 0.60f;
+        [Tooltip("Tasa de recuperación asistida por un Orientador activo para Trauma severo (hasta moderado).")]
+        public float counselorTraumaRecoveryRate = 0.60f;
+        [Tooltip("Tasa de recuperación pasiva normal de Fe en estado moderado.")]
+        public float faithPassiveRecoveryRate = 0.20f;
+        [Tooltip("Tasa de recuperación pasiva normal de Trauma en estado moderado.")]
+        public float traumaPassiveRecoveryRate = 0.20f;
+
+        [Header("Duelo por Muerte de un Allegado")]
+        [Tooltip("Aumento de Trauma base por la muerte de un tripulante.")]
+        public float bereavementBaseTrauma = 25f;
+        [Tooltip("Multiplicador de trauma si el fallecido era Pareja/Amor.")]
+        public float bereavementPartnerMultiplier = 2.0f;
+        [Tooltip("Multiplicador de trauma si el fallecido era Amigo.")]
+        public float bereavementFriendMultiplier = 1.0f;
+        [Tooltip("Multiplicador de trauma si el fallecido era Neutral.")]
+        public float bereavementNeutralMultiplier = 0.1f;
+        [Tooltip("Multiplicador de trauma si el fallecido era Rival.")]
+        public float bereavementRivalMultiplier = 0f;
+        [Tooltip("Tope máximo de trauma que se puede ganar de una sola muerte.")]
+        public float bereavementMaxTrauma = 50f;
+
+        [Header("Decaimiento de Fe por Hambre y Mal Estado del Barco")]
+        [Tooltip("Umbral de escasez de comida por debajo del cual desciende la Fe.")]
+        public int foodShortageThreshold = 5;
+        [Tooltip("Umbral de integridad del casco por debajo del cual desciende la Fe.")]
+        public float integrityDamageThreshold = 40f;
+        [Tooltip("Tasa de caída de Fe por segundo cuando hay escasez severa de comida.")]
+        public float faithDecayRateHunger = 0.30f;
+        [Tooltip("Tasa de caída de Fe por segundo cuando el casco está por debajo del umbral de integridad.")]
+        public float faithDecayRateShipDamage = 0.20f;
+        [Tooltip("Tasa adicional de caída de Fe por segundo por cada sala con avería localizada activa.")]
+        public float faithDecayRatePerBrokenRoom = 0.10f;
+        [Tooltip("Tope máximo de caída de Fe combinada por tick/segundo.")]
+        public float faithDecayMaxPerTick = 0.60f;
+
+        [Header("Sinergias de Amigos y Peleas de Rivales")]
+        [Tooltip("Bonificación de eficiencia de trabajo al compartir sala con un Amigo (+20%).")]
+        public float friendSynergyBonus = 0.20f;
+        [Tooltip("Penalización de eficiencia de trabajo al compartir sala con un Rival (-20%).")]
+        public float rivalEfficiencyPenalty = 0.20f;
+        [Tooltip("Recuperación suave de Moral por segundo al compartir sala con un Amigo.")]
+        public float friendSynergyMoraleRecovery = 0.15f;
+        [Tooltip("Intervalo en segundos entre chequeos de pelea para rivales en la misma sala.")]
+        public float rivalFightInterval = 25f;
+        [Tooltip("Probabilidad de disparar una pelea en cada chequeo entre rivales.")]
+        public float rivalFightChance = 0.35f;
+        [Tooltip("Duración en segundos de una pelea entre rivales.")]
+        public float rivalFightDuration = 8f;
+        [Tooltip("Daño de Salud por segundo que sufren ambos participantes durante una pelea.")]
+        public float rivalFightDamagePerSecond = 2.5f;
+
+        [Header("Averías Localizadas y Reparación del Taller")]
+        [Tooltip("Probabilidad por ciclo de que ocurra una avería localizada en una sala aleatoria.")]
+        public float roomBreakdownChancePerCycle = 0.08f;
+        [Tooltip("Drenaje continuo extra de Integridad de casco por segundo por cada sala averiada.")]
+        public float roomBreakdownIntegrityDrainPerSecond = 0.25f;
+        [Tooltip("Tiempo en segundos que un operario del Taller debe trabajar para reparar una avería.")]
+        public float roomBreakdownRepairDuration = 8f;
+        [Tooltip("Coste en Materiales consumidos al reparar una avería localizada.")]
+        public int roomBreakdownMaterialCost = 3;
     }
 }

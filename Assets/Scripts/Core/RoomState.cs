@@ -13,6 +13,12 @@ namespace ShiftingWinds
         public int InstanceNumber = 1;
         public readonly List<CrewMember> Workers = new List<CrewMember>();
 
+        // Averías localizadas y reparación física
+        public bool IsBroken;
+        public float RepairProgress;
+        public bool IsBeingRepaired;
+        public CrewMember RepairWorker;
+
         public RoomState(int slotIndex)
         {
             SlotIndex = slotIndex;
@@ -35,7 +41,46 @@ namespace ShiftingWinds
 
         public bool IsFull => Workers.Count >= Capacity;
         public int AvailableSlots => Mathf.Max(0, Capacity - Workers.Count);
-        public bool CanAcceptWorker => IsBuilt && !IsFull;
+        public bool CanAcceptWorker => IsBuilt && !IsFull && !IsBroken;
+
+        public void SetBroken(bool broken)
+        {
+            IsBroken = broken;
+            if (broken)
+            {
+                RepairProgress = 0f;
+                IsBeingRepaired = false;
+                RepairWorker = null;
+
+                // Si una Cárcel queda averiada con presos dentro, se liberan automáticamente
+                if (Definition != null && Definition.type == RoomType.Brig)
+                {
+                    for (int i = Workers.Count - 1; i >= 0; i--)
+                    {
+                        var prisoner = Workers[i];
+                        if (prisoner != null && prisoner.IsImprisoned)
+                        {
+                            prisoner.IsImprisoned = false;
+                            prisoner.ActivityState = CrewActivityState.Idle;
+                            Unassign(prisoner);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                RepairProgress = 0f;
+                IsBeingRepaired = false;
+                RepairWorker = null;
+            }
+        }
+
+        public void ResetRepair()
+        {
+            RepairProgress = 0f;
+            IsBeingRepaired = false;
+            RepairWorker = null;
+        }
 
         public string DisplayName
         {
@@ -66,6 +111,12 @@ namespace ShiftingWinds
             Workers.Remove(crew);
             if (crew.AssignedRoom == this)
                 crew.AssignedRoom = null;
+
+            if (Definition != null && Definition.type == RoomType.Brig && crew.IsImprisoned)
+            {
+                crew.IsImprisoned = false;
+                crew.ActivityState = CrewActivityState.Idle;
+            }
         }
 
         public void Clear()
@@ -81,9 +132,26 @@ namespace ShiftingWinds
 
         public void Dismantle()
         {
+            if (Definition != null && Definition.type == RoomType.Brig)
+            {
+                for (int i = Workers.Count - 1; i >= 0; i--)
+                {
+                    var prisoner = Workers[i];
+                    if (prisoner != null && prisoner.IsImprisoned)
+                    {
+                        prisoner.IsImprisoned = false;
+                        prisoner.ActivityState = CrewActivityState.Idle;
+                    }
+                }
+            }
+
             Clear();
             Definition = null;
             InstanceNumber = 1;
+            IsBroken = false;
+            RepairProgress = 0f;
+            IsBeingRepaired = false;
+            RepairWorker = null;
         }
 
         private static string ToRoman(int value)

@@ -14,6 +14,61 @@ namespace ShiftingWinds
 
         private CrewMember lastJobsInspectedCrew;
         private CrewMember lastJobsCarnetCrew;
+        private bool isAddJobPickerExpanded = false;
+        private bool isDraggingJob = false;
+
+        /// <summary>
+        /// Comprueba si una estación o sala está actualmente construida en el dirigible.
+        /// Garantiza que solo aparezcan tareas operativas y no salas aún no construidas.
+        /// </summary>
+        public static bool IsJobAvailableOnShip(GameState state, CrewJobType job)
+        {
+            if (state == null) return false;
+            RoomType targetType = job.ToRoomType();
+
+            // 1. Estaciones exteriores de cubierta (Timón, Mástil, Vigía)
+            if (state.ExteriorStations != null)
+            {
+                for (int i = 0; i < state.ExteriorStations.Count; i++)
+                {
+                    RoomState s = state.ExteriorStations[i];
+                    if (s != null && s.IsBuilt && s.Type == targetType)
+                        return true;
+                }
+            }
+
+            // 2. Salas interiores construidas
+            if (state.Rooms != null)
+            {
+                for (int i = 0; i < state.Rooms.Count; i++)
+                {
+                    RoomState r = state.Rooms[i];
+                    if (r != null && r.IsBuilt && r.Type == targetType)
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        public static string GetJobEmoji(CrewJobType job)
+        {
+            switch (job)
+            {
+                case CrewJobType.Helm: return "☸";
+                case CrewJobType.Repair: return "🔧";
+                case CrewJobType.Cook: return "🍲";
+                case CrewJobType.Sail: return "⛵";
+                case CrewJobType.Scout: return "🔭";
+                case CrewJobType.Recreation: return "🎶";
+                case CrewJobType.Storage: return "📦";
+                case CrewJobType.Study: return "📖";
+                case CrewJobType.Train: return "🏋️";
+                case CrewJobType.Counsel: return "🕊️";
+                case CrewJobType.Cartography: return "🗺️";
+                default: return "⚙";
+            }
+        }
 
         /// <summary>
         /// Vincula los elementos de UI dedicados a la cola de prioridades autónomas.
@@ -36,7 +91,7 @@ namespace ShiftingWinds
         /// </summary>
         private void UpdateCrewJobsUI(CrewMember crew)
         {
-            if (crew == null || !crew.IsAlive)
+            if (crew == null || !crew.IsAlive || isDraggingJob)
                 return;
 
             string activityText = crew.ActivityLabel;
@@ -120,6 +175,16 @@ namespace ShiftingWinds
             VisualElement listElement = new VisualElement();
             listElement.AddToClassList("jobs-list");
             listElement.pickingMode = PickingMode.Position;
+            listElement.style.position = Position.Relative;
+
+            // Elemento indicador visual de arrastrar y soltar (posicionamiento absoluto sin alterar el flujo del DOM)
+            VisualElement dropIndicator = new VisualElement();
+            dropIndicator.AddToClassList("job-drop-indicator");
+            dropIndicator.pickingMode = PickingMode.Ignore;
+            dropIndicator.style.display = DisplayStyle.None;
+            listElement.Add(dropIndicator);
+
+            List<VisualElement> rowElements = new List<VisualElement>();
 
             if (crew.JobPriorities.Count == 0)
             {
@@ -139,15 +204,21 @@ namespace ShiftingWinds
                     row.AddToClassList("job-row");
                     row.userData = job;
                     row.pickingMode = PickingMode.Position;
+                    rowElements.Add(row);
 
                     bool isCurrentActive = crew.ActivityState == CrewActivityState.Working && crew.CurrentJob == job;
                     if (isCurrentActive)
                         row.AddToClassList("job-row-active");
 
+                    // Asa de arrastre visual
+                    Label dragHandle = new Label("⠿");
+                    dragHandle.AddToClassList("job-drag-handle");
+                    dragHandle.tooltip = Localization.T("ui.jobs.drag_tooltip", "Arrastra para reordenar la prioridad");
+
                     Label priorityNum = new Label($"{index + 1}.");
                     priorityNum.AddToClassList("job-priority-num");
 
-                    Label jobName = new Label(Localization.JobName(job));
+                    Label jobName = new Label($"{GetJobEmoji(job)}  {Localization.JobName(job)}");
                     jobName.AddToClassList("job-name");
 
                     VisualElement actionsBox = new VisualElement();
@@ -187,27 +258,109 @@ namespace ShiftingWinds
                     actionsBox.Add(downBtn);
                     actionsBox.Add(deleteBtn);
 
+                    row.Add(dragHandle);
                     row.Add(priorityNum);
                     row.Add(jobName);
                     row.Add(actionsBox);
                     listElement.Add(row);
+
+                    // Soporte de arrastrar y soltar (Drag and Drop)
+                    bool isPointerDownOnRow = false;
+                    bool hasStartedDrag = false;
+                    Vector2 startPointerPos = Vector2.zero;
+                    int currentDropSlot = -1;
+
+                    row.RegisterCallback<PointerDownEvent>(evt =>
+                    {
+                        if (evt.button != 0) return;
+                        if (evt.target is VisualElement targetVe && (actionsBox.Contains(targetVe) || targetVe == actionsBox))
+                            return;
+
+                        isPointerDownOnRow = true;
+                        hasStartedDrag = false;
+                        currentDropSlot = -1;
+                        startPointerPos = evt.position;
+                        row.CapturePointer(evt.pointerId);
+                        evt.StopPropagation();
+                    });
+
+                    row.RegisterCallback<PointerMoveEvent>(evt =>
+                    {
+                        if (!isPointerDownOnRow) return;
+
+                        if (!hasStartedDrag)
+                        {
+                            Vector2 delta = (Vector2)evt.position - startPointerPos;
+                            if (delta.sqrMagnitude < 16f) // Umbral de 4 píxeles para distinguir clics de arrastre
+                                return;
+
+                            hasStartedDrag = true;
+                            isDraggingJob = true;
+                            row.AddToClassList("job-row-dragging");
+                        }
+
+                        float pointerY = evt.position.y;
+                        int targetSlot = CalculateDropSlot(rowElements, pointerY);
+                        if (targetSlot != currentDropSlot)
+                        {
+                            currentDropSlot = targetSlot;
+                            UpdateDropIndicator(listElement, dropIndicator, rowElements, targetSlot);
+                        }
+                        evt.StopPropagation();
+                    });
+
+                    row.RegisterCallback<PointerUpEvent>(evt =>
+                    {
+                        if (!isPointerDownOnRow) return;
+
+                        isPointerDownOnRow = false;
+                        row.ReleasePointer(evt.pointerId);
+                        row.RemoveFromClassList("job-row-dragging");
+                        dropIndicator.style.display = DisplayStyle.None;
+
+                        if (hasStartedDrag)
+                        {
+                            hasStartedDrag = false;
+                            isDraggingJob = false;
+                            float pointerY = evt.position.y;
+                            int targetSlot = CalculateDropSlot(rowElements, pointerY);
+                            ExecuteDropReorder(crew, index, targetSlot);
+                        }
+                        evt.StopPropagation();
+                    });
+
+                    row.RegisterCallback<PointerCaptureOutEvent>(evt =>
+                    {
+                        if (isPointerDownOnRow || hasStartedDrag)
+                        {
+                            isPointerDownOnRow = false;
+                            hasStartedDrag = false;
+                            isDraggingJob = false;
+                            row.RemoveFromClassList("job-row-dragging");
+                            dropIndicator.style.display = DisplayStyle.None;
+                        }
+                    });
+
+                    row.RegisterCallback<PointerCancelEvent>(evt =>
+                    {
+                        if (isPointerDownOnRow || hasStartedDrag)
+                        {
+                            isPointerDownOnRow = false;
+                            hasStartedDrag = false;
+                            isDraggingJob = false;
+                            row.RemoveFromClassList("job-row-dragging");
+                            dropIndicator.style.display = DisplayStyle.None;
+                        }
+                    });
                 }
             }
 
             container.Add(listElement);
 
-            // Botones compactos para añadir nuevas tareas no presentes
+            // Sección amigable y compacta para añadir tareas a la cola
             VisualElement addSection = new VisualElement();
             addSection.AddToClassList("jobs-add-section");
             addSection.pickingMode = PickingMode.Position;
-
-            Label addLabel = new Label(Localization.T("ui.jobs.add_job"));
-            addLabel.AddToClassList("jobs-add-label");
-            addSection.Add(addLabel);
-
-            VisualElement addButtonsRow = new VisualElement();
-            addButtonsRow.AddToClassList("jobs-add-row");
-            addButtonsRow.pickingMode = PickingMode.Position;
 
             CrewJobType[] allJobs = new[]
             {
@@ -216,27 +369,114 @@ namespace ShiftingWinds
                 CrewJobType.Cook,
                 CrewJobType.Sail,
                 CrewJobType.Scout,
-                CrewJobType.Recreation
+                CrewJobType.Recreation,
+                CrewJobType.Storage,
+                CrewJobType.Study,
+                CrewJobType.Train,
+                CrewJobType.Counsel,
+                CrewJobType.Cartography
             };
 
+            // Filtrar ÚNICAMENTE las tareas cuyas salas/estaciones YA ESTÉN CONSTRUIDAS en el dirigible
+            // y que aún no formen parte de la cola de este tripulante
+            List<CrewJobType> availableBuiltJobs = new List<CrewJobType>();
             for (int j = 0; j < allJobs.Length; j++)
             {
                 CrewJobType candidate = allJobs[j];
-                bool alreadyInQueue = crew.JobPriorities.Contains(candidate);
-
-                Button addBtn = new Button(() =>
+                if (IsJobAvailableOnShip(controller?.State, candidate) && !crew.JobPriorities.Contains(candidate))
                 {
-                    crew.AddJob(candidate);
-                    ReevaluateAndRefresh(crew);
-                }) { text = $"+ {Localization.JobName(candidate)}" };
-                addBtn.AddToClassList("job-add-pill-btn");
-                addBtn.pickingMode = PickingMode.Position;
-                addBtn.SetEnabled(!alreadyInQueue);
-
-                addButtonsRow.Add(addBtn);
+                    availableBuiltJobs.Add(candidate);
+                }
             }
 
-            addSection.Add(addButtonsRow);
+            if (crew.JobPriorities.Count == 0)
+            {
+                // Si la cola está vacía, mostramos directamente los chips de las estaciones construidas disponibles
+                if (availableBuiltJobs.Count > 0)
+                {
+                    Label availableHeader = new Label(Localization.T("ui.jobs.available_header", "ESTACIONES CONSTRUIDAS EN EL BARCO:"));
+                    availableHeader.AddToClassList("jobs-picker-label");
+                    addSection.Add(availableHeader);
+
+                    VisualElement addButtonsRow = new VisualElement();
+                    addButtonsRow.AddToClassList("jobs-add-row");
+                    addButtonsRow.pickingMode = PickingMode.Position;
+
+                    for (int k = 0; k < availableBuiltJobs.Count; k++)
+                    {
+                        CrewJobType candidate = availableBuiltJobs[k];
+                        Button addBtn = new Button(() =>
+                        {
+                            crew.AddJob(candidate);
+                            isAddJobPickerExpanded = false;
+                            ReevaluateAndRefresh(crew);
+                        }) { text = $"+ {GetJobEmoji(candidate)} {Localization.JobName(candidate)}" };
+                        addBtn.AddToClassList("job-add-pill-btn");
+                        addBtn.pickingMode = PickingMode.Position;
+                        addButtonsRow.Add(addBtn);
+                    }
+                    addSection.Add(addButtonsRow);
+                }
+            }
+            else
+            {
+                // Si ya hay tareas en cola, usamos un botón toggle para no tapar ni saturar las opciones asignadas
+                if (availableBuiltJobs.Count == 0)
+                {
+                    Label allAssigned = new Label(Localization.T("ui.jobs.all_assigned", "Todas las tareas construidas asignadas"));
+                    allAssigned.AddToClassList("job-all-assigned-label");
+                    addSection.Add(allAssigned);
+                }
+                else
+                {
+                    Button toggleBtn = new Button(() =>
+                    {
+                        isAddJobPickerExpanded = !isAddJobPickerExpanded;
+                        BuildJobsList(container, crew);
+                    })
+                    {
+                        text = isAddJobPickerExpanded
+                            ? Localization.T("ui.jobs.hide_add", "▲ Ocultar Tareas Disponibles")
+                            : Localization.T("ui.jobs.add_job", "+ Añadir Tarea a la Cola...")
+                    };
+                    toggleBtn.AddToClassList("job-add-toggle-btn");
+                    toggleBtn.pickingMode = PickingMode.Position;
+                    addSection.Add(toggleBtn);
+
+                    if (isAddJobPickerExpanded)
+                    {
+                        VisualElement pickerBox = new VisualElement();
+                        pickerBox.AddToClassList("jobs-picker-box");
+                        pickerBox.pickingMode = PickingMode.Position;
+
+                        Label pickerLabel = new Label(Localization.T("ui.jobs.available_header", "ESTACIONES CONSTRUIDAS EN EL BARCO:"));
+                        pickerLabel.AddToClassList("jobs-picker-label");
+                        pickerBox.Add(pickerLabel);
+
+                        VisualElement addButtonsRow = new VisualElement();
+                        addButtonsRow.AddToClassList("jobs-add-row");
+                        addButtonsRow.pickingMode = PickingMode.Position;
+
+                        for (int k = 0; k < availableBuiltJobs.Count; k++)
+                        {
+                            CrewJobType candidate = availableBuiltJobs[k];
+                            Button addBtn = new Button(() =>
+                            {
+                                crew.AddJob(candidate);
+                                isAddJobPickerExpanded = false;
+                                ReevaluateAndRefresh(crew);
+                            }) { text = $"+ {GetJobEmoji(candidate)} {Localization.JobName(candidate)}" };
+                            addBtn.AddToClassList("job-add-pill-btn");
+                            addBtn.pickingMode = PickingMode.Position;
+                            addButtonsRow.Add(addBtn);
+                        }
+
+                        pickerBox.Add(addButtonsRow);
+                        addSection.Add(pickerBox);
+                    }
+                }
+            }
+
             container.Add(addSection);
         }
 
@@ -255,6 +495,63 @@ namespace ShiftingWinds
 
             UpdateCrewJobsUI(crew);
             Refresh();
+        }
+
+        private static int CalculateDropSlot(List<VisualElement> rows, float pointerY)
+        {
+            if (rows == null || rows.Count == 0)
+                return 0;
+
+            for (int i = 0; i < rows.Count; i++)
+            {
+                VisualElement r = rows[i];
+                float midY = r.worldBound.y + (r.worldBound.height * 0.5f);
+                if (pointerY < midY)
+                    return i;
+            }
+
+            return rows.Count;
+        }
+
+        private static void UpdateDropIndicator(VisualElement listElement, VisualElement dropIndicator, List<VisualElement> rows, int targetSlot)
+        {
+            if (listElement == null || dropIndicator == null || rows == null || rows.Count == 0)
+                return;
+
+            dropIndicator.style.display = DisplayStyle.Flex;
+
+            float indicatorY = 0f;
+            if (targetSlot < rows.Count)
+            {
+                indicatorY = Mathf.Max(0f, rows[targetSlot].layout.y - 2f);
+            }
+            else
+            {
+                VisualElement lastRow = rows[rows.Count - 1];
+                indicatorY = lastRow.layout.y + lastRow.layout.height + 1f;
+            }
+
+            dropIndicator.style.top = indicatorY;
+        }
+
+        private void ExecuteDropReorder(CrewMember crew, int fromIndex, int targetSlot)
+        {
+            if (crew == null || crew.JobPriorities == null || fromIndex < 0 || fromIndex >= crew.JobPriorities.Count)
+                return;
+
+            int insertIndex = targetSlot;
+            if (insertIndex > fromIndex)
+                insertIndex--;
+
+            insertIndex = Mathf.Clamp(insertIndex, 0, crew.JobPriorities.Count - 1);
+
+            if (insertIndex != fromIndex)
+            {
+                CrewJobType movedJob = crew.JobPriorities[fromIndex];
+                crew.JobPriorities.RemoveAt(fromIndex);
+                crew.JobPriorities.Insert(insertIndex, movedJob);
+                ReevaluateAndRefresh(crew);
+            }
         }
     }
 }

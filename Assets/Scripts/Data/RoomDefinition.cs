@@ -10,7 +10,13 @@ namespace ShiftingWinds
         Recreation = 4,
         ExteriorHelm = 5,
         Mast = 6,
-        CrowNest = 7
+        CrowNest = 7,
+        Storage = 8,
+        Library = 9,
+        Gym = 10,
+        Brig = 11,
+        Cartographer = 12,
+        Counselor = 13
     }
 
     /// <summary>

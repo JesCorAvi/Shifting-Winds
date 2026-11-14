@@ -142,6 +142,13 @@ namespace ShiftingWinds
             float cycleSecs = (state.Config != null) ? state.Config.secondsPerCycle : 60f;
             float totalSecs = travelTurns * cycleSecs;
 
+            // Reducción de tiempo de viaje por Inteligencia del Cartógrafo
+            float speedBonus = GetCartographerSpeedBonus(state);
+            if (speedBonus > 0f)
+            {
+                totalSecs = Mathf.Max(5f, totalSecs / (1f + speedBonus));
+            }
+
             state.Map.Travel = new MapTravel
             {
                 FromNodeIndex = state.Map.CurrentNodeIndex,
@@ -368,6 +375,58 @@ namespace ShiftingWinds
 
                 node.mapPosition = originalPos;
             }
+        }
+
+        /// <summary>
+        /// Obtiene el multiplicador de bonificación de velocidad de viaje otorgado por el Cartógrafo según su Inteligencia.
+        /// </summary>
+        public static float GetCartographerSpeedBonus(GameState state)
+        {
+            if (state == null) return 0f;
+
+            RoomState cartographerRoom = state.GetFirstBuiltRoom(RoomType.Cartographer);
+            if (cartographerRoom == null || cartographerRoom.IsBroken)
+                return 0f;
+
+            CrewMember cartographer = cartographerRoom.Workers.Find(w =>
+                w != null && w.IsAlive && !w.IsImprisoned && !w.IsFighting &&
+                w.ActivityState == CrewActivityState.Working);
+
+            if (cartographer == null)
+                return 0f;
+
+            float bonusPerInt = state.Config != null ? state.Config.cartographerTravelSpeedBonusPerInt : 0.04f;
+            return cartographer.Intelligence * bonusPerInt;
+        }
+
+        /// <summary>
+        /// Comprueba si hay un Cartógrafo asignado y capacitado para predecir el próximo giro meteorológico.
+        /// </summary>
+        public static bool CanPredictNextWind(GameState state, out WindPatternDefinition nextPattern)
+        {
+            nextPattern = null;
+            if (state == null || state.Database == null || state.Database.windPatterns == null || state.Database.windPatterns.Count == 0)
+                return false;
+
+            RoomState cartographerRoom = state.GetFirstBuiltRoom(RoomType.Cartographer);
+            if (cartographerRoom == null || cartographerRoom.IsBroken)
+                return false;
+
+            CrewMember cartographer = cartographerRoom.Workers.Find(w =>
+                w != null && w.IsAlive && !w.IsImprisoned && !w.IsFighting &&
+                w.ActivityState == CrewActivityState.Working);
+
+            if (cartographer == null)
+                return false;
+
+            int requiredInt = state.Config != null ? state.Config.cartographerWindPredictionThreshold : 3;
+            if (cartographer.Intelligence < requiredInt)
+                return false;
+
+            int currentPatternIdx = state.Map != null ? state.Map.WindPatternIndex : 0;
+            int nextIdx = (currentPatternIdx + 1) % state.Database.windPatterns.Count;
+            nextPattern = state.Database.windPatterns[nextIdx];
+            return true;
         }
     }
 }

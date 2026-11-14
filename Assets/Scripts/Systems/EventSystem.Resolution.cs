@@ -36,7 +36,7 @@ namespace ShiftingWinds
                     {
                         case CrewStatType.Strength: statVal = c.Strength; break;
                         case CrewStatType.Intelligence: statVal = c.Intelligence; break;
-                        case CrewStatType.Faith: statVal = c.Faith; break;
+                        case CrewStatType.Faith: statVal = Mathf.RoundToInt(c.Faith); break;
                     }
                     if (statVal >= option.minStatValue)
                     {

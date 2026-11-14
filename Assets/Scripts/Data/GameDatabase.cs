@@ -182,6 +182,49 @@ namespace ShiftingWinds
         public Sprite windShiftBannerSprite;
         public AudioClip windShiftAudio;
 
+        [Header("Iconos y Overlays de Estado y Averías (Sustituibles)")]
+        [Tooltip("Overlay o icono visual para sala averiada.")]
+        public Sprite brokenRoomOverlaySprite;
+        [Tooltip("Indicador visual de sala siendo reparada.")]
+        public Sprite repairingRoomIconSprite;
+
+        [Header("Iconos de Estado de Tripulante (Sustituibles)")]
+        [Tooltip("Icono de Fe baja o crítica (Rebeldía).")]
+        public Sprite faithLowIconSprite;
+        [Tooltip("Icono de Trauma alto o severo (Bloqueo en cama).")]
+        public Sprite traumaHighIconSprite;
+        [Tooltip("Icono de tripulante encarcelado en la Cárcel.")]
+        public Sprite imprisonedIconSprite;
+        [Tooltip("Icono de tripulante en sesión de Orientación.")]
+        public Sprite counselingIconSprite;
+        [Tooltip("Icono de tripulante en duelo por pérdida de un allegado.")]
+        public Sprite mourningIconSprite;
+        [Tooltip("Icono indicador de caída de Fe por hambre.")]
+        public Sprite faithDropHungerIconSprite;
+        [Tooltip("Icono indicador de caída de Fe por barco dañado.")]
+        public Sprite faithDropShipDamageIconSprite;
+
+        [Header("Iconos de Relaciones y Navegación (Sustituibles)")]
+        [Tooltip("Icono de pelea activa entre rivales.")]
+        public Sprite rivalFightIconSprite;
+        [Tooltip("Icono de sinergia positiva entre amigos.")]
+        public Sprite friendSynergyIconSprite;
+        [Tooltip("Flecha o indicador de predicción meteorológica del Cartógrafo.")]
+        public Sprite windPredictionArrowSprite;
+
+        public Sprite BrokenRoomOverlay => brokenRoomOverlaySprite != null ? brokenRoomOverlaySprite : GameIconGenerator.BrokenRoomOverlay;
+        public Sprite RepairingRoomIcon => repairingRoomIconSprite != null ? repairingRoomIconSprite : GameIconGenerator.RepairingRoom;
+        public Sprite FaithLowIcon => faithLowIconSprite != null ? faithLowIconSprite : GameIconGenerator.FaithLow;
+        public Sprite TraumaHighIcon => traumaHighIconSprite != null ? traumaHighIconSprite : GameIconGenerator.TraumaHigh;
+        public Sprite ImprisonedIcon => imprisonedIconSprite != null ? imprisonedIconSprite : GameIconGenerator.Imprisoned;
+        public Sprite CounselingIcon => counselingIconSprite != null ? counselingIconSprite : GameIconGenerator.Counseling;
+        public Sprite MourningIcon => mourningIconSprite != null ? mourningIconSprite : GameIconGenerator.Mourning;
+        public Sprite FaithDropHungerIcon => faithDropHungerIconSprite != null ? faithDropHungerIconSprite : GameIconGenerator.FaithDropHunger;
+        public Sprite FaithDropShipDamageIcon => faithDropShipDamageIconSprite != null ? faithDropShipDamageIconSprite : GameIconGenerator.FaithDropShipDamage;
+        public Sprite RivalFightIcon => rivalFightIconSprite != null ? rivalFightIconSprite : GameIconGenerator.RivalFight;
+        public Sprite FriendSynergyIcon => friendSynergyIconSprite != null ? friendSynergyIconSprite : GameIconGenerator.FriendSynergy;
+        public Sprite WindPredictionArrow => windPredictionArrowSprite != null ? windPredictionArrowSprite : GameIconGenerator.WindPredictionArrow;
+
         public RoomDefinition GetStartingRoomAt(int startingIndex)
         {
             if (startingRooms == null || startingIndex < 0 || startingIndex >= startingRooms.Count)

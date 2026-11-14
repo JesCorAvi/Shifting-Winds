@@ -76,7 +76,7 @@ namespace ShiftingWinds.Editor
             };
 
             RoomDefinition bedsStart = CreateRoom(
-                "Beds_Start", RoomType.Beds, "Camarotes", "C",
+                "Beds_Start", RoomType.Beds, "Camas", "C",
                 "Camas y descanso. Marca el tope de tripulación.",
                 new Color(0.31f, 0.26f, 0.40f), 2, 3, 0, false, false);
 
@@ -91,7 +91,7 @@ namespace ShiftingWinds.Editor
                 new Color(0.21f, 0.31f, 0.29f), 2, 0, 0, false, false);
 
             RoomDefinition bedsExtra = CreateRoom(
-                "Beds_Extra", RoomType.Beds, "Camarotes", "C",
+                "Beds_Extra", RoomType.Beds, "Camas", "C",
                 "Añade 2 camas al barco. Sube el tope de tripulación.",
                 new Color(0.31f, 0.26f, 0.40f), 2, 2, 20, true, false);
 
@@ -109,6 +109,36 @@ namespace ShiftingWinds.Editor
                 "Recreation", RoomType.Recreation, "Recreación", "R",
                 "Recupera Ánimo de los asignados y un poco del grupo.",
                 new Color(0.33f, 0.24f, 0.34f), 2, 0, 15, true, false);
+
+            RoomDefinition storage = CreateRoom(
+                "Storage", RoomType.Storage, "Almacenamiento", "A",
+                "Amplía la capacidad máxima de Comida y Materiales del barco.",
+                new Color(0.38f, 0.32f, 0.22f), 1, 0, 15, true, false);
+
+            RoomDefinition library = CreateRoom(
+                "Library", RoomType.Library, "Biblioteca", "B",
+                "Estudio continuo que aumenta permanentemente la Inteligencia.",
+                new Color(0.22f, 0.32f, 0.45f), 2, 0, 20, true, false);
+
+            RoomDefinition gym = CreateRoom(
+                "Gym", RoomType.Gym, "Gimnasio", "G",
+                "Entrenamiento físico que aumenta permanentemente la Fuerza.",
+                new Color(0.48f, 0.22f, 0.20f), 2, 0, 20, true, false);
+
+            RoomDefinition brig = CreateRoom(
+                "Brig", RoomType.Brig, "Cárcel", "J",
+                "Celda de contención para tripulantes rebeldes o disruptivos.",
+                new Color(0.25f, 0.25f, 0.28f), 2, 0, 25, true, false);
+
+            RoomDefinition cartographer = CreateRoom(
+                "Cartographer", RoomType.Cartographer, "Cartógrafo", "M",
+                "Reduce tiempos de viaje y predice la rotación de los vientos.",
+                new Color(0.20f, 0.38f, 0.36f), 1, 0, 25, true, true);
+
+            RoomDefinition counselor = CreateRoom(
+                "Counselor", RoomType.Counselor, "Orientador", "O",
+                "Atención psicológica que estabiliza crisis de Fe y Trauma severo.",
+                new Color(0.42f, 0.38f, 0.25f), 1, 0, 20, true, true);
 
             CrewDefinition elena = CreateCrew("Elena", "Elena", "Vargas", 4, 6, 5, new Color(0.82f, 0.65f, 0.50f), manitas, optimista);
             CrewDefinition marco = CreateCrew("Marco", "Marco", "Ruiz", 7, 3, 4, new Color(0.70f, 0.52f, 0.38f), gymrat, impulsivo);
@@ -146,7 +176,7 @@ namespace ShiftingWinds.Editor
             database.traitCompatibility = traitMatrix;
             database.characterLibrary = charLib;
             database.startingRooms = new List<RoomDefinition> { workshopStart, bedsStart, kitchenStart };
-            database.buildableRooms = new List<RoomDefinition> { bedsExtra, kitchen, workshop, recreation };
+            database.buildableRooms = new List<RoomDefinition> { bedsExtra, kitchen, workshop, recreation, storage, library, gym, brig, cartographer, counselor };
             database.crew = new List<CrewDefinition> { elena, marco, nadia, tomas, lucia };
             database.traits = allTraits;
             database.events = CreateEventAssets();
@@ -385,6 +415,29 @@ namespace ShiftingWinds.Editor
                 room.buildable = buildable;
                 room.unique = unique;
                 EditorUtility.SetDirty(room);
+            }
+
+            if (room.backgroundSprite == null)
+            {
+                string spriteName = null;
+                switch (type)
+                {
+                    case RoomType.Beds: spriteName = "Room_Bunks.png"; break;
+                    case RoomType.Kitchen: spriteName = "Room_Kitchen.png"; break;
+                    case RoomType.Workshop: spriteName = "Room_Workshop.png"; break;
+                    case RoomType.Recreation: spriteName = "Room_Recreation.png"; break;
+                    case RoomType.Storage: spriteName = "Room_Storage.png"; break;
+                    case RoomType.Library: spriteName = "Room_Library.png"; break;
+                    case RoomType.Gym: spriteName = "Room_Gym.png"; break;
+                    case RoomType.Brig: spriteName = "Room_Brig.png"; break;
+                    case RoomType.Cartographer: spriteName = "Room_Cartographer.png"; break;
+                    case RoomType.Counselor: spriteName = "Room_Counselor.png"; break;
+                }
+                if (!string.IsNullOrEmpty(spriteName))
+                {
+                    room.backgroundSprite = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Sprites/Rooms/{spriteName}");
+                    EditorUtility.SetDirty(room);
+                }
             }
 
             return room;

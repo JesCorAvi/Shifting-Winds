@@ -412,6 +412,88 @@ namespace ShiftingWinds
                                 token.Root.style.top = token.CurrentTop + Mathf.Cos(now * 1.1f) * 1.2f;
                                 break;
 
+                            case RoomType.Library:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "📖";
+                                    token.StatusIcon.style.top = -18f;
+                                }
+                                float readBob = Mathf.Sin(now * 1.6f + i * 1.1f) * 1.2f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(2.5f));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + readBob;
+                                break;
+
+                            case RoomType.Gym:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "🏋️";
+                                    token.StatusIcon.style.top = -18f;
+                                }
+                                float gymCycle = Mathf.Sin(now * 3.6f + i * 1.8f);
+                                float gymDip = Mathf.Abs(gymCycle) * 4.0f;
+                                float gymTilt = Mathf.Sign(gymCycle) * 2.5f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(gymTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + gymDip;
+                                break;
+
+                            case RoomType.Cartographer:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "🗺️";
+                                    token.StatusIcon.style.top = -18f;
+                                }
+                                float mapCycle = Mathf.Sin(now * 1.8f + i);
+                                float mapTilt = mapCycle * 3.5f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(mapTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + Mathf.Cos(now * 1.8f) * 1.2f;
+                                break;
+
+                            case RoomType.Counselor:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "🕊️";
+                                    token.StatusIcon.style.top = -18f;
+                                }
+                                float nodTilt = Mathf.Sin(now * 2.0f) * 2.0f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(nodTilt));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + Mathf.Sin(now * 2.0f) * 1.0f;
+                                break;
+
+                            case RoomType.Brig:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "🔒";
+                                    token.StatusIcon.style.top = -18f;
+                                }
+                                float cellSway = Mathf.Sin(now * 1.0f) * 1.5f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(cellSway));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + 2f;
+                                break;
+
+                            case RoomType.Storage:
+                                if (token.StatusIcon != null)
+                                {
+                                    token.StatusIcon.text = "📦";
+                                    token.StatusIcon.style.top = -18f;
+                                }
+                                float boxCycle = Mathf.Sin(now * 2.4f + i * 1.4f);
+                                float boxHop = Mathf.Abs(boxCycle) * 2.2f;
+                                token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                                token.Character.style.rotate = new Rotate(Angle.Degrees(boxCycle * 2.5f));
+                                token.Root.style.left = token.CurrentLeft;
+                                token.Root.style.top = token.CurrentTop + boxHop;
+                                break;
+
                             default:
                                 if (token.StatusIcon != null) token.StatusIcon.text = "";
                                 float idleB = Mathf.Sin(now * 2.2f + i * 1.3f) * 1.2f;

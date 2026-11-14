@@ -58,9 +58,14 @@ namespace ShiftingWinds
             switch (crew.ActivityState)
             {
                 case CrewActivityState.Working:
+                case CrewActivityState.Studying:
+                case CrewActivityState.Training:
+                case CrewActivityState.Counseling:
                     float workEnergyCost = config.workEnergyCostPerSecond * dt;
                     if (crew.HasTrait(TraitId.Manitas))
                         workEnergyCost *= 0.85f;
+                    if (crew.IsTraumaModerate(config))
+                        workEnergyCost *= config.traumaEnergyDrainMultiplier;
                     crew.Energy = Mathf.Clamp(crew.Energy - workEnergyCost, 0f, 100f);
                     break;
 
@@ -74,6 +79,8 @@ namespace ShiftingWinds
 
                 case CrewActivityState.Idle:
                 case CrewActivityState.Eating:
+                case CrewActivityState.Imprisoned:
+                case CrewActivityState.BeingCounseled:
                     float idleRecovery = config.idleEnergyRecoveryPerSecond * dt;
                     crew.Energy = Mathf.Clamp(crew.Energy + idleRecovery, 0f, 100f);
                     break;
@@ -117,6 +124,75 @@ namespace ShiftingWinds
         /// </summary>
         private static void UpdateCrewStateMachine(CrewMember crew, GameState state, GameConfig config, float dt)
         {
+            // 0a. Encarcelamiento: anula cualquier autonomía o rebeldía
+            if (crew.IsImprisoned)
+            {
+                if (crew.ActivityState == CrewActivityState.WalkingToBrig)
+                {
+                    crew.ActivityTimer -= dt;
+                    if (crew.ActivityTimer <= 0f)
+                        crew.ActivityState = CrewActivityState.Imprisoned;
+                }
+                else
+                {
+                    crew.ActivityState = CrewActivityState.Imprisoned;
+                    // Atender necesidades básicas en la celda
+                    if (crew.Hunger < config.criticalHungerThreshold && state.Food > 0)
+                    {
+                        state.Food--;
+                        crew.Hunger = Mathf.Clamp(crew.Hunger + config.eatingHungerRestore, 0f, 100f);
+                    }
+                }
+                return;
+            }
+
+            // 0b. Pelea activa
+            if (crew.IsFighting || crew.ActivityState == CrewActivityState.Fighting)
+                return;
+
+            // 0c. Reparación física de avería localizada
+            if (crew.ActivityState == CrewActivityState.WalkingToBreakdown || crew.ActivityState == CrewActivityState.RepairingBreakdown)
+                return;
+
+            // 0d. Trauma severo: encierro forzado en Camas
+            if (crew.IsTraumaSevere(config))
+            {
+                if (crew.ActivityState == CrewActivityState.Sleeping)
+                {
+                    crew.Energy = 100f;
+                    return;
+                }
+                if (crew.ActivityState == CrewActivityState.WalkingToCabin)
+                {
+                    crew.ActivityTimer -= dt;
+                    if (crew.ActivityTimer <= 0f)
+                        crew.ActivityState = CrewActivityState.Sleeping;
+                    return;
+                }
+
+                RoomState beds = state.GetFirstBedsWithSpace();
+                if (beds != null && !beds.IsBroken)
+                {
+                    if (crew.AssignedRoom != null && crew.AssignedRoom != beds)
+                        crew.AssignedRoom.Unassign(crew);
+
+                    beds.Assign(crew);
+                    crew.TargetRoom = beds;
+                    crew.ActivityState = CrewActivityState.WalkingToCabin;
+                    crew.ActivityTimer = 1.0f;
+                    return;
+                }
+                else
+                {
+                    if (crew.ActivityState == CrewActivityState.Working)
+                    {
+                        if (crew.AssignedRoom != null) crew.AssignedRoom.Unassign(crew);
+                        crew.ActivityState = CrewActivityState.Idle;
+                    }
+                    return;
+                }
+            }
+
             // 1. Estados transicionales activos con temporizador
             if (crew.ActivityState == CrewActivityState.WalkingToKitchen)
             {
@@ -231,8 +307,27 @@ namespace ShiftingWinds
                 crew.ActivityTimer -= dt;
                 if (crew.ActivityTimer <= 0f)
                 {
-                    crew.ActivityState = CrewActivityState.Working;
+                    if (crew.TargetRoom != null && crew.TargetRoom.IsBroken)
+                    {
+                        crew.ActivityState = CrewActivityState.Idle;
+                        EvaluateJobPriorities(crew, state, config);
+                    }
+                    else
+                    {
+                        crew.ActivityState = CrewActivityState.Working;
+                    }
                 }
+                return;
+            }
+
+            // Si la sala en la que está trabajando quedó averiada, abandonar el puesto
+            if (crew.ActivityState == CrewActivityState.Working && crew.AssignedRoom != null && crew.AssignedRoom.IsBroken)
+            {
+                crew.AssignedRoom.Unassign(crew);
+                crew.ActivityState = CrewActivityState.Idle;
+                crew.CurrentJob = null;
+                crew.TargetRoom = null;
+                EvaluateJobPriorities(crew, state, config);
                 return;
             }
 
@@ -250,16 +345,59 @@ namespace ShiftingWinds
         /// </summary>
         public static void EvaluateJobPriorities(CrewMember crew, GameState state, GameConfig config)
         {
-            if (crew == null || !crew.IsAlive || crew.IsOnExpedition)
+            if (crew == null || !crew.IsAlive || crew.IsOnExpedition || crew.IsImprisoned || crew.IsFighting || crew.IsTraumaSevere(config))
                 return;
 
             // Inicializar cola si es nula
             if (crew.JobPriorities == null)
                 crew.JobPriorities = new List<CrewJobType>();
 
-            // Si el tripulante no tiene tareas asignadas en su cola, permanece Idle
+            // Comprobación de rebeldía por Fe baja (moderada o crítica)
+            bool shouldDisobey = false;
+            if (crew.IsFaithCritical(config))
+            {
+                shouldDisobey = true;
+            }
+            else if (crew.IsFaithModerate(config))
+            {
+                shouldDisobey = (Random.value < config.faithDisobeyChance);
+            }
+
+            if (shouldDisobey)
+            {
+                CrewJobType[] allJobs = new[]
+                {
+                    CrewJobType.Helm, CrewJobType.Repair, CrewJobType.Cook,
+                    CrewJobType.Sail, CrewJobType.Scout, CrewJobType.Recreation,
+                    CrewJobType.Study, CrewJobType.Train, CrewJobType.Counsel, CrewJobType.Cartography
+                };
+                int start = Random.Range(0, allJobs.Length);
+                for (int offset = 0; offset < allJobs.Length; offset++)
+                {
+                    CrewJobType randomJob = allJobs[(start + offset) % allJobs.Length];
+                    RoomState freeRoom = FindAvailableRoomForJob(state, randomJob.ToRoomType(), crew);
+                    if (freeRoom != null && !freeRoom.IsBroken)
+                    {
+                        if (crew.AssignedRoom != null) crew.AssignedRoom.Unassign(crew);
+                        freeRoom.Assign(crew);
+                        crew.CurrentJob = randomJob;
+                        crew.TargetRoom = freeRoom;
+                        crew.ActivityState = CrewActivityState.WalkingToStation;
+                        crew.ActivityTimer = 1.0f;
+                        return;
+                    }
+                }
+            }
+
+            // Si el tripulante no tiene tareas asignadas en su cola, permanece en su asignación manual o queda Idle
             if (crew.JobPriorities.Count == 0)
             {
+                if (crew.AssignedRoom != null && crew.AssignedRoom.IsBuilt && !crew.AssignedRoom.IsBroken)
+                {
+                    if (crew.ActivityState == CrewActivityState.WalkingToStation || crew.ActivityState == CrewActivityState.Working)
+                        return;
+                }
+
                 if (crew.ActivityState == CrewActivityState.Working || crew.ActivityState == CrewActivityState.WalkingToStation)
                 {
                     if (crew.AssignedRoom != null)
@@ -336,14 +474,20 @@ namespace ShiftingWinds
             switch (job)
             {
                 case CrewJobType.Repair:
-                    // Si el casco ya está al 100%, la reparación no es prioritaria
-                    return state.Integrity < (state.Config != null ? state.Config.maxIntegrity : 100f);
+                    // Si el casco ya está al 100% y no hay salas averiadas, no es prioritario
+                    return state.Integrity < (state.Config != null ? state.Config.maxIntegrity : 100f) ||
+                           state.AllStations.Any(r => r != null && r.IsBuilt && r.IsBroken);
 
                 case CrewJobType.Helm:
                 case CrewJobType.Cook:
                 case CrewJobType.Sail:
                 case CrewJobType.Scout:
                 case CrewJobType.Recreation:
+                case CrewJobType.Storage:
+                case CrewJobType.Study:
+                case CrewJobType.Train:
+                case CrewJobType.Counsel:
+                case CrewJobType.Cartography:
                 default:
                     return true;
             }
@@ -396,11 +540,11 @@ namespace ShiftingWinds
             float totalFoodPerSecond = 0f;
             foreach (RoomState kitchen in state.BuiltRooms(RoomType.Kitchen))
             {
-                if (kitchen == null) continue;
+                if (kitchen == null || kitchen.IsBroken) continue;
                 for (int i = 0; i < kitchen.Workers.Count; i++)
                 {
                     CrewMember worker = kitchen.Workers[i];
-                    if (worker == null || !worker.IsAlive || worker.ActivityState != CrewActivityState.Working)
+                    if (worker == null || !worker.IsAlive || worker.ActivityState != CrewActivityState.Working || worker.IsFighting)
                         continue;
 
                     float baseAmount = config.foodBasePerWorker + worker.Strength * config.foodPerStrength;
@@ -417,7 +561,7 @@ namespace ShiftingWinds
             if (continuousFoodAccumulator >= 1f)
             {
                 int gained = Mathf.FloorToInt(continuousFoodAccumulator);
-                state.Food += gained;
+                state.AddFood(gained, out int discarded);
                 continuousFoodAccumulator -= gained;
             }
 
@@ -427,11 +571,11 @@ namespace ShiftingWinds
                 float totalRepairPerSecond = 0f;
                 foreach (RoomState workshop in state.BuiltRooms(RoomType.Workshop))
                 {
-                    if (workshop == null) continue;
+                    if (workshop == null || workshop.IsBroken) continue;
                     for (int i = 0; i < workshop.Workers.Count; i++)
                     {
                         CrewMember worker = workshop.Workers[i];
-                        if (worker == null || !worker.IsAlive || worker.ActivityState != CrewActivityState.Working)
+                        if (worker == null || !worker.IsAlive || worker.ActivityState != CrewActivityState.Working || worker.IsFighting)
                             continue;
 
                         float baseRepair = config.repairBasePerWorker + worker.Strength * config.repairPerStrength;

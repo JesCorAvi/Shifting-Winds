@@ -86,9 +86,19 @@ namespace ShiftingWinds
 
             mapRoutes.Clear();
             WindPatternDefinition currentPattern = WindSystem.GetActivePattern(state);
-            mapSubtitle.text = currentPattern != null
+            string baseSubtitle = currentPattern != null
                 ? $"{Localization.WindPatternName(currentPattern)} · {Localization.WindPatternSubtitle(currentPattern)}"
                 : Localization.T("ui.map.subtitle", WindSystem.GetTurnsUntilShift(state));
+
+            // Predicción meteorológica anticipada del Cartógrafo
+            if (MapSystem.CanPredictNextWind(state, out WindPatternDefinition nextPattern))
+            {
+                mapSubtitle.text = $"{baseSubtitle} | 🧭 {Localization.T("ui.map.cartographer_prediction", Localization.WindPatternName(nextPattern))}";
+            }
+            else
+            {
+                mapSubtitle.text = baseSubtitle;
+            }
 
             if (state.Map.Travel != null)
             {

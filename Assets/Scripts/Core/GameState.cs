@@ -8,7 +8,7 @@ namespace ShiftingWinds
     /// Estado completo de la partida del prototipo. Es una clase plana para que
     /// la simulación sea fácil de testear y de guardar en el futuro.
     /// </summary>
-    public class GameState
+    public partial class GameState
     {
         public const int RoomSlotCount = 8;
         private static readonly int[] StartingSlots = { 0, 1, 2 };
@@ -275,6 +275,23 @@ namespace ShiftingWinds
                 return false;
             }
 
+            if (crew.IsImprisoned)
+            {
+                message = Localization.T("brig.cannot_assign_imprisoned", crew.FirstName);
+                return false;
+            }
+
+            if (room.IsBroken)
+            {
+                message = Localization.T("breakdown.cannot_assign_broken", room.DisplayName);
+                return false;
+            }
+
+            if (room.Type == RoomType.Brig)
+            {
+                return TryImprisonCrew(crew, out message);
+            }
+
             if (room.Workers.Contains(crew))
             {
                 message = Localization.T("log.already_in", crew.FirstName, room.DisplayName);
@@ -299,6 +316,26 @@ namespace ShiftingWinds
             }
 
             room.Assign(crew);
+
+            // Sincronizar destino, oficio y estado de desplazamiento
+            crew.TargetRoom = room;
+            CrewJobType? job = CrewJobExtensions.FromRoomType(room.Type);
+            if (job.HasValue)
+            {
+                crew.CurrentJob = job.Value;
+            }
+
+            if (room.Type == RoomType.Beds)
+            {
+                crew.ActivityState = CrewActivityState.WalkingToCabin;
+                crew.ActivityTimer = 1.0f;
+            }
+            else
+            {
+                crew.ActivityState = CrewActivityState.WalkingToStation;
+                crew.ActivityTimer = 1.0f;
+            }
+
             return true;
         }
 
@@ -311,6 +348,12 @@ namespace ShiftingWinds
                 return false;
             }
 
+            if (crew.IsImprisoned)
+            {
+                message = Localization.T("brig.cannot_assign_imprisoned", crew.FirstName);
+                return false;
+            }
+
             if (crew.AssignedRoom == null)
             {
                 message = Localization.T("log.already_deck", crew.FirstName);
@@ -319,6 +362,9 @@ namespace ShiftingWinds
 
             RoomState room = crew.AssignedRoom;
             room.Unassign(crew);
+            crew.TargetRoom = null;
+            crew.CurrentJob = null;
+            crew.ActivityState = CrewActivityState.Idle;
             message = Localization.T("log.unassign", crew.FirstName);
             return true;
         }
@@ -461,6 +507,12 @@ namespace ShiftingWinds
                 CrewMember crew = Crew[i];
                 if (crew.IsAlive)
                     continue;
+
+                // Procesar duelo y trauma en supervivientes antes de podar relaciones
+                CrewMentalHealthSystem.ProcessCrewBereavement(this, crew, Config, null);
+
+                // Anular peleas activas
+                StopFightInvolving(crew);
 
                 if (crew.AssignedRoom != null)
                     crew.AssignedRoom.Unassign(crew);

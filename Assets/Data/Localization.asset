@@ -2444,3 +2444,398 @@ MonoBehaviour:
       resentment takes root.
     spanish: "El intento de mediar empeora todo dr\xE1sticamente. Vuelan acusaciones
       y nace un profundo resentimiento."
+  - key: ui.day
+    english: Day {0}
+    spanish: "D\xEDa {0}"
+  - key: ui.solar.dawn
+    english: Dawn
+    spanish: Amanecer
+  - key: ui.solar.day
+    english: Day
+    spanish: "D\xEDa"
+  - key: ui.solar.dusk
+    english: Dusk
+    spanish: Atardecer
+  - key: ui.solar.night
+    english: Night
+    spanish: Noche
+  - key: ui.food.abbr
+    english: FOD
+    spanish: COM
+  - key: ui.material.abbr
+    english: MAT
+    spanish: MAT
+  - key: ui.people.abbr
+    english: POP
+    spanish: POB
+  - key: ui.morale.abbr
+    english: MOR
+    spanish: MOR
+  - key: ui.integrity.abbr
+    english: INT
+    spanish: INT
+  - key: ui.log.history
+    english: LOG
+    spanish: HISTORIAL
+  - key: ui.log.history_title
+    english: FLIGHT LOG
+    spanish: REGISTRO DE VUELO
+  - key: ui.inspector.title
+    english: CREW INSPECTOR
+    spanish: INSPECTOR DE TRIPULANTE
+  - key: ui.inspector.close
+    english: CLOSE
+    spanish: CERRAR
+  - key: ui.event.no_food
+    english: NOT ENOUGH FOOD
+    spanish: COMIDA INSUFICIENTE
+  - key: ui.event.no_materials
+    english: NOT ENOUGH MATERIALS
+    spanish: MATERIALES INSUFICIENTES
+  - key: ui.event.no_stat
+    english: '{0} {1}+ REQUIRED'
+    spanish: REQUIERE {0} {1}+
+  - key: speed.paused
+    english: PAUSED
+    spanish: EN PAUSA
+  - key: speed.normal
+    english: NORMAL (1x)
+    spanish: NORMAL (1x)
+  - key: speed.fast
+    english: FAST (2x)
+    spanish: "R\xC1PIDO (2x)"
+  - key: speed.ultra
+    english: ULTRA (3x)
+    spanish: ULTRA (3x)
+  - key: job.helm
+    english: Helm
+    spanish: "Tim\xF3n"
+  - key: job.repair
+    english: Workshop
+    spanish: Taller
+  - key: job.cook
+    english: Kitchen
+    spanish: Cocina
+  - key: job.sail
+    english: Mast
+    spanish: "M\xE1stil"
+  - key: job.scout
+    english: Lookout
+    spanish: "Vig\xEDa"
+  - key: job.recreation
+    english: Recreation
+    spanish: "Recreaci\xF3n"
+  - key: job.storage
+    english: Storage
+    spanish: Almacenamiento
+  - key: job.study
+    english: Study
+    spanish: Estudio
+  - key: job.train
+    english: Train
+    spanish: Entrenamiento
+  - key: job.counsel
+    english: Counsel
+    spanish: "Orientaci\xF3n"
+  - key: job.cartography
+    english: Cartography
+    spanish: "Cartograf\xEDa"
+  - key: activity.idle
+    english: Idle on deck
+    spanish: Inactivo en cubierta
+  - key: activity.walking_station
+    english: 'Walking: {0}'
+    spanish: 'Caminando: {0}'
+  - key: activity.working
+    english: 'Working: {0}'
+    spanish: 'Trabajando: {0}'
+  - key: activity.walking_kitchen
+    english: Going to eat in Kitchen
+    spanish: Yendo a comer a la Cocina
+  - key: activity.eating
+    english: Eating in Kitchen
+    spanish: Comiendo en Cocina
+  - key: activity.walking_cabin
+    english: Going to sleep in Cabin
+    spanish: Yendo a dormir a Camarotes
+  - key: activity.sleeping
+    english: Sleeping in Cabin
+    spanish: Durmiendo en Camarotes
+  - key: activity.walking_brig
+    english: Escorted to Brig
+    spanish: "Yendo a la C\xE1rcel"
+  - key: activity.imprisoned
+    english: Locked in Brig
+    spanish: Encarcelado
+  - key: activity.walking_breakdown
+    english: 'Walking to repair: {0}'
+    spanish: 'Yendo a reparar: {0}'
+  - key: activity.repairing_breakdown
+    english: 'Repairing breakdown: {0}'
+    spanish: "Reparando aver\xEDa: {0}"
+  - key: activity.fighting
+    english: Brawling in {0}
+    spanish: Peleando en {0}
+  - key: activity.counseling
+    english: Providing counseling
+    spanish: Orientando a tripulante
+  - key: activity.being_counseled
+    english: In counseling session
+    spanish: "En sesi\xF3n de orientaci\xF3n"
+  - key: activity.studying
+    english: Studying in Library
+    spanish: Estudiando en Biblioteca
+  - key: activity.training
+    english: Training in Gymnasium
+    spanish: Entrenando en Gimnasio
+  - key: assignment.station
+    english: Station
+    spanish: "Estaci\xF3n"
+  - key: ui.room.storage_status
+    english: "Food: {0}/{1} \xB7 Mats: {2}/{3}"
+    spanish: "Comida: {0}/{1} \xB7 Mats: {2}/{3}"
+  - key: ui.room.library_status
+    english: 'Studying: {0} crew'
+    spanish: 'Estudiando: {0} tripulantes'
+  - key: ui.room.gym_status
+    english: 'Training: {0} crew'
+    spanish: 'Entrenando: {0} tripulantes'
+  - key: ui.room.brig_status
+    english: 'Inmates: {0}/{1}'
+    spanish: 'Presos: {0}/{1}'
+  - key: ui.room.cartographer_status
+    english: 'Travel speed: +{0}%'
+    spanish: 'Vel. viaje: +{0}%'
+  - key: ui.room.counselor_status
+    english: 'Active treatment: {0}'
+    spanish: 'En tratamiento: {0}'
+  - key: brig.btn_imprison
+    english: SEND TO BRIG
+    spanish: "ENVIAR A LA C\xC1RCEL"
+  - key: brig.btn_release
+    english: RELEASE
+    spanish: LIBERAR
+  - key: brig.tooltip_imprison
+    english: Confine this crew member to suppress disruptive behavior.
+    spanish: Encierra a este tripulante para contener conductas disruptivas.
+  - key: brig.tooltip_release
+    english: Release this crew member from confinement.
+    spanish: Libera a este tripulante de su encierro.
+  - key: brig.tooltip_no_space
+    english: No operational Brig built or no vacant cell.
+    spanish: "No hay C\xE1rcel operativa o no quedan celdas libres."
+  - key: breakdown.broken_label
+    english: BROKEN
+    spanish: AVERIADA
+  - key: breakdown.repairing_progress
+    english: REPAIRING ({0}%)
+    spanish: REPARANDO ({0}%)
+  - key: status.imprisoned
+    english: Imprisoned
+    spanish: Encarcelado
+  - key: status.imprisoned_desc
+    english: Confined to the Brig. Autonomy suspended.
+    spanish: "Encerrado en la C\xE1rcel. Autonom\xEDa suspendida."
+  - key: status.faith_critical
+    english: Faith Crisis
+    spanish: Crisis de Fe
+  - key: status.faith_critical_desc
+    english: Completely ignores orders in Job Priorities.
+    spanish: Ignora totalmente las tareas asignadas.
+  - key: status.faith_moderate
+    english: Low Faith
+    spanish: Fe Baja
+  - key: status.faith_moderate_desc
+    english: May occasionally disobey assigned job orders.
+    spanish: Puede desobedecer ocasionalmente las tareas asignadas.
+  - key: status.trauma_severe
+    english: Severe Trauma
+    spanish: Trauma Severo
+  - key: status.trauma_severe_desc
+    english: Confined to bunks in deep psychological distress.
+    spanish: "Postrado en la cama por colapso psicol\xF3gico."
+  - key: status.trauma_moderate
+    english: Moderate Trauma
+    spanish: Trauma Moderado
+  - key: status.trauma_moderate_desc
+    english: Drains energy significantly faster while working.
+    spanish: "Consume energ\xEDa m\xE1s r\xE1pido al trabajar."
+  - key: status.counseling
+    english: Counseling
+    spanish: "Orientaci\xF3n"
+  - key: status.counseling_desc
+    english: Receiving psychiatric therapy from the ship's counselor.
+    spanish: "En terapia psicol\xF3gica con el orientador del dirigible."
+  - key: status.mourning
+    english: In Mourning
+    spanish: De Luto
+  - key: status.mourning_desc
+    english: Grieving the loss of a fallen companion.
+    spanish: "Afligido por la muerte de un compa\xF1ero cercano."
+  - key: status.faith_drop_hunger
+    english: Starving
+    spanish: Hambre Extrema
+  - key: status.faith_drop_hunger_desc
+    english: Faith is eroding due to prolonged food scarcity.
+    spanish: La Fe se erosiona por la escasez prolongada de comida.
+  - key: status.faith_drop_damage
+    english: Hull Critical
+    spanish: Casco en Peligro
+  - key: status.faith_drop_damage_desc
+    english: Faith is eroding due to catastrophic hull conditions.
+    spanish: "La Fe se erosiona por el estado cr\xEDtico del casco."
+  - key: status.fighting
+    english: Brawling
+    spanish: Peleando
+  - key: status.fighting_desc
+    english: Engaged in a violent room brawl with a rival.
+    spanish: Enzarzado en una violenta pelea de sala con un rival.
+  - key: status.friend_synergy
+    english: Synergy
+    spanish: Sinergia
+  - key: status.friend_synergy_desc
+    english: 'Cooperating with a friend: productivity and morale bonus.'
+    spanish: "Trabajando con un amigo: bonificaci\xF3n de producci\xF3n y moral."
+  - key: ui.map.cartographer_prediction
+    english: 'Next Wind Shift: {0}'
+    spanish: "Pr\xF3ximo Viento: {0}"
+  - key: storage.food_capped
+    english: Food capacity reached ({0}). Production paused.
+    spanish: "Capacidad de comida alcanzada ({0}). Producci\xF3n pausada."
+  - key: storage.materials_capped
+    english: Materials capacity reached ({0}).
+    spanish: Capacidad de materiales alcanzada ({0}).
+  - key: study.intelligence_up
+    english: '{0} gained +1 Intelligence!'
+    spanish: "\xA1{0} ha ganado +1 Inteligencia!"
+  - key: gym.strength_up
+    english: '{0} gained +1 Strength!'
+    spanish: "\xA1{0} ha ganado +1 Fuerza!"
+  - key: ui.jobs.title
+    english: JOBS & PRIORITIES
+    spanish: PRIORIDADES DE TRABAJO
+  - key: ui.jobs.add_job
+    english: 'ADD JOB TO QUEUE:'
+    spanish: "A\xD1ADIR TAREA A LA COLA:"
+  - key: ui.jobs.empty
+    english: No jobs assigned. Add tasks below.
+    spanish: "Sin tareas asignadas. A\xF1ade tareas abajo."
+  - key: ui.location.traveling_countdown
+    english: "{0} \u2014 Arrival: {1} ({2}%)"
+    spanish: "{0} \u2014 Llegada: {1} ({2}%)"
+  - key: ui.map.traveling_time
+    english: "TRAVELING \xB7 {0}"
+    spanish: "VIAJANDO \xB7 {0}"
+  - key: ui.map.status.traveling_time
+    english: "Under way to {0} \xB7 ETA {1} ({2} turns)."
+    spanish: "En camino a {0} \xB7 Llegada en {1} ({2} turnos)."
+  - key: ui.map.tooltip.in_flight_time
+    english: 'In flight to {0}
+
+      ETA: {1} ({2} turns)'
+    spanish: 'En vuelo hacia {0}
+
+      Llegada estimada en {1} ({2} turnos)'
+  - key: ui.map.tooltip.route_time
+    english: "{0} {1} ({2} \xB7 ~{3})"
+    spanish: "{0} {1} ({2} \xB7 ~{3})"
+  - key: room.storage.name
+    english: Storage Bay
+    spanish: Almacenamiento
+  - key: room.storage.desc
+    english: Expands maximum storage capacity for Food and Materials.
+    spanish: "Ampl\xEDa la capacidad m\xE1xima de almac\xE9n para Comida y Materiales."
+  - key: room.library.name
+    english: Library
+    spanish: Biblioteca
+  - key: room.library.desc
+    english: Crew studying here permanently increases their Intelligence (SHIFT).
+    spanish: "Los tripulantes que estudian aqu\xED aumentan su Inteligencia permanentemente."
+  - key: room.gym.name
+    english: Gymnasium
+    spanish: Gimnasio
+  - key: room.gym.desc
+    english: Crew training here permanently increases their Strength (SHIFT).
+    spanish: "Los tripulantes que entrenan aqu\xED aumentan su Fuerza permanentemente."
+  - key: room.brig.name
+    english: Brig
+    spanish: "C\xE1rcel"
+  - key: room.brig.desc
+    english: Containment cell for rebellious crew members. Disables autonomy until
+      released.
+    spanish: "Celda de contenci\xF3n para tripulantes rebeldes. Anula su autonom\xEDa
+      hasta su liberaci\xF3n."
+  - key: room.cartographer.name
+    english: Cartographer's Office
+    spanish: "Cart\xF3grafo"
+  - key: room.cartographer.desc
+    english: Scales with Intelligence to speed up air travel and predict wind shift
+      directions.
+    spanish: "Escala con Inteligencia para acelerar viajes a\xE9reos y predecir la
+      direcci\xF3n del viento."
+  - key: room.counselor.name
+    english: Counselor's Quarters
+    spanish: Orientador
+  - key: room.counselor.desc
+    english: An assigned counselor rapidly treats critical Faith loss and severe
+      Trauma.
+    spanish: "Un orientador asignado rehabilita con rapidez la Fe cr\xEDtica y el
+      Trauma severo."
+  - key: event.stat.hunger
+    english: hunger
+    spanish: hambre
+  - key: event.effect.travel_turns
+    english: Travel time {0} turns
+    spanish: Tiempo de viaje {0} turnos
+  - key: event.effect.wind_shift
+    english: Sudden wind current shift!
+    spanish: "\xA1Cambio repentino de corrientes de viento!"
+  - key: event.effect.room_damaged
+    english: 'Room damaged: {0}'
+    spanish: 'Sala averiada: {0}'
+  - key: ui.event.random_room
+    english: Random room
+    spanish: Sala aleatoria
+  - key: event.effect.crew_killed
+    english: '{0} was lost!'
+    spanish: "\xA1{0} ha perecido!"
+  - key: event.effect.random_killed
+    english: A crew member was lost!
+    spanish: "\xA1Un tripulante ha ca\xEDdo al vac\xEDo!"
+  - key: event.effect.trait_granted
+    english: '{0} gained trait: {1}'
+    spanish: '{0} adquiere el rasgo: {1}'
+  - key: event.effect.trait_removed
+    english: '{0} lost trait: {1}'
+    spanish: '{0} pierde el rasgo: {1}'
+  - key: event.effect.pair_stat
+    english: Couple {0} {1}
+    spanish: 'Pareja: {0} {1}'
+  - key: event.effect.cost_food
+    english: -{0} Food
+    spanish: -{0} Comida
+  - key: event.effect.cost_materials
+    english: -{0} Materials
+    spanish: -{0} Materiales
+  - key: event.effect.stat_check
+    english: '{0} {1}+'
+    spanish: '{0} {1}+'
+  - key: event.effect.chance
+    english: '{0}% success chance'
+    spanish: "{0}% prob. de \xE9xito"
+  - key: event.stat.strength
+    english: Strength
+    spanish: Fuerza
+  - key: event.stat.intelligence
+    english: Intelligence
+    spanish: Inteligencia
+  - key: event.stat.faith
+    english: Faith
+    spanish: Fe
+  - key: log.new_day
+    english: "\u2014 Day {0} Dawns \u2014"
+    spanish: "\u2014 Amanece el D\xEDa {0} \u2014"
+  - key: log.wind_shift_imminent
+    english: 'Notice: Atmospheric pressure fluctuates. Wind shift imminent!'
+    spanish: "Aviso: La presi\xF3n atmosf\xE9rica fluct\xFAa. \xA1Giro de vientos
+      inminente!"

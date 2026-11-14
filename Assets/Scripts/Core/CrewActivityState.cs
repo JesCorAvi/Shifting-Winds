@@ -11,6 +11,15 @@ namespace ShiftingWinds
         WalkingToKitchen = 3,
         Eating = 4,
         WalkingToCabin = 5,
-        Sleeping = 6
+        Sleeping = 6,
+        WalkingToBrig = 7,
+        Imprisoned = 8,
+        WalkingToBreakdown = 9,
+        RepairingBreakdown = 10,
+        Fighting = 11,
+        Counseling = 12,
+        BeingCounseled = 13,
+        Studying = 14,
+        Training = 15
     }
 }

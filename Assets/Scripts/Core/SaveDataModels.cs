@@ -58,6 +58,9 @@ namespace ShiftingWinds
         public List<SavedRelationshipData> relationships = new List<SavedRelationshipData>();
         public SavedMapData map = new SavedMapData();
         public SavedStatsData stats = new SavedStatsData();
+        public List<SavedStorageItemData> storedItems = new List<SavedStorageItemData>();
+        public List<SavedFightData> activeFights = new List<SavedFightData>();
+        public List<string> processedBereavementDeaths = new List<string>();
     }
 
     [Serializable]
@@ -70,6 +73,7 @@ namespace ShiftingWinds
         public float energy;
         public float morale;
         public float trauma;
+        public float faith = 80f;
 
         public int baseStrength = 3;
         public int baseIntelligence = 3;
@@ -79,6 +83,11 @@ namespace ShiftingWinds
         public bool isOnExpedition;
         public int expeditionTurnsRemaining;
         public int assignedSlotIndex = -1; // 0..7 salas interiores, 100 timón, 101 mástil, 102 vigía, -1 desasignado
+
+        public bool isImprisoned;
+        public float studyProgress;
+        public float trainProgress;
+        public bool isFighting;
 
         public CrewAppearance appearance;
         public List<string> customTraitIds = new List<string>();
@@ -94,6 +103,8 @@ namespace ShiftingWinds
         public bool isBuilt;
         public string roomType;
         public int instanceNumber = 1;
+        public bool isBroken;
+        public float repairProgress;
     }
 
     [Serializable]

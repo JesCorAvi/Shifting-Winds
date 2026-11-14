@@ -9,7 +9,7 @@ namespace ShiftingWinds
     /// Sistema de Guardado y Carga de Partida para Shifting Winds con 4 Ranuras independientes.
     /// Serializa el estado de la partida a JSON en persistentDataPath.
     /// </summary>
-    public static class SaveSystem
+    public static partial class SaveSystem
     {
         public const int SlotCount = 4;
         private const string LegacySaveFileName = "shifting_winds_save.json";
@@ -201,7 +201,9 @@ namespace ShiftingWinds
                             slotIndex = r.SlotIndex,
                             isBuilt = r.IsBuilt,
                             roomType = r.Definition != null ? r.Definition.type.ToString() : "",
-                            instanceNumber = r.InstanceNumber
+                            instanceNumber = r.InstanceNumber,
+                            isBroken = r.IsBroken,
+                            repairProgress = r.RepairProgress
                         });
                     }
                 }
@@ -217,7 +219,9 @@ namespace ShiftingWinds
                             slotIndex = s.SlotIndex,
                             isBuilt = s.IsBuilt,
                             roomType = s.Definition != null ? s.Definition.type.ToString() : "",
-                            instanceNumber = s.InstanceNumber
+                            instanceNumber = s.InstanceNumber,
+                            isBroken = s.IsBroken,
+                            repairProgress = s.RepairProgress
                         });
                     }
                 }
@@ -243,6 +247,7 @@ namespace ShiftingWinds
                             energy = c.Energy,
                             morale = c.Morale,
                             trauma = c.Trauma,
+                            faith = c.Faith,
                             baseStrength = c.BaseStrength,
                             baseIntelligence = c.BaseIntelligence,
                             baseFaith = c.BaseFaith,
@@ -251,7 +256,11 @@ namespace ShiftingWinds
                             expeditionTurnsRemaining = c.ExpeditionTurnsRemaining,
                             assignedSlotIndex = assignedIndex,
                             appearance = c.Appearance != null ? c.Appearance.Clone() : null,
-                            definitionId = c.Definition != null ? c.Definition.name : ""
+                            definitionId = c.Definition != null ? c.Definition.name : "",
+                            isImprisoned = c.IsImprisoned,
+                            studyProgress = c.StudyProgress,
+                            trainProgress = c.TrainProgress,
+                            isFighting = c.IsFighting
                         };
 
                         if (c.CustomTraits != null)
@@ -355,6 +364,8 @@ namespace ShiftingWinds
                     data.stats.maxThreatTier = state.Stats.MaxThreatTier;
                 }
 
+                SaveExtraFacilitiesData(state, data);
+
                 string savePath = GetSaveFilePath(slotIndex);
                 string json = JsonUtility.ToJson(data, true);
                 File.WriteAllText(savePath, json);
@@ -430,11 +441,24 @@ namespace ShiftingWinds
                         SavedRoomData srd = data.rooms[i];
                         if (srd.isBuilt && !string.IsNullOrEmpty(srd.roomType))
                         {
-                            RoomDefinition def = FindRoomDefinition(database, srd.roomType);
-                            if (def != null)
+                            // Migración: Retirada de Timón interior
+                            if (srd.roomType == "Helm" || srd.roomType == "ExteriorHelm")
                             {
-                                room.Definition = def;
-                                room.InstanceNumber = srd.instanceNumber;
+                                room.Definition = null;
+                                room.InstanceNumber = 1;
+                                room.IsBroken = false;
+                            }
+                            else
+                            {
+                                string lookupType = srd.roomType == "Camarotes" ? "Beds" : srd.roomType;
+                                RoomDefinition def = FindRoomDefinition(database, lookupType);
+                                if (def != null)
+                                {
+                                    room.Definition = def;
+                                    room.InstanceNumber = srd.instanceNumber;
+                                    room.IsBroken = srd.isBroken;
+                                    room.RepairProgress = srd.repairProgress;
+                                }
                             }
                         }
                     }
@@ -442,6 +466,14 @@ namespace ShiftingWinds
 
                 // Asegurar que las estaciones exteriores existen y están limpias
                 state.InitExteriorStations();
+                if (data.exteriorStations != null)
+                {
+                    for (int i = 0; i < data.exteriorStations.Count && i < state.ExteriorStations.Count; i++)
+                    {
+                        state.ExteriorStations[i].IsBroken = data.exteriorStations[i].isBroken;
+                        state.ExteriorStations[i].RepairProgress = data.exteriorStations[i].repairProgress;
+                    }
+                }
 
                 // Restaurar Tripulantes
                 state.Crew.Clear();
@@ -462,12 +494,17 @@ namespace ShiftingWinds
                         Energy = sc.energy,
                         Morale = sc.morale,
                         Trauma = sc.trauma,
+                        Faith = sc.faith > 0.01f ? sc.faith : (database.config != null ? database.config.startingFaith : 80f),
                         BaseStrength = sc.baseStrength,
                         BaseIntelligence = sc.baseIntelligence,
                         BaseFaith = sc.baseFaith,
                         BaseMaxHealth = sc.baseMaxHealth,
                         IsOnExpedition = sc.isOnExpedition,
-                        ExpeditionTurnsRemaining = sc.expeditionTurnsRemaining
+                        ExpeditionTurnsRemaining = sc.expeditionTurnsRemaining,
+                        IsImprisoned = sc.isImprisoned,
+                        StudyProgress = sc.studyProgress,
+                        TrainProgress = sc.trainProgress,
+                        IsFighting = sc.isFighting
                     };
 
                     if (sc.appearance != null)
@@ -641,6 +678,8 @@ namespace ShiftingWinds
                     state.Stats.TravelTurns = data.stats.travelTurns;
                     state.Stats.MaxThreatTier = data.stats.maxThreatTier;
                 }
+
+                RestoreExtraFacilitiesData(state, data);
 
                 Debug.Log($"[SaveSystem] Partida '{state.ShipName}' (Turno {state.Turn}, {state.Crew.Count} tripulantes) cargada correctamente.");
                 return true;

@@ -55,7 +55,9 @@ namespace ShiftingWinds
             }
 
             buildRowsContainer.Clear();
-            for (int i = 0; i < BuildRoomCount; i++)
+            buildRows.Clear();
+            int roomCount = (database != null && database.buildableRooms != null && database.buildableRooms.Count > 0) ? database.buildableRooms.Count : BuildRoomCount;
+            for (int i = 0; i < roomCount; i++)
             {
                 VisualElement element = InstantiateRoot(buildRowTemplate, "build-row");
                 element.name = $"build-row-{i}";
