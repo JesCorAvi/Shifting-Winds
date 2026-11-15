@@ -4324,6 +4324,50 @@
     opacity: 0;
 }
 
+/* =========================================================================
+   CAPA DE CUERDAS DE EXPEDICIÓN Y DESCENSO / ASCENSO
+   ========================================================================= */
+.expedition-rope-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: visible;
+}
+
+.expedition-rope-unit {
+    position: absolute;
+    overflow: visible;
+    transform-origin: 50% 0;
+}
+
+.expedition-rope-cleat {
+    position: absolute;
+    top: 0;
+    left: -4px;
+    width: 14px;
+    height: 10px;
+    background-color: #4a3319;
+    border-radius: 3px;
+    border-width: 1px;
+    border-color: #7d5a36;
+}
+
+.expedition-rope-line {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 6px;
+    background-color: #c49a5b;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-left-color: #8f6530;
+    border-right-color: #e6be7e;
+    border-radius: 2px;
+}
+
+
 
 
 

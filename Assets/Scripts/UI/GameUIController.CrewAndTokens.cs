@@ -72,9 +72,15 @@ namespace ShiftingWinds
             for (int i = 0; i < crewTokens.Count; i++)
             {
                 CrewTokenUI token = crewTokens[i];
-                if (token.Crew == null || token.Crew.IsOnExpedition)
+                if (token.Crew == null || (token.Crew.IsOnExpedition && !IsRopeAnimationActive(token.Crew)))
                 {
                     token.Root.style.display = DisplayStyle.None;
+                    continue;
+                }
+
+                if (IsRopeAnimationActive(token.Crew))
+                {
+                    // La posición y animación del tripulante en la cuerda la gestiona ExpeditionRopes
                     continue;
                 }
 
@@ -93,7 +99,7 @@ namespace ShiftingWinds
 
                 Vector2 target;
                 RoomState activeRoom = token.Crew.AssignedRoom ?? token.Crew.TargetRoom;
-                bool isAssigned = activeRoom != null && activeRoom.IsBuilt;
+                bool isAssigned = !token.Crew.IsOnExpedition && activeRoom != null && activeRoom.IsBuilt;
                 bool isExteriorStation = isAssigned && (activeRoom.Type == RoomType.ExteriorHelm 
                                                     || activeRoom.Type == RoomType.Mast 
                                                     || activeRoom.Type == RoomType.CrowNest);
@@ -101,7 +107,7 @@ namespace ShiftingWinds
                 // Si el cocinero está en una fase activa de pesca (desplazándose o pescando en cubierta),
                 // la máquina de estados de pesca gestiona de forma exclusiva su posición suave, rotación y kit,
                 // evitando conflictos con el bucle estándar de salas y evitando teletransportes al hacer Refresh.
-                if (!isMainMenuActive && isAssigned && token.Crew.AssignedRoom.Type == RoomType.Kitchen && IsCookInActiveFishingRoutine(token.Crew))
+                if (!isMainMenuActive && isAssigned && token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.Type == RoomType.Kitchen && IsCookInActiveFishingRoutine(token.Crew))
                 {
                     UpdateActiveCookFishingToken(token, now, smoothElevation, deckElevationShift);
                     continue;
@@ -308,7 +314,8 @@ namespace ShiftingWinds
 
                             case RoomType.Kitchen:
                                 token.HideFishingKit();
-                                CookRoutineData cookData = GetOrCreateCookRoutine(token.Crew, token.Crew.AssignedRoom.Workers.IndexOf(token.Crew));
+                                int cookIdx = (token.Crew.AssignedRoom != null) ? token.Crew.AssignedRoom.Workers.IndexOf(token.Crew) : 0;
+                                CookRoutineData cookData = GetOrCreateCookRoutine(token.Crew, Mathf.Max(0, cookIdx));
                                 if (cookData != null && cookData.phase == CookFishingPhase.CookingCatch)
                                 {
                                     float prepHop = Mathf.Abs(Mathf.Sin(now * 9f + i)) * 3.4f;

@@ -375,8 +375,9 @@ namespace ShiftingWinds
 
             if (isLanded)
             {
-                targetTop = 145f;
-                targetTilt = 0f;
+                float windBob = Mathf.Sin(now * 1.8f) * 2f;
+                targetTop = 80f + Mathf.Sin(now * 1.1f) * 4.5f + windBob;
+                targetTilt = Mathf.Sin(now * 0.9f) * 0.35f;
             }
             else
             {

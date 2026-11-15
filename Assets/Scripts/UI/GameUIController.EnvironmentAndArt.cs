@@ -135,84 +135,27 @@ namespace ShiftingWinds
             shipElement.style.height = shipSize.y;
             shipElement.style.left = (ReferenceWidth - shipSize.x) * 0.5f;
 
-            bool isLanded = state != null && state.Map != null && state.Map.IsLanded && state.Map.Travel == null;
-            Sprite deepSky = null;
-            Sprite foreSky = null;
-
-            if (isLanded)
+            // El dirigible vuela y flota majestuoso en el cielo en todo momento (no aterriza en el suelo)
+            if (database != null && database.shipBalloonSprite != null && database.shipInteriorHullSprite != null)
             {
-                // shipElement.style.top gestionado fluidamente por AnimateEnvironment
-                if (database.shipLandedSprite != null)
-                    shipElement.style.backgroundImage = new StyleBackground(database.shipLandedSprite);
-                else if (database.shipHullSprite != null)
-                    shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
-
-                MapNodeDefinition currentNode = MapSystem.GetNodeDefinition(state, state.Map.CurrentNodeIndex);
-                BiomeDefinition biome = currentNode != null ? currentNode.biome : null;
-
-                if (biome != null)
-                {
-                    if (biome.backgroundSky != null)
-                    {
-                        deepSky = biome.backgroundSky;
-                        foreSky = null;
-                    }
-                    else
-                    {
-                        sky.style.backgroundColor = biome.ambientColor;
-                    }
-
-                    if (groundElement != null)
-                    {
-                        groundElement.AddToClassList("is-visible");
-                        if (biome.groundLandscape != null)
-                        {
-                            groundElement.style.backgroundImage = new StyleBackground(biome.groundLandscape);
-                        }
-                        else
-                        {
-                            groundElement.style.backgroundImage = StyleKeyword.None;
-                            groundElement.style.backgroundColor = biome.groundColor;
-                        }
-                    }
-                }
+                shipElement.style.backgroundImage = StyleKeyword.None;
+                if (shipBalloon != null) shipBalloon.style.backgroundImage = new StyleBackground(database.shipBalloonSprite);
+                if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = new StyleBackground(database.shipInteriorHullSprite);
             }
-            else
+            else if (database != null && database.shipHullSprite != null)
             {
-                shipElement.style.top = 80f;
-                if (database != null && database.shipBalloonSprite != null && database.shipInteriorHullSprite != null)
-                {
-                    shipElement.style.backgroundImage = StyleKeyword.None;
-                    if (shipBalloon != null) shipBalloon.style.backgroundImage = new StyleBackground(database.shipBalloonSprite);
-                    if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = new StyleBackground(database.shipInteriorHullSprite);
-                }
-                else if (database != null && database.shipHullSprite != null)
-                {
-                    shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
-                }
-
-                if (database != null)
-                {
-                    deepSky = database.TerrainDeep;
-                    foreSky = database.TerrainFore;
-                }
-                else
-                {
-                    sky.style.backgroundColor = new Color(0.66f, 0.71f, 0.96f, 1f);
-                }
-
-                if (groundElement != null)
-                    groundElement.RemoveFromClassList("is-visible");
+                shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
             }
+
+            if (database == null)
+            {
+                sky.style.backgroundColor = new Color(0.66f, 0.71f, 0.96f, 1f);
+            }
+
+            if (groundElement != null)
+                groundElement.RemoveFromClassList("is-visible");
 
             ApplyLandscapeSprites();
-
-            // Override with biome if landed
-            if (isLanded && deepSky != null)
-            {
-                if (skyDeepTile0 != null) skyDeepTile0.style.backgroundImage = new StyleBackground(deepSky);
-                if (skyDeepTile1 != null) skyDeepTile1.style.backgroundImage = new StyleBackground(deepSky);
-            }
 
             sky.style.backgroundImage = StyleKeyword.None;
         }

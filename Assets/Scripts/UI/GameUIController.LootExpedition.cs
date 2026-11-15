@@ -149,10 +149,16 @@ namespace ShiftingWinds
             if (lootSelection.Count == 0)
                 return;
 
-            if (controller.StartLoot(new List<CrewMember>(lootSelection)))
+            List<CrewMember> chosen = new List<CrewMember>(lootSelection);
+            if (controller.StartLoot(chosen))
+            {
                 HideLoot();
+                TriggerRopeDescent(chosen);
+            }
             else
+            {
                 RefreshLootModal();
+            }
         }
     }
 }

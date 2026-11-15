@@ -135,6 +135,7 @@ namespace ShiftingWinds
             exteriorHullOpacity = 0f;
 
             Refresh();
+            InitializeExpeditionRopes();
             RefreshMainMenu();
 
             if (controller != null && controller.State != null)
@@ -172,11 +173,12 @@ namespace ShiftingWinds
             float simDt = dt * simSpeed;
             AnimateEnvironment(simDt, dt);
             AnimateTokens(simDt);
+            UpdateExpeditionRopes(simDt > 0f ? simDt : dt);
 
             if (!isMainMenuActive && controller != null && controller.State != null)
             {
                 UpdateTopBarHUD(controller.State);
-                if (controller.HasPendingEvent && !IsOpen(eventModal))
+                if (controller.HasPendingEvent && !IsOpen(eventModal) && !IsRopeAscentActive())
                 {
                     UpdateEventModal(controller.State);
                 }
