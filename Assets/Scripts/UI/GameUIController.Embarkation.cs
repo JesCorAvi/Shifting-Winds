@@ -610,6 +610,7 @@ namespace ShiftingWinds
             }
 
             state.IsInitialEmbarkationPending = false;
+            state.DayTimeNormalized = 0.25f; // Comienza al amanecer (06:00 AM) del Día 1
             controller.AddLog(Localization.T("log.embark_success", state.ShipName));
 
             // Guardar automáticamente la nueva expedición en la ranura activa

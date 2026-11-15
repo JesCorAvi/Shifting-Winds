@@ -233,17 +233,21 @@ namespace ShiftingWinds
 
             float speedMult = isTraveling ? 2.6f : (isLanded ? 0.25f : 1.0f);
 
-            if (simDt > 0f)
-                simulatedEnvTime += simDt;
-
+            if (simDt > 0f) simulatedEnvTime += simDt;
             float now = isMainMenuActive ? Time.time : simulatedEnvTime;
-
-            // Suavizado dinámico del paneo de cámara (utiliza unscaledDt para responder al ratón aun en pausa)
             currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, unscaledDt * 14f);
+
+            GameConfig cfg = (state != null && state.Config != null) ? state.Config : (database != null ? database.config : null);
+
+            // En pantalla de inicio, el tiempo circadiano avanza a x1 (velocidad normal serena)
+            if (isMainMenuActive && state != null)
+            {
+                float daySecs = (cfg != null && cfg.secondsPerDay > 0f) ? cfg.secondsPerDay : 180f;
+                state.DayTimeNormalized = (state.DayTimeNormalized + unscaledDt / daySecs) % 1.0f;
+            }
 
             // Evaluación del ciclo solar atmosférico multicapa
             float inGameHour = state != null ? state.InGameHour : 12f;
-            GameConfig cfg = (state != null && state.Config != null) ? state.Config : (database != null ? database.config : null);
             SolarLayerTints tints = AtmosphericLightingSystem.EvaluateSolarTints(inGameHour, cfg);
             RimLightingTints rim = AtmosphericGradientSystem.EvaluateRimLighting(inGameHour, cfg);
 
