@@ -23,6 +23,8 @@ namespace ShiftingWinds
         public static Sprite RivalFight => GetOrCreate("rival_fight", new Color(0.95f, 0.20f, 0.20f, 1f), "X");
         public static Sprite FriendSynergy => GetOrCreate("friend_synergy", new Color(0.20f, 0.85f, 0.40f, 1f), "*");
         public static Sprite WindPredictionArrow => GetOrCreate("wind_arrow", new Color(0.30f, 0.75f, 0.95f, 1f), ">");
+        public static Sprite MaterialIcon => GetOrCreate("material_icon", new Color(0.92f, 0.72f, 0.28f, 1f), "M");
+        public static Sprite WarningIcon => GetOrCreate("warning_icon", new Color(0.92f, 0.28f, 0.22f, 1f), "!");
 
         public static Sprite GetRoomIcon(RoomType type)
         {

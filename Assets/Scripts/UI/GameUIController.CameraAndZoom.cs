@@ -103,12 +103,14 @@ namespace ShiftingWinds
                 targetElevation = 1f;
             }
             UpdateViewButtonsState();
+            NotifyTutorialCameraMoved();
         }
 
         private void SetTargetZoom(float zoom)
         {
             targetZoom = Mathf.Clamp(zoom, MinZoom, MaxZoom);
             UpdateViewButtonsState();
+            NotifyTutorialCameraMoved();
         }
 
         private void UpdateViewButtonsState()

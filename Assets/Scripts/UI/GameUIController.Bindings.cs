@@ -15,6 +15,8 @@ namespace ShiftingWinds
             integrityLabel = root.Q<Label>("integrity-label");
             phaseLabel = root.Q<Label>("phase-label");
             logTitle = root.Q<Label>("log-title");
+            foodChip = root.Q<VisualElement>("food-chip");
+            materialChip = root.Q<VisualElement>("material-chip");
             foodValue = root.Q<Label>("food-value");
             materialValue = root.Q<Label>("material-value");
             peopleValue = root.Q<Label>("people-value");
@@ -252,10 +254,7 @@ namespace ShiftingWinds
             crewCardsContainer = root.Q<VisualElement>("crew-cards");
             buildRowsContainer = root.Q<VisualElement>("build-rows");
 
-            buildModal = root.Q<VisualElement>("build-modal");
-            buildTitle = root.Q<Label>("build-title");
-            buildSubtitle = root.Q<Label>("build-subtitle");
-            buildClose = root.Q<Button>("build-close");
+            InitializeBuildRoomModal();
 
             carnetModal = root.Q<VisualElement>("carnet-modal");
             carnetTitle = root.Q<Label>("carnet-title");

@@ -142,6 +142,27 @@ namespace ShiftingWinds
             list.Add(E("ui.build.button", "BUILD", "CONSTRUIR"));
             list.Add(E("ui.build.no_materials", "NOT ENOUGH MATERIAL", "FALTA MATERIAL"));
             list.Add(E("ui.cost", "{0} MATERIAL", "{0} MATERIAL"));
+            list.Add(E("ui.build.bay_subtitle", "Bay {0}", "Bahía {0}"));
+            list.Add(E("ui.build.balance_materials", "{0} / {1}", "{0} / {1}"));
+            list.Add(E("ui.build.cat_all", "All", "Todas"));
+            list.Add(E("ui.build.cat_living", "Living", "Vida"));
+            list.Add(E("ui.build.cat_production", "Production", "Producción"));
+            list.Add(E("ui.build.cat_mind", "Mind", "Mente"));
+            list.Add(E("ui.build.cat_order", "Order", "Orden"));
+            list.Add(E("ui.build.cat_navigation", "Navigation", "Navegación"));
+            list.Add(E("ui.build.sec_provides", "WHAT IT PROVIDES", "QUÉ APORTA"));
+            list.Add(E("ui.build.sec_best_with", "BEST WITH", "MEJOR CON"));
+            list.Add(E("ui.build.sec_cost", "CONSTRUCTION COST", "COSTE DE CONSTRUCCIÓN"));
+            list.Add(E("ui.build.cost_materials", "Materials: {0}", "Materiales: {0}"));
+            list.Add(E("ui.build.cost_remaining", "Remaining: {0}", "Te quedarán: {0}"));
+            list.Add(E("ui.build.cost_missing", "Missing: {0}", "Faltan: {0}"));
+            list.Add(E("ui.build.badge_built", "BUILT", "CONSTRUIDA"));
+            list.Add(E("ui.build.badge_unique_limit", "UNIQUE", "ÚNICA"));
+            list.Add(E("ui.build.badge_missing", "NEED {0}", "FALTAN {0}"));
+            list.Add(E("ui.build.button_confirm", "BUILD ROOM", "CONSTRUIR SALA"));
+            list.Add(E("ui.build.reason_no_mats", "Insufficient materials to build ({0} needed)", "Materiales insuficientes para construir ({0} necesarios)"));
+            list.Add(E("ui.build.reason_unique_built", "This unique room has already been built on the ship", "Esta sala es única y ya está construida en el dirigible"));
+            list.Add(E("ui.build.reason_bay_occupied", "This bay is already occupied", "Esta bahía ya se encuentra ocupada"));
 
             // Tooltips universales y estaciones de cubierta
             list.Add(E("ui.tooltip.tag.interior", "INTERIOR ROOM", "SALA INTERIOR"));
@@ -465,6 +486,10 @@ namespace ShiftingWinds
             list.Add(E("ui.map.cartographer_prediction", "Next Wind Shift: {0}", "Próximo Viento: {0}"));
             list.Add(E("storage.food_capped", "Food capacity reached ({0}). Production paused.", "Capacidad de comida alcanzada ({0}). Producción pausada."));
             list.Add(E("storage.materials_capped", "Materials capacity reached ({0}).", "Capacidad de materiales alcanzada ({0})."));
+            list.Add(E("ui.alert.food_near_cap", "Notice: Food storage almost full ({0}/{1}).", "Aviso: Almacén de comida casi lleno ({0}/{1})."));
+            list.Add(E("ui.alert.food_full_cap", "Alert: Food storage at capacity ({0}/{1}). Excess will be discarded.", "Alerta: Almacén de comida al límite ({0}/{1}). Se descartará el exceso."));
+            list.Add(E("ui.alert.materials_near_cap", "Notice: Material storage almost full ({0}/{1}).", "Aviso: Almacén de materiales casi lleno ({0}/{1})."));
+            list.Add(E("ui.alert.materials_full_cap", "Alert: Material storage at capacity ({0}/{1}). Excess will be discarded.", "Alerta: Almacén de materiales al límite ({0}/{1}). Se descartará el exceso."));
             list.Add(E("study.intelligence_up", "{0} gained +1 Intelligence!", "¡{0} ha ganado +1 Inteligencia!"));
             list.Add(E("gym.strength_up", "{0} gained +1 Strength!", "¡{0} ha ganado +1 Fuerza!"));
 

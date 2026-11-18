@@ -132,6 +132,7 @@ namespace ShiftingWinds
             HideHelp();
             Show(carnetModal);
             RefreshCarnet();
+            NotifyTutorialCrewSelected();
         }
 
         public void HideCarnet()

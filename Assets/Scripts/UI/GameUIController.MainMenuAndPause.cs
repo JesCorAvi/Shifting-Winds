@@ -168,9 +168,16 @@ namespace ShiftingWinds
         private void ResetTutorials()
         {
             PlayerPrefs.DeleteKey(OnboardingPrefsKey);
+            if (controller != null && controller.State != null)
+            {
+                TutorialSystem.RestartTutorial(controller.State);
+                Hide(settingsModal);
+                Hide(pauseModal);
+                UpdateTutorialStepUI();
+            }
             if (settingsResetFeedback != null)
             {
-                settingsResetFeedback.text = Localization.T("settings.reset_tutorials_done");
+                settingsResetFeedback.text = Localization.T("tutorial.menu.restart_done");
                 settingsResetFeedback.RemoveFromClassList("hidden");
             }
         }

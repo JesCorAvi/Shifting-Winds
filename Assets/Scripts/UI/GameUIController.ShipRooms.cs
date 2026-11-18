@@ -6,14 +6,6 @@ namespace ShiftingWinds
 {
     public partial class GameUIController
     {
-        private VisualElement buildModal;
-        private Label buildTitle;
-        private Label buildSubtitle;
-        private Button buildClose;
-
-        private bool isBuildModeActive = false;
-        private int pendingBuildSlot = -1;
-
         // Tooltip Universal
         private VisualElement gameTooltip;
         private Label tooltipIcon;
@@ -47,6 +39,7 @@ namespace ShiftingWinds
                 return;
 
             RoomState room = controller.State.Rooms[slotIndex];
+            NotifyTutorialRoomInspected();
             if (room == null || !room.IsBuilt)
             {
                 OpenBuild(slotIndex);
@@ -77,6 +70,7 @@ namespace ShiftingWinds
                 return;
 
             RoomState station = controller.State.ExteriorStations[extIndex];
+            NotifyTutorialRoomInspected();
             if (controller.SelectedCrew != null)
             {
                 controller.AssignSelectedCrew(station);
@@ -101,6 +95,7 @@ namespace ShiftingWinds
                 return;
 
             RoomState room = controller.State.Rooms[slotIndex];
+            NotifyTutorialRoomInspected();
             if (room == null || !room.IsBuilt)
             {
                 OpenBuild(slotIndex);
@@ -109,73 +104,6 @@ namespace ShiftingWinds
 
             if (room.Definition.type == RoomType.Workshop)
                 controller.RepairHull();
-        }
-
-        private void OpenBuild(int slotIndex)
-        {
-            if (controller.State == null || controller.State.IsGameOver)
-                return;
-
-            // Bloquear apertura del modal de construcción en modo exterior
-            if (cameraElevation > 0.15f || targetElevation > 0.5f)
-                return;
-
-            pendingBuildSlot = slotIndex;
-            HideCarnet();
-            HideDebug();
-            HideRelations();
-            HideMap();
-            HideLoot();
-            HideHelp();
-            Show(buildModal);
-            RefreshBuildModal();
-        }
-
-        private void HideBuild()
-        {
-            Hide(buildModal);
-            pendingBuildSlot = -1;
-        }
-
-        private void RefreshBuildModal()
-        {
-            if (controller.State == null || pendingBuildSlot < 0)
-                return;
-
-            buildSubtitle.text = Localization.T("ui.build.subtitle", pendingBuildSlot + 1, controller.State.Materials);
-
-            int targetCount = (database != null && database.buildableRooms != null) ? database.buildableRooms.Count : buildRows.Count;
-            if (buildRowsContainer != null && buildRows.Count != targetCount)
-            {
-                buildRowsContainer.Clear();
-                buildRows.Clear();
-                for (int i = 0; i < targetCount; i++)
-                {
-                    VisualElement element = InstantiateRoot(buildRowTemplate, "build-row");
-                    element.name = $"build-row-{i}";
-                    buildRowsContainer.Add(element);
-                    BuildRowUI row = new BuildRowUI(element);
-                    row.BuildButton.clicked += () => TryBuild(row.Definition);
-                    buildRows.Add(row);
-                }
-            }
-
-            for (int i = 0; i < buildRows.Count; i++)
-            {
-                RoomDefinition definition = (database != null && database.buildableRooms != null && i < database.buildableRooms.Count) ? database.buildableRooms[i] : null;
-                buildRows[i].SetDefinition(definition, controller.State.Materials);
-            }
-        }
-
-        private void TryBuild(RoomDefinition definition)
-        {
-            if (pendingBuildSlot < 0 || definition == null)
-                return;
-
-            if (controller.BuildRoom(pendingBuildSlot, definition))
-                HideBuild();
-            else
-                RefreshBuildModal();
         }
 
         private int FindRoomSlotUnder(Vector2 panelPosition)

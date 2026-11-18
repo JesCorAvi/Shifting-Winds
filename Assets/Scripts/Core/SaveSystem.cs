@@ -187,7 +187,9 @@ namespace ShiftingWinds
                     eventDirectorTimer = state.EventDirectorTimer,
                     windShiftTimerHours = state.WindShiftTimerHours,
                     hoursUntilWindShift = state.HoursUntilWindShift,
-                    windShiftWarningEmitted = state.WindShiftWarningEmitted
+                    windShiftWarningEmitted = state.WindShiftWarningEmitted,
+                    tutorialCompleted = state.TutorialCompleted,
+                    currentTutorialStep = (int)state.CurrentTutorialStep
                 };
 
                 // Guardar salas interiores
@@ -428,6 +430,8 @@ namespace ShiftingWinds
                 state.WindShiftTimerHours = data.windShiftTimerHours;
                 state.HoursUntilWindShift = data.hoursUntilWindShift > 0f ? data.hoursUntilWindShift : 12f;
                 state.WindShiftWarningEmitted = data.windShiftWarningEmitted;
+                state.TutorialCompleted = data.tutorialCompleted || (data.turn > 1 && !data.isInitialEmbarkationPending);
+                state.CurrentTutorialStep = (TutorialStepId)data.currentTutorialStep;
 
                 // Restaurar Salas Interiores
                 for (int i = 0; i < state.Rooms.Count; i++)

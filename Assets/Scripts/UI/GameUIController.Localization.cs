@@ -31,7 +31,7 @@ namespace ShiftingWinds
             if (locationLabel != null) locationLabel.text = Localization.T("ui.location");
             if (threatLabel != null) threatLabel.text = Localization.T("ui.threat");
 
-            if (buildTitle != null) buildTitle.text = Localization.T("ui.build.title");
+            RefreshBuildModalLocalization();
             if (carnetTitle != null) carnetTitle.text = Localization.T("ui.carnet.title");
             if (carnetRestButton != null) carnetRestButton.text = Localization.T("ui.carnet.rest");
             if (carnetUnassignButton != null) carnetUnassignButton.text = Localization.T("ui.carnet.unassign");
@@ -211,6 +211,8 @@ namespace ShiftingWinds
 
             Button embarkRandomBtn = root != null ? root.Q<Button>("embark-ship-random") : null;
             if (embarkRandomBtn != null) embarkRandomBtn.text = Localization.T("embark.random");
+
+            UpdateTutorialLocalization();
         }
 
         private void SetButtonText(string elementName, string key)

@@ -38,6 +38,34 @@ namespace ShiftingWinds
             list.Add(E("room.counselor.name", "Counselor's Quarters", "Orientador"));
             list.Add(E("room.counselor.desc", "An assigned counselor rapidly treats critical Faith loss and severe Trauma.", "Un orientador asignado rehabilita con rapidez la Fe crítica y el Trauma severo."));
 
+            // --- ESTADÍSTICAS Y BONIFICACIONES DE SALAS (BUILD ROOM MODAL) ---
+            list.Add(E("room.stat.crew_cap", "Crew Capacity", "Capacidad de tripulantes"));
+            list.Add(E("room.stat.energy_rest", "Energy Recovery", "Recuperación de energía"));
+            list.Add(E("room.stat.food_prod", "Base Food Production", "Producción base de comida"));
+            list.Add(E("room.stat.food_scaling", "Strength Scaling", "Escalado por Fuerza"));
+            list.Add(E("room.stat.hull_repair", "Base Hull Repair", "Reparación base de casco"));
+            list.Add(E("room.stat.breakdown_fix", "Repair Breakdowns", "Repara averías de sala"));
+            list.Add(E("room.stat.morale_boost", "Morale Recovery", "Recuperación de moral"));
+            list.Add(E("room.stat.trauma_relief", "Trauma Recovery", "Alivio de trauma"));
+            list.Add(E("room.stat.storage_food", "Food Capacity Bonus", "Bono almacén comida"));
+            list.Add(E("room.stat.storage_mats", "Material Capacity Bonus", "Bono almacén materiales"));
+            list.Add(E("room.stat.int_training", "Intelligence Gain", "Estudio de Inteligencia"));
+            list.Add(E("room.stat.str_training", "Strength Gain", "Entrenamiento de Fuerza"));
+            list.Add(E("room.stat.brig_contain", "Autonomous Lock", "Anula autonomía"));
+            list.Add(E("room.stat.brig_contain_val", "Suppresses disobedience", "Suprime desobediencia"));
+            list.Add(E("room.stat.brig_fight_stop", "Rivalry Control", "Control de rivales"));
+            list.Add(E("room.stat.brig_fight_stop_val", "Prevents fights & riots", "Evita peleas y altercados"));
+            list.Add(E("room.stat.travel_speed", "Air Travel Speed", "Velocidad de viaje"));
+            list.Add(E("room.stat.wind_forecast", "Wind Forecast", "Predicción de viento"));
+            list.Add(E("room.stat.faith_rehab", "Critical Faith Rehab", "Rehabilitación de Fe"));
+            list.Add(E("room.stat.trauma_rehab", "Severe Trauma Rehab", "Alivio de Trauma severo"));
+            list.Add(E("room.best.strength", "Strength (SHIFT)", "Fuerza (SHIFT)"));
+            list.Add(E("room.best.intelligence", "Intelligence (SHIFT)", "Inteligencia (SHIFT)"));
+            list.Add(E("room.best.handy", "Handy trait (+50% repair)", "Rasgo Manitas (+50% reparación)"));
+            list.Add(E("room.best.gymrat", "Gymrat trait (+20% food)", "Rasgo Gymrat (+20% comida)"));
+            list.Add(E("room.best.optimist", "Optimist trait (+Morale)", "Rasgo Optimista (+Moral)"));
+            list.Add(E("room.best.counselor", "High Faith / Counseling", "Fe alta / Orientación"));
+
             // --- NODOS DE MAPA INICIALES ---
             list.Add(E("map.node.nest.name", "The Nest", "El Nido"));
             list.Add(E("map.node.nest.desc", "The crew's safe anchorage. There is nothing worth salvaging here.", "El anclaje seguro de la tripulación. No hay nada que saquear aquí."));

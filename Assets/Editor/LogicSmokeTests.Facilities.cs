@@ -117,6 +117,38 @@ namespace ShiftingWinds.Editor
                     state.AddFood(10, out int blockedFood);
                     Check(state.Food == expectedFoodCap, "Cannot add more food when above current cap");
                     Check(blockedFood == 10, "Excess food completely discarded when above cap");
+
+                    // 2.1 Alertas y umbrales de capacidad (Casi lleno >= 90% y Límite 100%)
+                    int foodNearCap = Mathf.FloorToInt(state.MaxFood * 0.90f);
+                    Check(foodNearCap == 45, $"Base food near cap threshold is 45/50 (got {foodNearCap})");
+                    int matsNearCap = Mathf.FloorToInt(state.MaxMaterials * 0.90f);
+                    Check(matsNearCap == 54, $"Base materials near cap threshold is 54/60 (got {matsNearCap})");
+
+                    string cappedEventMsg = null;
+                    System.Action<string> capHandler = msg => cappedEventMsg = msg;
+                    state.OnResourceCapped += capHandler;
+                    state.Food = state.MaxFood;
+                    state.AddFood(5, out int discFoodEvent);
+                    Check(discFoodEvent == 5, "AddFood discards 5 food at full cap");
+                    Check(!string.IsNullOrEmpty(cappedEventMsg), "OnResourceCapped event fired when food discarded");
+                    state.OnResourceCapped -= capHandler;
+
+                    // Claves de localización de avisos de capacidad en ES y EN
+                    Localization.SetLanguage(GameLanguage.Spanish);
+                    string esNear = Localization.T("ui.alert.food_near_cap", 45, 50);
+                    Check(esNear.Contains("45/50"), "Spanish food near cap localized string formats numbers");
+                    string esFull = Localization.T("ui.alert.food_full_cap", 50, 50);
+                    Check(esFull.Contains("50/50"), "Spanish food full cap localized string formats numbers");
+                    string esMatsNear = Localization.T("ui.alert.materials_near_cap", 54, 60);
+                    Check(esMatsNear.Contains("54/60"), "Spanish materials near cap localized string formats numbers");
+                    string esMatsFull = Localization.T("ui.alert.materials_full_cap", 60, 60);
+                    Check(esMatsFull.Contains("60/60"), "Spanish materials full cap localized string formats numbers");
+
+                    Localization.SetLanguage(GameLanguage.English);
+                    string enNear = Localization.T("ui.alert.food_near_cap", 45, 50);
+                    Check(enNear.Contains("45/50"), "English food near cap localized string formats numbers");
+                    string enFull = Localization.T("ui.alert.food_full_cap", 50, 50);
+                    Check(enFull.Contains("50/50"), "English food full cap localized string formats numbers");
                 }
             }
 
@@ -395,6 +427,59 @@ namespace ShiftingWinds.Editor
             Check(Mathf.Abs(reloaded.Crew[0].StudyProgress - 12.4f) < 0.1f, "Crew StudyProgress preserved in save/load");
             Check(Mathf.Abs(reloaded.Crew[0].TrainProgress - 8.1f) < 0.1f, "Crew TrainProgress preserved in save/load");
             Check(reloaded.ProcessedBereavementDeaths.Count > 0, "ProcessedBereavementDeaths list preserved in save/load");
+
+            // 12. RoomInfoProvider: Validación del catálogo de salas para el Build Room Modal
+            RoomType[] buildableTypes = new[]
+            {
+                RoomType.Beds, RoomType.Kitchen, RoomType.Workshop, RoomType.Recreation,
+                RoomType.Storage, RoomType.Library, RoomType.Gym, RoomType.Brig,
+                RoomType.Cartographer, RoomType.Counselor
+            };
+
+            for (int i = 0; i < buildableTypes.Length; i++)
+            {
+                RoomType type = buildableTypes[i];
+                RoomDefinition def = database.buildableRooms.Find(r => r != null && r.type == type);
+                RoomInfoModel model = RoomInfoProvider.GetRoomInfo(type, config, def);
+                Check(model != null, $"RoomInfoProvider returned model for {type}");
+                Check(model.Stats != null && model.Stats.Count > 0, $"RoomInfoProvider returned at least 1 stat line for {type}");
+                Check(!string.IsNullOrEmpty(model.CategoryKey), $"RoomInfoProvider provided category key for {type}");
+
+                if (type == RoomType.Beds)
+                {
+                    Check(model.Stats.Exists(s => s.ValueText.Contains(config.sleepEnergyRecoveryPerSecond.ToString("0.#"))), "Beds stat reflects config sleepEnergyRecoveryPerSecond");
+                }
+                else if (type == RoomType.Kitchen)
+                {
+                    Check(model.Stats.Exists(s => s.ValueText.Contains(config.foodBasePerWorker.ToString("0.#"))), "Kitchen stat reflects config foodBasePerWorker");
+                }
+                else if (type == RoomType.Workshop)
+                {
+                    Check(model.Stats.Exists(s => s.ValueText.Contains(config.repairBasePerWorker.ToString("0.#"))), "Workshop stat reflects config repairBasePerWorker");
+                }
+                else if (type == RoomType.Storage)
+                {
+                    Check(model.Stats.Exists(s => s.ValueText.Contains(config.storageFoodBonus.ToString())), "Storage stat reflects config storageFoodBonus");
+                    Check(model.Stats.Exists(s => s.ValueText.Contains(config.storageMaterialsBonus.ToString())), "Storage stat reflects config storageMaterialsBonus");
+                }
+                else if (type == RoomType.Library)
+                {
+                    Check(model.Stats.Exists(s => s.ValueText.Contains(config.libraryStudySecondsPerPoint.ToString("0"))), "Library stat reflects config libraryStudySecondsPerPoint");
+                }
+                else if (type == RoomType.Gym)
+                {
+                    Check(model.Stats.Exists(s => s.ValueText.Contains(config.gymTrainSecondsPerPoint.ToString("0"))), "Gym stat reflects config gymTrainSecondsPerPoint");
+                }
+                else if (type == RoomType.Cartographer)
+                {
+                    int pct = Mathf.RoundToInt(config.cartographerTravelSpeedBonusPerInt * 100f);
+                    Check(model.Stats.Exists(s => s.ValueText.Contains(pct.ToString())), "Cartographer stat reflects config cartographerTravelSpeedBonusPerInt");
+                }
+                else if (type == RoomType.Counselor)
+                {
+                    Check(model.Stats.Exists(s => s.ValueText.Contains(config.counselorFaithRecoveryRate.ToString("0.##"))), "Counselor stat reflects config counselorFaithRecoveryRate");
+                }
+            }
 
             Debug.Log("[ShiftingWinds][SmokeTest] Verificaciones de Nuevas Facilidades completadas con éxito.");
         }

@@ -56,6 +56,7 @@ namespace ShiftingWinds
             HideLoot();
             HideHelp();
             Show(mapModal);
+            NotifyTutorialMapOpened();
 
             selectedMapNode = controller.State.Map != null && controller.State.Map.Travel != null
                 ? controller.State.Map.Travel.ToNodeIndex

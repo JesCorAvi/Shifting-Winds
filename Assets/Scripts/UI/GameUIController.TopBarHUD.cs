@@ -15,6 +15,8 @@ namespace ShiftingWinds
         private Label integrityLabel;
         private Label phaseLabel;
         private Label logTitle;
+        private VisualElement foodChip;
+        private VisualElement materialChip;
         private Label foodValue;
         private Label materialValue;
         private Label peopleValue;
@@ -36,6 +38,17 @@ namespace ShiftingWinds
         private VisualElement cycleProgressFill;
         private Label cycleTimeLabel;
 
+        private enum ResourceCapState
+        {
+            Normal,
+            NearCap,
+            Full
+        }
+
+        private ResourceCapState foodCapAlertState = ResourceCapState.Normal;
+        private ResourceCapState materialCapAlertState = ResourceCapState.Normal;
+        private GameState lastObservedCapState = null;
+
         #endregion
 
         #region TopBar HUD Logic
@@ -45,12 +58,22 @@ namespace ShiftingWinds
             if (state == null)
                 return;
 
+            if (lastObservedCapState != state)
+            {
+                if (lastObservedCapState != null)
+                    lastObservedCapState.OnResourceCapped -= HandleResourceCapped;
+
+                lastObservedCapState = state;
+
+                if (lastObservedCapState != null)
+                    lastObservedCapState.OnResourceCapped += HandleResourceCapped;
+
+                foodCapAlertState = GetCapState(state.Food, state.MaxFood);
+                materialCapAlertState = GetCapState(state.Materials, state.MaxMaterials);
+            }
+
             if (turnLabel != null)
                 turnLabel.text = Localization.T("ui.day", state.Turn);
-            if (foodValue != null)
-                foodValue.text = state.Food.ToString();
-            if (materialValue != null)
-                materialValue.text = state.Materials.ToString();
             if (peopleValue != null)
                 peopleValue.text = $"{state.LivingCrewCount}/{state.CrewCapacity}";
             if (moraleValue != null)
@@ -58,8 +81,9 @@ namespace ShiftingWinds
             if (integrityValue != null)
                 integrityValue.text = $"{state.Integrity:0}%";
 
-            SetValueState(foodValue, state.Food, 3f, 0f);
-            SetValueState(materialValue, state.Materials, 10f, 0f);
+            UpdateResourceCapacityDisplay(foodValue, foodChip, state.Food, state.MaxFood, 3f, 0f, ref foodCapAlertState, "food");
+            UpdateResourceCapacityDisplay(materialValue, materialChip, state.Materials, state.MaxMaterials, 10f, 0f, ref materialCapAlertState, "materials");
+
             SetValueState(moraleValue, state.AverageMorale, 60f, 30f);
             SetValueState(integrityValue, state.Integrity, 60f, 30f);
 
@@ -67,6 +91,94 @@ namespace ShiftingWinds
             UpdateMapButton(state);
             UpdateThreatChip(state);
             UpdateSpeedControls(state);
+        }
+
+        private void CleanupTopBarHUD()
+        {
+            if (lastObservedCapState != null)
+            {
+                lastObservedCapState.OnResourceCapped -= HandleResourceCapped;
+                lastObservedCapState = null;
+            }
+        }
+
+        private void HandleResourceCapped(string message)
+        {
+            if (!string.IsNullOrEmpty(message))
+                controller?.AddLog(message);
+        }
+
+        private static ResourceCapState GetCapState(int current, int max)
+        {
+            if (current >= max)
+                return ResourceCapState.Full;
+
+            int nearThreshold = Mathf.Max(1, Mathf.FloorToInt(max * 0.90f));
+            if (current >= nearThreshold)
+                return ResourceCapState.NearCap;
+
+            return ResourceCapState.Normal;
+        }
+
+        private void UpdateResourceCapacityDisplay(
+            Label valueLabel,
+            VisualElement chipElement,
+            int current,
+            int max,
+            float scarcityWarnBelow,
+            float scarcityDangerBelow,
+            ref ResourceCapState alertState,
+            string resourceKey)
+        {
+            if (valueLabel != null)
+            {
+                valueLabel.text = $"{current}/{max}";
+                valueLabel.RemoveFromClassList("value-warn");
+                valueLabel.RemoveFromClassList("value-danger");
+            }
+
+            if (chipElement != null)
+            {
+                chipElement.RemoveFromClassList("cap-alert");
+                chipElement.RemoveFromClassList("cap-full");
+            }
+
+            ResourceCapState newState = GetCapState(current, max);
+
+            // Al acercarse o llegar al límite de capacidad, se resalta en rojo
+            if (newState == ResourceCapState.Full)
+            {
+                valueLabel?.AddToClassList("value-danger");
+                chipElement?.AddToClassList("cap-full");
+
+                if (alertState != ResourceCapState.Full)
+                {
+                    controller?.AddLog(Localization.T($"ui.alert.{resourceKey}_full_cap", current, max));
+                }
+            }
+            else if (newState == ResourceCapState.NearCap)
+            {
+                valueLabel?.AddToClassList("value-danger");
+                chipElement?.AddToClassList("cap-alert");
+
+                if (alertState == ResourceCapState.Normal)
+                {
+                    controller?.AddLog(Localization.T($"ui.alert.{resourceKey}_near_cap", current, max));
+                }
+            }
+            else
+            {
+                // Escasez tradicional si los recursos son críticamente bajos
+                if (valueLabel != null)
+                {
+                    if (current <= scarcityDangerBelow)
+                        valueLabel.AddToClassList("value-danger");
+                    else if (current < scarcityWarnBelow)
+                        valueLabel.AddToClassList("value-warn");
+                }
+            }
+
+            alertState = newState;
         }
 
         private void UpdateLocationChip(GameState state)
@@ -174,13 +286,13 @@ namespace ShiftingWinds
             cycleTimeLabel = root.Q<Label>("cycle-time-label");
 
             if (speedPauseBtn != null)
-                speedPauseBtn.clicked += () => controller.SetSimulationSpeed(SimulationSpeed.Paused);
+                speedPauseBtn.clicked += () => { controller.SetSimulationSpeed(SimulationSpeed.Paused); NotifyTutorialSpeedChanged(); };
             if (speed1xBtn != null)
-                speed1xBtn.clicked += () => controller.SetSimulationSpeed(SimulationSpeed.Normal);
+                speed1xBtn.clicked += () => { controller.SetSimulationSpeed(SimulationSpeed.Normal); NotifyTutorialSpeedChanged(); };
             if (speed2xBtn != null)
-                speed2xBtn.clicked += () => controller.SetSimulationSpeed(SimulationSpeed.Fast);
+                speed2xBtn.clicked += () => { controller.SetSimulationSpeed(SimulationSpeed.Fast); NotifyTutorialSpeedChanged(); };
             if (speed3xBtn != null)
-                speed3xBtn.clicked += () => controller.SetSimulationSpeed(SimulationSpeed.Ultra);
+                speed3xBtn.clicked += () => { controller.SetSimulationSpeed(SimulationSpeed.Ultra); NotifyTutorialSpeedChanged(); };
         }
 
         private void UpdateSpeedControls(GameState state)

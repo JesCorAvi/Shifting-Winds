@@ -618,6 +618,8 @@ namespace ShiftingWinds
 
             Hide(embarkModal);
             Refresh();
+
+            CheckTutorialOnEmbarkationFinished();
         }
 
         #endregion

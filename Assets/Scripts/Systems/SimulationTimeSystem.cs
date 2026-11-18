@@ -95,7 +95,10 @@ namespace ShiftingWinds
             TrainingAndStudySystem.Update(state, config, dt, controller);
 
             // 1e. Averías localizadas y reparaciones físicas del Taller
-            ShipBreakdownSystem.Update(state, config, dt, controller);
+            if (!TutorialSystem.IsLearningProtectionActive(state))
+            {
+                ShipBreakdownSystem.Update(state, config, dt, controller);
+            }
 
             // 2. Desgaste continuo de integridad del casco
             UpdateContinuousHullWear(state, config, dt);
@@ -176,6 +179,12 @@ namespace ShiftingWinds
         /// </summary>
         private void UpdateNarrativeDirector(GameState state, GameConfig config, float dt, GameController controller)
         {
+            if (TutorialSystem.IsLearningProtectionActive(state))
+            {
+                state.EventDirectorTimer = Mathf.Max(state.EventDirectorTimer, 60f);
+                return;
+            }
+
             state.EventDirectorTimer -= dt;
             if (state.EventDirectorTimer <= 0f)
             {

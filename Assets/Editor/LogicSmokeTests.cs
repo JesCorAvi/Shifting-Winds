@@ -436,6 +436,9 @@ namespace ShiftingWinds.Editor
 
                 // 10. Astros en Órbita (Sol y Luna) y Degradados Ricos del Cielo
                 RunCelestialAndGradientSmokeTests(config);
+
+                // 11. Tutorial Interactivo Paso a Paso, Localización y Persistencia
+                RunTutorialSmokeTests(state, database);
             }
             finally
             {

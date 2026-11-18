@@ -51,6 +51,8 @@ namespace ShiftingWinds
         public float windShiftTimerHours = 0f;
         public float hoursUntilWindShift = 12f;
         public bool windShiftWarningEmitted = false;
+        public bool tutorialCompleted = false;
+        public int currentTutorialStep = 0;
 
         public List<SavedCrewData> crew = new List<SavedCrewData>();
         public List<SavedRoomData> rooms = new List<SavedRoomData>();

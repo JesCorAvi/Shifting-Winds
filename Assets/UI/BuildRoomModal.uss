@@ -1,0 +1,660 @@
+/* =========================================================================
+   Shifting Winds — Build Room Modal (UI Toolkit)
+   Master-Detail Rework: Categories, Room Cards Grid & Preview Details
+   ========================================================================= */
+
+:root {
+    --build-bg-panel: #0d1520;
+    --build-bg-panel-dark: #080d14;
+    --build-border-brass: #c8963e;
+    --build-border-brass-bright: #ffd875;
+    --build-accent-amber: #f5a623;
+    --build-text-main: #f0f4f8;
+    --build-text-muted: #94a3b8;
+    --build-card-bg: rgba(18, 26, 36, 0.88);
+    --build-card-bg-hover: rgba(28, 40, 56, 0.95);
+    --build-card-bg-selected: rgba(38, 52, 72, 0.98);
+}
+
+/* Modal Overlay & Centered Panel */
+.modal-overlay.build-overlay {
+    background-color: rgba(4, 8, 14, 0.70);
+    align-items: center;
+    justify-content: center;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+
+.modal-panel.build-panel {
+    width: 1320px;
+    height: 800px;
+    min-width: 1200px;
+    min-height: 750px;
+    max-width: 95%;
+    max-height: 94%;
+    background-color: var(--build-bg-panel);
+    border-width: 2px;
+    border-color: var(--build-border-brass);
+    border-radius: 12px;
+    padding: 0;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* =========================================================================
+   Cabecera del Modal
+   ========================================================================= */
+.build-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 24px;
+    padding-right: 20px;
+    padding-top: 14px;
+    padding-bottom: 12px;
+    background-color: var(--build-bg-panel-dark);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(200, 150, 62, 0.30);
+    flex-shrink: 0;
+}
+
+.build-header-left {
+    flex-direction: column;
+}
+
+.build-header-title {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: var(--build-border-brass-bright);
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 0;
+}
+
+.build-header-subtitle {
+    font-size: 13px;
+    color: var(--build-text-muted);
+    margin: 0;
+    margin-top: 2px;
+    padding: 0;
+}
+
+.build-header-right {
+    flex-direction: row;
+    align-items: center;
+}
+
+.build-materials-pill {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(20, 30, 44, 0.90);
+    border-width: 1px;
+    border-color: rgba(200, 150, 62, 0.40);
+    border-radius: 16px;
+    padding-left: 10px;
+    padding-right: 14px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    margin-right: 14px;
+}
+
+.build-materials-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.build-materials-text {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: var(--build-border-brass-bright);
+    margin: 0;
+    padding: 0;
+}
+
+.build-close-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: var(--build-text-muted);
+    background-color: rgba(255, 255, 255, 0.05);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    align-items: center;
+    justify-content: center;
+    transition-duration: 0.12s;
+}
+
+.build-close-btn:hover {
+    color: #ffffff;
+    background-color: rgba(239, 68, 68, 0.40);
+    border-color: #ef4444;
+}
+
+/* =========================================================================
+   Barra de Filtros por Categoría
+   ========================================================================= */
+.build-categories-bar {
+    flex-direction: row;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    background-color: rgba(10, 16, 24, 0.75);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+}
+
+.build-category-chip {
+    height: 30px;
+    padding-left: 14px;
+    padding-right: 14px;
+    margin-right: 8px;
+    border-radius: 15px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.14);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--build-text-muted);
+    font-size: 13px;
+    -unity-font-style: bold;
+    align-items: center;
+    justify-content: center;
+    transition-duration: 0.12s;
+}
+
+.build-category-chip:hover {
+    color: #ffffff;
+    border-color: var(--build-border-brass-bright);
+    background-color: rgba(200, 150, 62, 0.18);
+}
+
+.build-category-chip.active {
+    background-color: var(--build-accent-amber);
+    border-color: #ffd875;
+    color: #0b1016;
+}
+
+.build-category-chip:focus {
+    border-color: var(--build-border-brass-bright);
+    border-width: 2px;
+}
+
+/* =========================================================================
+   Cuerpo Maestro-Detalle
+   ========================================================================= */
+.build-body {
+    flex-grow: 1;
+    flex-direction: row;
+    padding-left: 18px;
+    padding-right: 18px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    overflow: hidden;
+}
+
+/* Columna Izquierda (Tarjetas) */
+.build-left-col {
+    width: 540px;
+    flex-shrink: 0;
+    margin-right: 20px;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.build-cards-scroll {
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.build-cards-scroll #unity-content-viewport {
+    overflow: hidden;
+}
+
+.build-cards-scroll #unity-horizontal-scroller,
+.build-cards-scroll .unity-scroll-view__horizontal-scroller {
+    display: none;
+    visibility: hidden;
+    height: 0;
+    width: 0;
+}
+
+.build-cards-scroll #unity-content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-right: 8px;
+}
+
+/* Tarjeta de Sala */
+.room-card {
+    width: 48.5%;
+    min-height: 86px;
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    background-color: var(--build-card-bg);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition-property: border-color, background-color;
+    transition-duration: 0.10s;
+}
+
+.room-card:hover {
+    border-color: #ffd875;
+    background-color: var(--build-card-bg-hover);
+}
+
+.room-card.selected {
+    border-color: var(--build-accent-amber);
+    background-color: var(--build-card-bg-selected);
+}
+
+.room-card:focus {
+    border-color: var(--build-border-brass-bright);
+}
+
+.room-card.already-built {
+    opacity: 0.55;
+    border-color: rgba(100, 116, 139, 0.40);
+}
+
+.room-card.cant-afford {
+    border-color: rgba(239, 68, 68, 0.45);
+}
+
+/* Interior de la Tarjeta */
+.room-card-top {
+    flex-direction: row;
+    align-items: center;
+}
+
+.room-card-icon {
+    width: 34px;
+    height: 34px;
+    margin-right: 8px;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.18);
+    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
+}
+
+.room-card-title {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: var(--build-text-main);
+    white-space: normal;
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+}
+
+.room-card-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.room-card-cost-chip {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-width: 1px;
+    border-color: rgba(200, 150, 62, 0.35);
+    border-radius: 10px;
+    padding-left: 6px;
+    padding-right: 8px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.room-card-cost-icon {
+    width: 12px;
+    height: 12px;
+    margin-right: 4px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.room-card-cost-text {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: var(--build-border-brass-bright);
+    margin: 0;
+    padding: 0;
+}
+
+.room-card-badge {
+    font-size: 10px;
+    -unity-font-style: bold;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-radius: 4px;
+    margin: 0;
+}
+
+.room-card-badge.badge-built {
+    background-color: rgba(34, 197, 94, 0.20);
+    border-width: 1px;
+    border-color: #22c55e;
+    color: #86efac;
+}
+
+.room-card-badge.badge-missing {
+    background-color: rgba(239, 68, 68, 0.25);
+    border-width: 1px;
+    border-color: #ef4444;
+    color: #fca5a5;
+}
+
+/* =========================================================================
+   Columna Derecha (Ficha de Detalle)
+   ========================================================================= */
+.build-right-col {
+    flex-grow: 1;
+    flex-direction: column;
+    background-color: rgba(12, 18, 26, 0.85);
+    border-width: 1px;
+    border-color: rgba(200, 150, 62, 0.25);
+    border-radius: 10px;
+    padding: 16px 20px;
+    overflow: hidden;
+}
+
+/* Marco de Preview */
+.build-preview-container {
+    width: 100%;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+.build-preview-frame {
+    width: 100%;
+    height: 175px;
+    background-color: #06090e;
+    border-width: 2px;
+    border-color: var(--build-border-brass);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+}
+
+.build-preview-image {
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+    opacity: 1;
+}
+
+.build-preview-category-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: rgba(6, 10, 16, 0.85);
+    border-width: 1px;
+    border-color: var(--build-border-brass);
+    border-radius: 4px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: var(--build-border-brass-bright);
+}
+
+/* Encabezado de la Ficha */
+.build-detail-header {
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.build-detail-name {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin: 0;
+    padding: 0;
+}
+
+.build-detail-desc {
+    font-size: 13.5px;
+    color: var(--build-text-muted);
+    margin-top: 3px;
+    margin-bottom: 0;
+    white-space: normal;
+}
+
+/* Contenido de Secciones (Qué aporta y Mejor con) */
+.build-detail-body {
+    flex-direction: column;
+    margin-bottom: 8px;
+}
+
+.build-detail-spacer {
+    flex-grow: 1;
+}
+
+.build-detail-section {
+    margin-bottom: 10px;
+}
+
+.build-section-title {
+    font-size: 11.5px;
+    -unity-font-style: bold;
+    color: var(--build-border-brass);
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+/* Qué aporta (Stats) */
+.build-stats-list {
+    flex-direction: column;
+}
+
+.build-stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    margin-bottom: 4px;
+}
+
+.build-stat-label {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    margin: 0;
+    padding: 0;
+}
+
+.build-stat-val {
+    font-size: 13.5px;
+    -unity-font-style: bold;
+    color: #4ade80;
+    margin: 0;
+    padding: 0;
+}
+
+/* Mejor con (Tags) */
+.build-best-with-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.build-best-with-tag {
+    background-color: rgba(200, 150, 62, 0.15);
+    border-width: 1px;
+    border-color: rgba(200, 150, 62, 0.40);
+    border-radius: 12px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    margin-right: 8px;
+    margin-bottom: 4px;
+    font-size: 12.5px;
+    color: #fed7aa;
+    -unity-font-style: bold;
+}
+
+/* Coste y Balance (Fijado) */
+.build-cost-section {
+    background-color: rgba(0, 0, 0, 0.35);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 10px 14px;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+.build-cost-rows {
+    flex-direction: column;
+}
+
+.build-cost-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.build-cost-row-label {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.build-cost-row-val-container {
+    flex-direction: row;
+    align-items: center;
+}
+
+.build-mat-mini-icon {
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.build-cost-row-val {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: #ffffff;
+    margin: 0;
+}
+
+.build-cost-row-val.success {
+    color: #4ade80;
+}
+
+.build-cost-row-val.warning {
+    color: #f87171;
+}
+
+.build-block-reason {
+    font-size: 12px;
+    color: #fca5a5;
+    margin-top: 4px;
+    white-space: normal;
+}
+
+/* Pie: Botón Grande de Construcción */
+.build-detail-footer {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.build-confirm-btn {
+    height: 46px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    background-color: var(--build-accent-amber);
+    border-color: #ffd875;
+    color: #121820;
+    transition-duration: 0.10s;
+}
+
+.build-confirm-btn:hover {
+    background-color: #ffb833;
+}
+
+.build-confirm-btn:disabled {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #64748b;
+    opacity: 0.60;
+}
+
+/* Shake de feedback al intentar pulsar bloqueado */
+.btn-shake {
+    translate: 5px 0;
+}
+
+/* Barra de scroll personalizada fina y elegante */
+.build-cards-scroll .unity-scroll-view__vertical-scroller,
+.build-cards-scroll .unity-scroller--vertical,
+.build-cards-scroll #unity-vertical-scroller {
+    width: 6px;
+    margin-right: 1px;
+    background-color: transparent;
+    border-width: 0;
+}
+
+.build-cards-scroll .unity-base-slider__dragger,
+.build-cards-scroll #unity-dragger {
+    width: 6px;
+    border-radius: 3px;
+    background-color: rgba(200, 150, 62, 0.45);
+    border-width: 0;
+}
+
+.build-cards-scroll .unity-base-slider__dragger:hover,
+.build-cards-scroll #unity-dragger:hover {
+    background-color: rgba(255, 216, 117, 0.80);
+}
+
+.build-cards-scroll .unity-base-slider__tracker,
+.build-cards-scroll #unity-tracker {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-width: 0;
+    border-radius: 3px;
+}
+
+.build-cards-scroll .unity-scroller__low-button,
+.build-cards-scroll .unity-scroller__high-button,
+.build-cards-scroll #unity-low-button,
+.build-cards-scroll #unity-high-button {
+    display: none;
+    visibility: hidden;
+    height: 0;
+    width: 0;
+}
+
+/* Resalte de la bahía objetivo en el barco */
+.room-slot.build-target-bay-pulse {
+    border-color: #ffd875;
+    border-width: 3px;
+}

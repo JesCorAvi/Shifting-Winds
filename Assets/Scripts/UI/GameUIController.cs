@@ -114,6 +114,7 @@ namespace ShiftingWinds
             ApplyBackgroundArt();
             ApplyLocalization();
             InitializeCookFishing();
+            InitializeTutorialUI();
 
             controller.StateChanged += Refresh;
             Localization.LanguageChanged += OnLanguageChanged;
@@ -153,6 +154,8 @@ namespace ShiftingWinds
             SaveSystem.OnGameSaved -= OnGameSavedHandler;
             CloudSpriteGenerator.ClearCache();
             HideAllFishingVisuals();
+            DisposeTutorialUI();
+            CleanupTopBarHUD();
         }
 
         private void OnLanguageChanged()
@@ -174,6 +177,7 @@ namespace ShiftingWinds
             AnimateEnvironment(simDt, dt);
             AnimateTokens(simDt);
             UpdateExpeditionRopes(simDt > 0f ? simDt : dt);
+            UpdateTutorialHighlighterPulse(dt);
 
             if (!isMainMenuActive && controller != null && controller.State != null)
             {
@@ -392,6 +396,7 @@ namespace ShiftingWinds
             UpdateGameOver(state);
             UpdateEnvironment(state);
             CheckWindShiftModal(state);
+            UpdateTutorialStepUI();
 
             if (IsOpen(buildModal))
                 RefreshBuildModal();

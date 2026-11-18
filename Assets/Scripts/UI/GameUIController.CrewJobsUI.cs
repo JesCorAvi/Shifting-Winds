@@ -495,6 +495,7 @@ namespace ShiftingWinds
 
             UpdateCrewJobsUI(crew);
             Refresh();
+            NotifyTutorialJobsAction();
         }
 
         private static int CalculateDropSlot(List<VisualElement> rows, float pointerY)

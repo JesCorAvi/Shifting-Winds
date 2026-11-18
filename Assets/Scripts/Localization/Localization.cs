@@ -191,6 +191,7 @@ namespace ShiftingWinds
             List<LocalizationEntry> list = new List<LocalizationEntry>();
             AddDefaultUIEntries(list);
             AddDefaultGameplayEntries(list);
+            AddDefaultTutorialEntries(list);
             return list;
         }
 
