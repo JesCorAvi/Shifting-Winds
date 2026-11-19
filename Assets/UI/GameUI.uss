@@ -3903,27 +3903,29 @@
 
 .fishing-rod {
     position: absolute;
-    height: 4px;
+    height: 5px;
     border-radius: 2px;
-    background-color: #8c5a2b;
+    background-color: #2b2825;
+    border-width: 1px;
+    border-color: #8c7355;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
 .fishing-line {
     position: absolute;
-    height: 2px;
-    background-color: rgba(230, 245, 255, 0.95);
+    height: 2.5px;
+    background-color: #c8d6e5;
     border-radius: 1px;
 }
 
 .fishing-hook {
     position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 3px;
-    background-color: #f5af2d;
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    background-color: #f1f2f6;
     border-width: 1px;
-    border-color: #ffffff;
+    border-color: #576574;
     pointer-events: none;
 }
 
@@ -3956,6 +3958,18 @@
     height: 8px;
     border-radius: 4px;
     background-color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+}
+
+.hunt-prey {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+    pointer-events: none;
+}
+
+.hunt-spear {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
     pointer-events: none;
 }
 
@@ -4385,6 +4399,78 @@
     border-right-color: #e6be7e;
     border-radius: 2px;
 }
+
+/* ==========================================================================
+   Fauna Aérea Ambiental - Hormiga Cortahojas Gigante Alada (UI Toolkit)
+   ========================================================================== */
+
+.ambient-fauna-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Contenedor raíz del insecto para posición y orientación horizontal (escala 3x colosal) */
+.fauna-ant-container {
+    position: absolute;
+    width: 270px;
+    height: 130px;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Cuerpo base y alas del insecto */
+.fauna-ant {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: 18% 48%;
+    transition-property: rotate, scale, translate;
+    transition-duration: 0.06s;
+    transition-timing-function: ease-in-out;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Capa superpuesta para desenfoque y batido de alas */
+.fauna-ant-wing-blur {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.45;
+    transform-origin: 18% 48%;
+    transition-property: rotate, scale, translate;
+    transition-duration: 0.06s;
+    transition-timing-function: ease-in-out;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Micro-impulso, ligera rotación y compresión vertical 3D del cuerpo (ajustado a escala 3x) */
+.aleteo-activo {
+    translate: 0 -9px;
+    rotate: 3.5deg;
+    scale: 1.02 0.88;
+}
+
+/* Batido vertical más marcado en la capa de alas */
+.aleteo-activo-wing {
+    translate: 0 -9px;
+    rotate: 3.5deg;
+    scale: 1 0.38;
+}
+
+/* Inversión en eje X para vuelo de izquierda a derecha */
+.fauna-flip-right {
+    scale: -1 1;
+}
+
 
 
 

@@ -34,6 +34,7 @@
                 <ui:VisualElement name="sky-fore-tile-0" class="sky-tile sky-fore-tile" picking-mode="Ignore" />
                 <ui:VisualElement name="sky-fore-tile-1" class="sky-tile sky-fore-tile" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:VisualElement name="ambient-fauna-container" class="ambient-fauna-container" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="cloud-shadows-container" class="cloud-shadows-container" picking-mode="Ignore">
             <ui:VisualElement name="ship-ground-shadow" class="ship-ground-shadow" picking-mode="Ignore" />

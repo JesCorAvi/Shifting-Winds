@@ -66,6 +66,16 @@ namespace ShiftingWinds
             list.Add(E("room.best.optimist", "Optimist trait (+Morale)", "Rasgo Optimista (+Moral)"));
             list.Add(E("room.best.counselor", "High Faith / Counseling", "Fe alta / Orientación"));
 
+            // --- SISTEMA DE CAZA AÉREA CON ARPÓN ---
+            list.Add(E("hunt.sighting", "Prey sighted in the cloud currents!", "¡Presa avistada en las corrientes nubosas!"));
+            list.Add(E("hunt.aiming", "Aiming harpoon...", "Apuntando arpón..."));
+            list.Add(E("hunt.throw", "Harpoon away!", "¡Lanzamiento de arpón!"));
+            list.Add(E("hunt.hit", "Direct hit! Prey harpooned!", "¡Blanco directo! Presa arponada"));
+            list.Add(E("hunt.miss", "Missed! The harpoon plunged into the clouds.", "¡Tiro fallido! El arpón cayó al vacío"));
+            list.Add(E("hunt.retry", "Preparing next attempt ({0}/{1})...", "Preparando nuevo intento ({0}/{1})..."));
+            list.Add(E("hunt.catch_reward", "+{0} Food (Catch prepared)", "+{0} Comida (Presa faenada)"));
+            list.Add(E("hunt.exhausted", "The prey escaped into the wind currents.", "La presa escapó entre las corrientes"));
+
             // --- NODOS DE MAPA INICIALES ---
             list.Add(E("map.node.nest.name", "The Nest", "El Nido"));
             list.Add(E("map.node.nest.desc", "The crew's safe anchorage. There is nothing worth salvaging here.", "El anclaje seguro de la tripulación. No hay nada que saquear aquí."));

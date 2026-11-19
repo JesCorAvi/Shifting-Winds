@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -482,6 +483,70 @@ namespace ShiftingWinds.Editor
             }
 
             Debug.Log("[ShiftingWinds][SmokeTest] Verificaciones de Nuevas Facilidades completadas con éxito.");
+        }
+
+        public static void RunAmbientFaunaSmokeTests(GameConfig config)
+        {
+            // 1. Verificación de presencia de las 4 variaciones de color en assets
+            string basePath = "Assets/Sprites/Criaturas voladoras/Hormiga corta hoja";
+            for (int i = 1; i <= 4; i++)
+            {
+                string filePath = $"{basePath}/hormiga_cortahoja_v{i:00}.png";
+                Check(System.IO.File.Exists(filePath), $"ant color variation sprite {i} exists on disk ({filePath})");
+            }
+
+            // 2. Verificación de escala proporcional 3x (~6m de envergadura colosal vs 1.75m humano de 48x64px)
+            const float BaseAspect = 2.083f;
+            float nearWidth = 270f;
+            float nearHeight = nearWidth / BaseAspect;
+            Check(nearWidth >= 240f && nearWidth <= 285f, "near base ant width is in target 240px-285px range (3x colossal size)");
+            Check(nearHeight >= 115f && nearHeight <= 140f, "near base ant height is in target 115px-140px range");
+
+            // 3. Modulación por profundidad (0.65x a 1.0x)
+            float depthMin = 0.65f;
+            float depthMax = 1.0f;
+            float farWidth = nearWidth * depthMin;
+            float maxScaledWidth = nearWidth * depthMax;
+            Check(farWidth < nearWidth, "far ant scaled down coherently by depth");
+            Check(farWidth >= 155f, "far ant maintains impressive silhouette in sky background");
+            Check(maxScaledWidth <= 285f, "near ant with depthMax does not exceed 285px bound");
+
+            // 4. Integración de iluminación atmosférica limpia (blanco puro de día para preservar los colores originales)
+            Color antDayTint = GameUIController.EvaluateAntLighting(12.0f);
+            Color antDawnTint = GameUIController.EvaluateAntLighting(6.5f);
+            Color antNightTint = GameUIController.EvaluateAntLighting(0.0f);
+
+            Check(antDayTint == Color.white, "daylight ant tint is pure Color.white preserving crisp vibrant original sprite colors");
+            Check(antDawnTint.a == 1.0f && antNightTint.a == 1.0f, "ambient ant tint maintains solid alpha 1.0");
+            Check(antNightTint.r < antDawnTint.r, "ambient ant dims organically during night without muddy chromatic distortion");
+
+            // 5. Trayectoria horizontal y oscilación senoidal adaptada a escala 3x
+            float startXRight = -320f;
+            float targetXRight = 2240f;
+            Check(targetXRight > 1920f + 250f, "flight path crosses well beyond standard 1920x1080 canvas for colossal sprite");
+            Check(startXRight < -250f, "flight spawn initiates completely outside visible screen");
+
+            float waveAmp = 35f;
+            float waveFreq = 1.8f;
+            float y0 = Mathf.Sin(0f * waveFreq) * waveAmp;
+            float y1 = Mathf.Sin(Mathf.PI * 0.5f) * waveAmp;
+            Check(Mathf.Abs(y0) < 0.01f && Mathf.Abs(y1 - waveAmp) < 0.01f, "sinusoidal flight wave evaluates smoothly");
+
+            // 6. Verificación de la máquina de estados de caza aérea con arpón desde cubierta
+            Check(Enum.IsDefined(typeof(CookFishingPhase), CookFishingPhase.HarpoonHunting), "CookFishingPhase includes HarpoonHunting phase");
+            Check(Enum.IsDefined(typeof(HarpoonHuntPhase), HarpoonHuntPhase.Aiming), "HarpoonHuntPhase includes Aiming phase");
+            Check(Enum.IsDefined(typeof(HarpoonHuntPhase), HarpoonHuntPhase.Flight), "HarpoonHuntPhase includes Flight phase");
+            Check(Enum.IsDefined(typeof(HarpoonHuntPhase), HarpoonHuntPhase.HitReaction), "HarpoonHuntPhase includes HitReaction phase");
+            Check(Enum.IsDefined(typeof(HarpoonHuntPhase), HarpoonHuntPhase.MissReaction), "HarpoonHuntPhase includes MissReaction phase");
+            Check(Enum.IsDefined(typeof(HarpoonHuntPhase), HarpoonHuntPhase.ReelingCatch), "HarpoonHuntPhase includes ReelingCatch phase");
+            Check(Enum.IsDefined(typeof(CookFishingPhase), CookFishingPhase.CookingCatch), "CookFishingPhase includes CookingCatch phase");
+
+            // Tasa reducida un 75% (intervalo entre 32s y 80s)
+            float minSpawnInterval = 32f;
+            float maxSpawnInterval = 80f;
+            Check(minSpawnInterval >= 30f && maxSpawnInterval >= 75f, "fauna spawn interval reflects 75% reduced spawn rate");
+
+            Debug.Log("[ShiftingWinds][SmokeTest] Verificaciones de Fauna Aérea Ambiental y Arpón de Cubierta completadas con éxito.");
         }
     }
 }

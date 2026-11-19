@@ -439,6 +439,12 @@ namespace ShiftingWinds.Editor
 
                 // 11. Tutorial Interactivo Paso a Paso, Localización y Persistencia
                 RunTutorialSmokeTests(state, database);
+
+                // 12. Fauna Aérea Ambiental (Hormigas Cortahojas Aladas, 4 Variaciones y Aleteo UI Toolkit)
+                RunAmbientFaunaSmokeTests(config);
+
+                // 13. Caza Aérea con Arpón (Física Balística, Colisión Continua, Reintentos y Sprites Procedimentales)
+                RunHarpoonSmokeTests(state, config);
             }
             finally
             {

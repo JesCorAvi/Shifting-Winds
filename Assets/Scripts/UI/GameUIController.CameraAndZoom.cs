@@ -8,8 +8,13 @@ namespace ShiftingWinds
         // Sistema de Cámara, Elevación y Zoom de la Nave
         private float currentZoom = 1.0f;
         private float targetZoom = 1.0f;
-        private const float MinZoom = 0.80f;
-        private const float MaxZoom = 1.45f;
+        private const float MinZoom = 0.65f;
+        // MaxZoom 7.68f: permite que una sala interior (250px) abarque exactamente los 1920px de la pantalla (250 * 7.68 = 1920px)
+        private const float MaxZoom = 7.68f;
+
+        // Bandera de control: modo isométrico exterior desactivado temporalmente (preservado sin borrar)
+        private const bool EnableIsometricElevationOnZoomOut = false;
+
         private VisualElement zoomControls;
         private Button zoomInBtn;
         private Button zoomOutBtn;
@@ -53,33 +58,41 @@ namespace ShiftingWinds
 
         private void AdjustZoom(float delta)
         {
-            if (delta < 0f) // Alejar rueda / subir cámara hacia cubierta exterior
+            // Modo isométrico exterior al alejar cámara (desactivado temporalmente según petición, código preservado)
+            if (EnableIsometricElevationOnZoomOut)
             {
-                if (targetZoom > 1.02f)
+                if (delta < 0f) // Alejar rueda / subir cámara hacia cubierta exterior
                 {
-                    SetTargetZoom(targetZoom + delta);
+                    if (targetZoom > 1.02f)
+                    {
+                        SetTargetZoom(targetZoom + delta);
+                    }
+                    else
+                    {
+                        targetElevation = Mathf.Clamp01(targetElevation + 0.50f);
+                        UpdateViewButtonsState();
+                    }
                 }
-                else
+                else // Acercar rueda / descender cámara al interior de la nave
                 {
-                    // Si ya estamos en escala natural, subimos la cámara a la cubierta exterior sin empequeñecer la nave
-                    targetElevation = Mathf.Clamp01(targetElevation + 0.50f);
-                    UpdateViewButtonsState();
+                    if (targetElevation > 0.05f)
+                    {
+                        targetElevation = Mathf.Clamp01(targetElevation - 0.50f);
+                        UpdateViewButtonsState();
+                    }
+                    else
+                    {
+                        SetTargetZoom(targetZoom + delta);
+                    }
                 }
+                return;
             }
-            else // Acercar rueda / descender cámara al interior de la nave
-            {
-                if (targetElevation > 0.05f)
-                {
-                    // Descendemos la cámara al interior antes de acercar salas
-                    targetElevation = Mathf.Clamp01(targetElevation - 0.50f);
-                    UpdateViewButtonsState();
-                }
-                else
-                {
-                    // Estando en el interior, nos acercamos con zoom in a las salas
-                    SetTargetZoom(targetZoom + delta);
-                }
-            }
+
+            // Modo transversal 2D directo (sin cambio isométrico al alejar):
+            // Paso proporcional al nivel de zoom para una transición fluida y natural
+            float step = Mathf.Max(0.10f, targetZoom * 0.16f);
+            float newZoom = targetZoom + (delta > 0f ? step : -step);
+            SetTargetZoom(newZoom);
         }
 
         private void ResetCameraView()
@@ -92,6 +105,13 @@ namespace ShiftingWinds
 
         private void ToggleViewMode()
         {
+            // Si el modo isométrico exterior está desactivado temporalmente, centrar y resetear la vista
+            if (!EnableIsometricElevationOnZoomOut)
+            {
+                ResetCameraView();
+                return;
+            }
+
             if (targetElevation > 0.5f)
             {
                 // Bajar al interior
@@ -119,10 +139,18 @@ namespace ShiftingWinds
                 zoomResetBtn.text = $"{Mathf.RoundToInt(targetZoom * 100f)}%";
             if (viewToggleBtn != null)
             {
-                viewToggleBtn.text = (targetElevation > 0.5f) ? "▼ INT" : "▲ EXT";
-                viewToggleBtn.tooltip = (targetElevation > 0.5f) 
-                    ? Localization.T("view.toggle_to_interior", "Bajar cámara al interior [X]") 
-                    : Localization.T("view.toggle_to_exterior", "Elevar cámara a la cubierta superior [X]");
+                if (!EnableIsometricElevationOnZoomOut)
+                {
+                    viewToggleBtn.style.display = DisplayStyle.None;
+                }
+                else
+                {
+                    viewToggleBtn.style.display = DisplayStyle.Flex;
+                    viewToggleBtn.text = (targetElevation > 0.5f) ? "▼ INT" : "▲ EXT";
+                    viewToggleBtn.tooltip = (targetElevation > 0.5f) 
+                        ? Localization.T("view.toggle_to_interior", "Bajar cámara al interior [X]") 
+                        : Localization.T("view.toggle_to_exterior", "Elevar cámara a la cubierta superior [X]");
+                }
             }
         }
 
@@ -174,9 +202,13 @@ namespace ShiftingWinds
                 return;
 
             hasMovedPan = true;
+            // Los límites de paneo se adaptan dinámicamente al nivel de zoom para poder centrar cualquier habitación
+            float dynamicMaxPanX = Mathf.Max(MaxPanX, (ShipSize.x * currentZoom * 0.5f));
+            float dynamicMaxPanY = Mathf.Max(MaxPanY, (ShipSize.y * currentZoom * 0.5f));
+
             targetPanOffset = new Vector2(
-                Mathf.Clamp(panOffsetStart.x + delta.x, -MaxPanX, MaxPanX),
-                Mathf.Clamp(panOffsetStart.y + delta.y, -MaxPanY, MaxPanY)
+                Mathf.Clamp(panOffsetStart.x + delta.x, -dynamicMaxPanX, dynamicMaxPanX),
+                Mathf.Clamp(panOffsetStart.y + delta.y, -dynamicMaxPanY, dynamicMaxPanY)
             );
             evt.StopPropagation();
         }

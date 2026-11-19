@@ -537,25 +537,10 @@ namespace ShiftingWinds
             float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
 
             // 1. Producción de Comida en Cocinas
+            // En Shifting Winds la comida se obtiene mediante la caza aérea de presas con arpón.
+            // No se generan raciones pasivas continuas; el sustento se consigue cuando los cocineros
+            // abaten con éxito presas con el arpón, compensando el esfuerzo con un botín cuantioso.
             float totalFoodPerSecond = 0f;
-            foreach (RoomState kitchen in state.BuiltRooms(RoomType.Kitchen))
-            {
-                if (kitchen == null || kitchen.IsBroken) continue;
-                for (int i = 0; i < kitchen.Workers.Count; i++)
-                {
-                    CrewMember worker = kitchen.Workers[i];
-                    if (worker == null || !worker.IsAlive || worker.ActivityState != CrewActivityState.Working || worker.IsFighting)
-                        continue;
-
-                    float baseAmount = config.foodBasePerWorker + worker.Strength * config.foodPerStrength;
-                    float workerRate = (baseAmount * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker)) / cycleSecs;
-
-                    if (worker.HasTrait(TraitId.Gymrat))
-                        workerRate *= config.gymratWorkMultiplier;
-
-                    totalFoodPerSecond += workerRate;
-                }
-            }
 
             continuousFoodAccumulator += totalFoodPerSecond * dt;
             if (continuousFoodAccumulator >= 1f)

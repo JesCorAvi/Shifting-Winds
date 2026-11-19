@@ -115,6 +115,7 @@ namespace ShiftingWinds
             ApplyLocalization();
             InitializeCookFishing();
             InitializeTutorialUI();
+            InitializeAmbientFauna();
 
             controller.StateChanged += Refresh;
             Localization.LanguageChanged += OnLanguageChanged;
@@ -156,6 +157,7 @@ namespace ShiftingWinds
             HideAllFishingVisuals();
             DisposeTutorialUI();
             CleanupTopBarHUD();
+            CleanupAmbientFauna();
         }
 
         private void OnLanguageChanged()
@@ -178,6 +180,7 @@ namespace ShiftingWinds
             AnimateTokens(simDt);
             UpdateExpeditionRopes(simDt > 0f ? simDt : dt);
             UpdateTutorialHighlighterPulse(dt);
+            UpdateAmbientFauna(simDt, dt);
 
             if (!isMainMenuActive && controller != null && controller.State != null)
             {

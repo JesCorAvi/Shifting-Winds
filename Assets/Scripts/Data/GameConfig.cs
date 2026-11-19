@@ -96,6 +96,30 @@ namespace ShiftingWinds
         public float optimistMoraleBonus = 3f;
         public float pessimistMoralePenalty = 3f;
 
+        [Header("Caza Aérea con Arpón")]
+        [Tooltip("Gravedad aplicada al vuelo balístico del arpón (px/s^2 en espacio de pantalla).")]
+        public float harpoonGravity = 720f;
+        [Tooltip("Velocidad inicial de salida del proyectil (px/s).")]
+        public float harpoonLaunchSpeed = 820f;
+        [Tooltip("Influencia del viento en el desvío horizontal del arpón (px/s^2).")]
+        public float harpoonWindInfluence = 60f;
+        [Tooltip("Radio de tolerancia de colisión geométrica del objetivo (px).")]
+        public float harpoonHitboxRadius = 42f;
+        [Tooltip("Imprecisión base de apuntado angular (grados).")]
+        public float harpoonBaseAngleNoise = 6.0f;
+        [Tooltip("Reducción de ruido angular por cada punto de Fuerza o Inteligencia del cazador.")]
+        public float harpoonSkillNoiseReduction = 0.5f;
+        [Tooltip("Número máximo de intentos/lanzamientos por sesión de caza.")]
+        public int harpoonMaxAttempts = 3;
+        [Tooltip("Duración de la fase de apuntado (s).")]
+        public float harpoonAimDuration = 1.3f;
+        [Tooltip("Duración de la anticipación / wind-up antes de soltar el arpón (s).")]
+        public float harpoonWindUpDuration = 0.32f;
+        [Tooltip("Duración del hit-stop en impacto exitoso (s).")]
+        public float harpoonHitStopDuration = 0.08f;
+        [Tooltip("Comida otorgada por cada acierto exitoso de caza (compensa el esfuerzo y la espera de la caza).")]
+        public int harpoonFoodReward = 4;
+
         [Header("Integridad del casco")]
         public float integrityWearPerTurn = 1f;
         public float pilotWearMultiplier = 0.5f;
