@@ -34,6 +34,9 @@ namespace ShiftingWinds
         public Vector2 StartPointer;
         public float StartLeft;
         public float StartTop;
+        public readonly System.Collections.Generic.List<Vector2> Waypoints = new System.Collections.Generic.List<Vector2>();
+        public int WaypointIndex;
+        public Vector2 LastNavTarget = new Vector2(-9999f, -9999f);
 
         public CrewTokenUI(VisualElement root)
         {

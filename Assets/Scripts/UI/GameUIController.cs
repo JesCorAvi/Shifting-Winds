@@ -430,15 +430,15 @@ namespace ShiftingWinds
 
         private Vector2 ShipSize => layout != null && layout.shipUiSize.x > 1f && layout.shipUiSize.y > 1f
             ? layout.shipUiSize
-            : new Vector2(1500f, 750f);
+            : new Vector2(1200f, 892f);
 
         private Vector2 RoomSize => layout != null && layout.roomUiSize.x > 1f && layout.roomUiSize.y > 1f
             ? layout.roomUiSize
-            : new Vector2(250f, 128f);
+            : new Vector2(138f, 72f);
 
         private Vector2 TokenSize => layout != null && layout.crewTokenUiSize.x > 1f && layout.crewTokenUiSize.y > 1f
             ? layout.crewTokenUiSize
-            : new Vector2(64f, 94f);
+            : new Vector2(40f, 60f);
 
         private static VisualElement InstantiateRoot(VisualTreeAsset asset, string expectedClass)
         {

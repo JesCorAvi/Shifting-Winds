@@ -598,7 +598,7 @@ namespace ShiftingWinds
             if (stationVigia != null)
             {
                 // Mantener el puesto de vigía alineado sobre la cofa alta del mástil
-                stationVigia.style.top = 45f - deckElevationShift * 0.55f;
+                stationVigia.style.top = 88f - deckElevationShift * 0.55f;
             }
 
             if (crewDeck != null)

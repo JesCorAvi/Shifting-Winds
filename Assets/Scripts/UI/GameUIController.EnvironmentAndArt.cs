@@ -101,6 +101,8 @@ namespace ShiftingWinds
             else if (database != null && database.shipHullSprite != null)
             {
                 shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
+                if (shipBalloon != null) shipBalloon.style.backgroundImage = StyleKeyword.None;
+                if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = StyleKeyword.None;
             }
 
             Sprite coverSprite = database != null 
@@ -145,6 +147,8 @@ namespace ShiftingWinds
             else if (database != null && database.shipHullSprite != null)
             {
                 shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
+                if (shipBalloon != null) shipBalloon.style.backgroundImage = StyleKeyword.None;
+                if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = StyleKeyword.None;
             }
 
             if (database == null)

@@ -12,26 +12,14 @@ namespace ShiftingWinds
         {
             int crewCount = Mathf.Min(state.Crew.Count, crewTokens.Count);
             Vector2 tokenSize = TokenSize;
-            Vector2[] centers = new Vector2[crewTokens.Count];
-            float centerX = 0f;
 
-            for (int i = 0; i < crewTokens.Count; i++)
-            {
-                centers[i] = CanvasToShipUi(GetDeckCanvasPosition(i));
-                if (i < crewCount)
-                    centerX += centers[i].x;
-            }
-
-            if (crewCount > 0)
-                centerX /= crewCount;
-
-            float shipCenterX = ShipSize.x * 0.5f;
             for (int i = 0; i < crewTokens.Count; i++)
             {
                 CrewMember crew = i < state.Crew.Count ? state.Crew[i] : null;
                 CrewTokenUI token = crewTokens[i];
-                float left = centers[i].x - centerX + shipCenterX - tokenSize.x * 0.5f;
-                float top = centers[i].y - tokenSize.y * 0.5f;
+                Vector2 deckPos = CanvasToShipUi(GetDeckCanvasPosition(i));
+                float left = deckPos.x - tokenSize.x * 0.5f;
+                float top = deckPos.y - tokenSize.y;
                 token.DeckLeft = left;
                 token.DeckTop = top;
 
@@ -121,47 +109,47 @@ namespace ShiftingWinds
 
                     if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 4f)
                     {
-                        // Repartir a la tripulación por la amplia cubierta superior en ángulo 45º
-                        // 0: Timón exterior (372, 226 + 48)
-                        // 1: Cubierta media con profundidad (590, 226 + 48 +- 18)
-                        // 2: Mástil con profundidad (830, 226 + 48 +- 14)
-                        // 3: Proa hacia el viento (980, 226 + 48)
-                        // 4: Vigía alto en cofa (848, 52 + 22)
+                        // Repartir a la tripulación por la cubierta superior del velero
+                        // 0: Timón exterior (popa/quarterdeck)
+                        // 1: Proa hacia el viento
+                        // 2: Cubierta central
+                        // 3: Mástil principal
+                        // 4: Vigía alto en mástil o cubierta de popa
                         int spot = (i + UnityEngine.Random.Range(0, 4)) % 5;
                         switch (spot)
                         {
                             case 0:
-                                token.TargetLeft = 372f + UnityEngine.Random.Range(-15f, 15f);
-                                token.TargetTop = 226f;
+                                token.TargetLeft = 252f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-10f, 10f);
+                                token.TargetTop = 544f - tokenSize.y;
                                 break;
                             case 1:
-                                token.TargetLeft = 590f + UnityEngine.Random.Range(-35f, 35f);
-                                token.TargetTop = 226f + (i % 2 == 0 ? -18f : 18f);
+                                token.TargetLeft = 816f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-20f, 20f);
+                                token.TargetTop = 613f - tokenSize.y;
                                 break;
                             case 2:
-                                token.TargetLeft = 830f + UnityEngine.Random.Range(-20f, 20f);
-                                token.TargetTop = 226f + (i % 2 == 0 ? -14f : 14f);
+                                token.TargetLeft = 558f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-25f, 25f);
+                                token.TargetTop = 613f - tokenSize.y;
                                 break;
                             case 3:
-                                token.TargetLeft = 980f + UnityEngine.Random.Range(-15f, 15f);
-                                token.TargetTop = 226f;
+                                token.TargetLeft = 392f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-15f, 15f);
+                                token.TargetTop = 613f - tokenSize.y;
                                 break;
                             case 4:
                                 if (i == 2)
                                 {
-                                    token.TargetLeft = 848f;
-                                    token.TargetTop = 52f;
+                                    token.TargetLeft = 392f - tokenSize.x * 0.5f;
+                                    token.TargetTop = 120f - tokenSize.y;
                                 }
                                 else
                                 {
-                                    token.TargetLeft = 700f + UnityEngine.Random.Range(-25f, 25f);
-                                    token.TargetTop = 226f + (i % 2 == 0 ? -16f : 16f);
+                                    token.TargetLeft = 315f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-20f, 20f);
+                                    token.TargetTop = 613f - tokenSize.y;
                                 }
                                 break;
                         }
                         token.NextWanderTime = now + UnityEngine.Random.Range(4f, 8f);
                     }
-                    float spotShift = (token.TargetTop <= 60f) ? (deckElevationShift * 0.45f) : deckElevationShift;
+                    float spotShift = (token.TargetTop <= 150f) ? (deckElevationShift * 0.45f) : deckElevationShift;
                     target = new Vector2(token.TargetLeft, token.TargetTop + spotShift);
                 }
                 else
@@ -186,20 +174,20 @@ namespace ShiftingWinds
 
                         if (room.Type == RoomType.ExteriorHelm)
                         {
-                            // Puesto 0: Timón en cubierta (centrado en el eje de la amplia cubierta 45º)
-                            target = new Vector2(372f, 226f + deckElevationShift + 2f);
+                            // Puesto 0: Timón en popa (quarterdeck)
+                            target = new Vector2(252f - tokenSize.x * 0.5f, 544f - tokenSize.y + deckElevationShift);
                         }
                         else if (room.Type == RoomType.Mast)
                         {
-                            // Puesto 1: Mástil en cubierta (distribución 2.5D con profundidad alrededor del mástil)
-                            float mastX = (workerIndex == 0 ? 836f : 872f);
-                            float mastY = (workerIndex == 0 ? 226f + deckElevationShift - 12f : 226f + deckElevationShift + 16f);
+                            // Puesto 1: Mástil principal en cubierta
+                            float mastX = (workerIndex == 0 ? 375f : 410f) - tokenSize.x * 0.5f;
+                            float mastY = 613f - tokenSize.y + deckElevationShift;
                             target = new Vector2(mastX, mastY);
                         }
                         else if (room.Type == RoomType.CrowNest)
                         {
-                            // Puesto 2: Vigía en la cofia alta del mástil
-                            target = new Vector2(848f, 52f + deckElevationShift * 0.45f);
+                            // Puesto 2: Vigía en lo alto del mástil principal
+                            target = new Vector2(392f - tokenSize.x * 0.5f, 120f - tokenSize.y + deckElevationShift * 0.45f);
                         }
                         else
                         {
@@ -214,28 +202,49 @@ namespace ShiftingWinds
                     {
                         Vector2 current = new Vector2(token.CurrentLeft, token.CurrentTop);
                         Vector2 wanderTarget = new Vector2(token.TargetLeft, token.TargetTop);
-                        float deckFloorY = 320f;
+                        float deckFloorY = 613f - tokenSize.y;
                         if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 4f)
                         {
-                            token.TargetLeft = UnityEngine.Random.Range(410f, 1020f) - tokenSize.x * 0.5f;
-                            // Variación en profundidad Y para aprovechar la amplia cubierta de 45º (+-24px)
-                            float depthSpread = ((i % 3) - 1) * 20f + UnityEngine.Random.Range(-8f, 8f);
-                            token.TargetTop = 226f + depthSpread;
-                            token.NextWanderTime = now + UnityEngine.Random.Range(3f, 6.5f);
+                            token.TargetLeft = UnityEngine.Random.Range(340f, 800f) - tokenSize.x * 0.5f;
+                            token.TargetTop = deckFloorY;
+                            token.NextWanderTime = now + UnityEngine.Random.Range(4f, 8f);
                         }
 
-                        // Interpolación fluida entre la cota plana interior (deckFloorY) y la cubierta ancha 45º
-                        float baseStandingY = Mathf.Lerp(deckFloorY - tokenSize.y, token.TargetTop + deckElevationShift, smoothElevation);
+                        // Los pies del tripulante tocan firmemente la cubierta tanto en reposo como con elevación suave
+                        float baseStandingY = token.TargetTop + deckElevationShift;
                         target = new Vector2(token.TargetLeft, baseStandingY);
                     }
                 }
 
                 Vector2 from = new Vector2(token.CurrentLeft, token.CurrentTop);
-                float hSpeed = 110f;
-                float vSpeed = (isExteriorStation || !isAssigned || isMainMenuActive) ? Mathf.Max(110f, Mathf.Abs(target.y - from.y) * 14f) : 110f;
+
+                // Si el objetivo de navegación cambió significativamente, recalcular la ruta física por escaleras
+                if (Vector2.Distance(target, token.LastNavTarget) > 5f)
+                {
+                    token.LastNavTarget = target;
+                    BuildShipPath(from, target, token.Waypoints, deckElevationShift);
+                    token.WaypointIndex = 0;
+                }
+
+                Vector2 currentWaypoint = target;
+                if (token.Waypoints != null && token.Waypoints.Count > 0 && token.WaypointIndex < token.Waypoints.Count)
+                {
+                    currentWaypoint = token.Waypoints[token.WaypointIndex];
+                    if (Vector2.Distance(from, currentWaypoint) < 3.5f)
+                    {
+                        token.WaypointIndex++;
+                        if (token.WaypointIndex < token.Waypoints.Count)
+                            currentWaypoint = token.Waypoints[token.WaypointIndex];
+                    }
+                }
+
+                bool isVerticalLeg = Mathf.Abs(currentWaypoint.y - from.y) > Mathf.Abs(currentWaypoint.x - from.x) + 2f;
+                float hSpeed = isVerticalLeg ? 45f : 110f;
+                float vSpeed = isVerticalLeg ? 95f : 60f;
+
                 Vector2 next = new Vector2(
-                    Vector2.MoveTowards(new Vector2(from.x, 0), new Vector2(target.x, 0), hSpeed * dt).x,
-                    Vector2.MoveTowards(new Vector2(0, from.y), new Vector2(0, target.y), vSpeed * dt).y
+                    Vector2.MoveTowards(new Vector2(from.x, 0), new Vector2(currentWaypoint.x, 0), hSpeed * dt).x,
+                    Vector2.MoveTowards(new Vector2(0, from.y), new Vector2(0, currentWaypoint.y), vSpeed * dt).y
                 );
                 bool moving = (next - from).sqrMagnitude > 0.0001f;
                 token.CurrentLeft = next.x;
@@ -243,13 +252,13 @@ namespace ShiftingWinds
 
                 if (moving)
                 {
-                    float diffX = next.x - from.x;
+                    float diffX = currentWaypoint.x - from.x;
                     if (Mathf.Abs(diffX) > 0.01f)
                         token.FacingDirection = Mathf.Sign(diffX);
 
                     if (token.StatusIcon != null) token.StatusIcon.text = "";
-                    float walkBob = Mathf.Sin(now * 12f) * 2.8f;
-                    float walkTilt = Mathf.Sin(now * 12f) * 3.5f * token.FacingDirection;
+                    float walkBob = isVerticalLeg ? Mathf.Sin(now * 10f) * 2f : Mathf.Sin(now * 12f) * 2.8f;
+                    float walkTilt = isVerticalLeg ? 0f : (Mathf.Sin(now * 12f) * 3.5f * token.FacingDirection);
 
                     token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                     token.Character.style.rotate = new Rotate(Angle.Degrees(walkTilt));
@@ -560,6 +569,138 @@ namespace ShiftingWinds
             token.Moved = false;
             token.Root.pickingMode = PickingMode.Position;
             token.Root.RemoveFromClassList("dragging");
+        }
+
+        private enum ShipZone
+        {
+            Vigia,
+            Quarterdeck,
+            MainDeck,
+            UpperFloor,
+            LowerFloor
+        }
+
+        private static ShipZone ClassifyShipZone(Vector2 pos)
+        {
+            if (pos.y < 250f)
+                return ShipZone.Vigia;
+            if (pos.y < 515f && pos.x < 315f)
+                return ShipZone.Quarterdeck;
+            if (pos.y < 600f && pos.x >= 315f)
+                return ShipZone.MainDeck;
+            if (pos.y < 685f)
+                return ShipZone.UpperFloor;
+            return ShipZone.LowerFloor;
+        }
+
+        private static void BuildShipPath(Vector2 from, Vector2 to, System.Collections.Generic.List<Vector2> path, float deckElevationShift)
+        {
+            path.Clear();
+            float stairsX = 535f; // centro del hueco vertical de escaleras entre salas (555 - 20)
+            float deckY = 613f - 60f + deckElevationShift; // 553f + shift
+            float upperY = 644f;
+            float lowerY = 727f;
+
+            float qdeckX = 275f;
+            float mdeckQx = 330f;
+            float qdeckY = 544f - 60f + deckElevationShift; // 484f + shift
+
+            float mastX = 372f;
+            float vigiaY = 120f - 60f + deckElevationShift * 0.45f;
+
+            ShipZone fz = ClassifyShipZone(from);
+            ShipZone tz = ClassifyShipZone(to);
+
+            if (fz == tz)
+            {
+                path.Add(to);
+                return;
+            }
+
+            Vector2 curr = from;
+
+            // 1. Salir de zonas elevadas especiales si se inicia en ellas
+            if (fz == ShipZone.Vigia)
+            {
+                curr = new Vector2(mastX, deckY);
+                path.Add(curr);
+                fz = ShipZone.MainDeck;
+            }
+            else if (fz == ShipZone.Quarterdeck)
+            {
+                path.Add(new Vector2(qdeckX, qdeckY));
+                curr = new Vector2(mdeckQx, deckY);
+                path.Add(curr);
+                fz = ShipZone.MainDeck;
+            }
+
+            // 2. Transición vertical entre pisos por el hueco central de escaleras
+            if (fz != tz)
+            {
+                if (fz == ShipZone.MainDeck)
+                {
+                    if (tz == ShipZone.UpperFloor || tz == ShipZone.LowerFloor)
+                    {
+                        path.Add(new Vector2(stairsX, deckY));
+                        float targetStairsY = (tz == ShipZone.UpperFloor) ? upperY : lowerY;
+                        path.Add(new Vector2(stairsX, targetStairsY));
+                        curr = new Vector2(stairsX, targetStairsY);
+                        fz = tz;
+                    }
+                }
+                else if (fz == ShipZone.UpperFloor)
+                {
+                    if (tz == ShipZone.MainDeck || tz == ShipZone.Quarterdeck || tz == ShipZone.Vigia)
+                    {
+                        path.Add(new Vector2(stairsX, upperY));
+                        path.Add(new Vector2(stairsX, deckY));
+                        curr = new Vector2(stairsX, deckY);
+                        fz = ShipZone.MainDeck;
+                    }
+                    else if (tz == ShipZone.LowerFloor)
+                    {
+                        path.Add(new Vector2(stairsX, upperY));
+                        path.Add(new Vector2(stairsX, lowerY));
+                        curr = new Vector2(stairsX, lowerY);
+                        fz = ShipZone.LowerFloor;
+                    }
+                }
+                else if (fz == ShipZone.LowerFloor)
+                {
+                    if (tz == ShipZone.MainDeck || tz == ShipZone.Quarterdeck || tz == ShipZone.Vigia)
+                    {
+                        path.Add(new Vector2(stairsX, lowerY));
+                        path.Add(new Vector2(stairsX, deckY));
+                        curr = new Vector2(stairsX, deckY);
+                        fz = ShipZone.MainDeck;
+                    }
+                    else if (tz == ShipZone.UpperFloor)
+                    {
+                        path.Add(new Vector2(stairsX, lowerY));
+                        path.Add(new Vector2(stairsX, upperY));
+                        curr = new Vector2(stairsX, upperY);
+                        fz = ShipZone.UpperFloor;
+                    }
+                }
+            }
+
+            // 3. Entrar a zonas especiales elevadas si el destino está en ellas
+            if (tz == ShipZone.Quarterdeck)
+            {
+                if (Mathf.Abs(curr.y - deckY) > 20f)
+                    path.Add(new Vector2(stairsX, deckY));
+                path.Add(new Vector2(mdeckQx, deckY));
+                path.Add(new Vector2(qdeckX, qdeckY));
+            }
+            else if (tz == ShipZone.Vigia)
+            {
+                if (Mathf.Abs(curr.y - deckY) > 20f)
+                    path.Add(new Vector2(stairsX, deckY));
+                path.Add(new Vector2(mastX, deckY));
+                path.Add(new Vector2(mastX, vigiaY));
+            }
+
+            path.Add(to);
         }
     }
 }

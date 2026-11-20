@@ -103,20 +103,23 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 362257d1ed48e7c4abcdd0ab766c5abc, type: 2}
   shipLayout: {fileID: 11400000, guid: 38cbdd7a58609d646a88806b03f4c93d, type: 2}
   localization: {fileID: 11400000, guid: 0bcad8b503d4cfd47a52e4061f2806a0, type: 2}
-  shipHullSprite: {fileID: 21300000, guid: e247621dcf5e938469c1e8bd90459f01, type: 3}
-  shipExteriorCoverSprite: {fileID: 21300000, guid: b3947450f82d18144b47b4e16e7a2909, type: 3}
-  shipPerspectiveHullSprite: {fileID: 21300000, guid: e5fcd2c2dc312e84fbbac69bad9dee25, type: 3}
-  shipPerspectiveMastsSprite: {fileID: 21300000, guid: c715e89f8ff65774c88e9bff61311649, type: 3}
+  shipHullSprite: {fileID: 21300000, guid: ecbb3be8f91b13941a73deba42719b16, type: 3}
+  shipExteriorCoverSprite: {fileID: 0}
+  shipPerspectiveHullSprite: {fileID: 0}
+  shipPerspectiveMastsSprite: {fileID: 0}
   flightGroundAerialSprite: {fileID: 21300000, guid: d54fa90ce21f5e64aafdf1b5a89fc0ff, type: 3}
   shipGroundShadowSprite: {fileID: 21300000, guid: bb9af615f8c887e4fac74c5d4bd1a844, type: 3}
-  shipBalloonSprite: {fileID: 21300000, guid: cd57155c57e7d074fb4b7dd8bb86eec4, type: 3}
-  shipInteriorHullSprite: {fileID: 21300000, guid: a6e0942455c9bf94c9830b767da357b8, type: 3}
+  shipBalloonSprite: {fileID: 0}
+  shipInteriorHullSprite: {fileID: 0}
   shipLandedSprite: {fileID: 0}
   skySprite: {fileID: 0}
   skyForeSprite: {fileID: 0}
   skyDaySprite: {fileID: -5049658926849725475, guid: 61a845246a9176f46b3d5ff6b270ef5c, type: 3}
   terrainDeepSprite: {fileID: 0}
   terrainForeSprite: {fileID: 0}
+  sunSprite: {fileID: 0}
+  moonSprite: {fileID: 0}
+  starfieldSprite: {fileID: 0}
   oceanSprite: {fileID: -5898235485208261372, guid: e28aaf239c200dc4caa9c0ecbd6210c5, type: 3}
   mountain1Sprite: {fileID: 3789047031967571376, guid: ed747d0f80c27a4478a801672342fc8d, type: 3}
   mountain2Sprite: {fileID: 6421162747398262441, guid: 0e9122b1b5c63ef49a1db3c2ed83b811, type: 3}

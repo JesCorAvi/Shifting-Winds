@@ -335,11 +335,11 @@
 
 .ship {
     position: absolute;
-    left: 210px;
-    top: 80px;
-    width: 1500px;
-    height: 750px;
-    background-image: url('project://database/Assets/Sprites/FlyingShip.png');
+    left: 360px;
+    top: 70px;
+    width: 1200px;
+    height: 892px;
+    background-image: url('project://database/Assets/Sprites/Barco/barco.png');
     -unity-background-scale-mode: stretch-to-fill;
 }
 
@@ -391,8 +391,8 @@
 
 .room-slot {
     position: absolute;
-    width: 250px;
-    height: 128px;
+    width: 138px;
+    height: 72px;
     background-color: var(--panel);
     -unity-background-scale-mode: stretch-to-fill;
     border-radius: 6px;
@@ -1138,8 +1138,8 @@
 
 .crew-token {
     position: absolute;
-    width: 64px;
-    height: 94px;
+    width: 40px;
+    height: 60px;
     padding: 0;
     background-color: rgba(0, 0, 0, 0.001);
     border-width: 0;
@@ -1152,8 +1152,8 @@
 }
 
 .token-character {
-    width: 64px;
-    height: 76px;
+    width: 40px;
+    height: 48px;
     border-width: 0;
     border-color: transparent;
     border-radius: 4px;
@@ -3057,6 +3057,7 @@
 
 /* --- Hélice Giratoria de Nave --- */
 .ship-propeller {
+    display: none;
     position: absolute;
     left: 42px;
     top: 405px;
@@ -3182,11 +3183,12 @@
 
 /* --- Estaciones Exteriores (Timón, Mástil, Vigía) --- */
 .ship-prop-mast {
+    display: none;
     position: absolute;
-    left: 810px;
-    top: 60px;
-    width: 140px;
-    height: 260px;
+    left: 860px;
+    top: 589px;
+    width: 90px;
+    height: 80px;
     background-image: url('project://database/Assets/Sprites/ShipMast.png');
     -unity-background-scale-mode: scale-to-fit;
 }
@@ -3207,34 +3209,34 @@
 }
 
 .station-helm {
-    left: 350px;
-    top: 215px;
-    width: 105px;
-    height: 105px;
+    left: 215px;
+    top: 478px;
+    width: 75px;
+    height: 75px;
 }
 
 .ship-prop-wheel {
     position: absolute;
-    left: 26px;
-    top: 36px;
-    width: 52px;
-    height: 68px;
+    left: 14px;
+    top: 14px;
+    width: 48px;
+    height: 48px;
     background-image: url('project://database/Assets/Sprites/ShipWheel.png');
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .station-mast {
-    left: 810px;
-    top: 215px;
-    width: 140px;
-    height: 105px;
+    left: 352px;
+    top: 558px;
+    width: 80px;
+    height: 75px;
 }
 
 .station-vigia {
-    left: 835px;
-    top: 45px;
-    width: 90px;
-    height: 80px;
+    left: 360px;
+    top: 88px;
+    width: 65px;
+    height: 65px;
 }
 
 .station-badge {

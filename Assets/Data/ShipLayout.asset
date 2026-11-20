@@ -14,24 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.ShipLayout
   canvasSize: {x: 1920, y: 1080}
   canvasScale: 0.01
-  hullWorldSize: {x: 22, y: 11}
-  shipUiSize: {x: 1500, y: 750}
-  roomUiSize: {x: 250, y: 128}
-  crewTokenUiSize: {x: 64, y: 94}
+  hullWorldSize: {x: 41.93, y: 31.16}
+  shipUiSize: {x: 1200, y: 892}
+  roomUiSize: {x: 138, y: 72}
+  crewTokenUiSize: {x: 40, y: 60}
   panelScale: 1
   slotPositions:
-  - {x: -623, y: -40}
-  - {x: -235, y: -40}
-  - {x: 154, y: -40}
-  - {x: 543, y: -40}
-  - {x: -623, y: -242}
-  - {x: -235, y: -242}
-  - {x: 154, y: -242}
-  - {x: 543, y: -242}
+  - {x: -1080.5, y: -806}
+  - {x: -550.5, y: -788}
+  - {x: 235.5, y: -768}
+  - {x: 765.5, y: -748}
+  - {x: -1074.5, y: -1096}
+  - {x: -544.5, y: -1078}
+  - {x: 231.5, y: -1058}
+  - {x: -1634.5, y: -528}
   crewDeckPositions:
-  - {x: -484, y: 150}
-  - {x: -279, y: 150}
-  - {x: -73, y: 150}
-  - {x: 132, y: 150}
-  - {x: 337, y: 150}
+  - {x: -996.5, y: -582}
+  - {x: -596.5, y: -582}
+  - {x: -146.5, y: -582}
+  - {x: 303.5, y: -582}
+  - {x: 753.5, y: -582}
   crewTokenScale: 1

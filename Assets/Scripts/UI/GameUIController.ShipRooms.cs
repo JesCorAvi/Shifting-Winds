@@ -151,14 +151,14 @@ namespace ShiftingWinds
         {
             switch (index)
             {
-                case 0: return new Vector2(-623f, -40f);
-                case 1: return new Vector2(-235f, -40f);
-                case 2: return new Vector2(154f, -40f);
-                case 3: return new Vector2(543f, -40f);
-                case 4: return new Vector2(-623f, -242f);
-                case 5: return new Vector2(-235f, -242f);
-                case 6: return new Vector2(154f, -242f);
-                default: return new Vector2(543f, -242f);
+                case 0: return new Vector2(-1080.5f,  -806.0f); // Taller (Upper Aft)
+                case 1: return new Vector2( -550.5f,  -788.0f); // Camarotes (Upper Mid-Aft)
+                case 2: return new Vector2(  235.5f,  -768.0f); // Cocina (Upper Mid-Fore)
+                case 3: return new Vector2(  765.5f,  -748.0f); // Hueco superior (Upper Bow)
+                case 4: return new Vector2(-1074.5f, -1096.0f); // Hueco inferior (Lower Aft)
+                case 5: return new Vector2( -544.5f, -1078.0f); // Hueco inferior (Lower Mid-Aft)
+                case 6: return new Vector2(  231.5f, -1058.0f); // Hueco inferior (Lower Mid-Fore)
+                default: return new Vector2(-1634.5f,  -528.0f); // Slot 7: Camarote popa (Stern Cabin)
             }
         }
 
@@ -166,11 +166,11 @@ namespace ShiftingWinds
         {
             switch (index)
             {
-                case 0: return new Vector2(-484f, 150f);
-                case 1: return new Vector2(-279f, 150f);
-                case 2: return new Vector2(-73f, 150f);
-                case 3: return new Vector2(132f, 150f);
-                default: return new Vector2(337f, 150f);
+                case 0: return new Vector2(-996.5f, -582.0f);
+                case 1: return new Vector2(-596.5f, -582.0f);
+                case 2: return new Vector2(-146.5f, -582.0f);
+                case 3: return new Vector2( 303.5f, -582.0f);
+                default: return new Vector2( 753.5f, -582.0f);
             }
         }
 
@@ -178,7 +178,7 @@ namespace ShiftingWinds
         {
             Vector2 worldSize = layout != null && layout.hullWorldSize.x > 0.01f && layout.hullWorldSize.y > 0.01f
                 ? layout.hullWorldSize
-                : new Vector2(22f, 11f);
+                : new Vector2(41.93f, 31.16f);
             Vector2 shipSize = ShipSize;
             float canvasScale = layout != null && layout.canvasScale > 0.0001f ? layout.canvasScale : 0.01f;
 

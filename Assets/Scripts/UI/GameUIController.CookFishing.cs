@@ -156,10 +156,11 @@ namespace ShiftingWinds
 
         private Vector2 GetCookDeckFishingSpot(int workerIndex, float smoothElevation, float deckElevationShift)
         {
-            // Separación física en cubierta: Cazador 0 en proa (980f), Cazador 1 en cubierta media (660f)
-            float spotX = (workerIndex == 0) ? 980f : ((workerIndex == 1) ? 660f : 440f);
-            float deckFloorY = 320f - TokenSize.y;
-            float deckPlankY = 226f + deckElevationShift + 2f;
+            // Separación física en cubierta del velero orientado hacia la derecha:
+            // Cazador 0 en proa (790f), Cazador 1 en cubierta media (560f), Cazador 2 en popa (330f)
+            float spotX = (workerIndex == 0) ? 790f : ((workerIndex == 1) ? 560f : 330f);
+            float deckFloorY = 613f - TokenSize.y;
+            float deckPlankY = deckFloorY + deckElevationShift;
             return new Vector2(spotX, Mathf.Lerp(deckFloorY, deckPlankY, smoothElevation));
         }
 
