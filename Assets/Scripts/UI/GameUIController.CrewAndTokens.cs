@@ -19,7 +19,7 @@ namespace ShiftingWinds
                 CrewTokenUI token = crewTokens[i];
                 Vector2 deckPos = CanvasToShipUi(GetDeckCanvasPosition(i));
                 float left = deckPos.x - tokenSize.x * 0.5f;
-                float top = deckPos.y - tokenSize.y;
+                float top = deckPos.y - tokenSize.y + deckWalkBaselineOffsetY;
                 token.DeckLeft = left;
                 token.DeckTop = top;
 
@@ -35,6 +35,7 @@ namespace ShiftingWinds
                     token.Root.style.top = top;
                 }
 
+                EnsureCrewTokenShadow(token);
                 token.SetCrew(crew, crew != null && crew == controller.SelectedCrew);
             }
         }
@@ -53,7 +54,7 @@ namespace ShiftingWinds
             float now = isMainMenuActive ? Time.time : simulatedTokenTime;
             Vector2 tokenSize = TokenSize;
             float shipCenter = ShipSize.x * 0.5f;
-            float deckY = CanvasToShipUi(GetDeckCanvasPosition(0)).y;
+            float deckY = CanvasToShipUi(GetDeckCanvasPosition(0)).y + deckWalkBaselineOffsetY;
             float smoothElevation = cameraElevation * cameraElevation * (3f - 2f * cameraElevation);
             float deckElevationShift = Mathf.Lerp(0f, 48f, smoothElevation);
 
@@ -69,6 +70,7 @@ namespace ShiftingWinds
                 if (IsRopeAnimationActive(token.Crew))
                 {
                     // La posición y animación del tripulante en la cuerda la gestiona ExpeditionRopes
+                    if (token.Shadow != null) token.Shadow.style.display = DisplayStyle.None;
                     continue;
                 }
 
@@ -80,6 +82,7 @@ namespace ShiftingWinds
                     if (token.StatusIcon != null) token.StatusIcon.text = "";
                     token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(now * 9f) * 8f));
                     token.Character.style.scale = new Scale(new Vector2(1.12f, 1.12f));
+                    token.Character.style.translate = new Translate(0, 0, 0);
                     token.HideFishingKit();
                     ResetCookFishingRoutine(token.Crew);
                     continue;
@@ -131,19 +134,19 @@ namespace ShiftingWinds
                         {
                             case 0:
                                 token.TargetLeft = 252f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-10f, 10f);
-                                token.TargetTop = 544f - tokenSize.y;
+                                token.TargetTop = 544f - tokenSize.y + (deckWalkBaselineOffsetY * 0.92f);
                                 break;
                             case 1:
                                 token.TargetLeft = 816f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-20f, 20f);
-                                token.TargetTop = 613f - tokenSize.y;
+                                token.TargetTop = 613f - tokenSize.y + deckWalkBaselineOffsetY;
                                 break;
                             case 2:
                                 token.TargetLeft = 558f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-25f, 25f);
-                                token.TargetTop = 613f - tokenSize.y;
+                                token.TargetTop = 613f - tokenSize.y + deckWalkBaselineOffsetY;
                                 break;
                             case 3:
                                 token.TargetLeft = 392f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-15f, 15f);
-                                token.TargetTop = 613f - tokenSize.y;
+                                token.TargetTop = 613f - tokenSize.y + deckWalkBaselineOffsetY;
                                 break;
                             case 4:
                                 if (i == 2)
@@ -154,7 +157,7 @@ namespace ShiftingWinds
                                 else
                                 {
                                     token.TargetLeft = 315f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-20f, 20f);
-                                    token.TargetTop = 613f - tokenSize.y;
+                                    token.TargetTop = 613f - tokenSize.y + deckWalkBaselineOffsetY;
                                 }
                                 break;
                         }
@@ -210,13 +213,13 @@ namespace ShiftingWinds
                         if (room.Type == RoomType.ExteriorHelm)
                         {
                             // Puesto 0: Timón en popa (quarterdeck)
-                            target = new Vector2(252f - tokenSize.x * 0.5f, 544f - tokenSize.y + deckElevationShift);
+                            target = new Vector2(252f - tokenSize.x * 0.5f, (544f - tokenSize.y + deckWalkBaselineOffsetY * 0.92f) + deckElevationShift);
                         }
                         else if (room.Type == RoomType.Mast)
                         {
                             // Puesto 1: Mástil principal en cubierta
                             float mastX = (workerIndex == 0 ? 375f : 410f) - tokenSize.x * 0.5f;
-                            float mastY = 613f - tokenSize.y + deckElevationShift;
+                            float mastY = (613f - tokenSize.y + deckWalkBaselineOffsetY) + deckElevationShift;
                             target = new Vector2(mastX, mastY);
                         }
                         else if (room.Type == RoomType.CrowNest)
@@ -237,7 +240,7 @@ namespace ShiftingWinds
                     {
                         Vector2 current = new Vector2(token.CurrentLeft, token.CurrentTop);
                         Vector2 wanderTarget = new Vector2(token.TargetLeft, token.TargetTop);
-                        float deckFloorY = 613f - tokenSize.y;
+                        float deckFloorY = (613f - tokenSize.y) + deckWalkBaselineOffsetY;
                         if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 4f)
                         {
                             token.TargetLeft = UnityEngine.Random.Range(340f, 800f) - tokenSize.x * 0.5f;
@@ -281,35 +284,60 @@ namespace ShiftingWinds
                     Vector2.MoveTowards(new Vector2(from.x, 0), new Vector2(currentWaypoint.x, 0), hSpeed * dt).x,
                     Vector2.MoveTowards(new Vector2(0, from.y), new Vector2(0, currentWaypoint.y), vSpeed * dt).y
                 );
-                bool moving = (next - from).sqrMagnitude > 0.0001f;
+                float stepDist = Vector2.Distance(next, from);
+                bool moving = stepDist > 0.0001f;
                 token.CurrentLeft = next.x;
                 token.CurrentTop = next.y;
 
                 if (moving)
                 {
+                    token.WalkDistance += stepDist;
                     float diffX = currentWaypoint.x - from.x;
                     if (Mathf.Abs(diffX) > 0.01f)
                         token.FacingDirection = Mathf.Sign(diffX);
 
                     if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
-                    float walkBob = isVerticalLeg ? Mathf.Sin(now * 10f) * 2f : Mathf.Sin(now * 12f) * 2.8f;
-                    float walkTilt = isVerticalLeg ? 0f : (Mathf.Sin(now * 12f) * 3.5f * token.FacingDirection);
+
+                    float strideCycle = token.WalkDistance / 14f;
+                    float walkBob = isVerticalLeg 
+                        ? Mathf.Sin(strideCycle * 1.5f) * (crewWalkBobAmplitude * 0.75f) 
+                        : Mathf.Sin(strideCycle * 2.0f) * crewWalkBobAmplitude;
+
+                    float forwardLean = 2.5f * token.FacingDirection;
+                    float walkTilt = isVerticalLeg ? 0f : (forwardLean + Mathf.Sin(strideCycle * 2.0f) * 1.5f * token.FacingDirection);
 
                     token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                     token.Character.style.rotate = new Rotate(Angle.Degrees(walkTilt));
+                    token.Character.style.translate = new Translate(0, walkBob, 0);
                     token.Root.style.left = token.CurrentLeft;
-                    token.Root.style.top = token.CurrentTop + walkBob;
+                    token.Root.style.top = token.CurrentTop;
+
+                    if (token.Shadow != null)
+                    {
+                        token.Shadow.style.display = DisplayStyle.Flex;
+                        float shadowScale = Mathf.Clamp(1f - (Mathf.Max(0f, -walkBob) / (crewWalkBobAmplitude * 1.5f)) * 0.15f, 0.82f, 1f);
+                        token.Shadow.style.scale = new Scale(new Vector2(shadowScale, shadowScale));
+                    }
                 }
                 else
                 {
+                    token.Character.style.translate = new Translate(0, 0, 0);
+                    if (token.Shadow != null)
+                    {
+                        token.Shadow.style.display = DisplayStyle.Flex;
+                        token.Shadow.style.scale = new Scale(Vector2.one);
+                    }
+
                     // En pantalla de inicio, la tripulación respira y contempla el horizonte sobre la cubierta
                     if (isMainMenuActive)
                     {
                         float breathe = Mathf.Sin(now * 3f + i * 1.6f) * 1.2f;
+                        float breatheScale = 1f + Mathf.Sin(now * 2.2f + i * 1.5f) * 0.02f;
                         token.Root.style.left = token.CurrentLeft;
-                        token.Root.style.top = token.CurrentTop + breathe;
+                        token.Root.style.top = token.CurrentTop;
+                        token.Character.style.translate = new Translate(0, breathe, 0);
                         token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
-                        token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                        token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, breatheScale));
                         if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                     }
                     else if (token.Crew.ActivityState == CrewActivityState.Sleeping || (isAssigned && activeRoom.Type == RoomType.Beds))
@@ -320,13 +348,15 @@ namespace ShiftingWinds
                             token.StatusIcon.style.backgroundImage = new StyleBackground(GameIconGenerator.SleepIcon);
                             token.StatusIcon.style.width = 16f;
                             token.StatusIcon.style.height = 16f;
-                            token.StatusIcon.style.top = -18f + Mathf.Sin(now * 2.2f + i) * 3f;
+                            token.StatusIcon.style.top = -30f + Mathf.Sin(now * 2.2f + i) * 3f;
                         }
                         float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
                         token.Character.style.scale = new Scale(new Vector2(1f, 1f));
                         token.Character.style.rotate = new Rotate(Angle.Degrees(-82f));
+                        token.Character.style.translate = new Translate(0, 0, 0);
                         token.Root.style.left = token.CurrentLeft + 8f;
                         token.Root.style.top = token.CurrentTop + 18f + breath;
+                        if (token.Shadow != null) token.Shadow.style.display = DisplayStyle.None;
                     }
                     else if (token.Crew.ActivityState == CrewActivityState.Eating)
                     {
@@ -336,13 +366,14 @@ namespace ShiftingWinds
                             token.StatusIcon.style.backgroundImage = new StyleBackground(GameIconGenerator.EatIcon);
                             token.StatusIcon.style.width = 16f;
                             token.StatusIcon.style.height = 16f;
-                            token.StatusIcon.style.top = -18f;
+                            token.StatusIcon.style.top = -30f;
                         }
                         float munchHop = Mathf.Abs(Mathf.Sin(now * 6f + i)) * 2f;
                         token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                         token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(now * 6f + i) * 3f));
+                        token.Character.style.translate = new Translate(0, -munchHop, 0);
                         token.Root.style.left = token.CurrentLeft;
-                        token.Root.style.top = token.CurrentTop - munchHop;
+                        token.Root.style.top = token.CurrentTop;
                     }
                     else if (isAssigned && activeRoom != null)
                     {
@@ -356,13 +387,15 @@ namespace ShiftingWinds
                                     token.StatusIcon.style.backgroundImage = new StyleBackground(GameIconGenerator.SleepIcon);
                                     token.StatusIcon.style.width = 16f;
                                     token.StatusIcon.style.height = 16f;
-                                    token.StatusIcon.style.top = -18f + Mathf.Sin(now * 2.2f + i) * 3f;
+                                    token.StatusIcon.style.top = -30f + Mathf.Sin(now * 2.2f + i) * 3f;
                                 }
                                 float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
                                 token.Character.style.scale = new Scale(new Vector2(1f, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(-82f));
+                                token.Character.style.translate = new Translate(0, 0, 0);
                                 token.Root.style.left = token.CurrentLeft + 8f;
                                 token.Root.style.top = token.CurrentTop + 18f + breath;
+                                if (token.Shadow != null) token.Shadow.style.display = DisplayStyle.None;
                                 break;
 
                             case RoomType.Kitchen:
@@ -380,8 +413,9 @@ namespace ShiftingWinds
                                     }
                                     token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                     token.Character.style.rotate = new Rotate(Angle.Degrees(prepTilt));
+                                    token.Character.style.translate = new Translate(0, -prepHop, 0);
                                     token.Root.style.left = token.CurrentLeft;
-                                    token.Root.style.top = token.CurrentTop - prepHop;
+                                    token.Root.style.top = token.CurrentTop;
                                 }
                                 else
                                 {
@@ -390,12 +424,13 @@ namespace ShiftingWinds
                                     if (token.StatusIcon != null)
                                     {
                                         token.StatusIcon.text = "";
-                                        token.StatusIcon.style.top = -16f - chopHop;
+                                        token.StatusIcon.style.top = -16f;
                                     }
                                     token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                     token.Character.style.rotate = new Rotate(Angle.Degrees(chopTilt));
+                                    token.Character.style.translate = new Translate(0, -chopHop, 0);
                                     token.Root.style.left = token.CurrentLeft;
-                                    token.Root.style.top = token.CurrentTop - chopHop;
+                                    token.Root.style.top = token.CurrentTop;
                                 }
                                 break;
 
@@ -410,8 +445,9 @@ namespace ShiftingWinds
                                 }
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(strikeTilt));
+                                token.Character.style.translate = new Translate(0, strikeBob, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + strikeBob;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             case RoomType.Recreation:
@@ -420,12 +456,13 @@ namespace ShiftingWinds
                                 if (token.StatusIcon != null)
                                 {
                                     token.StatusIcon.text = "";
-                                    token.StatusIcon.style.top = -16f - recHop;
+                                    token.StatusIcon.style.top = -16f;
                                 }
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(recTilt));
+                                token.Character.style.translate = new Translate(0, -recHop, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop - recHop;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             case RoomType.ExteriorHelm:
@@ -435,10 +472,12 @@ namespace ShiftingWinds
                                     token.StatusIcon.style.top = -16f;
                                 }
                                 float extHelmSway = Mathf.Sin(now * 1.8f) * 4f;
+                                float extHelmBob = Mathf.Sin(now * 1.8f) * 1.2f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(extHelmSway));
+                                token.Character.style.translate = new Translate(0, extHelmBob, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + Mathf.Sin(now * 1.8f) * 1.2f;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             case RoomType.Mast:
@@ -453,8 +492,9 @@ namespace ShiftingWinds
                                 float mastFacing = (i % 2 == 0) ? 1f : -1f;
                                 token.Character.style.scale = new Scale(new Vector2(mastFacing, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(pullTilt));
+                                token.Character.style.translate = new Translate(0, pullHop, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + pullHop;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             case RoomType.CrowNest:
@@ -466,10 +506,12 @@ namespace ShiftingWinds
                                 float scanCycle = Mathf.Sin(now * 1.1f);
                                 float lookTilt = scanCycle * 3.5f;
                                 float scanFacing = scanCycle >= 0f ? 1f : -1f;
+                                float lookBob = Mathf.Cos(now * 1.1f) * 1.2f;
                                 token.Character.style.scale = new Scale(new Vector2(scanFacing, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(lookTilt));
+                                token.Character.style.translate = new Translate(0, lookBob, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + Mathf.Cos(now * 1.1f) * 1.2f;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             case RoomType.Library:
@@ -477,8 +519,9 @@ namespace ShiftingWinds
                                 float readBob = Mathf.Sin(now * 1.6f + i * 1.1f) * 1.2f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(2.5f));
+                                token.Character.style.translate = new Translate(0, readBob, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + readBob;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             case RoomType.Gym:
@@ -488,8 +531,9 @@ namespace ShiftingWinds
                                 float gymTilt = Mathf.Sign(gymCycle) * 2.5f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(gymTilt));
+                                token.Character.style.translate = new Translate(0, gymDip, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + gymDip;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             case RoomType.Cartographer:
@@ -498,8 +542,9 @@ namespace ShiftingWinds
                                 float mapTilt = mapCycle * 3.5f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(mapTilt));
+                                token.Character.style.translate = new Translate(0, Mathf.Cos(now * 1.8f) * 1.2f, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + Mathf.Cos(now * 1.8f) * 1.2f;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             case RoomType.Counselor:
@@ -507,8 +552,9 @@ namespace ShiftingWinds
                                 float nodTilt = Mathf.Sin(now * 2.0f) * 2.0f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(nodTilt));
+                                token.Character.style.translate = new Translate(0, Mathf.Sin(now * 2.0f) * 1.0f, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + Mathf.Sin(now * 2.0f) * 1.0f;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             case RoomType.Brig:
@@ -516,6 +562,7 @@ namespace ShiftingWinds
                                 float cellSway = Mathf.Sin(now * 1.0f) * 1.5f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(cellSway));
+                                token.Character.style.translate = new Translate(0, 0, 0);
                                 token.Root.style.left = token.CurrentLeft;
                                 token.Root.style.top = token.CurrentTop + 2f;
                                 break;
@@ -526,8 +573,9 @@ namespace ShiftingWinds
                                 float boxHop = Mathf.Abs(boxCycle) * 2.2f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(boxCycle * 2.5f));
+                                token.Character.style.translate = new Translate(0, boxHop, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + boxHop;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
 
                             default:
@@ -535,8 +583,9 @@ namespace ShiftingWinds
                                 float idleB = Mathf.Sin(now * 2.2f + i * 1.3f) * 1.2f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
+                                token.Character.style.translate = new Translate(0, idleB, 0);
                                 token.Root.style.left = token.CurrentLeft;
-                                token.Root.style.top = token.CurrentTop + idleB;
+                                token.Root.style.top = token.CurrentTop;
                                 break;
                         }
                     }
@@ -544,16 +593,19 @@ namespace ShiftingWinds
                     {
                         // En cubierta / paseando (idle)
                         if (token.StatusIcon != null) token.StatusIcon.text = "";
-                        float idleB = Mathf.Sin(now * 2.2f + i * 1.3f) * 1.2f;
-                        token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
+                        float breathe = Mathf.Sin(now * 2.2f + i * 1.3f) * 1.2f;
+                        float breatheScale = 1f + Mathf.Sin(now * 2.0f + i * 1.5f) * 0.02f;
+                        token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, breatheScale));
                         token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
+                        token.Character.style.translate = new Translate(0, breathe, 0);
                         token.Root.style.left = token.CurrentLeft;
-                        token.Root.style.top = token.CurrentTop + idleB;
+                        token.Root.style.top = token.CurrentTop;
                     }
                 }
             }
 
             UpdateCookFishingRoutines(dt, smoothElevation, deckElevationShift);
+            UpdateCrewNameLabels();
         }
 
         private void OnTokenPointerDown(PointerDownEvent evt, CrewTokenUI token)
@@ -589,138 +641,6 @@ namespace ShiftingWinds
             token.Moved = false;
             token.Root.pickingMode = PickingMode.Position;
             token.Root.RemoveFromClassList("dragging");
-        }
-
-        private enum ShipZone
-        {
-            Vigia,
-            Quarterdeck,
-            MainDeck,
-            UpperFloor,
-            LowerFloor
-        }
-
-        private static ShipZone ClassifyShipZone(Vector2 pos)
-        {
-            if (pos.y < 250f)
-                return ShipZone.Vigia;
-            if (pos.y < 515f && pos.x < 315f)
-                return ShipZone.Quarterdeck;
-            if (pos.y < 600f && pos.x >= 315f)
-                return ShipZone.MainDeck;
-            if (pos.y < 685f)
-                return ShipZone.UpperFloor;
-            return ShipZone.LowerFloor;
-        }
-
-        private static void BuildShipPath(Vector2 from, Vector2 to, System.Collections.Generic.List<Vector2> path, float deckElevationShift)
-        {
-            path.Clear();
-            float stairsX = 535f; // centro del hueco vertical de escaleras entre salas (555 - 20)
-            float deckY = 613f - 60f + deckElevationShift; // 553f + shift
-            float upperY = 644f;
-            float lowerY = 727f;
-
-            float qdeckX = 275f;
-            float mdeckQx = 330f;
-            float qdeckY = 544f - 60f + deckElevationShift; // 484f + shift
-
-            float mastX = 372f;
-            float vigiaY = 120f - 60f + deckElevationShift * 0.45f;
-
-            ShipZone fz = ClassifyShipZone(from);
-            ShipZone tz = ClassifyShipZone(to);
-
-            if (fz == tz)
-            {
-                path.Add(to);
-                return;
-            }
-
-            Vector2 curr = from;
-
-            // 1. Salir de zonas elevadas especiales si se inicia en ellas
-            if (fz == ShipZone.Vigia)
-            {
-                curr = new Vector2(mastX, deckY);
-                path.Add(curr);
-                fz = ShipZone.MainDeck;
-            }
-            else if (fz == ShipZone.Quarterdeck)
-            {
-                path.Add(new Vector2(qdeckX, qdeckY));
-                curr = new Vector2(mdeckQx, deckY);
-                path.Add(curr);
-                fz = ShipZone.MainDeck;
-            }
-
-            // 2. Transición vertical entre pisos por el hueco central de escaleras
-            if (fz != tz)
-            {
-                if (fz == ShipZone.MainDeck)
-                {
-                    if (tz == ShipZone.UpperFloor || tz == ShipZone.LowerFloor)
-                    {
-                        path.Add(new Vector2(stairsX, deckY));
-                        float targetStairsY = (tz == ShipZone.UpperFloor) ? upperY : lowerY;
-                        path.Add(new Vector2(stairsX, targetStairsY));
-                        curr = new Vector2(stairsX, targetStairsY);
-                        fz = tz;
-                    }
-                }
-                else if (fz == ShipZone.UpperFloor)
-                {
-                    if (tz == ShipZone.MainDeck || tz == ShipZone.Quarterdeck || tz == ShipZone.Vigia)
-                    {
-                        path.Add(new Vector2(stairsX, upperY));
-                        path.Add(new Vector2(stairsX, deckY));
-                        curr = new Vector2(stairsX, deckY);
-                        fz = ShipZone.MainDeck;
-                    }
-                    else if (tz == ShipZone.LowerFloor)
-                    {
-                        path.Add(new Vector2(stairsX, upperY));
-                        path.Add(new Vector2(stairsX, lowerY));
-                        curr = new Vector2(stairsX, lowerY);
-                        fz = ShipZone.LowerFloor;
-                    }
-                }
-                else if (fz == ShipZone.LowerFloor)
-                {
-                    if (tz == ShipZone.MainDeck || tz == ShipZone.Quarterdeck || tz == ShipZone.Vigia)
-                    {
-                        path.Add(new Vector2(stairsX, lowerY));
-                        path.Add(new Vector2(stairsX, deckY));
-                        curr = new Vector2(stairsX, deckY);
-                        fz = ShipZone.MainDeck;
-                    }
-                    else if (tz == ShipZone.UpperFloor)
-                    {
-                        path.Add(new Vector2(stairsX, lowerY));
-                        path.Add(new Vector2(stairsX, upperY));
-                        curr = new Vector2(stairsX, upperY);
-                        fz = ShipZone.UpperFloor;
-                    }
-                }
-            }
-
-            // 3. Entrar a zonas especiales elevadas si el destino está en ellas
-            if (tz == ShipZone.Quarterdeck)
-            {
-                if (Mathf.Abs(curr.y - deckY) > 20f)
-                    path.Add(new Vector2(stairsX, deckY));
-                path.Add(new Vector2(mdeckQx, deckY));
-                path.Add(new Vector2(qdeckX, qdeckY));
-            }
-            else if (tz == ShipZone.Vigia)
-            {
-                if (Mathf.Abs(curr.y - deckY) > 20f)
-                    path.Add(new Vector2(stairsX, deckY));
-                path.Add(new Vector2(mastX, deckY));
-                path.Add(new Vector2(mastX, vigiaY));
-            }
-
-            path.Add(to);
         }
     }
 }

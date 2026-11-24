@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:VisualElement name="crew-token" class="crew-token">
+        <ui:VisualElement name="token-shadow" class="token-shadow" />
         <ui:Label name="token-status-icon" class="token-status-icon" text="" />
         <ui:Image name="token-character" class="token-character" />
         <ui:Label name="token-name" text="Name" class="token-name" />

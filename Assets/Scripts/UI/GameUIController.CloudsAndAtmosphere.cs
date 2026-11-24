@@ -440,6 +440,9 @@ namespace ShiftingWinds
             // Contraste Interior/Exterior: Salas construidas (cálidas) vs bahías vacías
             ApplyRoomsAtmosphericTint(tints.builtRoomTint, tints.unbuiltRoomTint);
 
+            // Integración de iluminación circadiana en tripulantes (exterior vs salas interiores)
+            ApplyCrewAtmosphericLighting(tints.shipHullTint, tints.builtRoomTint);
+
             // Desplazamiento continuo horizontal cíclico con doble capa de parallax:
             // 0. Capa de Cielo Diurno Panorámico: desplazamiento atmosférico sereno
             float baseBgSpeed = isTraveling ? 35f : (isLanded ? 0f : 12f);

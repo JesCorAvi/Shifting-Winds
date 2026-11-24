@@ -6,6 +6,7 @@ namespace ShiftingWinds
     public class CrewTokenUI
     {
         public readonly VisualElement Root;
+        public readonly VisualElement Shadow;
         public readonly Image Character;
         public readonly Label Name;
         public readonly Label StatusIcon;
@@ -30,6 +31,8 @@ namespace ShiftingWinds
         public bool MotionInitialized;
         public bool Pressed;
         public bool Moved;
+        public bool IsHovered;
+        public float WalkDistance;
         public int PointerId;
         public Vector2 StartPointer;
         public float StartLeft;
@@ -41,6 +44,15 @@ namespace ShiftingWinds
         public CrewTokenUI(VisualElement root)
         {
             Root = root;
+            Shadow = root.Q<VisualElement>("token-shadow");
+            if (Shadow == null)
+            {
+                Shadow = new VisualElement { name = "token-shadow" };
+                Shadow.AddToClassList("token-shadow");
+                root.Insert(0, Shadow);
+            }
+            Shadow.pickingMode = PickingMode.Ignore;
+
             Character = root.Q<Image>("token-character");
             Name = root.Q<Label>("token-name");
             StatusIcon = root.Q<Label>("token-status-icon");
@@ -51,6 +63,8 @@ namespace ShiftingWinds
 
             if (StatusIcon != null)
                 StatusIcon.pickingMode = PickingMode.Ignore;
+            if (Name != null)
+                Name.pickingMode = PickingMode.Ignore;
 
             // Elementos visuales de pesca anclados en jerarquía local para heredar zoom, escala y paneo
             FishingContainer = new VisualElement { name = "token-fishing-container" };
@@ -88,6 +102,9 @@ namespace ShiftingWinds
 
             GameUIController.SetChildrenPickingIgnore(root);
             root.pickingMode = PickingMode.Position;
+
+            root.RegisterCallback<PointerEnterEvent>(evt => IsHovered = true);
+            root.RegisterCallback<PointerLeaveEvent>(evt => IsHovered = false);
         }
 
         public void HideFishingKit()
