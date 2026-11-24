@@ -177,6 +177,8 @@ namespace ShiftingWinds
             float simSpeed = (controller != null && !isMainMenuActive) ? controller.SpeedMultiplier : 1f;
             float simDt = dt * simSpeed;
             AnimateEnvironment(simDt, dt);
+            UpdateSailsAnimation(simDt, dt);
+            CheckShipArtInspectorUpdate();
             AnimateTokens(simDt);
             UpdateExpeditionRopes(simDt > 0f ? simDt : dt);
             UpdateTutorialHighlighterPulse(dt);

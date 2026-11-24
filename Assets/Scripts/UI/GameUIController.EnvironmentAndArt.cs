@@ -9,6 +9,60 @@ namespace ShiftingWinds
         private VisualElement shipBalloon;
         private VisualElement shipInteriorHull;
 
+        // Contenedor visual agrupado para arte del barco (casco + velas)
+        private VisualElement shipArtContainer;
+        private VisualElement shipHullLayer;
+
+        [Header("Ajuste Visual del Arte del Barco (Casco + Velas)")]
+        [Tooltip("Escala proporcional del contenedor de arte del barco (casco y velas agrupados) respecto al layout de salas fijas.")]
+        [SerializeField] private float shipArtScale = 1.0f;
+
+        [Tooltip("Desplazamiento horizontal (X) del contenedor de arte del barco en píxeles UI.")]
+        [SerializeField] private float shipArtOffsetX = -553.5f;
+
+        [Tooltip("Desplazamiento vertical (Y) del contenedor de arte del barco en píxeles UI.")]
+        [SerializeField] private float shipArtOffsetY = -105.1f;
+
+        private const float BaseShipArtWidth = 2003.34f;
+        private const float BaseShipArtHeight = 1001.67f;
+
+        private float lastShipArtScale = -1f;
+        private float lastShipArtOffsetX = 99999f;
+        private float lastShipArtOffsetY = 99999f;
+
+        /// <summary>
+        /// Aplica la escala y posición de desplazamiento al contenedor agrupado de arte del barco (casco + velas).
+        /// </summary>
+        public void ApplyShipArtTransform()
+        {
+            if (shipArtContainer == null) return;
+
+            float scale = Mathf.Max(0.01f, shipArtScale);
+            float w = BaseShipArtWidth * scale;
+            float h = BaseShipArtHeight * scale;
+
+            shipArtContainer.style.width = w;
+            shipArtContainer.style.height = h;
+            shipArtContainer.style.left = shipArtOffsetX;
+            shipArtContainer.style.top = shipArtOffsetY;
+        }
+
+        /// <summary>
+        /// Comprueba cambios en los parámetros del Inspector durante Play Mode para actualización reactiva al instante.
+        /// </summary>
+        public void CheckShipArtInspectorUpdate()
+        {
+            if (!Mathf.Approximately(shipArtScale, lastShipArtScale) ||
+                !Mathf.Approximately(shipArtOffsetX, lastShipArtOffsetX) ||
+                !Mathf.Approximately(shipArtOffsetY, lastShipArtOffsetY))
+            {
+                lastShipArtScale = shipArtScale;
+                lastShipArtOffsetX = shipArtOffsetX;
+                lastShipArtOffsetY = shipArtOffsetY;
+                ApplyShipArtTransform();
+            }
+        }
+
         // Estaciones Exteriores (Timón, Mástil, Vigía)
         private VisualElement exteriorStationsLayer;
         private VisualElement stationHelm;
@@ -97,10 +151,12 @@ namespace ShiftingWinds
                 shipElement.style.backgroundImage = StyleKeyword.None;
                 if (shipBalloon != null) shipBalloon.style.backgroundImage = new StyleBackground(database.shipBalloonSprite);
                 if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = new StyleBackground(database.shipInteriorHullSprite);
+                if (shipHullLayer != null) shipHullLayer.style.backgroundImage = StyleKeyword.None;
             }
             else if (database != null && database.shipHullSprite != null)
             {
-                shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
+                shipElement.style.backgroundImage = StyleKeyword.None;
+                if (shipHullLayer != null) shipHullLayer.style.backgroundImage = new StyleBackground(database.shipHullSprite);
                 if (shipBalloon != null) shipBalloon.style.backgroundImage = StyleKeyword.None;
                 if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = StyleKeyword.None;
             }
@@ -114,6 +170,9 @@ namespace ShiftingWinds
 
             if (shipPerspectiveMasts != null && database != null && database.shipPerspectiveMastsSprite != null)
                 shipPerspectiveMasts.style.backgroundImage = new StyleBackground(database.shipPerspectiveMastsSprite);
+
+            ApplyShipArtTransform();
+            UpdateShipSailsSprites();
         }
 
         private void UpdateEnvironment(GameState state)
@@ -143,13 +202,18 @@ namespace ShiftingWinds
                 shipElement.style.backgroundImage = StyleKeyword.None;
                 if (shipBalloon != null) shipBalloon.style.backgroundImage = new StyleBackground(database.shipBalloonSprite);
                 if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = new StyleBackground(database.shipInteriorHullSprite);
+                if (shipHullLayer != null) shipHullLayer.style.backgroundImage = StyleKeyword.None;
             }
             else if (database != null && database.shipHullSprite != null)
             {
-                shipElement.style.backgroundImage = new StyleBackground(database.shipHullSprite);
+                shipElement.style.backgroundImage = StyleKeyword.None;
+                if (shipHullLayer != null) shipHullLayer.style.backgroundImage = new StyleBackground(database.shipHullSprite);
                 if (shipBalloon != null) shipBalloon.style.backgroundImage = StyleKeyword.None;
                 if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = StyleKeyword.None;
             }
+
+            ApplyShipArtTransform();
+            UpdateShipSailsSprites();
 
             if (database == null)
             {

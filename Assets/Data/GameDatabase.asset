@@ -103,7 +103,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 362257d1ed48e7c4abcdd0ab766c5abc, type: 2}
   shipLayout: {fileID: 11400000, guid: 38cbdd7a58609d646a88806b03f4c93d, type: 2}
   localization: {fileID: 11400000, guid: 0bcad8b503d4cfd47a52e4061f2806a0, type: 2}
-  shipHullSprite: {fileID: 21300000, guid: 56224da0939842b41ae597dcfb8e75bb, type: 3}
+  shipHullSprite: {fileID: 21300000, guid: a5087026118cfef4fbab69d4c630f656, type: 3}
+  shipSail1Sprite: {fileID: 21300000, guid: 35f394c72444ba54a82522fe8ff23266, type: 3}
+  shipSail2Sprite: {fileID: 21300000, guid: 7c6adb40843a2a7458ab5abf27e8f58f, type: 3}
+  shipSail3Sprite: {fileID: 21300000, guid: c27ba09c582381e48963d0b3463b25f2, type: 3}
   shipExteriorCoverSprite: {fileID: 0}
   shipPerspectiveHullSprite: {fileID: 0}
   shipPerspectiveMastsSprite: {fileID: 0}

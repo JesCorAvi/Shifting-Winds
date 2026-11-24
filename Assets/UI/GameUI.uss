@@ -339,7 +339,22 @@
     top: 70px;
     width: 1200px;
     height: 892px;
-    background-image: url('project://database/Assets/Sprites/Barco/barco.png');
+}
+
+.ship-art-container {
+    position: absolute;
+    left: -553.5px;
+    top: -105.1px;
+    width: 2003.34px;
+    height: 1001.67px;
+}
+
+.ship-hull-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
@@ -387,6 +402,35 @@
     height: 100%;
     -unity-background-scale-mode: stretch-to-fill;
     opacity: 0;
+}
+
+.ship-sails-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ship-sail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.ship-sail-3 {
+    transform-origin: 39.64% 38.57%;
+}
+
+.ship-sail-2 {
+    transform-origin: 48.43% 44.29%;
+}
+
+.ship-sail-1 {
+    transform-origin: 56.79% 50.00%;
 }
 
 .room-slot {

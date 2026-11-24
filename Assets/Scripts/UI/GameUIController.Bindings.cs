@@ -148,6 +148,22 @@ namespace ShiftingWinds
                     shipPerspectiveMasts.style.backgroundImage = new StyleBackground(database.shipPerspectiveMastsSprite);
             }
 
+            shipArtContainer = root.Q<VisualElement>("ship-art-container");
+            shipHullLayer = root.Q<VisualElement>("ship-hull-layer");
+            if (shipHullLayer != null)
+            {
+                shipHullLayer.pickingMode = PickingMode.Ignore;
+                if (database != null && database.shipHullSprite != null)
+                    shipHullLayer.style.backgroundImage = new StyleBackground(database.shipHullSprite);
+            }
+            ApplyShipArtTransform();
+
+            shipSailsLayer = root.Q<VisualElement>("ship-sails-layer");
+            shipSail3 = root.Q<VisualElement>("ship-sail-3");
+            shipSail2 = root.Q<VisualElement>("ship-sail-2");
+            shipSail1 = root.Q<VisualElement>("ship-sail-1");
+            InitShipSails();
+
             propFlatMast = root.Q<VisualElement>("prop-mast");
             crewDeck = root.Q<VisualElement>("crew-deck");
 

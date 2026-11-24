@@ -47,6 +47,14 @@
             <ui:VisualElement name="ship-propeller" class="ship-propeller" picking-mode="Ignore" />
             <ui:VisualElement name="ship-balloon" class="ship-balloon" picking-mode="Ignore" />
             <ui:VisualElement name="ship-interior-hull" class="ship-interior-hull" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-art-container" class="ship-art-container" picking-mode="Ignore">
+                <ui:VisualElement name="ship-hull-layer" class="ship-hull-layer" picking-mode="Ignore" />
+                <ui:VisualElement name="ship-sails-layer" class="ship-sails-layer" picking-mode="Ignore">
+                    <ui:VisualElement name="ship-sail-3" class="ship-sail ship-sail-3" picking-mode="Ignore" />
+                    <ui:VisualElement name="ship-sail-2" class="ship-sail ship-sail-2" picking-mode="Ignore" />
+                    <ui:VisualElement name="ship-sail-1" class="ship-sail ship-sail-1" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:VisualElement name="room-layer" class="layer" />
             <ui:VisualElement name="ship-exterior-cover" class="ship-exterior-cover" picking-mode="Ignore" />
             <ui:VisualElement name="ship-perspective-masts" class="ship-perspective-masts" picking-mode="Ignore" />

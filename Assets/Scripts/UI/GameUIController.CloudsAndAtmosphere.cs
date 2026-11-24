@@ -765,6 +765,7 @@ namespace ShiftingWinds
             if (propFlatMast != null) propFlatMast.style.unityBackgroundImageTintColor = tint;
             if (exteriorStationsLayer != null) exteriorStationsLayer.style.unityBackgroundImageTintColor = tint;
             if (shipPropeller != null) shipPropeller.style.unityBackgroundImageTintColor = tint;
+            ApplySailsAtmosphericTint(tint);
         }
 
         private void ApplyRoomsAtmosphericTint(Color builtTint, Color unbuiltTint)

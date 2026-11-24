@@ -46,6 +46,13 @@ namespace ShiftingWinds
 
         [Header("Arte de fondo y casco (sustituible)")]
         public Sprite shipHullSprite;
+        [Header("Velas del Barco")]
+        [Tooltip("Vela 1 (Proa / Delantera)")]
+        public Sprite shipSail1Sprite;
+        [Tooltip("Vela 2 (Central / Mayor)")]
+        public Sprite shipSail2Sprite;
+        [Tooltip("Vela 3 (Popa / Trasera)")]
+        public Sprite shipSail3Sprite;
         [Tooltip("Cubierta exterior del casco que cubre las salas al alejarse del todo (vista de navegación exterior).")]
         public Sprite shipExteriorCoverSprite;
         [Tooltip("Sprite del casco exterior cerrado visto en ligera perspectiva con la cubierta superior ovalada visible (según boceto).")]
@@ -129,6 +136,9 @@ namespace ShiftingWinds
         public Sprite Sun => sunSprite;
         public Sprite Moon => moonSprite;
         public Sprite Starfield => starfieldSprite;
+        public Sprite ShipSail1 => shipSail1Sprite;
+        public Sprite ShipSail2 => shipSail2Sprite;
+        public Sprite ShipSail3 => shipSail3Sprite;
 
         public CloudCategory GetRandomCloudCategory(bool lowLayerOnly = false)
         {
