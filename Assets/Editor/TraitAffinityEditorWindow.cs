@@ -193,7 +193,7 @@ namespace ShiftingWinds.Editor
             }
 
             GUI.backgroundColor = new Color(0.3f, 0.75f, 0.4f);
-            if (GUILayout.Button("💾 Guardar Asset", EditorStyles.toolbarButton, GUILayout.Width(110)))
+            if (GUILayout.Button("Guardar Asset", EditorStyles.toolbarButton, GUILayout.Width(110)))
             {
                 EditorUtility.SetDirty(matrix);
                 AssetDatabase.SaveAssets();
@@ -318,7 +318,7 @@ namespace ShiftingWinds.Editor
             float currentVal = matrix.GetCompatibility(traitA, traitB);
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField($"🔬 AJUSTE FINO: {traitA} ↔ {traitB}", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField($"AJUSTE FINO: {traitA} ↔ {traitB}", EditorStyles.boldLabel);
 
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField("Valor exacto de afinidad (-2.0 a +2.0):", GUILayout.Width(220));
@@ -385,7 +385,7 @@ namespace ShiftingWinds.Editor
             float negativeChance = 100f - positiveChance;
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            GUILayout.Label("🎮 SIMULADOR DE INTERACCIÓN:", EditorStyles.boldLabel);
+            GUILayout.Label("SIMULADOR DE INTERACCIÓN:", EditorStyles.boldLabel);
 
             EditorGUILayout.HelpBox(
                 $"Si un tripulante con [{traitA}] comparte sala con otro de [{traitB}]:\n" +

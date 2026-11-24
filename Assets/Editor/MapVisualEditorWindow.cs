@@ -1153,7 +1153,7 @@ private void DrawMapCanvasTab()
                 EditorGUILayout.Space(2);
             }
 
-            if (GUILayout.Button("🔄 Recargar Sprites de Assets/Sprites/World/Nubes"))
+            if (GUILayout.Button("Recargar Sprites de Assets/Sprites/World/Nubes"))
             {
                 RebindWorldClouds(database);
             }
@@ -1244,7 +1244,7 @@ private void DrawMapCanvasTab()
             assetMasterScroll = EditorGUILayout.BeginScrollView(assetMasterScroll);
 
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("🦅 Fauna Voladora y Pesca desde Cubierta", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Fauna Voladora y Pesca desde Cubierta", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox("Bestias celestes y equipo de pesca de cubierta. El cocinero sube periódicamente a pescar presas voladoras para abastecer la cocina del dirigible.", MessageType.Info);
             EditorGUILayout.Space(6);
 
@@ -1855,7 +1855,7 @@ private void DrawMapCanvasTab()
 
             // Columna Izquierda: Filtro y Lista de Eventos
             EditorGUILayout.BeginVertical(GUILayout.Width(250));
-            if (GUILayout.Button("📜 Gestor Central de Eventos", GUILayout.Height(28)))
+            if (GUILayout.Button("Gestor Central de Eventos", GUILayout.Height(28)))
             {
                 EventManagerEditorWindow.Open();
             }
@@ -2653,19 +2653,19 @@ private void DrawEconomyTab()
                 }
             }
             EditorGUILayout.BeginHorizontal();
-            if (GUILayout.Button("🌅 Amanecer (06:30)"))
+            if (GUILayout.Button("Amanecer (06:30)"))
             {
                 SetStudioPreviewHour(6.5f);
             }
-            if (GUILayout.Button("☀️ Día (12:00)"))
+            if (GUILayout.Button("Día (12:00)"))
             {
                 SetStudioPreviewHour(12.0f);
             }
-            if (GUILayout.Button("🌇 Atardecer (19:30)"))
+            if (GUILayout.Button("Atardecer (19:30)"))
             {
                 SetStudioPreviewHour(19.5f);
             }
-            if (GUILayout.Button("🌙 Noche (01:00)"))
+            if (GUILayout.Button("Noche (01:00)"))
             {
                 SetStudioPreviewHour(1.0f);
             }

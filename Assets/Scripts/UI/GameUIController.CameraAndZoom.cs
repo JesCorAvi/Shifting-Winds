@@ -13,7 +13,7 @@ namespace ShiftingWinds
         private const float MaxZoom = 7.68f;
 
         // Bandera de control: modo isométrico exterior desactivado temporalmente (preservado sin borrar)
-        private const bool EnableIsometricElevationOnZoomOut = false;
+        private static readonly bool EnableIsometricElevationOnZoomOut = false;
 
         private VisualElement zoomControls;
         private Button zoomInBtn;

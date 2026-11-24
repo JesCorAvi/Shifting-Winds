@@ -210,6 +210,66 @@ namespace ShiftingWinds.Editor
                 Check(bounty >= 3, "Harpoon food reward provides compensating bounty (>= 3 food)");
             }
 
+            // 9. Escalado de puntería por Fuerza con suelo no infalible (suelo de 1.8°)
+            {
+                float baseNoise = config != null ? config.harpoonBaseAngleNoise : 8.0f;
+                float skillRed = config != null ? config.harpoonSkillNoiseReduction : 0.9f;
+
+                float noiseLowStrength = HarpoonHuntModel.CalculateAimNoise(baseNoise, skillRed, 1);
+                float noiseMedStrength = HarpoonHuntModel.CalculateAimNoise(baseNoise, skillRed, 4);
+                float noiseMaxStrength = HarpoonHuntModel.CalculateAimNoise(baseNoise, skillRed, 10);
+
+                Check(noiseLowStrength > noiseMedStrength, "Higher strength reduces aim noise significantly");
+                Check(noiseMedStrength > noiseMaxStrength || Mathf.Approximately(noiseMedStrength, noiseMaxStrength), "Aim noise scales progressively with strength");
+                Check(noiseMaxStrength >= 1.8f, "Aim noise retains a minimum non-infallible floor of 1.8 degrees even at max strength");
+
+                var model = new HarpoonHuntModel();
+                Check(model.TargetHitboxRadius >= 50f, "Target hitbox radius provides fair tolerance (>= 50px)");
+            }
+
+            // 10. Detección física de impacto en cubierta vs caída libre al vacío fuera de la nave
+            {
+                // Caso A: Cae dentro del rango horizontal de cubierta [220, 860] -> Se clava en la madera
+                var deckModel = new HarpoonHuntModel();
+                deckModel.HasDeck = true;
+                deckModel.DeckMinX = 220f;
+                deckModel.DeckMaxX = 860f;
+                deckModel.DeckY = 600f;
+                deckModel.CloudFloorY = 1100f;
+                deckModel.SpawnTarget(new Vector2(9999f, 9999f), Vector2.zero); // lejos para no colisionar
+
+                // Disparo que cruza Y=600 en X=500 (plena cubierta)
+                deckModel.Launch(new Vector2(500f, 400f), new Vector2(500f, 650f), aimNoiseDegrees: 0f);
+                for (int step = 0; step < 60 && deckModel.IsHarpoonInFlight; step++)
+                {
+                    deckModel.StepSimulation(0.016f);
+                }
+
+                Check(deckModel.LandedOnDeck, "Harpoon falling inside deck bounds [220, 860] lands firmly on deck");
+                Check(deckModel.IsMissed, "Deck landing concludes flight as missed catch");
+                Check(Mathf.Abs(deckModel.HarpoonPosition.y - 600f) < 0.1f, "Harpoon embeds precisely at DeckY (600)");
+
+                // Caso B: Cae fuera del rango horizontal de cubierta (X=950 > 860) -> No se clava, cae al vacío
+                var voidModel = new HarpoonHuntModel();
+                voidModel.HasDeck = true;
+                voidModel.DeckMinX = 220f;
+                voidModel.DeckMaxX = 860f;
+                voidModel.DeckY = 600f;
+                voidModel.CloudFloorY = 1100f;
+                voidModel.SpawnTarget(new Vector2(9999f, 9999f), Vector2.zero);
+
+                // Disparo fuera de proa (X=950)
+                voidModel.Launch(new Vector2(950f, 400f), new Vector2(950f, 650f), aimNoiseDegrees: 0f);
+                for (int step = 0; step < 120 && voidModel.IsHarpoonInFlight; step++)
+                {
+                    voidModel.StepSimulation(0.016f);
+                }
+
+                Check(!voidModel.LandedOnDeck, "Harpoon falling outside deck bounds (X=950) DOES NOT land on deck");
+                Check(voidModel.IsMissed, "Harpoon falling outside deck eventually misses upon reaching cloud floor");
+                Check(voidModel.HarpoonPosition.y >= 1100f, "Harpoon plunged all the way down into deep cloud floor (>= 1100)");
+            }
+
             Debug.Log("[ShiftingWinds][SmokeTest] Verificaciones de Caza Aérea con Arpón completadas con éxito.");
         }
     }

@@ -132,7 +132,7 @@ namespace ShiftingWinds
                     token.Root.style.top = token.CurrentTop;
                     token.Root.style.display = DisplayStyle.Flex;
                     token.Root.style.opacity = 1f;
-                    if (token.StatusIcon != null) token.StatusIcon.text = "🧗";
+                    if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                 }
             }
         }
@@ -163,7 +163,7 @@ namespace ShiftingWinds
                     token.Root.style.top = token.CurrentTop;
                     token.Root.style.display = DisplayStyle.Flex;
                     token.Root.style.opacity = 1f;
-                    if (token.StatusIcon != null) token.StatusIcon.text = "🧗";
+                    if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                 }
             }
         }
@@ -315,7 +315,7 @@ namespace ShiftingWinds
                         float climbSway = Mathf.Sin(now * 16f + i * 2f) * 5.5f;
                         token.Character.style.rotate = new Rotate(Angle.Degrees(climbSway));
                         token.Character.style.scale = new Scale(new Vector2(1f, 1f));
-                        if (token.StatusIcon != null) token.StatusIcon.text = "🧗";
+                        if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                     }
                 }
 
@@ -358,7 +358,7 @@ namespace ShiftingWinds
                         float climbSway = Mathf.Sin(now * 15f + i * 2f) * 5.0f;
                         token.Character.style.rotate = new Rotate(Angle.Degrees(climbSway));
                         token.Character.style.scale = new Scale(new Vector2(1f, 1f));
-                        if (token.StatusIcon != null) token.StatusIcon.text = "🧗";
+                        if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                     }
                 }
 

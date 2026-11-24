@@ -201,7 +201,7 @@ namespace ShiftingWinds
                     token.Root.style.top = curPos.y + walkBob;
                     token.Character.style.scale = new Scale(new Vector2(routine.facing, 1f));
                     token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(t * Mathf.PI * 8f) * 3.5f * routine.facing));
-                    if (token.StatusIcon != null) { token.StatusIcon.text = "🎯"; token.StatusIcon.style.top = -18f; }
+                    if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                     break;
                 }
 
@@ -228,7 +228,7 @@ namespace ShiftingWinds
                     token.Root.style.top = curPos.y + walkBob;
                     token.Character.style.scale = new Scale(new Vector2(routine.facing, 1f));
                     token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(t * Mathf.PI * 8f) * 3.5f * routine.facing));
-                    if (token.StatusIcon != null) { token.StatusIcon.text = "🥩"; token.StatusIcon.style.top = -18f; }
+                    if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
 
                     if (routine.beastSprite != null)
                         RenderCarriedHarpoonPrey(curPos, routine.facing, routine.beastSprite, workerIndex);
@@ -284,6 +284,22 @@ namespace ShiftingWinds
                 int workerIndex = Mathf.Clamp(token.Crew.AssignedRoom.Workers.IndexOf(token.Crew), 0, MaxHunters - 1);
                 CookRoutineData routine = GetOrCreateCookRoutine(token.Crew, workerIndex);
 
+                // Si el cocinero está durmiendo, yendo a camarotes, comiendo o yendo a la cocina, pausar la caza en cubierta
+                if (token.Crew.ActivityState == CrewActivityState.Sleeping ||
+                    token.Crew.ActivityState == CrewActivityState.WalkingToCabin ||
+                    token.Crew.ActivityState == CrewActivityState.Eating ||
+                    token.Crew.ActivityState == CrewActivityState.WalkingToKitchen)
+                {
+                    token.HideFishingKit();
+                    if (routine.phase == CookFishingPhase.HarpoonHunting || routine.phase == CookFishingPhase.WalkToDeck)
+                    {
+                        AbortHarpoonHuntSession(token.Crew);
+                    }
+                    routine.phase = CookFishingPhase.CookingInKitchen;
+                    routine.timer = 0f;
+                    continue;
+                }
+
                 if (token.Pressed)
                 {
                     ResetCookFishingRoutine(token.Crew);
@@ -326,9 +342,18 @@ namespace ShiftingWinds
                     case CookFishingPhase.ReturnToKitchen:
                         if (routine.timer >= routine.phaseDuration)
                         {
-                            routine.phase = CookFishingPhase.CookingCatch;
-                            routine.timer = 0f;
-                            routine.phaseDuration = 7.0f;
+                            if (routine.beastSprite != null)
+                            {
+                                routine.phase = CookFishingPhase.CookingCatch;
+                                routine.timer = 0f;
+                                routine.phaseDuration = 7.0f;
+                            }
+                            else
+                            {
+                                routine.phase = CookFishingPhase.CookingInKitchen;
+                                routine.timer = 0f;
+                                routine.phaseDuration = UnityEngine.Random.Range(18f, 28f);
+                            }
                         }
                         break;
 
@@ -417,30 +442,8 @@ namespace ShiftingWinds
                     }
                 }
 
-                if (match != null && match.phase == CookFishingPhase.CookingCatch)
-                {
-                    Sprite antSprite = match.beastSprite ?? GetRandomAmbientAntSprite();
-                    elem.style.display = DisplayStyle.Flex;
-                    elem.sprite = antSprite;
-                    elem.style.unityBackgroundImageTintColor = Color.white;
-
-                    // Tamaño completo de la hormiga colosal (~220px x 105px) sobre la zona de despiece de la cocina
-                    float beastW = 220f;
-                    float beastH = beastW / BaseAntAspect;
-                    elem.style.width = beastW;
-                    elem.style.height = beastH;
-                    float tableOffsetX = (h == 0) ? -45f : 45f;
-                    elem.style.left = kitchenCenter.x + tableOffsetX - beastW * 0.5f;
-
-                    // Se apoya en el suelo / mostrador interior de la cocina (nunca sobresale por debajo)
-                    elem.style.top = roomFloorY - beastH;
-
-                    // Sacudida rítmica sincronizada con el despiece del cocinero
-                    float chopImpact = Mathf.Sin(now * 8f + h * 2.5f) * 2.5f;
-                    elem.style.rotate = new Rotate(Angle.Degrees(-4f + chopImpact));
-                    elem.style.scale = new Scale(new Vector2(h == 0 ? 1f : -1f, 1f));
-                }
-                else if (match == null || match.phase != CookFishingPhase.ReturnToKitchen)
+                // En la cocina ya no se muestra la hormiga gigante para evitar saturar el espacio de trabajo interior
+                if (match == null || match.phase != CookFishingPhase.ReturnToKitchen)
                 {
                     elem.style.display = DisplayStyle.None;
                 }

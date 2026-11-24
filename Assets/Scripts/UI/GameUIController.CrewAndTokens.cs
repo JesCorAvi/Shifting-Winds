@@ -86,7 +86,18 @@ namespace ShiftingWinds
                 }
 
                 Vector2 target;
-                RoomState activeRoom = token.Crew.AssignedRoom ?? token.Crew.TargetRoom;
+                RoomState activeRoom = (token.Crew.TargetRoom != null && 
+                    (token.Crew.ActivityState == CrewActivityState.WalkingToCabin ||
+                     token.Crew.ActivityState == CrewActivityState.Sleeping ||
+                     token.Crew.ActivityState == CrewActivityState.WalkingToKitchen ||
+                     token.Crew.ActivityState == CrewActivityState.Eating ||
+                     token.Crew.ActivityState == CrewActivityState.WalkingToBreakdown ||
+                     token.Crew.ActivityState == CrewActivityState.RepairingBreakdown ||
+                     token.Crew.ActivityState == CrewActivityState.WalkingToBrig ||
+                     token.Crew.ActivityState == CrewActivityState.Imprisoned ||
+                     token.Crew.ActivityState == CrewActivityState.WalkingToStation))
+                    ? token.Crew.TargetRoom
+                    : (token.Crew.AssignedRoom ?? token.Crew.TargetRoom);
                 bool isAssigned = !token.Crew.IsOnExpedition && activeRoom != null && activeRoom.IsBuilt;
                 bool isExteriorStation = isAssigned && (activeRoom.Type == RoomType.ExteriorHelm 
                                                     || activeRoom.Type == RoomType.Mast 
@@ -169,8 +180,32 @@ namespace ShiftingWinds
                     {
                         RoomState room = activeRoom;
                         int workerIndex = room.Workers.IndexOf(token.Crew);
+                        int totalInRoom = room.Workers.Count;
                         if (workerIndex < 0)
-                            workerIndex = 0;
+                        {
+                            if (room.Type == RoomType.Beds && controller != null && controller.State != null && controller.State.Crew != null)
+                            {
+                                int sleeperCount = 0;
+                                int mySleeperIndex = -1;
+                                for (int c = 0; c < controller.State.Crew.Count; c++)
+                                {
+                                    CrewMember cm = controller.State.Crew[c];
+                                    if (cm != null && cm.IsAlive &&
+                                        ((cm.ActivityState == CrewActivityState.Sleeping || cm.ActivityState == CrewActivityState.WalkingToCabin) && cm.TargetRoom == room))
+                                    {
+                                        if (cm == token.Crew)
+                                            mySleeperIndex = sleeperCount;
+                                        sleeperCount++;
+                                    }
+                                }
+                                workerIndex = mySleeperIndex >= 0 ? mySleeperIndex : 0;
+                                totalInRoom = Mathf.Max(room.Capacity, sleeperCount);
+                            }
+                            else
+                            {
+                                workerIndex = 0;
+                            }
+                        }
 
                         if (room.Type == RoomType.ExteriorHelm)
                         {
@@ -192,7 +227,7 @@ namespace ShiftingWinds
                         else
                         {
                             Vector2 roomCenter = CanvasToShipUi(GetSlotCanvasPosition(room.SlotIndex));
-                            float offsetX = (workerIndex - (room.Workers.Count - 1) * 0.5f) * 26f;
+                            float offsetX = (workerIndex - (Mathf.Max(1, totalInRoom) - 1) * 0.5f) * 26f;
                             float centerX = roomCenter.x + offsetX;
                             float targetY = roomCenter.y + RoomSize.y * 0.5f - tokenSize.y - 4f;
                             target = new Vector2(centerX - tokenSize.x * 0.5f, targetY);
@@ -256,7 +291,7 @@ namespace ShiftingWinds
                     if (Mathf.Abs(diffX) > 0.01f)
                         token.FacingDirection = Mathf.Sign(diffX);
 
-                    if (token.StatusIcon != null) token.StatusIcon.text = "";
+                    if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                     float walkBob = isVerticalLeg ? Mathf.Sin(now * 10f) * 2f : Mathf.Sin(now * 12f) * 2.8f;
                     float walkTilt = isVerticalLeg ? 0f : (Mathf.Sin(now * 12f) * 3.5f * token.FacingDirection);
 
@@ -275,13 +310,16 @@ namespace ShiftingWinds
                         token.Root.style.top = token.CurrentTop + breathe;
                         token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
                         token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
-                        if (token.StatusIcon != null) token.StatusIcon.text = "";
+                        if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                     }
                     else if (token.Crew.ActivityState == CrewActivityState.Sleeping || (isAssigned && activeRoom.Type == RoomType.Beds))
                     {
                         if (token.StatusIcon != null)
                         {
-                            token.StatusIcon.text = "💤";
+                            token.StatusIcon.text = "";
+                            token.StatusIcon.style.backgroundImage = new StyleBackground(GameIconGenerator.SleepIcon);
+                            token.StatusIcon.style.width = 16f;
+                            token.StatusIcon.style.height = 16f;
                             token.StatusIcon.style.top = -18f + Mathf.Sin(now * 2.2f + i) * 3f;
                         }
                         float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
@@ -294,7 +332,10 @@ namespace ShiftingWinds
                     {
                         if (token.StatusIcon != null)
                         {
-                            token.StatusIcon.text = "🍲";
+                            token.StatusIcon.text = "";
+                            token.StatusIcon.style.backgroundImage = new StyleBackground(GameIconGenerator.EatIcon);
+                            token.StatusIcon.style.width = 16f;
+                            token.StatusIcon.style.height = 16f;
                             token.StatusIcon.style.top = -18f;
                         }
                         float munchHop = Mathf.Abs(Mathf.Sin(now * 6f + i)) * 2f;
@@ -311,7 +352,10 @@ namespace ShiftingWinds
                             case RoomType.Beds:
                                 if (token.StatusIcon != null)
                                 {
-                                    token.StatusIcon.text = "💤";
+                                    token.StatusIcon.text = "";
+                                    token.StatusIcon.style.backgroundImage = new StyleBackground(GameIconGenerator.SleepIcon);
+                                    token.StatusIcon.style.width = 16f;
+                                    token.StatusIcon.style.height = 16f;
                                     token.StatusIcon.style.top = -18f + Mathf.Sin(now * 2.2f + i) * 3f;
                                 }
                                 float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
@@ -331,8 +375,8 @@ namespace ShiftingWinds
                                     float prepTilt = Mathf.Sin(now * 9f + i) * 4f;
                                     if (token.StatusIcon != null)
                                     {
-                                        token.StatusIcon.text = "🔥";
-                                        token.StatusIcon.style.top = -18f - prepHop;
+                                        token.StatusIcon.text = "";
+                                        token.StatusIcon.style.backgroundImage = null;
                                     }
                                     token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                     token.Character.style.rotate = new Rotate(Angle.Degrees(prepTilt));
@@ -429,11 +473,7 @@ namespace ShiftingWinds
                                 break;
 
                             case RoomType.Library:
-                                if (token.StatusIcon != null)
-                                {
-                                    token.StatusIcon.text = "📖";
-                                    token.StatusIcon.style.top = -18f;
-                                }
+                                if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                                 float readBob = Mathf.Sin(now * 1.6f + i * 1.1f) * 1.2f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(2.5f));
@@ -442,11 +482,7 @@ namespace ShiftingWinds
                                 break;
 
                             case RoomType.Gym:
-                                if (token.StatusIcon != null)
-                                {
-                                    token.StatusIcon.text = "🏋️";
-                                    token.StatusIcon.style.top = -18f;
-                                }
+                                if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                                 float gymCycle = Mathf.Sin(now * 3.6f + i * 1.8f);
                                 float gymDip = Mathf.Abs(gymCycle) * 4.0f;
                                 float gymTilt = Mathf.Sign(gymCycle) * 2.5f;
@@ -457,11 +493,7 @@ namespace ShiftingWinds
                                 break;
 
                             case RoomType.Cartographer:
-                                if (token.StatusIcon != null)
-                                {
-                                    token.StatusIcon.text = "🗺️";
-                                    token.StatusIcon.style.top = -18f;
-                                }
+                                if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                                 float mapCycle = Mathf.Sin(now * 1.8f + i);
                                 float mapTilt = mapCycle * 3.5f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
@@ -471,11 +503,7 @@ namespace ShiftingWinds
                                 break;
 
                             case RoomType.Counselor:
-                                if (token.StatusIcon != null)
-                                {
-                                    token.StatusIcon.text = "🕊️";
-                                    token.StatusIcon.style.top = -18f;
-                                }
+                                if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                                 float nodTilt = Mathf.Sin(now * 2.0f) * 2.0f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(nodTilt));
@@ -484,11 +512,7 @@ namespace ShiftingWinds
                                 break;
 
                             case RoomType.Brig:
-                                if (token.StatusIcon != null)
-                                {
-                                    token.StatusIcon.text = "🔒";
-                                    token.StatusIcon.style.top = -18f;
-                                }
+                                if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                                 float cellSway = Mathf.Sin(now * 1.0f) * 1.5f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(cellSway));
@@ -497,11 +521,7 @@ namespace ShiftingWinds
                                 break;
 
                             case RoomType.Storage:
-                                if (token.StatusIcon != null)
-                                {
-                                    token.StatusIcon.text = "📦";
-                                    token.StatusIcon.style.top = -18f;
-                                }
+                                if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                                 float boxCycle = Mathf.Sin(now * 2.4f + i * 1.4f);
                                 float boxHop = Mathf.Abs(boxCycle) * 2.2f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
@@ -511,7 +531,7 @@ namespace ShiftingWinds
                                 break;
 
                             default:
-                                if (token.StatusIcon != null) token.StatusIcon.text = "";
+                                if (token.StatusIcon != null) { token.StatusIcon.text = ""; token.StatusIcon.style.backgroundImage = null; }
                                 float idleB = Mathf.Sin(now * 2.2f + i * 1.3f) * 1.2f;
                                 token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));
                                 token.Character.style.rotate = new Rotate(Angle.Degrees(0f));

@@ -108,10 +108,14 @@ namespace ShiftingWinds
                     BadgeIcon.text = GameUIController.GetRoomIcon(definition.type);
                 if (BadgeName != null)
                     BadgeName.text = Localization.RoomName(definition.type).ToUpperInvariant();
-                if (BadgeCount != null)
-                    BadgeCount.text = GameUIController.FormatCapacityDots(room.Workers.Count, room.Capacity);
+                int workerOrOccupantCount = (definition.type == RoomType.Beds && state != null) 
+                    ? state.GetSleepingOccupants(room) 
+                    : room.Workers.Count;
 
-                Badge.EnableInClassList("full", room.IsFull);
+                if (BadgeCount != null)
+                    BadgeCount.text = GameUIController.FormatCapacityDots(workerOrOccupantCount, room.Capacity);
+
+                Badge.EnableInClassList("full", workerOrOccupantCount >= room.Capacity);
             }
 
             if (breakdownOverlay != null)
@@ -162,7 +166,8 @@ namespace ShiftingWinds
                         : Localization.T("ui.room.no_mechanic");
                 }
                 case RoomType.Beds:
-                    return Localization.T("ui.room.beds_status", room.Workers.Count, room.Definition.bedCapacity, state.Config.energyRestGain.ToString("0"));
+                    int bedOccupants = (state != null) ? state.GetSleepingOccupants(room) : room.Workers.Count;
+                    return Localization.T("ui.room.beds_status", bedOccupants, room.Definition.bedCapacity, state.Config.energyRestGain.ToString("0"));
                 case RoomType.Recreation:
                     return room.Workers.Count > 0
                         ? Localization.T(

@@ -94,7 +94,7 @@ namespace ShiftingWinds
             // Predicción meteorológica anticipada del Cartógrafo
             if (MapSystem.CanPredictNextWind(state, out WindPatternDefinition nextPattern))
             {
-                mapSubtitle.text = $"{baseSubtitle} | 🧭 {Localization.T("ui.map.cartographer_prediction", Localization.WindPatternName(nextPattern))}";
+                mapSubtitle.text = $"{baseSubtitle} | {Localization.T("ui.map.cartographer_prediction", Localization.WindPatternName(nextPattern))}";
             }
             else
             {

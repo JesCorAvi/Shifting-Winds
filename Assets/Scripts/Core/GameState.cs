@@ -82,11 +82,11 @@ namespace ShiftingWinds
             {
                 switch (SolarPhase)
                 {
-                    case SolarPhase.Dawn: return "🌅";
-                    case SolarPhase.Day: return "☀️";
-                    case SolarPhase.Dusk: return "🌇";
-                    case SolarPhase.Night: return "🌙";
-                    default: return "☀️";
+                    case SolarPhase.Dawn: return "Dawn";
+                    case SolarPhase.Day: return "Day";
+                    case SolarPhase.Dusk: return "Dusk";
+                    case SolarPhase.Night: return "Night";
+                    default: return "Day";
                 }
             }
         }
@@ -186,7 +186,15 @@ namespace ShiftingWinds
 
         public RoomState GetFirstBedsWithSpace()
         {
-            return Rooms.FirstOrDefault(r => r != null && r.IsBuilt && r.Definition.type == RoomType.Beds && !r.IsFull);
+            return Rooms.FirstOrDefault(r => r != null && r.IsBuilt && r.Definition.type == RoomType.Beds && GetSleepingOccupants(r) < r.Capacity);
+        }
+
+        public int GetSleepingOccupants(RoomState beds)
+        {
+            if (beds == null || Crew == null) return 0;
+            return Crew.Count(c => c != null && c.IsAlive && 
+                (((c.ActivityState == CrewActivityState.Sleeping || c.ActivityState == CrewActivityState.WalkingToCabin) && c.TargetRoom == beds) 
+                 || (beds.Workers != null && beds.Workers.Contains(c))));
         }
 
         public RoomState GetFirstRoomWithSpace(RoomType type)

@@ -51,24 +51,7 @@ namespace ShiftingWinds
             return false;
         }
 
-        public static string GetJobEmoji(CrewJobType job)
-        {
-            switch (job)
-            {
-                case CrewJobType.Helm: return "☸";
-                case CrewJobType.Repair: return "🔧";
-                case CrewJobType.Cook: return "🍲";
-                case CrewJobType.Sail: return "⛵";
-                case CrewJobType.Scout: return "🔭";
-                case CrewJobType.Recreation: return "🎶";
-                case CrewJobType.Storage: return "📦";
-                case CrewJobType.Study: return "📖";
-                case CrewJobType.Train: return "🏋️";
-                case CrewJobType.Counsel: return "🕊️";
-                case CrewJobType.Cartography: return "🗺️";
-                default: return "⚙";
-            }
-        }
+        public static Sprite GetJobSprite(CrewJobType job) => GameIconGenerator.GetJobIcon(job);
 
         /// <summary>
         /// Vincula los elementos de UI dedicados a la cola de prioridades autónomas.
@@ -218,7 +201,15 @@ namespace ShiftingWinds
                     Label priorityNum = new Label($"{index + 1}.");
                     priorityNum.AddToClassList("job-priority-num");
 
-                    Label jobName = new Label($"{GetJobEmoji(job)}  {Localization.JobName(job)}");
+                    Image jobIcon = new Image();
+                    jobIcon.sprite = GetJobSprite(job);
+                    jobIcon.scaleMode = ScaleMode.ScaleToFit;
+                    jobIcon.style.width = 15f;
+                    jobIcon.style.height = 15f;
+                    jobIcon.style.marginRight = 6f;
+                    jobIcon.style.alignSelf = Align.Center;
+
+                    Label jobName = new Label(Localization.JobName(job));
                     jobName.AddToClassList("job-name");
 
                     VisualElement actionsBox = new VisualElement();
@@ -245,12 +236,12 @@ namespace ShiftingWinds
                     downBtn.pickingMode = PickingMode.Position;
                     downBtn.SetEnabled(index < crew.JobPriorities.Count - 1);
 
-                    // Botón Eliminar de la Cola (✕)
+                    // Botón Eliminar de la Cola (X)
                     Button deleteBtn = new Button(() =>
                     {
                         crew.RemoveJob(job);
                         ReevaluateAndRefresh(crew);
-                    }) { text = "✕" };
+                    }) { text = "X" };
                     deleteBtn.AddToClassList("job-btn-delete");
                     deleteBtn.pickingMode = PickingMode.Position;
 
@@ -260,6 +251,7 @@ namespace ShiftingWinds
 
                     row.Add(dragHandle);
                     row.Add(priorityNum);
+                    row.Add(jobIcon);
                     row.Add(jobName);
                     row.Add(actionsBox);
                     listElement.Add(row);
@@ -410,9 +402,25 @@ namespace ShiftingWinds
                             crew.AddJob(candidate);
                             isAddJobPickerExpanded = false;
                             ReevaluateAndRefresh(crew);
-                        }) { text = $"+ {GetJobEmoji(candidate)} {Localization.JobName(candidate)}" };
+                        });
                         addBtn.AddToClassList("job-add-pill-btn");
                         addBtn.pickingMode = PickingMode.Position;
+                        addBtn.style.flexDirection = FlexDirection.Row;
+                        addBtn.style.alignItems = Align.Center;
+
+                        Image btnIcon = new Image();
+                        btnIcon.sprite = GetJobSprite(candidate);
+                        btnIcon.scaleMode = ScaleMode.ScaleToFit;
+                        btnIcon.style.width = 14f;
+                        btnIcon.style.height = 14f;
+                        btnIcon.style.marginRight = 5f;
+                        addBtn.Add(btnIcon);
+
+                        Label btnLabel = new Label($"+ {Localization.JobName(candidate)}");
+                        btnLabel.style.color = Color.white;
+                        btnLabel.style.fontSize = 11;
+                        addBtn.Add(btnLabel);
+
                         addButtonsRow.Add(addBtn);
                     }
                     addSection.Add(addButtonsRow);
@@ -465,9 +473,25 @@ namespace ShiftingWinds
                                 crew.AddJob(candidate);
                                 isAddJobPickerExpanded = false;
                                 ReevaluateAndRefresh(crew);
-                            }) { text = $"+ {GetJobEmoji(candidate)} {Localization.JobName(candidate)}" };
+                            });
                             addBtn.AddToClassList("job-add-pill-btn");
                             addBtn.pickingMode = PickingMode.Position;
+                            addBtn.style.flexDirection = FlexDirection.Row;
+                            addBtn.style.alignItems = Align.Center;
+
+                            Image btnIcon = new Image();
+                            btnIcon.sprite = GetJobSprite(candidate);
+                            btnIcon.scaleMode = ScaleMode.ScaleToFit;
+                            btnIcon.style.width = 14f;
+                            btnIcon.style.height = 14f;
+                            btnIcon.style.marginRight = 5f;
+                            addBtn.Add(btnIcon);
+
+                            Label btnLabel = new Label($"+ {Localization.JobName(candidate)}");
+                            btnLabel.style.color = Color.white;
+                            btnLabel.style.fontSize = 11;
+                            addBtn.Add(btnLabel);
+
                             addButtonsRow.Add(addBtn);
                         }
 

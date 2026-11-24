@@ -149,8 +149,11 @@ namespace ShiftingWinds
                 tutorialObjBox.style.borderTopRightRadius = 6f;
                 tutorialObjBox.style.borderBottomRightRadius = 6f;
 
-                Label objIcon = new Label("🎯");
-                objIcon.style.fontSize = 14f;
+                Image objIcon = new Image();
+                objIcon.sprite = GameIconGenerator.ObjectiveIcon;
+                objIcon.scaleMode = ScaleMode.ScaleToFit;
+                objIcon.style.width = 16f;
+                objIcon.style.height = 16f;
                 objIcon.style.marginRight = 8f;
                 tutorialObjBox.Add(objIcon);
 

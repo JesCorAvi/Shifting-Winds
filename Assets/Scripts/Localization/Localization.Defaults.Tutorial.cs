@@ -53,8 +53,8 @@ namespace ShiftingWinds
             // Paso 4/7: Autonomous Job Queue
             list.Add(E("tutorial.jobs.title", "Autonomous Priority Queue", "Cola Autónoma de Prioridades"));
             list.Add(E("tutorial.jobs.desc",
-                "Sailors act autonomously: they check their ordered JobPriorities queue and seek open stations. If hunger drops below 25%, they pause to eat in the Kitchen 🍲; if exhausted, they rest in Bunks 💤.",
-                "Los tripulantes operan de forma autónoma: evalúan su cola ordenada de prioridades y buscan puestos libres. Si el hambre baja del 25%, van a comer a la Cocina 🍲; si se agotan, duermen en los Camarotes 💤."));
+                "Sailors act autonomously: they check their ordered JobPriorities queue and seek open stations. If hunger drops below 25%, they pause to eat in the Kitchen; if exhausted, they rest in Bunks.",
+                "Los tripulantes operan de forma autónoma: evalúan su cola ordenada de prioridades y buscan puestos libres. Si el hambre baja del 25%, van a comer a la Cocina; si se agotan, duermen en los Camarotes."));
             list.Add(E("tutorial.jobs.obj",
                 "Open the Priorities panel and assign or reorder tasks for your sailor.",
                 "Abre el panel de Prioridades y asigna o reordena tareas para tu tripulante."));

@@ -9,6 +9,7 @@ namespace ShiftingWinds
         private const int MaxHunters = 2;
         private VisualElement harpoonHuntLayer;
         private readonly Image[] huntPreyElements = new Image[MaxHunters];
+        private readonly LeafcutterAntRigElement[] huntPreyRigs = new LeafcutterAntRigElement[MaxHunters];
         private readonly Image[] huntSpearElements = new Image[MaxHunters];
         private readonly VisualElement[] huntRopeElements = new VisualElement[MaxHunters];
         private readonly List<VisualElement>[] huntTrajectoryDots = new List<VisualElement>[MaxHunters];
@@ -55,7 +56,13 @@ namespace ShiftingWinds
             {
                 int hunterIdx = h;
 
-                // 1. Elemento de presa abatida / arrastrada
+                // 1. Elemento de presa abatida / arrastrada (Rig procedural articulado y fallback estático)
+                huntPreyRigs[h] = new LeafcutterAntRigElement { name = $"hunt-prey-rig-{h}" };
+                huntPreyRigs[h].pickingMode = PickingMode.Ignore;
+                huntPreyRigs[h].style.position = Position.Absolute;
+                huntPreyRigs[h].style.display = DisplayStyle.None;
+                harpoonHuntLayer.Add(huntPreyRigs[h]);
+
                 huntPreyElements[h] = new Image { name = $"hunt-prey-{h}" };
                 huntPreyElements[h].AddToClassList("hunt-prey");
                 huntPreyElements[h].pickingMode = PickingMode.Ignore;
@@ -463,6 +470,7 @@ namespace ShiftingWinds
         private void ClearHarpoonVisualsForHunter(int h)
         {
             if (h < 0 || h >= MaxHunters) return;
+            if (huntPreyRigs[h] != null) huntPreyRigs[h].style.display = DisplayStyle.None;
             if (huntPreyElements[h] != null) huntPreyElements[h].style.display = DisplayStyle.None;
             if (huntSpearElements[h] != null) huntSpearElements[h].style.display = DisplayStyle.None;
             HideHarpoonRope(h);

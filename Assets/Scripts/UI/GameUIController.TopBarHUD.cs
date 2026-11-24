@@ -330,7 +330,7 @@ namespace ShiftingWinds
 
                     if (cycleTimeLabel != null)
                     {
-                        string alertMarker = state.IsWindShiftImminent ? " ⚠️" : "";
+                        string alertMarker = state.IsWindShiftImminent ? " (!)" : "";
                         cycleTimeLabel.text = $"{state.SolarPhaseSymbol} {state.FormattedTime}{alertMarker}";
                     }
                 }

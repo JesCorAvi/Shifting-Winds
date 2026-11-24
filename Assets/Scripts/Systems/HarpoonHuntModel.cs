@@ -17,7 +17,7 @@ namespace ShiftingWinds
         public float Gravity { get; set; } = 720f;
         public float LaunchSpeed { get; set; } = 820f;
         public float WindStrength { get; set; } = 0f;
-        public float TargetHitboxRadius { get; set; } = 42f;
+        public float TargetHitboxRadius { get; set; } = 54f;
         public float CloudFloorY { get; set; } = 620f;
         public int MaxAttempts { get; set; } = 3;
 
@@ -40,6 +40,13 @@ namespace ShiftingWinds
         public bool IsMissed { get; private set; }
         public Vector2 HitPoint { get; private set; }
         public float FlightDuration { get; private set; }
+
+        // Configuración de cubierta para detección de clavado
+        public bool HasDeck { get; set; } = false;
+        public float DeckMinX { get; set; } = 220f;
+        public float DeckMaxX { get; set; } = 860f;
+        public float DeckY { get; set; } = 605f;
+        public bool LandedOnDeck { get; private set; }
 
         // Gestión de la sesión de caza
         public int CurrentAttempt { get; private set; }
@@ -77,6 +84,7 @@ namespace ShiftingWinds
             IsHarpoonInFlight = false;
             IsHit = false;
             IsMissed = false;
+            LandedOnDeck = false;
             FlightDuration = 0f;
             HitPoint = Vector2.zero;
             HarpoonPosition = Vector2.zero;
@@ -109,12 +117,13 @@ namespace ShiftingWinds
         }
 
         /// <summary>
-        /// Calcula la imprecisión angular de disparo según las estadísticas SHIFT del cazador.
+        /// Calcula la imprecisión angular de disparo según las estadísticas SHIFT del cazador (Fuerza).
+        /// Conserva un suelo mínimo de 1.8° para evitar que el disparo sea 100% infalible incluso con Fuerza máxima.
         /// </summary>
         public static float CalculateAimNoise(float baseNoise, float skillReduction, int hunterStat)
         {
             float reduction = Mathf.Max(0, hunterStat) * skillReduction;
-            return Mathf.Max(0.5f, baseNoise - reduction);
+            return Mathf.Clamp(baseNoise - reduction, 1.8f, baseNoise);
         }
 
         /// <summary>
@@ -186,6 +195,31 @@ namespace ShiftingWinds
                 HitPoint = hitPt;
                 SuccessfulCatches++;
                 return;
+            }
+
+            // Alerta de huida temprana: si el proyectil desciende y ya superó la cota de la presa sin impactarla
+            if (!IsTargetFleeing && HarpoonVelocity.y > 0f && HarpoonPosition.y > TargetPosition.y + 40f)
+            {
+                TriggerFlee();
+            }
+
+            // Verificación de impacto en la cubierta del dirigible
+            if (HasDeck && !LandedOnDeck && HarpoonVelocity.y > 0f)
+            {
+                if (HarpoonPrevPosition.y <= DeckY && HarpoonPosition.y >= DeckY)
+                {
+                    float t = (DeckY - HarpoonPrevPosition.y) / Mathf.Max(0.001f, HarpoonPosition.y - HarpoonPrevPosition.y);
+                    float crossX = Mathf.Lerp(HarpoonPrevPosition.x, HarpoonPosition.x, t);
+                    if (crossX >= DeckMinX && crossX <= DeckMaxX)
+                    {
+                        HarpoonPosition = new Vector2(crossX, DeckY);
+                        LandedOnDeck = true;
+                        IsMissed = true;
+                        IsHarpoonInFlight = false;
+                        TriggerFlee();
+                        return;
+                    }
+                }
             }
 
             // Verificación de fallo por tocar nubes / agua o salir del rango visual

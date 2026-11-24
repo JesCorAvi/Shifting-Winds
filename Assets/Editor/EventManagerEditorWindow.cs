@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -55,11 +55,11 @@ namespace ShiftingWinds.Editor
 
         private readonly string[] wizardStepTitles = new string[]
         {
-            "1. 📖 Concepto & Textos",
-            "2. 🎯 ¿Cuándo ocurre?",
-            "3. 🔘 Decisiones / Opciones",
-            "4. ⚡ Consecuencias",
-            "5. 🔍 Resumen & Probar"
+            "1. Concepto & Textos",
+            "2. ¿Cuándo ocurre?",
+            "3. Decisiones / Opciones",
+            "4. Consecuencias",
+            "5. Resumen & Probar"
         };
 
         private int selectedIndex = -1;
@@ -222,7 +222,7 @@ namespace ShiftingWinds.Editor
 
             GUILayout.FlexibleSpace();
 
-            if (GUILayout.Button("🔄 Recargar", EditorStyles.toolbarButton, GUILayout.Width(80)))
+            if (GUILayout.Button("Recargar", EditorStyles.toolbarButton, GUILayout.Width(80)))
             {
                 LoadDatabase();
                 RefreshEventList();
@@ -254,14 +254,14 @@ namespace ShiftingWinds.Editor
             // Preset rápido de creación
             EditorGUILayout.Space(2);
             GUI.backgroundColor = new Color(0.95f, 0.82f, 0.35f);
-            if (GUILayout.Button("✨ Crear con Plantilla Rápida...", EditorStyles.miniButton, GUILayout.Height(22)))
+            if (GUILayout.Button("Crear con Plantilla Rápida...", EditorStyles.miniButton, GUILayout.Height(22)))
             {
                 GenericMenu menu = new GenericMenu();
-                menu.AddItem(new GUIContent("💔 Relaciones: Ruptura de Pareja (Amor ➔ Enemigos)"), false, () => CreateEventFromPreset(0));
-                menu.AddItem(new GUIContent("💖 Relaciones: Del Odio al Amor (Enemigos ➔ Amor)"), false, () => CreateEventFromPreset(1));
-                menu.AddItem(new GUIContent("🍞 Barco: Crisis de Raciones (Dilema Moral)"), false, () => CreateEventFromPreset(2));
-                menu.AddItem(new GUIContent("⚡ Peligro: Cortocircuito en Taller (Avería Sala)"), false, () => CreateEventFromPreset(3));
-                menu.AddItem(new GUIContent("🧭 Saqueo: Expedición a Ruinas (Loot & Stat Check)"), false, () => CreateEventFromPreset(4));
+                menu.AddItem(new GUIContent("Relaciones: Ruptura de Pareja (Amor -> Enemigos)"), false, () => CreateEventFromPreset(0));
+                menu.AddItem(new GUIContent("Relaciones: Del Odio al Amor (Enemigos -> Amor)"), false, () => CreateEventFromPreset(1));
+                menu.AddItem(new GUIContent("Barco: Crisis de Raciones (Dilema Moral)"), false, () => CreateEventFromPreset(2));
+                menu.AddItem(new GUIContent("Peligro: Cortocircuito en Taller (Avería Sala)"), false, () => CreateEventFromPreset(3));
+                menu.AddItem(new GUIContent("Saqueo: Expedición a Ruinas (Loot & Stat Check)"), false, () => CreateEventFromPreset(4));
                 menu.ShowAsContext();
             }
             GUI.backgroundColor = Color.white;
@@ -346,13 +346,13 @@ namespace ShiftingWinds.Editor
             GUILayout.FlexibleSpace();
 
             GUI.backgroundColor = new Color(0.35f, 0.8f, 0.45f);
-            if (GUILayout.Button("💾 Guardar Asset", EditorStyles.toolbarButton, GUILayout.Width(110)))
+            if (GUILayout.Button("Guardar Asset", EditorStyles.toolbarButton, GUILayout.Width(110)))
             {
                 SaveEventAsset(evt);
             }
 
             GUI.backgroundColor = new Color(0.9f, 0.3f, 0.3f);
-            if (GUILayout.Button("🗑️ Eliminar", EditorStyles.toolbarButton, GUILayout.Width(90)))
+            if (GUILayout.Button("Eliminar", EditorStyles.toolbarButton, GUILayout.Width(90)))
             {
                 if (EditorUtility.DisplayDialog("Eliminar Evento", $"¿Seguro que deseas eliminar permanentemente el asset '{evt.name}'?", "Sí, eliminar", "Cancelar"))
                 {
@@ -368,12 +368,12 @@ namespace ShiftingWinds.Editor
             // Selector de Modo: Asistente Guiado vs Vista Completa
             EditorGUILayout.BeginHorizontal();
             GUI.backgroundColor = currentViewMode == EditorViewMode.Wizard ? new Color(0.35f, 0.75f, 1f) : Color.white;
-            if (GUILayout.Button("🧙‍♂️ Modo Asistente Guiado (Paso a Paso)", EditorStyles.miniButtonLeft, GUILayout.Height(26)))
+            if (GUILayout.Button("Modo Asistente Guiado (Paso a Paso)", EditorStyles.miniButtonLeft, GUILayout.Height(26)))
             {
                 currentViewMode = EditorViewMode.Wizard;
             }
             GUI.backgroundColor = currentViewMode == EditorViewMode.Advanced ? new Color(0.35f, 0.75f, 1f) : Color.white;
-            if (GUILayout.Button("📋 Vista Completa de Parámetros (Avanzado)", EditorStyles.miniButtonRight, GUILayout.Height(26)))
+            if (GUILayout.Button("Vista Completa de Parámetros (Avanzado)", EditorStyles.miniButtonRight, GUILayout.Height(26)))
             {
                 currentViewMode = EditorViewMode.Advanced;
             }
@@ -454,7 +454,7 @@ namespace ShiftingWinds.Editor
             EditorGUIUtility.labelWidth = 230f;
             evt.weight = EditorGUILayout.Slider("Peso / Probabilidad:", evt.weight, 0.05f, 5f);
             evt.cooldownTurns = EditorGUILayout.IntSlider("Turnos de Cooldown:", evt.cooldownTurns, 0, 20);
-            evt.isOneShot = EditorGUILayout.ToggleLeft(" 🔒 Evento Único (One-Shot, solo una vez por partida)", evt.isOneShot);
+            evt.isOneShot = EditorGUILayout.ToggleLeft(" Evento Único (One-Shot, solo una vez por partida)", evt.isOneShot);
             evt.minTurn = EditorGUILayout.IntSlider("Turno Mínimo de Aparición:", evt.minTurn, 1, 30);
             evt.maxTurn = EditorGUILayout.IntSlider("Turno Máximo (0 = sin límite):", evt.maxTurn, 0, 60);
 
@@ -472,7 +472,7 @@ namespace ShiftingWinds.Editor
             EditorGUI.BeginChangeCheck();
 
             // Sub-box 1: Requisitos de Recursos
-            foldoutResourceReqs = EditorGUILayout.Foldout(foldoutResourceReqs, "📦 Requisitos de Recursos (Crisis o Abundancia)", true, EditorStyles.foldoutHeader);
+            foldoutResourceReqs = EditorGUILayout.Foldout(foldoutResourceReqs, "Requisitos de Recursos (Crisis o Abundancia)", true, EditorStyles.foldoutHeader);
             if (foldoutResourceReqs)
             {
                 EditorGUI.indentLevel++;
@@ -510,7 +510,7 @@ namespace ShiftingWinds.Editor
 
             // Sub-box 2: Requisitos de Entorno y Navegación
             EditorGUILayout.Space(2);
-            foldoutNavReqs = EditorGUILayout.Foldout(foldoutNavReqs, "🧭 Requisitos de Entorno y Navegación", true, EditorStyles.foldoutHeader);
+            foldoutNavReqs = EditorGUILayout.Foldout(foldoutNavReqs, "Requisitos de Entorno y Navegación", true, EditorStyles.foldoutHeader);
             if (foldoutNavReqs)
             {
                 EditorGUI.indentLevel++;
@@ -534,7 +534,7 @@ namespace ShiftingWinds.Editor
 
             // Sub-box 3: Requisitos de Tripulación y Salud
             EditorGUILayout.Space(2);
-            foldoutCrewReqs = EditorGUILayout.Foldout(foldoutCrewReqs, "👥 Requisitos de Tripulación y Salud", true, EditorStyles.foldoutHeader);
+            foldoutCrewReqs = EditorGUILayout.Foldout(foldoutCrewReqs, "Requisitos de Tripulación y Salud", true, EditorStyles.foldoutHeader);
             if (foldoutCrewReqs)
             {
                 EditorGUI.indentLevel++;
@@ -736,7 +736,7 @@ namespace ShiftingWinds.Editor
 
                 // Azar y Probabilidad
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                opt.hasSuccessChance = EditorGUILayout.ToggleLeft(" 🎲 ¿Tiene probabilidad de éxito / fallo?", opt.hasSuccessChance, EditorStyles.boldLabel);
+                opt.hasSuccessChance = EditorGUILayout.ToggleLeft(" ¿Tiene probabilidad de éxito / fallo?", opt.hasSuccessChance, EditorStyles.boldLabel);
                 if (opt.hasSuccessChance)
                 {
                     EditorGUIUtility.labelWidth = 180f;
@@ -799,13 +799,13 @@ namespace ShiftingWinds.Editor
             EditorGUILayout.LabelField("Navegación y Vientos:", EditorStyles.miniBoldLabel);
             EditorGUIUtility.labelWidth = 230f;
             outcome.travelTurnsDelta = EditorGUILayout.IntSlider("Turnos de Viaje Restante (+/-):", outcome.travelTurnsDelta, -3, 3);
-            outcome.forceWindShift = EditorGUILayout.ToggleLeft(" 💨 Forzar cambio repentino de corriente de viento", outcome.forceWindShift);
+            outcome.forceWindShift = EditorGUILayout.ToggleLeft(" Forzar cambio repentino de corriente de viento", outcome.forceWindShift);
 
             // Daños en Salas
             EditorGUILayout.Space(2);
             EditorGUILayout.LabelField("Daños en Salas del Barco:", EditorStyles.miniBoldLabel);
-            outcome.damageRandomRoom = EditorGUILayout.ToggleLeft(" 💥 Dañar e inutilizar una sala construida al azar", outcome.damageRandomRoom);
-            outcome.targetRoomDamage = EditorGUILayout.ToggleLeft(" 🛠️ Dañar e inutilizar una sala de tipo específico", outcome.targetRoomDamage);
+            outcome.damageRandomRoom = EditorGUILayout.ToggleLeft(" Dañar e inutilizar una sala construida al azar", outcome.damageRandomRoom);
+            outcome.targetRoomDamage = EditorGUILayout.ToggleLeft(" Dañar e inutilizar una sala de tipo específico", outcome.targetRoomDamage);
             if (outcome.targetRoomDamage)
             {
                 EditorGUIUtility.labelWidth = 180f;
@@ -853,7 +853,7 @@ namespace ShiftingWinds.Editor
             EditorGUILayout.EndHorizontal();
 
             EditorGUIUtility.labelWidth = 240f;
-            outcome.killInvolved = EditorGUILayout.ToggleLeft(" ☠️ El tripulante implicado muere / se pierde para siempre", outcome.killInvolved);
+            outcome.killInvolved = EditorGUILayout.ToggleLeft(" El tripulante implicado muere / se pierde para siempre", outcome.killInvolved);
 
             outcome.grantTraitToInvolved = EditorGUILayout.ToggleLeft(" ⭐ Otorgar un rasgo al tripulante implicado", outcome.grantTraitToInvolved);
             if (outcome.grantTraitToInvolved)
@@ -862,7 +862,7 @@ namespace ShiftingWinds.Editor
                 outcome.traitToGrant = (TraitId)EditorGUILayout.EnumPopup("  Rasgo a Otorgar:", outcome.traitToGrant);
             }
 
-            outcome.removeTraitFromInvolved = EditorGUILayout.ToggleLeft(" ❌ Eliminar un rasgo del tripulante implicado", outcome.removeTraitFromInvolved);
+            outcome.removeTraitFromInvolved = EditorGUILayout.ToggleLeft(" Eliminar un rasgo del tripulante implicado", outcome.removeTraitFromInvolved);
             if (outcome.removeTraitFromInvolved)
             {
                 EditorGUIUtility.labelWidth = 190f;
@@ -883,12 +883,12 @@ namespace ShiftingWinds.Editor
             EditorGUILayout.EndHorizontal();
 
             EditorGUIUtility.labelWidth = 240f;
-            outcome.applyDrasticRelationshipChange = EditorGUILayout.ToggleLeft(" 💥 ¿Aplica Giro Drástico de Relación?", outcome.applyDrasticRelationshipChange, EditorStyles.boldLabel);
+            outcome.applyDrasticRelationshipChange = EditorGUILayout.ToggleLeft(" ¿Aplica Giro Drástico de Relación?", outcome.applyDrasticRelationshipChange, EditorStyles.boldLabel);
             if (outcome.applyDrasticRelationshipChange)
             {
                 EditorGUI.indentLevel++;
                 EditorGUILayout.Space(2);
-                outcome.forceRelationshipTier = EditorGUILayout.ToggleLeft(" ⚡ Forzar Salto Directo a Estado Objetivo", outcome.forceRelationshipTier, EditorStyles.boldLabel);
+                outcome.forceRelationshipTier = EditorGUILayout.ToggleLeft(" Forzar Salto Directo a Estado Objetivo", outcome.forceRelationshipTier, EditorStyles.boldLabel);
 
                 EditorGUIUtility.labelWidth = 230f;
                 if (outcome.forceRelationshipTier)
@@ -907,8 +907,8 @@ namespace ShiftingWinds.Editor
             // Bajas Generales y Reclutamiento
             EditorGUILayout.Space(2);
             EditorGUIUtility.labelWidth = 240f;
-            outcome.recruit = EditorGUILayout.ToggleLeft(" 👤 Reclutar nuevo superviviente", outcome.recruit);
-            outcome.killRandomCrew = EditorGUILayout.ToggleLeft(" ☠️ Un tripulante vivo al azar muere en el evento", outcome.killRandomCrew);
+            outcome.recruit = EditorGUILayout.ToggleLeft(" Reclutar nuevo superviviente", outcome.recruit);
+            outcome.killRandomCrew = EditorGUILayout.ToggleLeft(" Un tripulante vivo al azar muere en el evento", outcome.killRandomCrew);
 
             EditorGUILayout.EndVertical();
         }
@@ -916,7 +916,7 @@ namespace ShiftingWinds.Editor
         private void DrawPlayModeDebugSection(EventDefinition evt)
         {
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            GUILayout.Label("4. ⚡ PLAY MODE DEBUG: FORZAR Y PROBAR EVENTO EN VIVO", EditorStyles.boldLabel);
+            GUILayout.Label("4. PLAY MODE DEBUG: FORZAR Y PROBAR EVENTO EN VIVO", EditorStyles.boldLabel);
 
             if (!EditorApplication.isPlaying)
             {
@@ -963,13 +963,13 @@ namespace ShiftingWinds.Editor
 
                 EditorGUILayout.BeginHorizontal();
                 GUI.backgroundColor = new Color(0.2f, 0.75f, 0.35f);
-                if (GUILayout.Button("⚡ Disparar en Pantalla (Modal In-Game)", GUILayout.Height(34)))
+                if (GUILayout.Button("Disparar en Pantalla (Modal In-Game)", GUILayout.Height(34)))
                 {
                     controller.TriggerEventForced(evt, cA, cB);
                 }
 
                 GUI.backgroundColor = new Color(0.3f, 0.6f, 0.9f);
-                if (GUILayout.Button("⚡ Aplicar Opción 1 Directamente", GUILayout.Height(34)))
+                if (GUILayout.Button("Aplicar Opción 1 Directamente", GUILayout.Height(34)))
                 {
                     controller.ApplyEventOptionDirectly(evt, 0, cA, cB);
                 }
@@ -1089,19 +1089,19 @@ namespace ShiftingWinds.Editor
             switch (wizardStep)
             {
                 case 0:
-                    guidance = "💡 Paso 1 de 5: Dale un nombre al evento, elige su categoría y escribe los textos en español e inglés. ¡O parte de una plantilla rápida!";
+                    guidance = "Paso 1 de 5: Dale un nombre al evento, elige su categoría y escribe los textos en español e inglés. ¡O parte de una plantilla rápida!";
                     break;
                 case 1:
-                    guidance = "💡 Paso 2 de 5: ¿Cuándo y dónde puede ocurrir este evento? (Si no marcas restricciones, saldrá de forma aleatoria general).";
+                    guidance = "Paso 2 de 5: ¿Cuándo y dónde puede ocurrir este evento? (Si no marcas restricciones, saldrá de forma aleatoria general).";
                     break;
                 case 2:
-                    guidance = "💡 Paso 3 de 5: Configura los botones de respuesta que tendrá el jugador, si cuestan recursos o si requieren pruebas de atributo.";
+                    guidance = "Paso 3 de 5: Configura los botones de respuesta que tendrá el jugador, si cuestan recursos o si requieren pruebas de atributo.";
                     break;
                 case 3:
-                    guidance = "💡 Paso 4 de 5: Consecuencias al elegir cada opción. Activa solo los módulos que quieras modificar (recursos, tripulación, relaciones...).";
+                    guidance = "Paso 4 de 5: Consecuencias al elegir cada opción. Activa solo los módulos que quieras modificar (recursos, tripulación, relaciones...).";
                     break;
                 case 4:
-                    guidance = "💡 Paso 5 de 5: Ficha resumen del evento. Comprueba que todo encaja, guarda el asset y pruébalo en tiempo real si estás en Play Mode.";
+                    guidance = "Paso 5 de 5: Ficha resumen del evento. Comprueba que todo encaja, guarda el asset y pruébalo en tiempo real si estás en Play Mode.";
                     break;
             }
             EditorGUILayout.LabelField(guidance, EditorStyles.wordWrappedMiniLabel);
@@ -1115,39 +1115,39 @@ namespace ShiftingWinds.Editor
 
             // Plantillas rápidas
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("🎨 Plantillas Rápidas (Carga un arquetipo listo para usar en 1 clic):", EditorStyles.miniBoldLabel);
+            EditorGUILayout.LabelField("Plantillas Rápidas (Carga un arquetipo listo para usar en 1 clic):", EditorStyles.miniBoldLabel);
             EditorGUILayout.BeginHorizontal();
 
             GUI.backgroundColor = new Color(0.95f, 0.65f, 0.65f);
-            if (GUILayout.Button("💔 Ruptura Pareja", EditorStyles.miniButton))
+            if (GUILayout.Button("Ruptura Pareja", EditorStyles.miniButton))
             {
                 if (EditorUtility.DisplayDialog("Aplicar Plantilla", "¿Deseas aplicar la plantilla 'Ruptura de Pareja' a este evento?", "Sí, aplicar", "Cancelar"))
                     ApplyPreset(evt, 0);
             }
 
             GUI.backgroundColor = new Color(0.95f, 0.75f, 0.85f);
-            if (GUILayout.Button("💖 Odio al Amor", EditorStyles.miniButton))
+            if (GUILayout.Button("Odio al Amor", EditorStyles.miniButton))
             {
                 if (EditorUtility.DisplayDialog("Aplicar Plantilla", "¿Deseas aplicar la plantilla 'Del Odio al Amor' a este evento?", "Sí, aplicar", "Cancelar"))
                     ApplyPreset(evt, 1);
             }
 
             GUI.backgroundColor = new Color(0.95f, 0.85f, 0.55f);
-            if (GUILayout.Button("🍞 Crisis Raciones", EditorStyles.miniButton))
+            if (GUILayout.Button("Crisis Raciones", EditorStyles.miniButton))
             {
                 if (EditorUtility.DisplayDialog("Aplicar Plantilla", "¿Deseas aplicar la plantilla 'Crisis de Raciones' a este evento?", "Sí, aplicar", "Cancelar"))
                     ApplyPreset(evt, 2);
             }
 
             GUI.backgroundColor = new Color(0.95f, 0.55f, 0.45f);
-            if (GUILayout.Button("⚡ Avería Sala", EditorStyles.miniButton))
+            if (GUILayout.Button("Avería Sala", EditorStyles.miniButton))
             {
                 if (EditorUtility.DisplayDialog("Aplicar Plantilla", "¿Deseas aplicar la plantilla 'Avería en Sala' a este evento?", "Sí, aplicar", "Cancelar"))
                     ApplyPreset(evt, 3);
             }
 
             GUI.backgroundColor = new Color(0.55f, 0.85f, 0.95f);
-            if (GUILayout.Button("🧭 Saqueo / Loot", EditorStyles.miniButton))
+            if (GUILayout.Button("Saqueo / Loot", EditorStyles.miniButton))
             {
                 if (EditorUtility.DisplayDialog("Aplicar Plantilla", "¿Deseas aplicar la plantilla 'Expedición de Saqueo' a este evento?", "Sí, aplicar", "Cancelar"))
                     ApplyPreset(evt, 4);
@@ -1169,7 +1169,7 @@ namespace ShiftingWinds.Editor
 
             if (evt is RelationshipEventDefinition)
             {
-                EditorGUILayout.HelpBox("💡 Puedes usar {0} y {1} en el título y la descripción para insertar los nombres de los dos personajes implicados.", MessageType.Info);
+                EditorGUILayout.HelpBox("Puedes usar {0} y {1} en el título y la descripción para insertar los nombres de los dos personajes implicados.", MessageType.Info);
             }
 
             EditorGUILayout.LabelField("Título del Evento:", EditorStyles.miniBoldLabel);
@@ -1188,7 +1188,7 @@ namespace ShiftingWinds.Editor
             EditorGUILayout.Space(6);
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
             EditorGUILayout.LabelField("Frecuencia y Momento de Aparición:", EditorStyles.boldLabel);
-            evt.isOneShot = EditorGUILayout.ToggleLeft(" 🔒 Evento Único (One-Shot, solo una vez por partida)", evt.isOneShot);
+            evt.isOneShot = EditorGUILayout.ToggleLeft(" Evento Único (One-Shot, solo una vez por partida)", evt.isOneShot);
 
             EditorGUIUtility.labelWidth = 230f;
             evt.weight = EditorGUILayout.Slider("Probabilidad / Peso (0.2 raro, 1 normal):", evt.weight, 0.1f, 4.0f);
@@ -1210,7 +1210,7 @@ namespace ShiftingWinds.Editor
             if (evt is RelationshipEventDefinition relEvt)
             {
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("👥 Requisitos de Relaciones entre Personajes:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Requisitos de Relaciones entre Personajes:", EditorStyles.boldLabel);
 
                 relEvt.requireSpecificTier = EditorGUILayout.ToggleLeft(" ¿Requiere que la pareja esté en un estado de relación específico?", relEvt.requireSpecificTier, EditorStyles.boldLabel);
                 if (relEvt.requireSpecificTier)
@@ -1264,7 +1264,7 @@ namespace ShiftingWinds.Editor
             // Recursos
             EditorGUILayout.Space(4);
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("📦 Situación de Recursos (Crisis o Abundancia):", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Situación de Recursos (Crisis o Abundancia):", EditorStyles.boldLabel);
 
             evt.requireLowFood = EditorGUILayout.ToggleLeft(" Requiere Comida Baja (escasez de alimentos)", evt.requireLowFood);
             if (evt.requireLowFood)
@@ -1298,7 +1298,7 @@ namespace ShiftingWinds.Editor
             // Navegación
             EditorGUILayout.Space(4);
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("🧭 Entorno y Navegación:", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Entorno y Navegación:", EditorStyles.boldLabel);
 
             EditorGUIUtility.labelWidth = 200f;
             evt.navigationState = (EventNavigationStateRequirement)EditorGUILayout.EnumPopup("Estado del Barco:", evt.navigationState);
@@ -1318,7 +1318,7 @@ namespace ShiftingWinds.Editor
             // Tripulación
             EditorGUILayout.Space(4);
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            EditorGUILayout.LabelField("👥 Estado de la Tripulación:", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Estado de la Tripulación:", EditorStyles.boldLabel);
 
             evt.requireInjuredCrew = EditorGUILayout.ToggleLeft(" Requiere al menos un tripulante herido (salud < 40%)", evt.requireInjuredCrew);
             evt.requireHighTraumaCrew = EditorGUILayout.ToggleLeft(" Requiere al menos un tripulante con trauma alto (> 50%)", evt.requireHighTraumaCrew);
@@ -1442,12 +1442,12 @@ namespace ShiftingWinds.Editor
             // Tirada de Azar
             EditorGUILayout.Space(4);
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            opt.hasSuccessChance = EditorGUILayout.ToggleLeft(" 🎲 ¿Tiene probabilidad de éxito o fallo? (Risk vs Reward)", opt.hasSuccessChance, EditorStyles.boldLabel);
+            opt.hasSuccessChance = EditorGUILayout.ToggleLeft(" ¿Tiene probabilidad de éxito o fallo? (Risk vs Reward)", opt.hasSuccessChance, EditorStyles.boldLabel);
             if (opt.hasSuccessChance)
             {
                 EditorGUIUtility.labelWidth = 180f;
                 opt.successChancePercent = EditorGUILayout.Slider("Probabilidad de Éxito (%):", opt.successChancePercent, 5f, 95f);
-                EditorGUILayout.HelpBox("💡 Si tiene éxito se aplicará el Desenlace Principal. Si falla, se aplicará el Desenlace de Fracaso (puedes redactarlo en el Paso 4).", MessageType.Info);
+                EditorGUILayout.HelpBox("Si tiene éxito se aplicará el Desenlace Principal. Si falla, se aplicará el Desenlace de Fracaso (puedes redactarlo en el Paso 4).", MessageType.Info);
                 if (opt.failureOutcome == null)
                 {
                     opt.failureOutcome = new EventOutcome
@@ -1494,7 +1494,7 @@ namespace ShiftingWinds.Editor
             EditorGUILayout.Space(4);
             EditorGUILayout.BeginHorizontal();
             GUI.backgroundColor = wizardSelectedOutcomeType == 0 ? new Color(0.4f, 0.85f, 0.5f) : Color.white;
-            if (GUILayout.Button("🟢 Desenlace Principal (Éxito)", EditorStyles.miniButtonLeft, GUILayout.Height(26)))
+            if (GUILayout.Button("Desenlace Principal (Éxito)", EditorStyles.miniButtonLeft, GUILayout.Height(26)))
             {
                 wizardSelectedOutcomeType = 0;
             }
@@ -1502,7 +1502,7 @@ namespace ShiftingWinds.Editor
             if (opt.hasSuccessChance)
             {
                 GUI.backgroundColor = wizardSelectedOutcomeType == 1 ? new Color(0.95f, 0.5f, 0.5f) : Color.white;
-                if (GUILayout.Button("🔴 Desenlace de Fracaso", EditorStyles.miniButtonMid, GUILayout.Height(26)))
+                if (GUILayout.Button("Desenlace de Fracaso", EditorStyles.miniButtonMid, GUILayout.Height(26)))
                 {
                     wizardSelectedOutcomeType = 1;
                 }
@@ -1511,7 +1511,7 @@ namespace ShiftingWinds.Editor
             if (opt.requiredTrait != TraitId.None)
             {
                 GUI.backgroundColor = wizardSelectedOutcomeType == 2 ? new Color(0.95f, 0.8f, 0.3f) : Color.white;
-                if (GUILayout.Button($"🌟 Con Rasgo [{opt.requiredTrait}]", EditorStyles.miniButtonRight, GUILayout.Height(26)))
+                if (GUILayout.Button($"Con Rasgo [{opt.requiredTrait}]", EditorStyles.miniButtonRight, GUILayout.Height(26)))
                 {
                     wizardSelectedOutcomeType = 2;
                 }
@@ -1556,15 +1556,15 @@ namespace ShiftingWinds.Editor
             EditorGUILayout.LabelField("Módulos de Efectos Activos (Pulsa para activar o desactivar campos):", EditorStyles.boldLabel);
 
             EditorGUILayout.BeginHorizontal();
-            showEffectResources = DrawModuleToggleChip("📦 Recursos", showEffectResources);
-            showEffectCrew = DrawModuleToggleChip("❤️ Tripulación", showEffectCrew);
-            showEffectRelationship = DrawModuleToggleChip("💔 Relaciones", showEffectRelationship);
-            showEffectRooms = DrawModuleToggleChip("🛠️ Avería Sala", showEffectRooms);
+            showEffectResources = DrawModuleToggleChip("Recursos", showEffectResources);
+            showEffectCrew = DrawModuleToggleChip("Tripulación", showEffectCrew);
+            showEffectRelationship = DrawModuleToggleChip("Relaciones", showEffectRelationship);
+            showEffectRooms = DrawModuleToggleChip("Avería Sala", showEffectRooms);
             EditorGUILayout.EndHorizontal();
 
             EditorGUILayout.BeginHorizontal();
-            showEffectWinds = DrawModuleToggleChip("🧭 Navegación/Viento", showEffectWinds);
-            showEffectCasualties = DrawModuleToggleChip("☠️ Bajas/Recluta", showEffectCasualties);
+            showEffectWinds = DrawModuleToggleChip("Navegación/Viento", showEffectWinds);
+            showEffectCasualties = DrawModuleToggleChip("Bajas/Recluta", showEffectCasualties);
             showEffectTraits = DrawModuleToggleChip("⭐ Rasgos", showEffectTraits);
             EditorGUILayout.EndHorizontal();
 
@@ -1574,7 +1574,7 @@ namespace ShiftingWinds.Editor
                 EditorGUILayout.Space(4);
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField("📦 Recursos y Casco de la Nave:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Recursos y Casco de la Nave:", EditorStyles.boldLabel);
                 if (GUILayout.Button("✕ Quitar", GUILayout.Width(65)))
                 {
                     showEffectResources = false;
@@ -1601,7 +1601,7 @@ namespace ShiftingWinds.Editor
                 EditorGUILayout.Space(4);
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField("❤️ Estado de la Tripulación (Moral, Salud, Hambre, Trauma):", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Estado de la Tripulación (Moral, Salud, Hambre, Trauma):", EditorStyles.boldLabel);
                 if (GUILayout.Button("✕ Quitar", GUILayout.Width(65)))
                 {
                     showEffectCrew = false;
@@ -1655,7 +1655,7 @@ namespace ShiftingWinds.Editor
                 EditorGUILayout.Space(4);
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField("💔 Relaciones entre Personajes y Pareja Implicada:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Relaciones entre Personajes y Pareja Implicada:", EditorStyles.boldLabel);
                 if (GUILayout.Button("✕ Quitar", GUILayout.Width(65)))
                 {
                     showEffectRelationship = false;
@@ -1681,11 +1681,11 @@ namespace ShiftingWinds.Editor
                 EditorGUILayout.EndHorizontal();
 
                 EditorGUIUtility.labelWidth = 240f;
-                currentOutcome.applyDrasticRelationshipChange = EditorGUILayout.ToggleLeft(" 💥 ¿Aplica Giro Drástico de Relación?", currentOutcome.applyDrasticRelationshipChange, EditorStyles.boldLabel);
+                currentOutcome.applyDrasticRelationshipChange = EditorGUILayout.ToggleLeft(" ¿Aplica Giro Drástico de Relación?", currentOutcome.applyDrasticRelationshipChange, EditorStyles.boldLabel);
                 if (currentOutcome.applyDrasticRelationshipChange)
                 {
                     EditorGUI.indentLevel++;
-                    currentOutcome.forceRelationshipTier = EditorGUILayout.ToggleLeft(" ⚡ Forzar Salto Directo a Estado Objetivo", currentOutcome.forceRelationshipTier, EditorStyles.boldLabel);
+                    currentOutcome.forceRelationshipTier = EditorGUILayout.ToggleLeft(" Forzar Salto Directo a Estado Objetivo", currentOutcome.forceRelationshipTier, EditorStyles.boldLabel);
                     EditorGUIUtility.labelWidth = 230f;
                     if (currentOutcome.forceRelationshipTier)
                     {
@@ -1710,7 +1710,7 @@ namespace ShiftingWinds.Editor
                 EditorGUILayout.Space(4);
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField("🛠️ Daños y Averías en Salas del Barco:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Daños y Averías en Salas del Barco:", EditorStyles.boldLabel);
                 if (GUILayout.Button("✕ Quitar", GUILayout.Width(65)))
                 {
                     showEffectRooms = false;
@@ -1719,8 +1719,8 @@ namespace ShiftingWinds.Editor
                 }
                 EditorGUILayout.EndHorizontal();
 
-                currentOutcome.damageRandomRoom = EditorGUILayout.ToggleLeft(" 💥 Dañar e inutilizar una sala construida al azar", currentOutcome.damageRandomRoom);
-                currentOutcome.targetRoomDamage = EditorGUILayout.ToggleLeft(" 🛠️ Dañar e inutilizar una sala de tipo específico", currentOutcome.targetRoomDamage);
+                currentOutcome.damageRandomRoom = EditorGUILayout.ToggleLeft(" Dañar e inutilizar una sala construida al azar", currentOutcome.damageRandomRoom);
+                currentOutcome.targetRoomDamage = EditorGUILayout.ToggleLeft(" Dañar e inutilizar una sala de tipo específico", currentOutcome.targetRoomDamage);
                 if (currentOutcome.targetRoomDamage)
                 {
                     EditorGUIUtility.labelWidth = 190f;
@@ -1735,7 +1735,7 @@ namespace ShiftingWinds.Editor
                 EditorGUILayout.Space(4);
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField("🧭 Navegación y Vientos:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Navegación y Vientos:", EditorStyles.boldLabel);
                 if (GUILayout.Button("✕ Quitar", GUILayout.Width(65)))
                 {
                     showEffectWinds = false;
@@ -1746,7 +1746,7 @@ namespace ShiftingWinds.Editor
 
                 EditorGUIUtility.labelWidth = 230f;
                 currentOutcome.travelTurnsDelta = EditorGUILayout.IntSlider("Turnos de Viaje Restante (+/-):", currentOutcome.travelTurnsDelta, -3, 3);
-                currentOutcome.forceWindShift = EditorGUILayout.ToggleLeft(" 💨 Forzar cambio repentino de corriente de viento", currentOutcome.forceWindShift);
+                currentOutcome.forceWindShift = EditorGUILayout.ToggleLeft(" Forzar cambio repentino de corriente de viento", currentOutcome.forceWindShift);
                 EditorGUILayout.EndVertical();
             }
 
@@ -1756,7 +1756,7 @@ namespace ShiftingWinds.Editor
                 EditorGUILayout.Space(4);
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField("☠️ Bajas, Muertes y Supervivientes:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Bajas, Muertes y Supervivientes:", EditorStyles.boldLabel);
                 if (GUILayout.Button("✕ Quitar", GUILayout.Width(65)))
                 {
                     showEffectCasualties = false;
@@ -1766,9 +1766,9 @@ namespace ShiftingWinds.Editor
                 }
                 EditorGUILayout.EndHorizontal();
 
-                currentOutcome.recruit = EditorGUILayout.ToggleLeft(" 👤 Reclutar nuevo superviviente (si hay cama disponible)", currentOutcome.recruit);
-                currentOutcome.killInvolved = EditorGUILayout.ToggleLeft(" ☠️ El tripulante implicado muere / se pierde en el evento", currentOutcome.killInvolved);
-                currentOutcome.killRandomCrew = EditorGUILayout.ToggleLeft(" ☠️ Un tripulante vivo al azar muere en el evento", currentOutcome.killRandomCrew);
+                currentOutcome.recruit = EditorGUILayout.ToggleLeft(" Reclutar nuevo superviviente (si hay cama disponible)", currentOutcome.recruit);
+                currentOutcome.killInvolved = EditorGUILayout.ToggleLeft(" El tripulante implicado muere / se pierde en el evento", currentOutcome.killInvolved);
+                currentOutcome.killRandomCrew = EditorGUILayout.ToggleLeft(" Un tripulante vivo al azar muere en el evento", currentOutcome.killRandomCrew);
                 EditorGUILayout.EndVertical();
             }
 
@@ -1794,7 +1794,7 @@ namespace ShiftingWinds.Editor
                     currentOutcome.traitToGrant = (TraitId)EditorGUILayout.EnumPopup("  Rasgo a Otorgar:", currentOutcome.traitToGrant);
                 }
 
-                currentOutcome.removeTraitFromInvolved = EditorGUILayout.ToggleLeft(" ❌ Eliminar un rasgo del tripulante implicado", currentOutcome.removeTraitFromInvolved);
+                currentOutcome.removeTraitFromInvolved = EditorGUILayout.ToggleLeft(" Eliminar un rasgo del tripulante implicado", currentOutcome.removeTraitFromInvolved);
                 if (currentOutcome.removeTraitFromInvolved)
                 {
                     EditorGUIUtility.labelWidth = 190f;
@@ -1873,7 +1873,7 @@ namespace ShiftingWinds.Editor
                     string optLabel = !string.IsNullOrEmpty(opt.labelSpanish) ? opt.labelSpanish : $"Opción {i + 1}";
 
                     EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                    EditorGUILayout.LabelField($"🔘 Opción {i + 1}: \"{optLabel}\"", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField($"Opción {i + 1}: \"{optLabel}\"", EditorStyles.boldLabel);
 
                     List<string> costs = new List<string>();
                     if (opt.requiredFood > 0) costs.Add($"{opt.requiredFood} Comida");
@@ -1904,7 +1904,7 @@ namespace ShiftingWinds.Editor
             // Botón de guardado
             EditorGUILayout.Space(6);
             GUI.backgroundColor = new Color(0.35f, 0.85f, 0.45f);
-            if (GUILayout.Button("💾 Guardar Asset del Evento", GUILayout.Height(32)))
+            if (GUILayout.Button("Guardar Asset del Evento", GUILayout.Height(32)))
             {
                 SaveEventAsset(evt);
             }
@@ -1937,7 +1937,7 @@ namespace ShiftingWinds.Editor
             GUILayout.FlexibleSpace();
 
             GUI.backgroundColor = new Color(0.35f, 0.8f, 0.45f);
-            if (GUILayout.Button("💾 Guardar Asset", GUILayout.Height(30), GUILayout.Width(130)))
+            if (GUILayout.Button("Guardar Asset", GUILayout.Height(30), GUILayout.Width(130)))
             {
                 SaveEventAsset(evt);
             }
@@ -1956,7 +1956,7 @@ namespace ShiftingWinds.Editor
             else
             {
                 GUI.backgroundColor = new Color(0.95f, 0.75f, 0.2f);
-                if (GUILayout.Button("✨ Finalizar Asistente", GUILayout.Height(30), GUILayout.Width(140)))
+                if (GUILayout.Button("Finalizar Asistente", GUILayout.Height(30), GUILayout.Width(140)))
                 {
                     SaveEventAsset(evt);
                     EditorUtility.DisplayDialog("Evento Guardado", $"El evento '{evt.eventId}' ha sido configurado y guardado correctamente.", "Aceptar");

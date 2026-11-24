@@ -173,10 +173,6 @@ namespace ShiftingWinds
                 RoomState beds = state.GetFirstBedsWithSpace();
                 if (beds != null && !beds.IsBroken)
                 {
-                    if (crew.AssignedRoom != null && crew.AssignedRoom != beds)
-                        crew.AssignedRoom.Unassign(crew);
-
-                    beds.Assign(crew);
                     crew.TargetRoom = beds;
                     crew.ActivityState = CrewActivityState.WalkingToCabin;
                     crew.ActivityTimer = 1.0f;
@@ -186,7 +182,8 @@ namespace ShiftingWinds
                 {
                     if (crew.ActivityState == CrewActivityState.Working)
                     {
-                        if (crew.AssignedRoom != null) crew.AssignedRoom.Unassign(crew);
+                        if (crew.AssignedRoom != null && crew.AssignedRoom.Type == RoomType.Beds)
+                            crew.AssignedRoom.Unassign(crew);
                         crew.ActivityState = CrewActivityState.Idle;
                     }
                     return;
@@ -223,15 +220,24 @@ namespace ShiftingWinds
                 float restoreRate = config.hungerRecoveryPerSecond > 0f ? config.hungerRecoveryPerSecond : 8f;
                 crew.Hunger = Mathf.Clamp(crew.Hunger + restoreRate * dt, 0f, 100f);
 
-                // Permanece comiendo con el icono 🍲 hasta que su barra llegue al 95-100% o expire el tiempo
+                // Permanece comiendo hasta que su barra llegue al 95-100% o expire el tiempo
                 if (crew.Hunger >= 95f || crew.ActivityTimer <= 0f)
                 {
-                    // Terminó de comer: liberar cocina si no es cocinero de oficio y reevaluar
-                    if (crew.AssignedRoom != null && crew.AssignedRoom.Type == RoomType.Kitchen)
+                    // Si no es cocinero de oficio y estaba asignado por error a la cocina, liberar
+                    if (crew.AssignedRoom != null && crew.AssignedRoom.Type == RoomType.Kitchen && crew.CurrentJob != CrewJobType.Cook)
                     {
-                        if (crew.CurrentJob != CrewJobType.Cook)
-                            crew.AssignedRoom.Unassign(crew);
+                        crew.AssignedRoom.Unassign(crew);
                     }
+
+                    // Si tiene un puesto de trabajo válido asignado, regresar de inmediato a él
+                    if (crew.AssignedRoom != null && crew.AssignedRoom.IsBuilt && !crew.AssignedRoom.IsBroken)
+                    {
+                        crew.TargetRoom = crew.AssignedRoom;
+                        crew.ActivityState = CrewActivityState.WalkingToStation;
+                        crew.ActivityTimer = 1.0f;
+                        return;
+                    }
+
                     crew.ActivityState = CrewActivityState.Idle;
                     EvaluateJobPriorities(crew, state, config);
                 }
@@ -254,9 +260,19 @@ namespace ShiftingWinds
                 if (crew.Energy >= 99.5f)
                 {
                     crew.Energy = 100f;
-                    // Despertar y liberar la cama
+
+                    // Si estaba asignado manualmente a Camas, liberar puesto de descanso
                     if (crew.AssignedRoom != null && crew.AssignedRoom.Type == RoomType.Beds)
                         crew.AssignedRoom.Unassign(crew);
+
+                    // Si tiene un puesto de trabajo asignado, regresar inmediatamente a él
+                    if (crew.AssignedRoom != null && crew.AssignedRoom.IsBuilt && !crew.AssignedRoom.IsBroken)
+                    {
+                        crew.TargetRoom = crew.AssignedRoom;
+                        crew.ActivityState = CrewActivityState.WalkingToStation;
+                        crew.ActivityTimer = 1.0f;
+                        return;
+                    }
 
                     crew.ActivityState = CrewActivityState.Idle;
                     EvaluateJobPriorities(crew, state, config);
@@ -270,10 +286,7 @@ namespace ShiftingWinds
                 RoomState kitchen = state.GetFirstBuiltRoom(RoomType.Kitchen);
                 if (kitchen != null)
                 {
-                    // Interrumpir trabajo o caminata hacia estación actual
-                    if (crew.AssignedRoom != null && crew.AssignedRoom != kitchen)
-                        crew.AssignedRoom.Unassign(crew);
-
+                    // Desplazarse temporalmente a comer sin perder su asignación de trabajo
                     crew.TargetRoom = kitchen;
                     crew.ActivityState = CrewActivityState.WalkingToKitchen;
                     crew.ActivityTimer = 1.0f; // 1 segundo de caminata a la cocina
@@ -289,11 +302,7 @@ namespace ShiftingWinds
                 RoomState beds = state.GetFirstBedsWithSpace();
                 if (beds != null)
                 {
-                    // Interrumpir trabajo o caminata hacia estación actual
-                    if (crew.AssignedRoom != null && crew.AssignedRoom != beds)
-                        crew.AssignedRoom.Unassign(crew);
-
-                    beds.Assign(crew);
+                    // Desplazarse a descansar en literas sin perder su asignación de trabajo
                     crew.TargetRoom = beds;
                     crew.ActivityState = CrewActivityState.WalkingToCabin;
                     crew.ActivityTimer = 1.0f; // 1 segundo de caminata a camarotes
@@ -396,6 +405,27 @@ namespace ShiftingWinds
                 {
                     if (crew.ActivityState == CrewActivityState.WalkingToStation || crew.ActivityState == CrewActivityState.Working)
                         return;
+
+                    // Si estaba Idle pero conserva su sala asignada, reincorporarse a ella
+                    crew.TargetRoom = crew.AssignedRoom;
+                    crew.ActivityState = CrewActivityState.WalkingToStation;
+                    crew.ActivityTimer = 1.0f;
+                    return;
+                }
+
+                // Si tenía un oficio asignado manualmente (ej. Cocinero) y quedó sin sala, reincorporarlo a un puesto libre
+                if (crew.CurrentJob.HasValue)
+                {
+                    RoomType targetType = crew.CurrentJob.Value.ToRoomType();
+                    RoomState availableRoom = FindAvailableRoomForJob(state, targetType, crew);
+                    if (availableRoom != null && !availableRoom.IsBroken)
+                    {
+                        availableRoom.Assign(crew);
+                        crew.TargetRoom = availableRoom;
+                        crew.ActivityState = CrewActivityState.WalkingToStation;
+                        crew.ActivityTimer = 1.0f;
+                        return;
+                    }
                 }
 
                 if (crew.ActivityState == CrewActivityState.Working || crew.ActivityState == CrewActivityState.WalkingToStation)

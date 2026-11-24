@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace ShiftingWinds.Editor
 {
@@ -487,12 +488,21 @@ namespace ShiftingWinds.Editor
 
         public static void RunAmbientFaunaSmokeTests(GameConfig config)
         {
-            // 1. Verificación de presencia de las 4 variaciones de color en assets
+            // 1. Verificación de presencia de variaciones de color y partes modulares en assets
             string basePath = "Assets/Sprites/Criaturas voladoras/Hormiga corta hoja";
-            for (int i = 1; i <= 4; i++)
+            for (int i = 1; i <= 3; i++)
             {
                 string filePath = $"{basePath}/hormiga_cortahoja_v{i:00}.png";
                 Check(System.IO.File.Exists(filePath), $"ant color variation sprite {i} exists on disk ({filePath})");
+            }
+
+            // Verificación de los 8 archivos PNG de partes modulares del rig
+            Check(System.IO.File.Exists($"{basePath}/Cuerpo hormiga/cuerpo_hormiga_cortahoja_v01.png"), "cuerpo_hormiga_cortahoja_v01 exists on disk");
+            Check(System.IO.File.Exists($"{basePath}/Alas hormigas/ala_hormiga_cortahoja_v01.png"), "ala_hormiga_cortahoja_v01 exists on disk");
+            Check(System.IO.File.Exists($"{basePath}/Alas hormigas/ala_hormiga_cortahoja_v02.png"), "ala_hormiga_cortahoja_v02 exists on disk");
+            for (int p = 1; p <= 5; p++)
+            {
+                Check(System.IO.File.Exists($"{basePath}/Patas hormigas/pata_hormiga_cortahoja_v{p:00}.png"), $"pata_hormiga_cortahoja_v{p:00} exists on disk");
             }
 
             // 2. Verificación de escala proporcional 3x (~6m de envergadura colosal vs 1.75m humano de 48x64px)
@@ -545,6 +555,29 @@ namespace ShiftingWinds.Editor
             float minSpawnInterval = 32f;
             float maxSpawnInterval = 80f;
             Check(minSpawnInterval >= 30f && maxSpawnInterval >= 75f, "fauna spawn interval reflects 75% reduced spawn rate");
+
+            // 7. Verificación del rig articulado procedural 2D de 9 capas (LeafcutterAntRigElement)
+            LeafcutterAntRigElement rig = new LeafcutterAntRigElement();
+            Check(rig.childCount == 1, "rig root contains bodyContainer");
+            VisualElement bodyCont = rig[0];
+            Check(bodyCont.childCount == 9, "bodyContainer contains exactly 9 layered elements (Z-order: back wing, 3 far legs, body, 3 near legs, front wing)");
+
+            // Verificación de estados y transiciones procedurales
+            rig.SetState(LeafcutterAntAnimState.Flying);
+            rig.UpdateAnimation(0.016f, new Vector2(120f, 0f), Vector2.zero);
+            Check(rig.CurrentState == LeafcutterAntAnimState.Flying, "rig animates in Flying state");
+
+            rig.SetState(LeafcutterAntAnimState.HookedImpact);
+            rig.UpdateAnimation(0.016f, Vector2.zero, new Vector2(0f, -50f));
+            Check(rig.CurrentState == LeafcutterAntAnimState.HookedImpact, "rig animates in HookedImpact state");
+
+            // Auto-transición de impacto a forcejeo tras 0.16s
+            rig.UpdateAnimation(0.20f, Vector2.zero, new Vector2(50f, -50f));
+            Check(rig.CurrentState == LeafcutterAntAnimState.Struggling, "rig auto-transitions from HookedImpact to Struggling state");
+
+            rig.SetState(LeafcutterAntAnimState.Captured);
+            rig.UpdateAnimation(0.016f, Vector2.zero, Vector2.zero);
+            Check(rig.CurrentState == LeafcutterAntAnimState.Captured, "rig animates in Captured state");
 
             Debug.Log("[ShiftingWinds][SmokeTest] Verificaciones de Fauna Aérea Ambiental y Arpón de Cubierta completadas con éxito.");
         }

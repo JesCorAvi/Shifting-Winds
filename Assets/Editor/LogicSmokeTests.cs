@@ -367,11 +367,11 @@ namespace ShiftingWinds.Editor
                 Check(state.CurrentHour == 6 && state.CurrentMinute == 0, "circadian hour is 06:00 at normalized 0.25");
                 Check(state.FormattedTime == "06:00", "formatted time is 06:00");
                 Check(state.SolarPhase == SolarPhase.Dawn, "solar phase is Dawn at 06:00");
-                Check(state.SolarPhaseSymbol == "🌅", "solar symbol is dawn at 06:00");
+                Check(state.SolarPhaseSymbol == "Dawn", "solar symbol is dawn at 06:00");
 
                 state.DayTimeNormalized = 0.50f; // 12:00 PM
                 Check(state.CurrentHour == 12 && state.SolarPhase == SolarPhase.Day, "solar phase is Day at 12:00");
-                Check(state.SolarPhaseSymbol == "☀️", "solar symbol is day at 12:00");
+                Check(state.SolarPhaseSymbol == "Day", "solar symbol is day at 12:00");
 
                 state.DayTimeNormalized = 0.80f; // 19:12
                 Check(state.CurrentHour == 19 && state.SolarPhase == SolarPhase.Dusk, "solar phase is Dusk at 19:12");
@@ -379,7 +379,7 @@ namespace ShiftingWinds.Editor
                 state.DayTimeNormalized = 0.95f; // 22:48
                 Check(state.CurrentHour == 22 && state.SolarPhase == SolarPhase.Night, "solar phase is Night at 22:48");
                 Check(state.IsNight, "IsNight is true during night hours");
-                Check(state.SolarPhaseSymbol == "🌙", "solar symbol is night at 22:48");
+                Check(state.SolarPhaseSymbol == "Night", "solar symbol is night at 22:48");
 
                 // 4. Descanso Nocturno Permisivo (< 45% de energía)
                 testWorker2.Energy = 40f; // No es crítica (< 20%), pero en noche (< 45%) debe ir a dormir

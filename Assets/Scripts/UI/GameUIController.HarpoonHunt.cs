@@ -39,6 +39,13 @@ namespace ShiftingWinds
             public float aimJitter = 0f;
             public float hitStopRemaining = 0f;
             public bool foodAwarded = false;
+
+            // Clavado en cubierta o caída al vacío
+            public bool landedOnDeck = false;
+            public Vector2 stuckPosition;
+            public float stuckAngle = 0f;
+            public Vector2 fallPosition;
+            public Vector2 fallVelocity;
         }
 
         private readonly Dictionary<CrewMember, HarpoonHuntSession> activeHunts = new Dictionary<CrewMember, HarpoonHuntSession>();
@@ -93,13 +100,21 @@ namespace ShiftingWinds
                 model = new HarpoonHuntModel()
             };
 
+            session.model.HasDeck = true;
+            session.model.DeckMinX = 220f;
+            session.model.DeckMaxX = 860f;
+            session.model.DeckY = deckSpot.y + TokenSize.y - 6f;
+            session.model.CloudFloorY = 1100f;
+
             if (cfg != null)
             {
                 session.model.Gravity = cfg.harpoonGravity;
-                session.model.LaunchSpeed = cfg.harpoonLaunchSpeed;
                 session.model.TargetHitboxRadius = cfg.harpoonHitboxRadius;
                 session.model.MaxAttempts = cfg.harpoonMaxAttempts;
             }
+            int hunterStrength = (cook != null) ? cook.Strength : 2;
+            float baseSpeed = cfg != null ? cfg.harpoonLaunchSpeed : 820f;
+            session.model.LaunchSpeed = Mathf.Clamp(baseSpeed + (hunterStrength - 3) * 35f, 740f, 1020f);
 
             activeHunts[cook] = session;
             ClearHarpoonVisualsForHunter(hunterIndex);
@@ -162,7 +177,7 @@ namespace ShiftingWinds
                         cookToken.Root.style.top = session.cookDeckPos.y + Mathf.Sin(Time.time * 2.2f + h) * 1.5f;
                         cookToken.Character.style.scale = new Scale(new Vector2(1f, 1f));
                         cookToken.Character.style.rotate = new Rotate(Angle.Degrees(-4f + Mathf.Sin(Time.time * 1.8f + h) * 2f));
-                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = "👀"; cookToken.StatusIcon.style.top = -20f; }
+                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = ""; cookToken.StatusIcon.style.backgroundImage = null; }
                         RenderHarpoonKitOnToken(cookToken, -32f, 0f, Vector2.zero, Time.time, isDeckView);
                     }
 
@@ -214,28 +229,37 @@ namespace ShiftingWinds
                     float vx = (session.targetAnt.FlyingRight ? 1f : -1f) * session.targetAnt.Speed;
                     session.model.SyncTargetPosition(antShipPos, new Vector2(vx, 0f));
 
-                    // Habilidad SHIFT (Fuerza o Inteligencia) reduce el temblor de puntería
-                    int hunterSkill = (session.cook != null) ? Mathf.Max(session.cook.Strength, session.cook.Intelligence) : 2;
-                    float baseNoise = cfg != null ? cfg.harpoonBaseAngleNoise : 6.0f;
-                    float skillRed = cfg != null ? cfg.harpoonSkillNoiseReduction : 0.5f;
-                    float aimNoise = HarpoonHuntModel.CalculateAimNoise(baseNoise, skillRed, hunterSkill);
+                    // La Fuerza del cazador gobierna la puntería, velocidad de lanzamiento y anticipación de tiro
+                    int hunterStrength = (session.cook != null) ? session.cook.Strength : 2;
+                    float baseNoise = cfg != null ? cfg.harpoonBaseAngleNoise : 8.0f;
+                    float skillRed = cfg != null ? cfg.harpoonSkillNoiseReduction : 0.9f;
+                    float aimNoise = HarpoonHuntModel.CalculateAimNoise(baseNoise, skillRed, hunterStrength);
 
                     float aimProgress = Mathf.Clamp01(session.phaseTimer / (cfg != null ? cfg.harpoonAimDuration : 1.3f));
                     session.aimJitter = Mathf.Sin(Time.time * 24f + h * 3f) * aimNoise * (1f - aimProgress * 0.6f);
 
-                    float launchSpd = cfg != null ? cfg.harpoonLaunchSpeed : 820f;
+                    float baseSpd = cfg != null ? cfg.harpoonLaunchSpeed : 820f;
+                    float launchSpd = Mathf.Clamp(baseSpd + (hunterStrength - 3) * 35f, 740f, 1020f);
+                    session.model.LaunchSpeed = launchSpd;
                     float grav = cfg != null ? cfg.harpoonGravity : 720f;
-                    RenderTrajectoryPreview(h, session.cookHandPos, antShipPos, launchSpd, grav, activeWindStrength, session.aimJitter);
 
-                    float facing = (antShipPos.x >= session.cookDeckPos.x) ? 1f : -1f;
+                    // Cálculo balístico de anticipación (Lead Prediction) según la Fuerza del cazador
+                    float dist = Vector2.Distance(session.cookHandPos, antShipPos);
+                    float flightTime = Mathf.Max(0.08f, dist / launchSpd);
+                    float leadCoeff = Mathf.Clamp(0.50f + hunterStrength * 0.075f, 0.45f, 0.94f);
+                    Vector2 predictedTarget = antShipPos + new Vector2(vx * flightTime * leadCoeff, 0f);
+
+                    RenderTrajectoryPreview(h, session.cookHandPos, predictedTarget, launchSpd, grav, activeWindStrength, session.aimJitter);
+
+                    float facing = (predictedTarget.x >= session.cookDeckPos.x) ? 1f : -1f;
 
                     if (cookToken != null)
                     {
                         cookToken.FacingDirection = facing;
                         cookToken.Character.style.scale = new Scale(new Vector2(facing, 1f));
-                        float aimAngle = Mathf.Atan2(antShipPos.y - session.cookHandPos.y, antShipPos.x - session.cookHandPos.x) * Mathf.Rad2Deg;
+                        float aimAngle = Mathf.Atan2(predictedTarget.y - session.cookHandPos.y, predictedTarget.x - session.cookHandPos.x) * Mathf.Rad2Deg;
                         cookToken.Character.style.rotate = new Rotate(Angle.Degrees(-4f * facing));
-                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = "🎯"; cookToken.StatusIcon.style.top = -24f; }
+                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = ""; cookToken.StatusIcon.style.backgroundImage = null; }
                         RenderHarpoonKitOnToken(cookToken, aimAngle + session.aimJitter, 0f, Vector2.zero, Time.time, isDeckView);
                     }
 
@@ -244,20 +268,29 @@ namespace ShiftingWinds
                         HideTrajectoryPreview(h);
                         session.phase = HarpoonHuntPhase.WindUp;
                         session.phaseTimer = 0f;
-                        session.launchTargetPos = antShipPos;
+                        session.launchTargetPos = predictedTarget;
                     }
                     break;
                 }
 
                 case HarpoonHuntPhase.WindUp:
                 {
+                    int hunterStrength = (session.cook != null) ? session.cook.Strength : 2;
+                    float baseSpd = cfg != null ? cfg.harpoonLaunchSpeed : 820f;
+                    float launchSpd = Mathf.Clamp(baseSpd + (hunterStrength - 3) * 35f, 740f, 1020f);
+                    session.model.LaunchSpeed = launchSpd;
+
                     if (session.targetAnt != null && session.targetAnt.IsActive)
                     {
                         Vector2 antCenterSky = new Vector2(session.targetAnt.CurrentX + session.antWidth * 0.5f, session.targetAnt.CurrentY + session.antHeight * 0.5f);
                         Vector2 antShipPos = SkyToHuntLayer(antCenterSky);
                         float vx = (session.targetAnt.FlyingRight ? 1f : -1f) * session.targetAnt.Speed;
                         session.model.SyncTargetPosition(antShipPos, new Vector2(vx, 0f));
-                        session.launchTargetPos = antShipPos;
+
+                        float dist = Vector2.Distance(session.cookHandPos, antShipPos);
+                        float flightTime = Mathf.Max(0.08f, dist / launchSpd);
+                        float leadCoeff = Mathf.Clamp(0.50f + hunterStrength * 0.075f, 0.45f, 0.94f);
+                        session.launchTargetPos = antShipPos + new Vector2(vx * flightTime * leadCoeff, 0f);
                     }
 
                     float windUpDur = cfg != null ? cfg.harpoonWindUpDuration : 0.32f;
@@ -268,15 +301,14 @@ namespace ShiftingWinds
                         float facing = (session.launchTargetPos.x >= session.cookDeckPos.x) ? 1f : -1f;
                         cookToken.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Lerp(-4f, -18f, t) * facing));
                         cookToken.Character.style.scale = new Scale(new Vector2(Mathf.Lerp(1f, 1.1f, t) * facing, Mathf.Lerp(1f, 0.88f, t)));
-                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = "⚡"; cookToken.StatusIcon.style.top = -26f; }
+                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = ""; cookToken.StatusIcon.style.backgroundImage = null; }
                     }
 
                     if (session.phaseTimer >= windUpDur)
                     {
-                        int hunterSkill = (session.cook != null) ? Mathf.Max(session.cook.Strength, session.cook.Intelligence) : 2;
-                        float baseNoise = cfg != null ? cfg.harpoonBaseAngleNoise : 6.0f;
-                        float skillRed = cfg != null ? cfg.harpoonSkillNoiseReduction : 0.5f;
-                        float aimNoise = HarpoonHuntModel.CalculateAimNoise(baseNoise, skillRed, hunterSkill);
+                        float baseNoise = cfg != null ? cfg.harpoonBaseAngleNoise : 8.0f;
+                        float skillRed = cfg != null ? cfg.harpoonSkillNoiseReduction : 0.9f;
+                        float aimNoise = HarpoonHuntModel.CalculateAimNoise(baseNoise, skillRed, hunterStrength);
 
                         session.model.Launch(session.cookHandPos, session.launchTargetPos, aimNoise, activeWindStrength);
                         session.phase = HarpoonHuntPhase.Flight;
@@ -335,17 +367,8 @@ namespace ShiftingWinds
                         SpawnImpactSparks(session.hitImpactPos);
 
                         // Mostrar la presa abatida EXACTAMENTE en la posición de impacto sin ningún salto ni teletransporte
-                        if (huntPreyElements[h] != null)
-                        {
-                            huntPreyElements[h].sprite = session.antSprite ?? GetRandomAmbientAntSprite();
-                            huntPreyElements[h].style.width = session.antWidth;
-                            huntPreyElements[h].style.height = session.antHeight;
-                            huntPreyElements[h].style.left = exactHitPos.x - session.antWidth * 0.5f;
-                            huntPreyElements[h].style.top = exactHitPos.y - session.antHeight * 0.5f;
-                            huntPreyElements[h].style.display = DisplayStyle.Flex;
-                            huntPreyElements[h].style.scale = new Scale(new Vector2(session.antFacingRight ? -1f : 1f, 1f));
-                            huntPreyElements[h].style.rotate = new Rotate(Angle.Degrees(0f));
-                        }
+                        Vector2 hitPullDir = session.cookHandPos - exactHitPos;
+                        UpdateHuntPreyVisuals(h, session, exactHitPos, session.antWidth, session.antHeight, 0f, LeafcutterAntAnimState.HookedImpact, Vector2.zero, hitPullDir, simDt);
 
                         controller?.AddLog(Localization.T("hunt.hit", $"¡Blanco directo! {cook.FirstName} arponó una presa"));
                     }
@@ -362,10 +385,31 @@ namespace ShiftingWinds
                         session.phase = HarpoonHuntPhase.MissReaction;
                         session.phaseTimer = 0f;
 
-                        SpawnSplashEffect(spearPos);
-                        TriggerScreenShake(1.8f);
+                        if (session.model.LandedOnDeck)
+                        {
+                            // Clavado firme en las tablas de la cubierta del dirigible
+                            session.landedOnDeck = true;
+                            session.stuckPosition = session.model.HarpoonPosition;
+                            float rawAngle = session.model.HarpoonAngleDegrees;
+                            session.stuckAngle = session.model.HarpoonVelocity.x >= 0f
+                                ? Mathf.Clamp(rawAngle, 35f, 75f)
+                                : Mathf.Clamp(rawAngle, 105f, 145f);
 
-                        controller?.AddLog(Localization.T("hunt.miss", $"¡Tiro fallido de {cook.FirstName}! El arpón cayó al vacío"));
+                            SpawnImpactSparks(session.stuckPosition);
+                            TriggerScreenShake(1.2f);
+                            controller?.AddLog(Localization.T("hunt.miss_deck", $"¡Tiro fallido de {cook.FirstName}! El arpón se clavó en la cubierta"));
+                        }
+                        else
+                        {
+                            // Cayó fuera de la nave: continúa cayendo hacia el abismo inferior
+                            session.landedOnDeck = false;
+                            session.fallPosition = session.model.HarpoonPosition;
+                            session.fallVelocity = session.model.HarpoonVelocity;
+
+                            SpawnSplashEffect(session.fallPosition);
+                            TriggerScreenShake(1.5f);
+                            controller?.AddLog(Localization.T("hunt.miss_void", $"¡Tiro fallido de {cook.FirstName}! El arpón cayó al vacío"));
+                        }
                     }
                     break;
                 }
@@ -373,12 +417,9 @@ namespace ShiftingWinds
                 case HarpoonHuntPhase.HitReaction:
                 {
                     float shake = Mathf.Sin(Time.time * 36f) * 6f;
-                    if (huntPreyElements[h] != null)
-                    {
-                        huntPreyElements[h].style.left = session.hitImpactPos.x - session.antWidth * 0.5f + shake;
-                        huntPreyElements[h].style.top = session.hitImpactPos.y - session.antHeight * 0.5f;
-                        huntPreyElements[h].style.rotate = new Rotate(Angle.Degrees(shake * 2f));
-                    }
+                    Vector2 hitPos = new Vector2(session.hitImpactPos.x + shake, session.hitImpactPos.y);
+                    Vector2 pullDir = session.cookHandPos - session.hitImpactPos;
+                    UpdateHuntPreyVisuals(h, session, hitPos, session.antWidth, session.antHeight, shake * 2f, LeafcutterAntAnimState.HookedImpact, Vector2.zero, pullDir, simDt);
 
                     if (huntSpearElements[h] != null)
                     {
@@ -392,7 +433,7 @@ namespace ShiftingWinds
                     if (cookToken != null)
                     {
                         cookToken.Character.style.rotate = new Rotate(Angle.Degrees(-8f + Mathf.Sin(Time.time * 24f) * 3f));
-                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = "💥"; cookToken.StatusIcon.style.top = -24f; }
+                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = ""; cookToken.StatusIcon.style.backgroundImage = null; }
                     }
 
                     if (session.phaseTimer >= 1.3f)
@@ -417,14 +458,9 @@ namespace ShiftingWinds
                     float curW = Mathf.Lerp(session.antWidth, 200f, smoothT);
                     float curH = curW / BaseAntAspect;
 
-                    if (huntPreyElements[h] != null)
-                    {
-                        huntPreyElements[h].style.width = curW;
-                        huntPreyElements[h].style.height = curH;
-                        huntPreyElements[h].style.left = curAntPos.x - curW * 0.5f;
-                        huntPreyElements[h].style.top = curAntPos.y - curH * 0.5f;
-                        huntPreyElements[h].style.rotate = new Rotate(Angle.Degrees(Mathf.Lerp(20f, 8f, smoothT)));
-                    }
+                    Vector2 reelPullDir = session.cookHandPos - curAntPos;
+                    Vector2 reelVel = (deckLandingSpot - session.hitImpactPos) / reelDur;
+                    UpdateHuntPreyVisuals(h, session, curAntPos, curW, curH, Mathf.Lerp(20f, 8f, smoothT), LeafcutterAntAnimState.Struggling, reelVel, reelPullDir, simDt);
 
                     if (huntSpearElements[h] != null)
                     {
@@ -440,7 +476,7 @@ namespace ShiftingWinds
                         float pullBob = Mathf.Abs(Mathf.Sin(Time.time * 10f)) * 3.5f;
                         cookToken.Character.style.rotate = new Rotate(Angle.Degrees(-6f + Mathf.Sin(Time.time * 10f) * 4f));
                         cookToken.Root.style.top = session.cookDeckPos.y + pullBob;
-                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = "🎯"; cookToken.StatusIcon.style.top = -22f; }
+                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = ""; cookToken.StatusIcon.style.backgroundImage = null; }
                     }
 
                     if (session.phaseTimer >= reelDur)
@@ -461,27 +497,20 @@ namespace ShiftingWinds
                     Vector2 deckLandingSpot = new Vector2(session.cookDeckPos.x + 36f, session.cookDeckPos.y + 4f);
                     float trophyW = 200f;
                     float trophyH = trophyW / BaseAntAspect;
-                    if (huntPreyElements[h] != null)
-                    {
-                        huntPreyElements[h].style.width = trophyW;
-                        huntPreyElements[h].style.height = trophyH;
-                        huntPreyElements[h].style.left = deckLandingSpot.x - trophyW * 0.5f;
-                        huntPreyElements[h].style.top = deckLandingSpot.y - trophyH * 0.5f;
-                        huntPreyElements[h].style.rotate = new Rotate(Angle.Degrees(8f));
-                    }
+                    UpdateHuntPreyVisuals(h, session, deckLandingSpot, trophyW, trophyH, 8f, LeafcutterAntAnimState.Captured, Vector2.zero, Vector2.zero, simDt);
 
                     if (cookToken != null)
                     {
                         float hop = Mathf.Abs(Mathf.Sin(t * Mathf.PI * 3f)) * 3f;
                         cookToken.Root.style.top = session.cookDeckPos.y - hop;
                         cookToken.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(t * Mathf.PI * 3f) * 4f));
-                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = "⭐"; cookToken.StatusIcon.style.top = -22f; }
+                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = ""; cookToken.StatusIcon.style.backgroundImage = null; }
 
                         if (cookToken.FishingCatchFloat != null)
                         {
                             int reward = cfg != null ? cfg.harpoonFoodReward : 4;
                             cookToken.FishingCatchFloat.style.display = DisplayStyle.Flex;
-                            cookToken.FishingCatchFloat.text = $"+{reward} 🍖";
+                            cookToken.FishingCatchFloat.text = $"+{reward}";
                             cookToken.FishingCatchFloat.style.top = Mathf.Lerp(-22f, -48f, t);
                             cookToken.FishingCatchFloat.style.opacity = Mathf.Clamp01(1f - (t - 0.4f) * 1.8f);
                         }
@@ -506,13 +535,56 @@ namespace ShiftingWinds
                     float missDur = 1.6f;
                     float t = Mathf.Clamp01(session.phaseTimer / missDur);
 
-                    if (huntSpearElements[h] != null)
-                        huntSpearElements[h].style.opacity = Mathf.Clamp01(1f - t * 1.5f);
+                    if (session.landedOnDeck)
+                    {
+                        // 1. Clavada en cubierta: permanece firme en el punto de impacto con temblor elástico que se atenúa
+                        float quiver = Mathf.Sin(session.phaseTimer * 42f) * Mathf.Exp(-session.phaseTimer * 7f) * 6.5f;
+                        float currentAngle = session.stuckAngle + quiver;
+
+                        if (huntSpearElements[h] != null)
+                        {
+                            huntSpearElements[h].style.left = session.stuckPosition.x - 45f;
+                            huntSpearElements[h].style.top = session.stuckPosition.y - 7f;
+                            huntSpearElements[h].style.rotate = new Rotate(Angle.Degrees(currentAngle));
+                            huntSpearElements[h].style.opacity = Mathf.Clamp01(1f - (session.phaseTimer / missDur) * 1.4f);
+                        }
+
+                        // Cuerda conectada entre el cazador y la anilla trasera del arpón clavado
+                        Vector2 ringPos = session.stuckPosition - new Vector2(Mathf.Cos(currentAngle * Mathf.Deg2Rad), Mathf.Sin(currentAngle * Mathf.Deg2Rad)) * 36f;
+                        UpdateHarpoonRope(h, session.cookHandPos, ringPos, 1f, 3f);
+                    }
+                    else
+                    {
+                        // 2. Caída fuera de la nave: NO se queda flotando en el aire.
+                        // Continúa cayendo acelerando con la gravedad hacia el abismo bajo la pantalla
+                        float grav = cfg != null ? cfg.harpoonGravity : 720f;
+                        session.fallVelocity.y += grav * simDt;
+                        session.fallVelocity.x += activeWindStrength * simDt;
+                        session.fallPosition += session.fallVelocity * simDt;
+                        float fallAngle = Mathf.Atan2(session.fallVelocity.y, session.fallVelocity.x) * Mathf.Rad2Deg;
+
+                        if (huntSpearElements[h] != null)
+                        {
+                            huntSpearElements[h].style.left = session.fallPosition.x - 45f;
+                            huntSpearElements[h].style.top = session.fallPosition.y - 7f;
+                            huntSpearElements[h].style.rotate = new Rotate(Angle.Degrees(fallAngle));
+                            huntSpearElements[h].style.opacity = Mathf.Clamp01(1f - (session.phaseTimer / 0.7f));
+                        }
+
+                        Vector2 ringPos = session.fallPosition - new Vector2(Mathf.Cos(fallAngle * Mathf.Deg2Rad), Mathf.Sin(fallAngle * Mathf.Deg2Rad)) * 36f;
+                        UpdateHarpoonRope(h, session.cookHandPos, ringPos, Mathf.Clamp01(1f - (session.phaseTimer / 0.7f)), 18f);
+
+                        if (session.phaseTimer >= 0.7f)
+                        {
+                            HideHarpoonRope(h);
+                            if (huntSpearElements[h] != null) huntSpearElements[h].style.display = DisplayStyle.None;
+                        }
+                    }
 
                     if (cookToken != null)
                     {
                         cookToken.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(Time.time * 16f) * 4f));
-                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = "💢"; cookToken.StatusIcon.style.top = -20f; }
+                        if (cookToken.StatusIcon != null) { cookToken.StatusIcon.text = ""; cookToken.StatusIcon.style.backgroundImage = null; }
                     }
 
                     if (session.phaseTimer >= missDur)
@@ -575,10 +647,14 @@ namespace ShiftingWinds
 
                     if (cookRoutines.TryGetValue(cook, out CookRoutineData routine))
                     {
-                        routine.phase = CookFishingPhase.CookingInKitchen;
+                        routine.phase = CookFishingPhase.ReturnToKitchen;
                         routine.timer = 0f;
-                        routine.phaseDuration = UnityEngine.Random.Range(18f, 28f);
+                        routine.phaseDuration = 2.8f;
+                        routine.startPos = session.cookDeckPos;
+                        routine.targetPos = GetKitchenStationSpot(cook);
+                        routine.facing = -1f;
                         routine.beastSprite = null;
+                        routine.foodAwarded = true;
                     }
 
                     ClearHarpoonVisualsForHunter(session.hunterIndex);
@@ -598,10 +674,14 @@ namespace ShiftingWinds
 
                     if (cookRoutines.TryGetValue(session.cook, out CookRoutineData routine))
                     {
-                        routine.phase = CookFishingPhase.CookingInKitchen;
+                        routine.phase = CookFishingPhase.ReturnToKitchen;
                         routine.timer = 0f;
-                        routine.phaseDuration = UnityEngine.Random.Range(18f, 28f);
+                        routine.phaseDuration = 2.8f;
+                        routine.startPos = session.cookDeckPos;
+                        routine.targetPos = GetKitchenStationSpot(session.cook);
+                        routine.facing = -1f;
                         routine.beastSprite = null;
+                        routine.foodAwarded = true;
                     }
 
                     ClearHarpoonVisualsForHunter(session.hunterIndex);
@@ -614,6 +694,41 @@ namespace ShiftingWinds
         private bool IsHarpoonHuntInProgress()
         {
             return activeHunts.Count > 0;
+        }
+
+        private void UpdateHuntPreyVisuals(int h, HarpoonHuntSession session, Vector2 pos, float width, float height, float angle, LeafcutterAntAnimState animState, Vector2 velocity, Vector2 pullDir, float dt)
+        {
+            if (h < 0 || h >= MaxHunters) return;
+
+            if (huntPreyRigs[h] != null && LeafcutterAntTextureCache.IsLoaded)
+            {
+                huntPreyRigs[h].style.width = width;
+                huntPreyRigs[h].style.height = height;
+                huntPreyRigs[h].style.left = pos.x - width * 0.5f;
+                huntPreyRigs[h].style.top = pos.y - height * 0.5f;
+                huntPreyRigs[h].style.rotate = new Rotate(Angle.Degrees(angle));
+                huntPreyRigs[h].SetFlipX(session != null && session.antFacingRight);
+                huntPreyRigs[h].SetState(animState);
+                huntPreyRigs[h].UpdateAnimation(dt, velocity, pullDir);
+                huntPreyRigs[h].style.display = DisplayStyle.Flex;
+
+                if (huntPreyElements[h] != null)
+                    huntPreyElements[h].style.display = DisplayStyle.None;
+            }
+            else if (huntPreyElements[h] != null)
+            {
+                if (huntPreyRigs[h] != null)
+                    huntPreyRigs[h].style.display = DisplayStyle.None;
+
+                huntPreyElements[h].sprite = (session != null ? session.antSprite : null) ?? GetRandomAmbientAntSprite();
+                huntPreyElements[h].style.width = width;
+                huntPreyElements[h].style.height = height;
+                huntPreyElements[h].style.left = pos.x - width * 0.5f;
+                huntPreyElements[h].style.top = pos.y - height * 0.5f;
+                huntPreyElements[h].style.display = DisplayStyle.Flex;
+                huntPreyElements[h].style.scale = new Scale(new Vector2((session != null && session.antFacingRight) ? -1f : 1f, 1f));
+                huntPreyElements[h].style.rotate = new Rotate(Angle.Degrees(angle));
+            }
         }
     }
 }

@@ -104,11 +104,11 @@ namespace ShiftingWinds
         [Tooltip("Influencia del viento en el desvío horizontal del arpón (px/s^2).")]
         public float harpoonWindInfluence = 60f;
         [Tooltip("Radio de tolerancia de colisión geométrica del objetivo (px).")]
-        public float harpoonHitboxRadius = 42f;
+        public float harpoonHitboxRadius = 54f;
         [Tooltip("Imprecisión base de apuntado angular (grados).")]
-        public float harpoonBaseAngleNoise = 6.0f;
-        [Tooltip("Reducción de ruido angular por cada punto de Fuerza o Inteligencia del cazador.")]
-        public float harpoonSkillNoiseReduction = 0.5f;
+        public float harpoonBaseAngleNoise = 8.0f;
+        [Tooltip("Reducción de ruido angular por cada punto de Fuerza del cazador.")]
+        public float harpoonSkillNoiseReduction = 0.9f;
         [Tooltip("Número máximo de intentos/lanzamientos por sesión de caza.")]
         public int harpoonMaxAttempts = 3;
         [Tooltip("Duración de la fase de apuntado (s).")]

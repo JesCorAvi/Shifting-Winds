@@ -23,6 +23,7 @@ namespace ShiftingWinds
             public VisualElement Container;
             public VisualElement BodyElement;
             public VisualElement WingBlurElement;
+            public LeafcutterAntRigElement Rig;
             public IVisualElementScheduledItem ScheduledFlap;
             public bool IsActive;
             public bool FlapState;
@@ -112,6 +113,13 @@ namespace ShiftingWinds
             item.WingBlurElement.AddToClassList("fauna-ant-wing-blur");
             item.WingBlurElement.pickingMode = PickingMode.Ignore;
             item.WingBlurElement.style.display = DisplayStyle.None;
+
+            // Rig articulado procedural 2.5D
+            item.Rig = new LeafcutterAntRigElement();
+            item.Rig.style.width = Length.Percent(100);
+            item.Rig.style.height = Length.Percent(100);
+            item.Rig.style.display = DisplayStyle.None;
+            item.Container.Add(item.Rig);
 
             item.Container.Add(item.BodyElement);
 
@@ -207,6 +215,13 @@ namespace ShiftingWinds
                 // Iluminación ambiental limpia para preservar los colores originales sin ensuciar los tonos pastel
                 Color antTint = EvaluateAntLighting(hour);
                 item.BodyElement.style.unityBackgroundImageTintColor = antTint;
+                if (item.Rig != null && item.Rig.style.display == DisplayStyle.Flex)
+                {
+                    item.Rig.SetAtmosphericTint(antTint);
+                    float animDt = (simDt > 0.0001f) ? simDt : unscaledDt;
+                    Vector2 flightVel = new Vector2(item.FlyingRight ? item.Speed : -item.Speed, 0f);
+                    item.Rig.UpdateAnimation(animDt, flightVel, Vector2.zero);
+                }
 
                 // Despawn al cruzar los límites horizontales de la pantalla
                 if (item.FlyingRight && item.CurrentX >= item.TargetX)
@@ -293,6 +308,18 @@ namespace ShiftingWinds
             freeItem.IsActive = true;
             freeItem.IsTargetedByHunter = false;
             freeItem.Container.style.display = DisplayStyle.Flex;
+
+            if (freeItem.Rig != null && LeafcutterAntTextureCache.IsLoaded)
+            {
+                freeItem.Rig.SetState(LeafcutterAntAnimState.Flying);
+                freeItem.Rig.style.display = DisplayStyle.Flex;
+                freeItem.BodyElement.style.display = DisplayStyle.None;
+            }
+            else
+            {
+                if (freeItem.Rig != null) freeItem.Rig.style.display = DisplayStyle.None;
+                freeItem.BodyElement.style.display = DisplayStyle.Flex;
+            }
         }
 
         private void DespawnAmbientAnt(AmbientAntItem item)
@@ -303,6 +330,7 @@ namespace ShiftingWinds
             item.IsActive = false;
             item.IsTargetedByHunter = false;
             item.Container.style.display = DisplayStyle.None;
+            if (item.Rig != null) item.Rig.style.display = DisplayStyle.None;
             item.BodyElement.RemoveFromClassList("aleteo-activo");
             item.WingBlurElement.RemoveFromClassList("aleteo-activo-wing");
         }
