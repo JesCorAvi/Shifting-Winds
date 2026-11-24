@@ -430,7 +430,7 @@
 }
 
 .ship-sail-1 {
-    transform-origin: 56.79% 50.00%;
+    transform-origin: 79.43% 68.43%;
 }
 
 .room-slot {
