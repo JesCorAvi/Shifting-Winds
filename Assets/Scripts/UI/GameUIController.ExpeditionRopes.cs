@@ -27,10 +27,10 @@ namespace ShiftingWinds
         private const float RopeAscentDuration = 2.2f;
         private const float RopeRetractDuration = 0.5f;
 
-        private const float DeckRopeY = 260f;
-        private const float OffScreenRopeY = 1080f;
-        private const float RopeTopAnchorY = 310f;
-        private const float RopeLineHeight = 850f;
+        private const float DeckRopeY = 577f;
+        private const float OffScreenRopeY = 1120f;
+        private const float RopeTopAnchorY = 592f;
+        private const float RopeLineHeight = 560f;
 
         private bool wasTravelingLastFrame = false;
         private bool wasExpeditionActiveLastFrame = false;
@@ -189,11 +189,11 @@ namespace ShiftingWinds
 
             float[] coords;
             if (count == 1)
-                coords = new[] { 750f };
+                coords = new[] { 700f };
             else if (count == 2)
-                coords = new[] { 670f, 830f };
+                coords = new[] { 630f, 750f };
             else
-                coords = new[] { 610f, 750f, 890f };
+                coords = new[] { 580f, 680f, 780f };
 
             for (int i = 0; i < count; i++)
             {
@@ -306,7 +306,9 @@ namespace ShiftingWinds
                     if (token != null)
                     {
                         float rx = activeRopeXCoords[i];
-                        token.CurrentLeft = rx - TokenSize.x * 0.5f;
+                        float sway = Mathf.Sin(now * 1.5f + i * 0.75f) * 1.3f;
+                        float swayX = Mathf.Sin(sway * Mathf.Deg2Rad) * Mathf.Max(0f, curY - RopeTopAnchorY);
+                        token.CurrentLeft = rx + swayX - TokenSize.x * 0.5f;
                         token.CurrentTop = curY;
                         token.Root.style.left = token.CurrentLeft;
                         token.Root.style.top = token.CurrentTop;
@@ -349,7 +351,9 @@ namespace ShiftingWinds
                     if (token != null)
                     {
                         float rx = activeRopeXCoords[i];
-                        token.CurrentLeft = rx - TokenSize.x * 0.5f;
+                        float sway = Mathf.Sin(now * 1.5f + i * 0.75f) * 1.3f;
+                        float swayX = Mathf.Sin(sway * Mathf.Deg2Rad) * Mathf.Max(0f, curY - RopeTopAnchorY);
+                        token.CurrentLeft = rx + swayX - TokenSize.x * 0.5f;
                         token.CurrentTop = curY;
                         token.Root.style.left = token.CurrentLeft;
                         token.Root.style.top = token.CurrentTop;
@@ -371,9 +375,9 @@ namespace ShiftingWinds
                         CrewTokenUI token = FindCrewToken(crew);
                         if (token != null)
                         {
-                            token.TargetTop = 226f;
-                            token.CurrentTop = 226f;
-                            token.Root.style.top = 226f;
+                            token.TargetTop = DeckRopeY;
+                            token.CurrentTop = DeckRopeY;
+                            token.Root.style.top = DeckRopeY;
                             token.Character.style.rotate = new Rotate(Angle.Degrees(0f));
                             if (token.StatusIcon != null) token.StatusIcon.text = "";
                         }

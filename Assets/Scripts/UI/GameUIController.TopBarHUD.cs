@@ -231,7 +231,12 @@ namespace ShiftingWinds
             }
             else if (state.Map.IsExpeditionActive)
             {
-                mapButton.text = Localization.T("ui.button.expedition", state.Map.Expedition.TurnsRemaining);
+                MapExpedition exp = state.Map.Expedition;
+                float remSec = Mathf.Max(0f, exp.RemainingSeconds);
+                int minutes = Mathf.FloorToInt(remSec / 60f);
+                int seconds = Mathf.FloorToInt(remSec % 60f);
+                string timeStr = $"{minutes:00}:{seconds:00}";
+                mapButton.text = Localization.T("ui.button.expedition", timeStr);
             }
             else if (state.Map.IsLanded)
             {

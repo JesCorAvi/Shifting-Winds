@@ -39,6 +39,8 @@ namespace ShiftingWinds.Editor
                 config.startingEnergy = 80f;
                 config.startingMorale = 70f;
                 config.startingHealth = 100f;
+                config.randomizeStartingWind = false;
+                config.randomizeNodesOnNewRun = false;
 
                 RoomDefinition beds = MakeRoom(RoomType.Beds, "Beds", 3, 2, false);
                 RoomDefinition kitchen = MakeRoom(RoomType.Kitchen, "Kitchen", 0, 2, false);
@@ -395,8 +397,16 @@ namespace ShiftingWinds.Editor
 
                 // 6. Viaje en Tiempo Real y Cuenta Atrás en Segundos
                 state.Map.IsLanded = false;
-                bool travelOk = MapSystem.TryStartTravel(state, 1, out string travelMsg);
-                Check(travelOk && state.Map.Travel != null, "travel started to node 1");
+                List<WindRoute> validRoutes = WindSystem.GetRoutesFrom(state, state.Map.CurrentNodeIndex);
+                if (validRoutes == null || validRoutes.Count == 0)
+                {
+                    state.Map.CurrentNodeIndex = 0;
+                    MapSystem.UpdateNodeDiscovery(state);
+                    validRoutes = WindSystem.GetRoutesFrom(state, 0);
+                }
+                int testDest = (validRoutes != null && validRoutes.Count > 0) ? validRoutes[0].toNode : 13;
+                bool travelOk = MapSystem.TryStartTravel(state, testDest, out string travelMsg);
+                Check(travelOk && state.Map.Travel != null, "travel started to valid reachable node");
                 Check(state.Map.Travel.TotalDurationSeconds > 0f, "travel total duration initialized in seconds");
                 Check(state.Map.Travel.RemainingSeconds == state.Map.Travel.TotalDurationSeconds, "travel remaining seconds initialized");
 
@@ -405,6 +415,34 @@ namespace ShiftingWinds.Editor
                 simTime.UpdateSimulation(state, 2.0f, null);
                 Check(state.Map.Travel.RemainingSeconds < initialRemaining, "travel remaining seconds counts down with continuous simulation update");
                 Check(state.EventDirectorTimer < eventTimerBefore, "async event director timer counts down");
+
+                // 6b. Expedición en Tiempo Real y Cuenta Atrás en Segundos
+                looter.IsOnExpedition = true;
+                looter.ExpeditionTurnsRemaining = 1;
+                state.Map.Expedition = new MapExpedition
+                {
+                    NodeIndex = state.Map.CurrentNodeIndex,
+                    TotalTurns = 1,
+                    TurnsRemaining = 1,
+                    TotalDurationSeconds = 60f,
+                    RemainingSeconds = 60f
+                };
+                state.Map.Expedition.Looters.Add(looter);
+                Check(state.Map.IsExpeditionActive, "expedition is active in real-time");
+
+                float expInitialRemaining = state.Map.Expedition.RemainingSeconds;
+                simTime.UpdateSimulation(state, 1.0f, null);
+                Check(state.Map.Expedition.RemainingSeconds < expInitialRemaining, "expedition remaining seconds counts down with simulation update");
+
+                // Avance directo de expedición completada
+                state.Map.Expedition.RemainingSeconds = 0.05f;
+                simTime.UpdateSimulation(state, 1.0f, null);
+                Check(state.Map.Expedition.RemainingSeconds == 0f, "expedition remaining seconds reached 0");
+                Check(state.Map.Expedition.TurnsRemaining == 0, "expedition turns remaining set to 0 on completion");
+                Check(looter.ExpeditionTurnsRemaining == 0, "looter expedition turns remaining synchronized to 0");
+
+                state.Map.Expedition = null;
+                looter.IsOnExpedition = false;
 
                 // 7. Persistencia de Prioridades, Reloj Circadiano y Viaje
                 testWorker1.JobPriorities = new List<CrewJobType> { CrewJobType.Cook, CrewJobType.Scout, CrewJobType.Sail };
@@ -430,6 +468,9 @@ namespace ShiftingWinds.Editor
 
                 // 8. Nuevas Instalaciones, Bahías, Psique, Duelo y Averías
                 RunFacilitiesSmokeTests(state, database);
+
+                // 8.1. Los 4 Layouts de Navegación, Restricción por Vientos y Niebla de Guerra
+                RunMapAndFogOfWarSmokeTests(state, database);
 
                 // 9. Ciclo Solar Atmosférico Multicapa (Amanecer, Día, Atardecer, Noche)
                 RunAtmosphericLightingSmokeTests(config);

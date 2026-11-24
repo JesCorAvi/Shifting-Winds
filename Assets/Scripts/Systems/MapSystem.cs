@@ -38,9 +38,14 @@ namespace ShiftingWinds
                 state.Map.Nodes.Add(new MapNodeState
                 {
                     LootCharges = definition != null ? Mathf.Max(0, definition.EffectiveLootCharges) : 0,
-                    LastLootTurn = -999
+                    LastLootTurn = -999,
+                    IsDiscovered = false
                 });
             }
+
+            // Descubrimiento inicial: nodo de partida y nodos alcanzables directamente
+            state.Map.VisitNode(state.Map.CurrentNodeIndex);
+            UpdateNodeDiscovery(state);
         }
 
         public static void ResolveTurn(GameState state, List<string> log)
@@ -66,6 +71,7 @@ namespace ShiftingWinds
                     state.Map.CurrentNodeIndex = travel.ToNodeIndex;
                     state.Map.Travel = null;
                     state.Map.IsLanded = true;
+                    state.Map.VisitNode(state.Map.CurrentNodeIndex);
 
                     if (state.Stats != null)
                     {
@@ -73,6 +79,7 @@ namespace ShiftingWinds
                         state.Stats.TravelTurns += travel.TotalTurns;
                     }
 
+                    UpdateNodeDiscovery(state);
                     log?.Add(Localization.T("log.arrived", destination));
                 }
             }
@@ -82,6 +89,13 @@ namespace ShiftingWinds
             if (expedition != null && expedition.TurnsRemaining > 0)
             {
                 expedition.TurnsRemaining--;
+                float cycleSecs = state.Config != null && state.Config.secondsPerCycle > 0f ? state.Config.secondsPerCycle : 60f;
+                expedition.RemainingSeconds = Mathf.Max(0f, expedition.TurnsRemaining * cycleSecs);
+                for (int i = 0; i < expedition.Looters.Count; i++)
+                {
+                    if (expedition.Looters[i] != null)
+                        expedition.Looters[i].ExpeditionTurnsRemaining = expedition.TurnsRemaining;
+                }
                 string nodeName = GetNodeName(state, expedition.NodeIndex);
 
                 if (expedition.TurnsRemaining > 0)
@@ -136,8 +150,23 @@ namespace ShiftingWinds
                 return false;
             }
 
-            int travelTurns = WindSystem.CalculateTravelTurns(
-                state, state.Map.CurrentNodeIndex, destinationIndex, out bool isFavorable);
+            // Solo se puede viajar si el nodo de destino ha sido descubierto
+            if (!state.Map.IsNodeDiscovered(destinationIndex))
+            {
+                message = Localization.T("log.travel_invalid");
+                return false;
+            }
+
+            // Solo se puede viajar si existe una corriente de viento directa en esa dirección
+            WindRoute directRoute = WindSystem.GetRoute(state, state.Map.CurrentNodeIndex, destinationIndex);
+            if (directRoute == null)
+            {
+                message = Localization.T("log.no_wind_route");
+                return false;
+            }
+
+            int travelTurns = directRoute.travelTurns;
+            bool isFavorable = directRoute.isFavorable;
 
             float cycleSecs = (state.Config != null) ? state.Config.secondsPerCycle : 60f;
             float totalSecs = travelTurns * cycleSecs;
@@ -427,6 +456,40 @@ namespace ShiftingWinds
             int nextIdx = (currentPatternIdx + 1) % state.Database.windPatterns.Count;
             nextPattern = state.Database.windPatterns[nextIdx];
             return true;
+        }
+
+        /// <summary>
+        /// Actualiza la niebla de guerra y el descubrimiento progresivo de nodos:
+        /// El nodo actual siempre permanece visible, al igual que todos los nodos visitados anteriormente.
+        /// Se desbloquea la visión de los nodos a los que se puede ir directamente desde la posición actual
+        /// según las corrientes de viento activas.
+        /// </summary>
+        public static void UpdateNodeDiscovery(GameState state)
+        {
+            if (state == null || state.Map == null || state.MapNodes == null)
+                return;
+
+            // El nodo actual siempre está visitado y descubierto
+            state.Map.VisitNode(state.Map.CurrentNodeIndex);
+
+            // Si se encuentra en vuelo, el destino también está descubierto
+            if (state.Map.Travel != null)
+            {
+                state.Map.DiscoverNode(state.Map.Travel.ToNodeIndex);
+            }
+
+            // Desbloquear los nuevos nodos a los que se puede ir directamente desde la posición actual
+            List<WindRoute> routes = WindSystem.GetRoutesFrom(state, state.Map.CurrentNodeIndex);
+            if (routes != null)
+            {
+                for (int i = 0; i < routes.Count; i++)
+                {
+                    if (routes[i] != null && routes[i].toNode >= 0 && routes[i].toNode < state.MapNodes.Count)
+                    {
+                        state.Map.DiscoverNode(routes[i].toNode);
+                    }
+                }
+            }
         }
     }
 }

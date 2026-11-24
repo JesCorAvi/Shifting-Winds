@@ -81,6 +81,9 @@ namespace ShiftingWinds
                 state.Map.LastShiftSubtitle = newPattern.dramaticSubtitle;
                 log?.Add(Localization.T("log.wind_shift", newPattern.patternName));
             }
+
+            // Al cambiar los vientos, se desbloquean los nuevos nodos alcanzables directamente desde la posición actual
+            MapSystem.UpdateNodeDiscovery(state);
         }
 
         /// <summary>
@@ -158,20 +161,22 @@ namespace ShiftingWinds
 
         public static WindRoute GetRoute(GameState state, int fromNode, int toNode)
         {
+            if (state == null || fromNode < 0 || toNode < 0)
+                return null;
+
             foreach (WindRoute route in GetActiveRoutes(state))
             {
                 if (route.fromNode == fromNode && route.toNode == toNode)
                     return route;
             }
 
-            // Si no hay ruta en el patrón activo, se puede volar igual con viento en contra/cruzado
-            if (fromNode >= 0 && fromNode < state.MapNodes.Count && toNode >= 0 && toNode < state.MapNodes.Count)
-            {
-                int turns = CalculateTravelTurns(state, fromNode, toNode, out bool favorable);
-                return new WindRoute(fromNode, toNode, turns, favorable);
-            }
-
+            // Navegación estrictamente restringida a las corrientes de viento activas en esa dirección
             return null;
+        }
+
+        public static bool HasRoute(GameState state, int fromNode, int toNode)
+        {
+            return GetRoute(state, fromNode, toNode) != null;
         }
 
         /// <summary>

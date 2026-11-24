@@ -106,6 +106,9 @@ namespace ShiftingWinds
             // 3. Avance continuo de viaje en curso
             UpdateContinuousTravel(state, config, dt, controller);
 
+            // 3b. Avance continuo de expedición en curso (saqueo en tierra)
+            UpdateContinuousExpedition(state, config, dt, controller);
+
             // 4. Reloj Circadiano de 24 Horas
             UpdateCircadianClock(state, config, dt, controller);
 
@@ -291,6 +294,8 @@ namespace ShiftingWinds
                 state.Map.CurrentNodeIndex = travel.ToNodeIndex;
                 state.Map.Travel = null;
                 state.Map.IsLanded = true;
+                state.Map.VisitNode(state.Map.CurrentNodeIndex);
+                MapSystem.UpdateNodeDiscovery(state);
 
                 if (state.Stats != null)
                 {
@@ -299,6 +304,47 @@ namespace ShiftingWinds
                 }
 
                 controller?.AddLog(Localization.T("log.arrived", destination));
+            }
+        }
+
+        /// <summary>
+        /// Avance continuo del progreso de expedición de saqueo en tierra con cuenta atrás en tiempo real.
+        /// </summary>
+        private void UpdateContinuousExpedition(GameState state, GameConfig config, float dt, GameController controller)
+        {
+            if (state.Map == null || state.Map.Expedition == null)
+                return;
+
+            MapExpedition expedition = state.Map.Expedition;
+            float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
+
+            if (expedition.TotalDurationSeconds <= 0f)
+            {
+                expedition.TotalDurationSeconds = Mathf.Max(5f, expedition.TotalTurns * cycleSecs);
+                expedition.RemainingSeconds = Mathf.Max(5f, expedition.TurnsRemaining * cycleSecs);
+            }
+
+            expedition.RemainingSeconds -= dt;
+            int prevTurns = expedition.TurnsRemaining;
+            expedition.TurnsRemaining = Mathf.Max(0, Mathf.CeilToInt(expedition.RemainingSeconds / cycleSecs));
+
+            // Sincronizar en los tripulantes asignados a la expedición
+            for (int i = 0; i < expedition.Looters.Count; i++)
+            {
+                if (expedition.Looters[i] != null)
+                    expedition.Looters[i].ExpeditionTurnsRemaining = expedition.TurnsRemaining;
+            }
+
+            if (expedition.TurnsRemaining < prevTurns && expedition.TurnsRemaining > 0)
+            {
+                string nodeName = MapSystem.GetNodeName(state, expedition.NodeIndex);
+                controller?.AddLog(Localization.T("log.expedition_progress", nodeName, expedition.TurnsRemaining));
+            }
+
+            if (expedition.RemainingSeconds <= 0f)
+            {
+                expedition.RemainingSeconds = 0f;
+                expedition.TurnsRemaining = 0;
             }
         }
 

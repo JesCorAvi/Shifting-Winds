@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be144a6fc892fa24a9d29abe0fbc0fac, type: 3}
-  m_Name: WindPattern_4
+  m_Name: vertical_fountain
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.WindPatternDefinition
   patternId: vertical_fountain
   patternName: "Patr\xF3n IV: Convecci\xF3n Sim\xE9trica"
@@ -22,64 +22,80 @@ MonoBehaviour:
   - fromNodeIndex: 0
     toNodeIndex: 2
     isFavorable: 1
-    turnsModifier: -1
+    turnsModifier: 0
   - fromNodeIndex: 0
-    toNodeIndex: 5
-    isFavorable: 1
-    turnsModifier: -1
-  - fromNodeIndex: 2
-    toNodeIndex: 1
-    isFavorable: 1
-    turnsModifier: 0
-  - fromNodeIndex: 2
-    toNodeIndex: 3
-    isFavorable: 1
-    turnsModifier: 0
-  - fromNodeIndex: 1
-    toNodeIndex: 7
-    isFavorable: 1
-    turnsModifier: 0
-  - fromNodeIndex: 3
-    toNodeIndex: 13
-    isFavorable: 1
-    turnsModifier: 0
-  - fromNodeIndex: 7
-    toNodeIndex: 10
-    isFavorable: 1
-    turnsModifier: 0
-  - fromNodeIndex: 13
-    toNodeIndex: 16
-    isFavorable: 1
-    turnsModifier: 0
-  - fromNodeIndex: 5
     toNodeIndex: 4
     isFavorable: 1
     turnsModifier: 0
-  - fromNodeIndex: 5
+  - fromNodeIndex: 0
     toNodeIndex: 6
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 5
+    toNodeIndex: 0
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 1
+    toNodeIndex: 2
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 3
+    toNodeIndex: 2
     isFavorable: 1
     turnsModifier: 0
   - fromNodeIndex: 4
     toNodeIndex: 9
     isFavorable: 1
     turnsModifier: 0
+  - fromNodeIndex: 9
+    toNodeIndex: 8
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 8
+    toNodeIndex: 11
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 11
+    toNodeIndex: 12
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 12
+    toNodeIndex: 10
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 10
+    toNodeIndex: 7
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 7
+    toNodeIndex: 1
+    isFavorable: 1
+    turnsModifier: 0
   - fromNodeIndex: 6
     toNodeIndex: 15
     isFavorable: 1
     turnsModifier: 0
-  - fromNodeIndex: 9
-    toNodeIndex: 12
-    isFavorable: 1
-    turnsModifier: 0
   - fromNodeIndex: 15
-    toNodeIndex: 18
-    isFavorable: 1
-    turnsModifier: 0
-  - fromNodeIndex: 8
-    toNodeIndex: 0
+    toNodeIndex: 14
     isFavorable: 1
     turnsModifier: 0
   - fromNodeIndex: 14
-    toNodeIndex: 0
+    toNodeIndex: 17
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 17
+    toNodeIndex: 18
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 18
+    toNodeIndex: 16
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 16
+    toNodeIndex: 13
+    isFavorable: 1
+    turnsModifier: 0
+  - fromNodeIndex: 13
+    toNodeIndex: 3
     isFavorable: 1
     turnsModifier: 0

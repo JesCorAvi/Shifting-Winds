@@ -355,6 +355,7 @@ namespace ShiftingWinds
             list.Add(E("log.already_sailing", "The airship is already under way.", "El dirigible ya está en camino."));
             list.Add(E("log.takeoff_first", "Take off before setting sail.", "Despega antes de zarpar."));
             list.Add(E("log.no_current", "No active current to {0}.", "No hay corriente activa hacia {0}."));
+            list.Add(E("log.no_wind_route", "No wind current flows in that direction.", "No hay corriente de viento en esa dirección."));
             list.Add(E("log.not_landed", "The airship is not on the ground.", "El dirigible no está en tierra."));
             list.Add(E("log.loot_unavailable", "There is nothing to loot here right now.", "Ahora mismo no hay nada que saquear aquí."));
             list.Add(E("log.loot_start", "The looting party goes down at {0} ({1} crew).", "La partida de saqueo baja en {0} ({1} tripulantes)."));

@@ -240,6 +240,9 @@ namespace ShiftingWinds
             list.Add(E("ui.map.node_info", "{0}/{1} salvage · Base haul: Food {2} · Material {3}", "{0}/{1} saqueo · Botín base: Comida {2} · Material {3}"));
             list.Add(E("ui.map.landed_hint", "Take off before setting sail.", "Despega antes de zarpar."));
             list.Add(E("ui.map.traveling_hint", "The route is committed. Finish the journey first.", "La ruta está comprometida. Termina el viaje primero."));
+            list.Add(E("ui.map.unexplored_title", "UNKNOWN WATERS", "AGUAS INEXPLORADAS"));
+            list.Add(E("ui.map.unexplored_desc", "Unexplored territory. Set sail to this node to reveal its biome, name, and resources.", "Territorio inexplorado. Zarpa hacia este nodo para descubrir su bioma, nombre y recursos."));
+            list.Add(E("ui.map.tooltip.unknown_loot", "Unknown resources (unexplored)", "Recursos desconocidos (sin explorar)"));
             list.Add(E("ui.location", "LOCATION", "UBICACIÓN"));
             list.Add(E("ui.location.traveling", "{0} · {1} turns", "{0} · {1} turnos"));
             list.Add(E("ui.location.landed", "{0} · LANDED", "{0} · ATERRIZADO"));
@@ -315,8 +318,8 @@ namespace ShiftingWinds
             list.Add(E("ui.map.tooltip.in_flight", "In flight to {0} ({1}t left)", "En vuelo hacia {0} ({1}t restantes)"));
             list.Add(E("ui.map.tooltip.route", "Accessible route: {0} {1} ({2})", "Rumbo accesible: {0} {1} ({2})"));
             list.Add(E("ui.map.tooltip.no_current", "No direct current (wait for wind shift)", "Sin corriente directa (espera cambio de vientos)"));
-            list.Add(E("ui.map.expedition_active", "Expedition in progress ({0} turns left).", "Expedición en curso ({0} turnos restantes)."));
-            list.Add(E("ui.map.status.expedition", "{0} · EXPEDITION ({1} turns left)", "{0} · EXPEDICIÓN ({1} turnos restantes)"));
+            list.Add(E("ui.map.expedition_active", "Expedition in progress ({0} remaining).", "Expedición en curso ({0} restante)."));
+            list.Add(E("ui.map.status.expedition", "{0} · EXPEDITION ({1} remaining)", "{0} · EXPEDICIÓN ({1} restante)"));
             list.Add(E("ui.button.expedition", "EXPEDITION · {0}", "EXPEDICIÓN · {0}"));
 
             // Personalización de Personajes y Embarque

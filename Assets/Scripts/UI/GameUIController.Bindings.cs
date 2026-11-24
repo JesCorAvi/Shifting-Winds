@@ -334,6 +334,10 @@ namespace ShiftingWinds
             mapSubtitle = root.Q<Label>("map-subtitle");
             mapStatus = root.Q<Label>("map-status");
             mapCanvas = root.Q<VisualElement>("map-canvas");
+            if (mapCanvas != null)
+            {
+                mapCanvas.style.backgroundImage = new StyleBackground(ParchmentTextureUtility.GetOrCreateParchmentSprite());
+            }
             mapNodeName = root.Q<Label>("map-node-name");
             mapNodeDesc = root.Q<Label>("map-node-desc");
             mapNodeInfo = root.Q<Label>("map-node-info");

@@ -332,7 +332,9 @@ namespace ShiftingWinds
                             data.map.nodeStates.Add(new SavedNodeStateData
                             {
                                 lootCharges = ns != null ? ns.LootCharges : 0,
-                                lastLootTurn = ns != null ? ns.LastLootTurn : -999
+                                lastLootTurn = ns != null ? ns.LastLootTurn : -999,
+                                isDiscovered = ns != null && ns.IsDiscovered,
+                                isVisited = ns != null && ns.IsVisited
                             });
                         }
                     }
@@ -343,6 +345,8 @@ namespace ShiftingWinds
                         data.map.expeditionNodeIndex = state.Map.Expedition.NodeIndex;
                         data.map.expeditionTotalTurns = state.Map.Expedition.TotalTurns;
                         data.map.expeditionTurnsRemaining = state.Map.Expedition.TurnsRemaining;
+                        data.map.expeditionTotalDurationSeconds = state.Map.Expedition.TotalDurationSeconds;
+                        data.map.expeditionRemainingSeconds = state.Map.Expedition.RemainingSeconds;
                         for (int i = 0; i < state.Map.Expedition.Looters.Count; i++)
                         {
                             int cIdx = state.Crew.IndexOf(state.Map.Expedition.Looters[i]);
@@ -637,18 +641,28 @@ namespace ShiftingWinds
                             state.Map.Nodes.Add(new MapNodeState
                             {
                                 LootCharges = sns.lootCharges,
-                                LastLootTurn = sns.lastLootTurn
+                                LastLootTurn = sns.lastLootTurn,
+                                IsDiscovered = sns.isDiscovered,
+                                IsVisited = sns.isVisited || (i == state.Map.CurrentNodeIndex)
                             });
                         }
                     }
 
+                    MapSystem.UpdateNodeDiscovery(state);
+
                     if (data.map.hasExpedition)
                     {
+                        float cycleSecs = state.Config != null && state.Config.secondsPerCycle > 0f ? state.Config.secondsPerCycle : 60f;
+                        float totalSecs = data.map.expeditionTotalDurationSeconds > 0f ? data.map.expeditionTotalDurationSeconds : Mathf.Max(5f, data.map.expeditionTotalTurns * cycleSecs);
+                        float remSecs = data.map.expeditionRemainingSeconds > 0f ? data.map.expeditionRemainingSeconds : Mathf.Max(5f, data.map.expeditionTurnsRemaining * cycleSecs);
+
                         state.Map.Expedition = new MapExpedition
                         {
                             NodeIndex = data.map.expeditionNodeIndex,
                             TotalTurns = data.map.expeditionTotalTurns,
-                            TurnsRemaining = data.map.expeditionTurnsRemaining
+                            TurnsRemaining = data.map.expeditionTurnsRemaining,
+                            TotalDurationSeconds = totalSecs,
+                            RemainingSeconds = remSecs
                         };
                         state.Map.Expedition.Looters.Clear();
                         if (data.map.expeditionCrewIndices != null)

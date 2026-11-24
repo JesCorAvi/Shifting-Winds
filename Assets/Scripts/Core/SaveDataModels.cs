@@ -122,6 +122,8 @@ namespace ShiftingWinds
     {
         public int lootCharges;
         public int lastLootTurn = -999;
+        public bool isDiscovered;
+        public bool isVisited;
     }
 
     [Serializable]
@@ -145,6 +147,8 @@ namespace ShiftingWinds
         public int expeditionNodeIndex;
         public int expeditionTotalTurns;
         public int expeditionTurnsRemaining;
+        public float expeditionTotalDurationSeconds;
+        public float expeditionRemainingSeconds;
         public List<int> expeditionCrewIndices = new List<int>();
     }
 

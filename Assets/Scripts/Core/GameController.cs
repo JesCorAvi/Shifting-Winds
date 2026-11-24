@@ -328,6 +328,8 @@ namespace ShiftingWinds
             int nodeIndex = State.Map.CurrentNodeIndex;
             MapNodeDefinition node = State.MapNodes[nodeIndex];
             int expeditionTurns = node != null ? node.EffectiveExpeditionTurns : 1;
+            float cycleSecs = State.Config != null && State.Config.secondsPerCycle > 0f ? State.Config.secondsPerCycle : 60f;
+            float totalSecs = Mathf.Max(5f, expeditionTurns * cycleSecs);
 
             // Desasignar de salas y marcar que están fuera de la nave
             foreach (CrewMember looter in party)
@@ -343,7 +345,9 @@ namespace ShiftingWinds
             {
                 NodeIndex = nodeIndex,
                 TotalTurns = expeditionTurns,
-                TurnsRemaining = expeditionTurns
+                TurnsRemaining = expeditionTurns,
+                TotalDurationSeconds = totalSecs,
+                RemainingSeconds = totalSecs
             };
             State.Map.Expedition.Looters.AddRange(party);
 

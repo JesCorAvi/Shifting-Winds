@@ -204,136 +204,198 @@ namespace ShiftingWinds
         }
 
         // -------------------------------------------------------------
-        // PATRONES DE VIENTO (Los 4 diagramas de los bocetos)
+        // PATRONES DE VIENTO (Los 4 layouts exactos de navegación)
         // -------------------------------------------------------------
         public static List<WindPatternDefinition> CreateDefaultWindPatterns(int nodeCount = 19)
         {
             List<WindPatternDefinition> patterns = new List<WindPatternDefinition>();
 
-            // PATRÓN 1: Viento Ascendente hacia el Norte y Giros Circulares
+            // PATRÓN 1 (Layout 1: Superior Derecho): Corrientes del este y vórtice hacia el norte
             WindPatternDefinition p1 = ScriptableObject.CreateInstance<WindPatternDefinition>();
-            p1.name = "WindPattern_1";
+            p1.name = "north_gale";
             p1.patternId = "north_gale";
             p1.patternName = "Patrón I: Galerna del Norte";
             p1.dramaticSubtitle = "Vientos ascendentes que impulsan la nave hacia las alturas y ruinas norteñas.";
             p1.visualWindAngle = 75f;
             p1.connections = new List<WindConnection>
             {
-                // Desde el Centro
-                new WindConnection(0, 2, true, -1),  // Centro -> Ciudad Alta
-                new WindConnection(0, 7, true, 0),   // Centro -> Bosque Alto Oeste
-                new WindConnection(0, 13, true, 0),  // Centro -> Granja Este
-                // Anillo Norte
-                new WindConnection(1, 10, true, 0),
-                new WindConnection(2, 3, true, -1),
-                new WindConnection(3, 16, true, 0),
-                // Flanco Oeste
+                // Desde Centro (0: Pun...) hacia la columna interior derecha
+                new WindConnection(0, 13, true, 0),
+                new WindConnection(0, 14, true, 0),
+                new WindConnection(0, 15, true, 0),
+
+                // Convergencia y bifurcaciones desde 2 (Top center)
+                new WindConnection(2, 0, true, 0),
+                new WindConnection(2, 7, true, 0),
+                new WindConnection(2, 16, true, 0), // Gran arco sobre 3 hacia 16
+
+                // Top right hacia Top center
+                new WindConnection(3, 2, true, 0),
+
+                // Top left
+                new WindConnection(1, 11, true, 0), // S-curve hacia abajo a 11
+
+                // Interior y exterior oeste superior
                 new WindConnection(7, 1, true, 0),
-                new WindConnection(8, 7, true, 0),
-                new WindConnection(9, 8, true, 0),
-                new WindConnection(10, 11, true, 0),
+                new WindConnection(10, 1, true, 0),
+                new WindConnection(8, 10, true, 0),
+                new WindConnection(8, 5, true, 0), // Curva hacia 5 (sur)
+
+                // Ciclo y salidas en el flanco exterior izquierdo (11 y 12)
                 new WindConnection(11, 12, true, 0),
+                new WindConnection(12, 11, true, 0),
+                new WindConnection(12, 8, true, 0),
                 new WindConnection(12, 4, true, 0),
-                // Flanco Este
-                new WindConnection(13, 14, true, 0),
+
+                // Sur-oeste
+                new WindConnection(4, 9, true, 0),
+                new WindConnection(5, 9, true, 0),
+                new WindConnection(9, 8, true, 0),
+
+                // Columna interior derecha
+                new WindConnection(13, 3, true, 0),
+                new WindConnection(13, 16, true, 0),
+                new WindConnection(14, 13, true, 0),
                 new WindConnection(14, 15, true, 0),
-                new WindConnection(16, 17, true, 0),
-                new WindConnection(17, 18, true, 0),
-                new WindConnection(18, 6, true, 0),
-                // Retorno al centro
-                new WindConnection(4, 0, true, 0),
-                new WindConnection(5, 0, true, 0),
-                new WindConnection(6, 0, true, 0)
+                new WindConnection(14, 16, true, 0),
+                new WindConnection(15, 5, true, 0),
+                new WindConnection(15, 6, true, 0),
+
+                // Columna exterior derecha
+                new WindConnection(16, 18, true, 0), // Arco derecho hacia abajo
+                new WindConnection(18, 17, true, 0)
             };
             patterns.Add(p1);
 
-            // PATRÓN 2: Corriente Circular y Transversal Este-Oeste
+            // PATRÓN 2 (Layout 2: Centro Derecho): Torbellino orbital transversal
             WindPatternDefinition p2 = ScriptableObject.CreateInstance<WindPatternDefinition>();
-            p2.name = "WindPattern_2";
+            p2.name = "orbital_drift";
             p2.patternId = "orbital_drift";
             p2.patternName = "Patrón II: Torbellino Orbital";
             p2.dramaticSubtitle = "Un gran vórtice circundante que arrastra la nave a través de los puestos laterales.";
             p2.visualWindAngle = 0f;
             p2.connections = new List<WindConnection>
             {
-                new WindConnection(0, 8, true, -1),  // Centro -> Asentamiento Oeste
-                new WindConnection(0, 14, true, -1), // Centro -> Pueblo Este
-                // Circuito exterior
-                new WindConnection(8, 11, true, 0),
-                new WindConnection(11, 10, true, 0),
-                new WindConnection(10, 1, true, 0),
-                new WindConnection(1, 2, true, -1),
-                new WindConnection(2, 13, true, 0),
+                // Desde Centro (0: Pun...)
+                new WindConnection(0, 8, true, 0),
+                new WindConnection(0, 15, true, 0),
+
+                // Fila superior (3 -> 2 -> 1 -> 10)
+                new WindConnection(3, 2, true, 0),
+                new WindConnection(2, 1, true, 0),
+                new WindConnection(1, 10, true, 0),
+
+                // Flanco oeste superior e interior
+                new WindConnection(10, 7, true, 0),
+                new WindConnection(7, 1, true, 0),
+                new WindConnection(7, 11, true, 0),
+                new WindConnection(7, 13, true, 0), // Transversal hacia 13
+                new WindConnection(7, 0, true, 0),  // Curva hacia Pun...
+                new WindConnection(8, 2, true, 0),  // Curva ascendente hacia 2
+                new WindConnection(8, 9, true, 0),
+                new WindConnection(9, 12, true, 0),
+                new WindConnection(11, 8, true, 0),
+                new WindConnection(12, 11, true, 0),
+                new WindConnection(12, 4, true, 0),
+
+                // Fila inferior (6 -> 5 -> 4, 4 -> 6, 4 -> 9, 5 -> 14)
+                new WindConnection(6, 5, true, 0),
+                new WindConnection(5, 4, true, 0),
+                new WindConnection(4, 6, true, 0),  // Arco inferior de 4 a 6
+                new WindConnection(4, 9, true, 0),
+                new WindConnection(5, 14, true, 0), // Curva hacia 14
+
+                // Flanco este
+                new WindConnection(15, 14, true, 0),
+                new WindConnection(14, 13, true, 0),
                 new WindConnection(13, 16, true, 0),
                 new WindConnection(16, 17, true, 0),
+                new WindConnection(16, 3, true, 0), // Arco hacia 3
                 new WindConnection(17, 18, true, 0),
-                new WindConnection(18, 6, true, 0),
-                new WindConnection(6, 5, true, -1),
-                new WindConnection(5, 4, true, -1),
-                new WindConnection(4, 12, true, 0),
-                new WindConnection(12, 9, true, 0),
-                new WindConnection(9, 0, true, 0),
-                new WindConnection(14, 0, true, 0)
+                new WindConnection(18, 15, true, 0),
+                new WindConnection(18, 16, true, 0) // Arco derecho hacia arriba
             };
             patterns.Add(p2);
 
-            // PATRÓN 3: Vendaval del Sur y Costas
+            // PATRÓN 3 (Layout 3: Inferior Izquierdo): Bucle bifurcado este-oeste
             WindPatternDefinition p3 = ScriptableObject.CreateInstance<WindPatternDefinition>();
-            p3.name = "WindPattern_3";
+            p3.name = "south_tempest";
             p3.patternId = "south_tempest";
             p3.patternName = "Patrón III: Temporal del Sur";
             p3.dramaticSubtitle = "Ráfagas intensas hacia el mar abierto y las dunas meridionales.";
             p3.visualWindAngle = 225f;
             p3.connections = new List<WindConnection>
             {
-                new WindConnection(0, 5, true, -1),  // Centro -> Océano Vacío
-                new WindConnection(0, 4, true, 0),   // Centro -> Desierto Sur
-                new WindConnection(0, 6, true, 0),   // Centro -> Parque Olvidado
-                // Conexiones de costa y desierto
-                new WindConnection(4, 9, true, 0),
-                new WindConnection(9, 8, true, 0),
-                new WindConnection(8, 0, true, 0),
-                new WindConnection(5, 12, true, 0),
-                new WindConnection(12, 11, true, 0),
-                new WindConnection(6, 15, true, 0),
-                new WindConnection(15, 14, true, 0),
-                new WindConnection(14, 0, true, 0),
-                new WindConnection(15, 18, true, 0),
-                new WindConnection(18, 17, true, 0),
-                new WindConnection(2, 0, true, 0),
-                new WindConnection(1, 7, true, 0),
-                new WindConnection(3, 13, true, 0)
+                // Desde Centro (0: Pun...)
+                new WindConnection(0, 7, true, 0),
+                new WindConnection(0, 14, true, 0),
+
+                // Flanco este y norte
+                new WindConnection(14, 2, true, 0), // S-curve hacia 2
+                new WindConnection(2, 3, true, 0),
+                new WindConnection(3, 16, true, 0),
+                new WindConnection(16, 17, true, 0),
+                new WindConnection(17, 18, true, 0),
+                new WindConnection(17, 13, true, 0),
+                new WindConnection(18, 16, true, 0), // Arco derecho hacia 16
+                new WindConnection(18, 15, true, 0),
+                new WindConnection(15, 6, true, 0),
+
+                // Flanco oeste
+                new WindConnection(7, 1, true, 0),
+                new WindConnection(1, 10, true, 0),
+                new WindConnection(10, 7, true, 0),
+                new WindConnection(10, 11, true, 0),
+                new WindConnection(11, 8, true, 0),
+                new WindConnection(8, 7, true, 0),
+                new WindConnection(8, 9, true, 0),
+                new WindConnection(9, 12, true, 0),
+                new WindConnection(12, 4, true, 0),
+
+                // Fila inferior y retorno al centro
+                new WindConnection(4, 5, true, 0),
+                new WindConnection(5, 0, true, 0)
             };
             patterns.Add(p3);
 
-            // PATRÓN 4: Convección Vertical Simétrica (Fuente)
+            // PATRÓN 4 (Layout 4: Inferior Derecho): Convección simétrica en fuente
             WindPatternDefinition p4 = ScriptableObject.CreateInstance<WindPatternDefinition>();
-            p4.name = "WindPattern_4";
+            p4.name = "vertical_fountain";
             p4.patternId = "vertical_fountain";
             p4.patternName = "Patrón IV: Convección Simétrica";
             p4.dramaticSubtitle = "Frente térmico que bifurca las corrientes entre el cenit y el nadir de la región.";
             p4.visualWindAngle = 90f;
             p4.connections = new List<WindConnection>
             {
-                new WindConnection(0, 2, true, -1),
-                new WindConnection(0, 5, true, -1),
-                // Bifurcación superior
-                new WindConnection(2, 1, true, 0),
-                new WindConnection(2, 3, true, 0),
-                new WindConnection(1, 7, true, 0),
-                new WindConnection(3, 13, true, 0),
-                new WindConnection(7, 10, true, 0),
-                new WindConnection(13, 16, true, 0),
-                // Bifurcación inferior
-                new WindConnection(5, 4, true, 0),
-                new WindConnection(5, 6, true, 0),
+                // Desde Centro (0: Pun...) hacia 2 (Norte), 4 (Sur-Oeste), 6 (Sur-Este)
+                new WindConnection(0, 2, true, 0),
+                new WindConnection(0, 4, true, 0),
+                new WindConnection(0, 6, true, 0),
+
+                // Retorno al centro desde 5
+                new WindConnection(5, 0, true, 0),
+
+                // Fila superior: convergencia hacia 2
+                new WindConnection(1, 2, true, 0),
+                new WindConnection(3, 2, true, 0),
+
+                // Circuito izquierdo
                 new WindConnection(4, 9, true, 0),
+                new WindConnection(9, 8, true, 0),
+                new WindConnection(8, 11, true, 0),
+                new WindConnection(11, 12, true, 0),
+                new WindConnection(12, 10, true, 0), // Arco exterior hacia arriba
+                new WindConnection(10, 7, true, 0),
+                new WindConnection(7, 1, true, 0),
+
+                // Circuito derecho (simétrico)
                 new WindConnection(6, 15, true, 0),
-                new WindConnection(9, 12, true, 0),
-                new WindConnection(15, 18, true, 0),
-                // Retornos laterales al centro
-                new WindConnection(8, 0, true, 0),
-                new WindConnection(14, 0, true, 0)
+                new WindConnection(15, 14, true, 0),
+                new WindConnection(14, 17, true, 0),
+                new WindConnection(17, 18, true, 0),
+                new WindConnection(18, 16, true, 0), // Arco exterior hacia arriba
+                new WindConnection(16, 13, true, 0),
+                new WindConnection(13, 3, true, 0)
             };
             patterns.Add(p4);
 

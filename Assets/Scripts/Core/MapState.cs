@@ -38,6 +38,8 @@ namespace ShiftingWinds
     {
         public int LootCharges;
         public int LastLootTurn = -999;
+        public bool IsDiscovered;
+        public bool IsVisited;
     }
 
     /// <summary>
@@ -49,6 +51,8 @@ namespace ShiftingWinds
         public int NodeIndex;
         public int TotalTurns;
         public int TurnsRemaining;
+        public float TotalDurationSeconds;
+        public float RemainingSeconds;
         public readonly List<CrewMember> Looters = new List<CrewMember>();
     }
 
@@ -74,7 +78,7 @@ namespace ShiftingWinds
         public MapExpedition Expedition;
 
         public bool IsTraveling => Travel != null;
-        public bool IsExpeditionActive => Expedition != null && Expedition.TurnsRemaining > 0;
+        public bool IsExpeditionActive => Expedition != null && (Expedition.TurnsRemaining > 0 || Expedition.RemainingSeconds > 0f);
 
         public MapNodeState GetNodeState(int index)
         {
@@ -82,6 +86,39 @@ namespace ShiftingWinds
                 return null;
 
             return Nodes[index];
+        }
+
+        public bool IsNodeDiscovered(int index)
+        {
+            if (index < 0 || index >= Nodes.Count)
+                return false;
+
+            return Nodes[index] != null && Nodes[index].IsDiscovered;
+        }
+
+        public void DiscoverNode(int index)
+        {
+            if (index >= 0 && index < Nodes.Count && Nodes[index] != null)
+            {
+                Nodes[index].IsDiscovered = true;
+            }
+        }
+
+        public bool IsNodeVisited(int index)
+        {
+            if (index < 0 || index >= Nodes.Count)
+                return false;
+
+            return Nodes[index] != null && Nodes[index].IsVisited;
+        }
+
+        public void VisitNode(int index)
+        {
+            if (index >= 0 && index < Nodes.Count && Nodes[index] != null)
+            {
+                Nodes[index].IsVisited = true;
+                Nodes[index].IsDiscovered = true;
+            }
         }
 
         public MapNodeState CurrentNodeState => GetNodeState(CurrentNodeIndex);

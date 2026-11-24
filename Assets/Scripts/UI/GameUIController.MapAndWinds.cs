@@ -62,6 +62,11 @@ namespace ShiftingWinds
                 ? controller.State.Map.Travel.ToNodeIndex
                 : controller.State.Map != null ? controller.State.Map.CurrentNodeIndex : -1;
 
+            if (selectedMapNode >= 0 && (controller.State.MapNodes == null || selectedMapNode >= controller.State.MapNodes.Count))
+            {
+                selectedMapNode = controller.State.Map != null ? controller.State.Map.CurrentNodeIndex : -1;
+            }
+
             RefreshMap();
         }
 
@@ -77,6 +82,11 @@ namespace ShiftingWinds
             GameState state = controller.State;
             if (state == null || state.Map == null || mapCanvas == null)
                 return;
+
+            if (mapCanvas.style.backgroundImage.value == null || mapCanvas.style.backgroundImage.value.sprite == null)
+            {
+                mapCanvas.style.backgroundImage = new StyleBackground(ParchmentTextureUtility.GetOrCreateParchmentSprite());
+            }
 
             mapCanvas.Clear();
             if (mapTooltip != null)
@@ -117,7 +127,12 @@ namespace ShiftingWinds
             }
             else if (state.Map.IsExpeditionActive)
             {
-                mapStatus.text = Localization.T("ui.map.status.expedition", MapSystem.GetCurrentNodeName(state), state.Map.Expedition.TurnsRemaining);
+                MapExpedition exp = state.Map.Expedition;
+                float remSec = Mathf.Max(0f, exp.RemainingSeconds);
+                int minutes = Mathf.FloorToInt(remSec / 60f);
+                int seconds = Mathf.FloorToInt(remSec % 60f);
+                string timeStr = $"{minutes:00}:{seconds:00}";
+                mapStatus.text = Localization.T("ui.map.status.expedition", MapSystem.GetCurrentNodeName(state), timeStr);
             }
             else if (state.Map.IsLanded)
             {
@@ -131,9 +146,15 @@ namespace ShiftingWinds
                     WindSystem.GetTurnsUntilShift(state));
             }
 
+            // Actualizar la niebla de guerra: descubrir nodo actual y nodos alcanzables directamente
+            MapSystem.UpdateNodeDiscovery(state);
+
+            // 1. Líneas de ruta: Todas las rutas de las corrientes activas se ven desde el inicio de la partida
             List<WindRoute> routes = WindSystem.GetActiveRoutes(state);
             foreach (WindRoute route in routes)
+            {
                 AddMapRouteLine(state, route);
+            }
 
             if (state.Map.Travel != null)
             {
@@ -149,8 +170,11 @@ namespace ShiftingWinds
                 }
             }
 
+            // 2. Nodos del mapa: Todos los nodos son visibles, con "?" donde no se ha estado aún
             for (int i = 0; i < state.MapNodes.Count; i++)
+            {
                 AddMapNode(state, i);
+            }
 
             if (mapTooltip != null)
                 mapTooltip.BringToFront();
@@ -169,6 +193,71 @@ namespace ShiftingWinds
 
             Vector2 from = MapNodeUiPosition(state.MapNodes[route.fromNode]);
             Vector2 to = MapNodeUiPosition(state.MapNodes[route.toNode]);
+
+            bool isTravelRoute = false;
+            if (state.Map.Travel != null)
+            {
+                int travelFrom = state.Map.Travel.FromNodeIndex;
+                int travelTo = state.Map.Travel.ToNodeIndex;
+                isTravelRoute = (route.fromNode == travelFrom && route.toNode == travelTo)
+                             || (route.fromNode == travelTo && route.toNode == travelFrom);
+            }
+            bool isFromCurrent = state.Map.Travel == null && route.fromNode == state.Map.CurrentNodeIndex;
+
+            Vector2 delta = to - from;
+            float distance = delta.magnitude;
+            if (distance < 1f)
+                return;
+
+            // 1. Detectar si la ruta salta por encima de un nodo intermedio (para trazar un arco exterior limpio)
+            int interceptingNode = -1;
+            for (int k = 0; k < state.MapNodes.Count; k++)
+            {
+                if (k == route.fromNode || k == route.toNode)
+                    continue;
+
+                Vector2 pk = MapNodeUiPosition(state.MapNodes[k]);
+                float t = Vector2.Dot(pk - from, delta) / (distance * distance);
+                if (t > 0.15f && t < 0.85f)
+                {
+                    float perpDist = Mathf.Abs((pk.x - from.x) * delta.y - (pk.y - from.y) * delta.x) / distance;
+                    if (perpDist < 30f)
+                    {
+                        interceptingNode = k;
+                        break;
+                    }
+                }
+            }
+
+            if (interceptingNode >= 0)
+            {
+                // Trazar arco exterior en 2 tramos bordeando holgadamente el nodo intermedio
+                Vector2 middle = (from + to) * 0.5f;
+                Vector2 normal = new Vector2(-delta.y, delta.x).normalized;
+                Vector2 outward = middle - new Vector2(MapCanvasWidth * 0.5f, MapCanvasHeight * 0.5f);
+                if (Vector2.Dot(normal, outward) < 0f)
+                    normal = -normal;
+
+                Vector2 waypoint = middle + normal * 56f;
+                CreateRouteSegmentVisual(from, waypoint, isTravelRoute, isFromCurrent);
+                CreateRouteSegmentVisual(waypoint, to, isTravelRoute, isFromCurrent);
+                return;
+            }
+
+            // 2. Si es una conexión bidireccional entre los mismos nodos, separar lateralmente en carriles distintos
+            if (WindSystem.GetRoute(state, route.toNode, route.fromNode) != null)
+            {
+                Vector2 rightNormal = new Vector2(delta.y, -delta.x).normalized;
+                Vector2 laneOffset = rightNormal * 7f;
+                from += laneOffset;
+                to += laneOffset;
+            }
+
+            CreateRouteSegmentVisual(from, to, isTravelRoute, isFromCurrent);
+        }
+
+        private void CreateRouteSegmentVisual(Vector2 from, Vector2 to, bool isTravelRoute, bool isFromCurrent)
+        {
             Vector2 delta = to - from;
             float distance = delta.magnitude;
             if (distance < 1f)
@@ -179,33 +268,19 @@ namespace ShiftingWinds
 
             VisualElement line = new VisualElement();
             line.AddToClassList("map-route-line");
-
-            bool isTravelRoute = false;
-            if (state.Map.Travel != null)
-            {
-                int travelFrom = state.Map.Travel.FromNodeIndex;
-                int travelTo = state.Map.Travel.ToNodeIndex;
-                isTravelRoute = (route.fromNode == travelFrom && route.toNode == travelTo)
-                             || (route.fromNode == travelTo && route.toNode == travelFrom);
-            }
-
             if (isTravelRoute)
-            {
                 line.AddToClassList("is-traveling-route");
-            }
-            else if (state.Map.Travel == null && route.fromNode == state.Map.CurrentNodeIndex)
-            {
+            else if (isFromCurrent)
                 line.AddToClassList("is-from-current");
-            }
 
             line.pickingMode = PickingMode.Ignore;
             line.style.left = middle.x - distance * 0.5f;
-            line.style.top = middle.y - 2f;
+            line.style.top = middle.y - 1.25f;
             line.style.width = distance;
             line.style.rotate = new Rotate(new Angle(angle, AngleUnit.Degree));
 
-            // Flechas/galones destacados a lo largo de la línea según distancia (estilo >--->--->)
-            int chevronCount = distance > 170f ? 3 : (distance > 80f ? 2 : 1);
+            // Flechas/galones destacados a lo largo de este tramo
+            int chevronCount = distance > 140f ? 2 : 1;
             for (int i = 1; i <= chevronCount; i++)
             {
                 float t = (float)i / (chevronCount + 1);
@@ -218,6 +293,27 @@ namespace ShiftingWinds
             }
 
             mapCanvas.Add(line);
+        }
+
+        public static bool IsNodeRevealed(GameState state, int index)
+        {
+            if (state == null || state.Map == null || state.MapNodes == null)
+                return false;
+            if (index < 0 || index >= state.MapNodes.Count)
+                return false;
+
+            // Nodo actual, visitado anteriormente o destino en vuelo
+            if (index == state.Map.CurrentNodeIndex || state.Map.IsNodeVisited(index))
+                return true;
+            if (state.Map.Travel != null && index == state.Map.Travel.ToNodeIndex)
+                return true;
+
+            // Nodos a los que se puede iniciar el viaje directamente según el viento
+            if (WindSystem.GetRoute(state, state.Map.CurrentNodeIndex, index) != null)
+                return true;
+
+            // Nodos descubiertos progresivamente
+            return state.Map.IsNodeDiscovered(index);
         }
 
         public static string GetBiomeSymbol(BiomeDefinition biome)
@@ -241,88 +337,110 @@ namespace ShiftingWinds
             bool reachable = state.Map.Travel == null
                              && !state.Map.IsLanded
                              && WindSystem.GetRoute(state, state.Map.CurrentNodeIndex, index) != null;
+            bool visited = state.Map.IsNodeVisited(index);
+            bool isRevealed = IsNodeRevealed(state, index);
             int charges = MapSystem.GetLootCharges(state, index);
-            bool depleted = definition.maxLootCharges > 0 && charges <= 0;
+            bool depleted = isRevealed && definition.maxLootCharges > 0 && charges <= 0;
 
             VisualElement node = new VisualElement();
             node.AddToClassList("map-node");
+            const float safePadding = 20f;
             node.style.left = Mathf.Clamp(
                 center.x - MapNodeWidth * 0.5f,
-                0f,
-                MapCanvasWidth - MapNodeWidth);
+                safePadding,
+                MapCanvasWidth - MapNodeWidth - safePadding);
             node.style.top = Mathf.Clamp(
                 center.y - MapNodeHeight * 0.5f,
-                0f,
-                MapCanvasHeight - MapNodeHeight);
-
-            node.style.borderTopColor = definition.EffectiveColor;
-            node.style.borderRightColor = definition.EffectiveColor;
-            node.style.borderBottomColor = definition.EffectiveColor;
-            node.style.borderLeftColor = definition.EffectiveColor;
+                safePadding,
+                MapCanvasHeight - MapNodeHeight - safePadding);
 
             if (current)
                 node.AddToClassList("is-current");
-            if (selected)
+            else if (selected)
                 node.AddToClassList("is-selected");
-            if (reachable)
+            else if (reachable)
                 node.AddToClassList("is-reachable");
-            if (depleted)
-                node.AddToClassList("is-depleted");
-
-            Sprite pinIcon = definition.EffectiveIcon;
-            if (pinIcon != null)
+            else if (isRevealed)
             {
-                Image icon = new Image();
-                icon.sprite = pinIcon;
-                icon.scaleMode = ScaleMode.ScaleToFit;
-                icon.AddToClassList("map-node-icon");
-                icon.pickingMode = PickingMode.Ignore;
-                node.Add(icon);
+                node.style.borderTopColor = definition.EffectiveColor;
+                node.style.borderRightColor = definition.EffectiveColor;
+                node.style.borderBottomColor = definition.EffectiveColor;
+                node.style.borderLeftColor = definition.EffectiveColor;
             }
             else
             {
-                Label symbol = new Label(GetBiomeSymbol(definition.biome));
-                symbol.AddToClassList("map-node-symbol");
-                symbol.pickingMode = PickingMode.Ignore;
-                node.Add(symbol);
+                node.AddToClassList("is-unvisited");
             }
 
-            // Badge con los turnos que tarda en llegar a este nodo (perfectamente centrado)
+            if (depleted)
+                node.AddToClassList("is-depleted");
+
+            if (isRevealed)
+            {
+                Sprite pinIcon = definition.EffectiveIcon;
+                if (pinIcon != null)
+                {
+                    Image icon = new Image();
+                    icon.sprite = pinIcon;
+                    icon.scaleMode = ScaleMode.ScaleToFit;
+                    icon.AddToClassList("map-node-icon");
+                    icon.pickingMode = PickingMode.Ignore;
+                    node.Add(icon);
+                }
+                else
+                {
+                    Label symbol = new Label(GetBiomeSymbol(definition.biome));
+                    symbol.AddToClassList("map-node-symbol");
+                    symbol.pickingMode = PickingMode.Ignore;
+                    node.Add(symbol);
+                }
+            }
+            else
+            {
+                Label question = new Label("?");
+                question.AddToClassList("map-node-question");
+                question.pickingMode = PickingMode.Ignore;
+                node.Add(question);
+            }
+
+            // Badge con los turnos que tarda en llegar a este nodo (solo si hay corriente directa)
             if (!current)
             {
-                int travelTurns;
+                int travelTurns = 0;
                 bool isFavorable = false;
+                bool hasDirectRoute = false;
 
                 if (state.Map.Travel != null && index == state.Map.Travel.ToNodeIndex)
                 {
                     travelTurns = state.Map.Travel.TurnsRemaining;
+                    hasDirectRoute = true;
                 }
                 else
                 {
-                    travelTurns = WindSystem.CalculateTravelTurns(state, state.Map.CurrentNodeIndex, index, out isFavorable);
+                    WindRoute directRoute = WindSystem.GetRoute(state, state.Map.CurrentNodeIndex, index);
+                    if (directRoute != null)
+                    {
+                        travelTurns = directRoute.travelTurns;
+                        isFavorable = directRoute.isFavorable;
+                        hasDirectRoute = true;
+                    }
                 }
 
-                VisualElement badge = new VisualElement();
-                badge.AddToClassList("map-node-badge");
-                if (isFavorable)
-                    badge.AddToClassList("is-favorable");
-                badge.pickingMode = PickingMode.Ignore;
+                if (hasDirectRoute)
+                {
+                    VisualElement badge = new VisualElement();
+                    badge.AddToClassList("map-node-badge");
+                    if (isFavorable)
+                        badge.AddToClassList("is-favorable");
+                    badge.pickingMode = PickingMode.Ignore;
 
-                Label badgeText = new Label(travelTurns.ToString());
-                badgeText.AddToClassList("map-node-badge-text");
-                badgeText.pickingMode = PickingMode.Ignore;
-                badgeText.style.unityTextAlign = TextAnchor.MiddleCenter;
-                badgeText.style.marginLeft = 0;
-                badgeText.style.marginRight = 0;
-                badgeText.style.marginTop = 0;
-                badgeText.style.marginBottom = 0;
-                badgeText.style.paddingLeft = 0;
-                badgeText.style.paddingRight = 0;
-                badgeText.style.paddingTop = 0;
-                badgeText.style.paddingBottom = 0;
+                    Label badgeText = new Label(travelTurns.ToString());
+                    badgeText.AddToClassList("map-node-badge-text");
+                    badgeText.pickingMode = PickingMode.Ignore;
 
-                badge.Add(badgeText);
-                node.Add(badge);
+                    badge.Add(badgeText);
+                    node.Add(badge);
+                }
             }
 
             Button hit = new Button(() => SelectMapNode(index));
@@ -344,16 +462,25 @@ namespace ShiftingWinds
             if (definition == null)
                 return;
 
+            bool isRevealed = IsNodeRevealed(state, index);
+
             if (mapTooltipIcon != null)
                 mapTooltipIcon.text = string.Empty;
 
             if (mapTooltipSprite != null)
             {
-                Sprite pinSprite = definition.EffectiveIcon;
-                if (pinSprite != null)
+                if (isRevealed)
                 {
-                    mapTooltipSprite.sprite = pinSprite;
-                    mapTooltipSprite.style.display = DisplayStyle.Flex;
+                    Sprite pinSprite = definition.EffectiveIcon;
+                    if (pinSprite != null)
+                    {
+                        mapTooltipSprite.sprite = pinSprite;
+                        mapTooltipSprite.style.display = DisplayStyle.Flex;
+                    }
+                    else
+                    {
+                        mapTooltipSprite.style.display = DisplayStyle.None;
+                    }
                 }
                 else
                 {
@@ -362,29 +489,36 @@ namespace ShiftingWinds
             }
 
             if (mapTooltipName != null)
-                mapTooltipName.text = Localization.MapNodeName(definition);
+                mapTooltipName.text = isRevealed ? Localization.MapNodeName(definition) : Localization.T("ui.map.unexplored_title");
 
             if (mapTooltipBiome != null)
             {
-                string biomeName = definition.biome != null ? Localization.BiomeName(definition.biome) : Localization.T("ui.unknown");
+                string biomeName = isRevealed && definition.biome != null ? Localization.BiomeName(definition.biome) : Localization.T("ui.unknown");
                 mapTooltipBiome.text = biomeName.ToUpperInvariant();
             }
 
             if (mapTooltipDesc != null)
-                mapTooltipDesc.text = Localization.MapNodeDescription(definition);
+                mapTooltipDesc.text = isRevealed ? Localization.MapNodeDescription(definition) : Localization.T("ui.map.unexplored_desc");
 
             if (mapTooltipLoot != null)
             {
-                int charges = MapSystem.GetLootCharges(state, index);
-                int maxCharges = definition.EffectiveLootCharges;
-                int turnsExpedition = definition.EffectiveExpeditionTurns;
-                if (maxCharges > 0)
+                if (isRevealed)
                 {
-                    mapTooltipLoot.text = Localization.T("ui.map.tooltip.loot", charges, maxCharges, definition.EffectiveFood, definition.EffectiveMaterials, turnsExpedition);
+                    int charges = MapSystem.GetLootCharges(state, index);
+                    int maxCharges = definition.EffectiveLootCharges;
+                    int turnsExpedition = definition.EffectiveExpeditionTurns;
+                    if (maxCharges > 0)
+                    {
+                        mapTooltipLoot.text = Localization.T("ui.map.tooltip.loot", charges, maxCharges, definition.EffectiveFood, definition.EffectiveMaterials, turnsExpedition);
+                    }
+                    else
+                    {
+                        mapTooltipLoot.text = Localization.T("ui.map.tooltip.no_loot");
+                    }
                 }
                 else
                 {
-                    mapTooltipLoot.text = Localization.T("ui.map.tooltip.no_loot");
+                    mapTooltipLoot.text = Localization.T("ui.map.tooltip.unknown_loot");
                 }
             }
 
@@ -452,13 +586,23 @@ namespace ShiftingWinds
                 : state.Map.CurrentNodeIndex;
 
             MapNodeDefinition definition = state.MapNodes[displayIndex];
-            mapNodeName.text = Localization.MapNodeName(definition);
-            mapNodeDesc.text = Localization.MapNodeDescription(definition);
+            bool isRevealed = IsNodeRevealed(state, displayIndex);
+
+            mapNodeName.text = isRevealed ? Localization.MapNodeName(definition) : Localization.T("ui.map.unexplored_title");
+            mapNodeDesc.text = isRevealed ? Localization.MapNodeDescription(definition) : Localization.T("ui.map.unexplored_desc");
 
             int charges = MapSystem.GetLootCharges(state, displayIndex);
-            string info = definition.maxLootCharges > 0
-                ? Localization.T("ui.map.node_info", charges, definition.maxLootCharges, definition.lootFood, definition.lootMaterials)
-                : Localization.T("ui.map.no_salvage");
+            string info;
+            if (isRevealed)
+            {
+                info = definition.maxLootCharges > 0
+                    ? Localization.T("ui.map.node_info", charges, definition.maxLootCharges, definition.lootFood, definition.lootMaterials)
+                    : Localization.T("ui.map.no_salvage");
+            }
+            else
+            {
+                info = Localization.T("ui.map.tooltip.unknown_loot");
+            }
 
             if (state.Map.Travel != null)
             {
@@ -466,7 +610,19 @@ namespace ShiftingWinds
             }
             else if (state.Map.IsExpeditionActive)
             {
-                info += "\n" + Localization.T("ui.map.expedition_active", state.Map.Expedition.TurnsRemaining);
+                string remStr;
+                if (state.Map.Expedition != null && state.Map.Expedition.RemainingSeconds > 0f)
+                {
+                    float remSec = state.Map.Expedition.RemainingSeconds;
+                    int minutes = Mathf.FloorToInt(remSec / 60f);
+                    int seconds = Mathf.FloorToInt(remSec % 60f);
+                    remStr = $"{minutes:00}:{seconds:00}";
+                }
+                else
+                {
+                    remStr = state.Map.Expedition != null ? state.Map.Expedition.TurnsRemaining.ToString() : "1";
+                }
+                info += "\n" + Localization.T("ui.map.expedition_active", remStr);
             }
             else if (state.Map.IsLanded)
             {
@@ -489,7 +645,19 @@ namespace ShiftingWinds
             }
             else if (state.Map.IsExpeditionActive)
             {
-                AddMapRoutesHint(Localization.T("ui.map.expedition_active", state.Map.Expedition.TurnsRemaining));
+                string remStr;
+                if (state.Map.Expedition != null && state.Map.Expedition.RemainingSeconds > 0f)
+                {
+                    float remSec = state.Map.Expedition.RemainingSeconds;
+                    int minutes = Mathf.FloorToInt(remSec / 60f);
+                    int seconds = Mathf.FloorToInt(remSec % 60f);
+                    remStr = $"{minutes:00}:{seconds:00}";
+                }
+                else
+                {
+                    remStr = state.Map.Expedition != null ? state.Map.Expedition.TurnsRemaining.ToString() : "1";
+                }
+                AddMapRoutesHint(Localization.T("ui.map.expedition_active", remStr));
             }
             else if (state.Map.IsLanded)
             {
@@ -517,7 +685,10 @@ namespace ShiftingWinds
                         int rm = Mathf.FloorToInt(routeSecs / 60f);
                         int rs = Mathf.FloorToInt(routeSecs % 60f);
                         string timeEst = $"{rm:00}:{rs:00}";
-                        routeButton.text = $"{MapSystem.GetNodeName(state, destination)} ({route.travelTurns} · {timeEst})";
+                        string destName = IsNodeRevealed(state, destination)
+                            ? MapSystem.GetNodeName(state, destination)
+                            : Localization.T("ui.map.unexplored_title");
+                        routeButton.text = $"{destName} ({route.travelTurns} · {timeEst})";
                         mapRoutes.Add(routeButton);
                     }
                 }
@@ -541,11 +712,11 @@ namespace ShiftingWinds
                     float sailSecs = selectedRoute.travelTurns * (state.Config != null ? state.Config.secondsPerCycle : 60f);
                     int sm = Mathf.FloorToInt(sailSecs / 60f);
                     int ss = Mathf.FloorToInt(sailSecs % 60f);
-                    mapSail.text = $"{Localization.T("ui.button.sail")} ({sm:00}:{ss:00})";
+                    mapSail.text = $"{Localization.T("ui.map.sail")} ({sm:00}:{ss:00})";
                 }
                 else
                 {
-                    mapSail.text = Localization.T("ui.button.sail");
+                    mapSail.text = Localization.T("ui.map.sail");
                 }
             }
 
@@ -589,9 +760,12 @@ namespace ShiftingWinds
         private static Vector2 MapNodeUiPosition(MapNodeDefinition node)
         {
             Vector2 position = node != null ? node.mapPosition : Vector2.zero;
+            // Escala controlada para contener todos los nodos y flechas con holgura dentro del pergamino
+            const float scaleX = 0.88f;
+            const float scaleY = 0.72f;
             return new Vector2(
-                MapCanvasWidth * 0.5f + position.x,
-                MapCanvasHeight * 0.5f - position.y);
+                MapCanvasWidth * 0.5f + position.x * scaleX,
+                MapCanvasHeight * 0.5f - position.y * scaleY);
         }
     }
 }
