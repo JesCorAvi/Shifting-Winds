@@ -98,7 +98,20 @@ namespace ShiftingWinds
             "embark.ship_label",
             "embark.launch",
             "embark.traits_section",
-            "embark.traits_hint"
+            "embark.traits_hint",
+            "custom.editor.body_section",
+            "custom.editor.skin_tone",
+            "custom.editor.hair_section",
+            "custom.editor.face_section",
+            "custom.editor.eyes",
+            "custom.editor.eyebrows",
+            "custom.editor.outfit_section",
+            "custom.editor.top_outfit",
+            "custom.editor.bottom_outfit",
+            "custom.editor.cloth_primary",
+            "custom.editor.cloth_secondary",
+            "custom.picker.open",
+            "custom.picker.done"
         };
 
         static Localization()

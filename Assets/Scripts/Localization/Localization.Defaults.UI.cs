@@ -350,26 +350,67 @@ namespace ShiftingWinds
             list.Add(E("custom.editor.identity", "IDENTITY", "IDENTIDAD"));
             list.Add(E("custom.editor.firstname", "First Name:", "Nombre:"));
             list.Add(E("custom.editor.surname", "Surname:", "Apellido:"));
-            list.Add(E("custom.editor.body_section", "PHYSIQUE & SKIN", "FISIONOMÍA Y PIEL"));
+            list.Add(E("custom.editor.body_section", "SKIN & BASE", "PIEL Y ASPECTO BASE"));
             list.Add(E("custom.editor.body_type", "Body Type:", "Tipo de Cuerpo:"));
-            list.Add(E("custom.editor.skin_tone", "Skin Tone:", "Tono de Piel:"));
-            list.Add(E("custom.editor.hair_section", "HAIR & FACIAL HAIR", "CABELLO Y VELLO FACIAL"));
+            list.Add(E("custom.editor.skin_tone", "Skin Color:", "Color de Piel:"));
+            list.Add(E("custom.editor.hair_section", "HAIR", "CABELLO"));
             list.Add(E("custom.editor.hair_style", "Hairstyle:", "Estilo de Pelo:"));
             list.Add(E("custom.editor.hair_color", "Hair Color:", "Color de Pelo:"));
             list.Add(E("custom.editor.facial_hair", "Facial Hair:", "Barba / Vello:"));
-            list.Add(E("custom.editor.face_section", "FACE & ACCESSORIES", "ROSTRO Y ACCESORIOS"));
+            list.Add(E("custom.editor.face_section", "FACE (EYES & BROWS)", "ROSTRO (OJOS Y CEJAS)"));
+            list.Add(E("custom.editor.eyes", "Eyes:", "Ojos:"));
+            list.Add(E("custom.editor.eyebrows", "Eyebrows:", "Cejas:"));
             list.Add(E("custom.editor.face_detail", "Facial Detail:", "Detalle Facial:"));
-            list.Add(E("custom.editor.outfit_section", "OUTFIT & CLOTHING", "ATUENDO Y VESTIMENTA"));
+            list.Add(E("custom.editor.outfit_section", "CLOTHING", "VESTIMENTA"));
             list.Add(E("custom.editor.outfit", "Outfit / Clothes:", "Ropa / Uniforme:"));
-            list.Add(E("custom.editor.cloth_primary", "Primary Color:", "Color Principal:"));
-            list.Add(E("custom.editor.cloth_secondary", "Secondary Color:", "Color Secundario:"));
+            list.Add(E("custom.editor.top_outfit", "Top Garment:", "Ropa Arriba:"));
+            list.Add(E("custom.editor.bottom_outfit", "Bottom Garment:", "Ropa Abajo:"));
+            list.Add(E("custom.editor.cloth_primary", "Top Color:", "Color Arriba:"));
+            list.Add(E("custom.editor.cloth_secondary", "Bottom Color:", "Color Abajo:"));
+            list.Add(E("custom.picker.open", "PICK", "ELEGIR"));
+            list.Add(E("custom.picker.done", "APPLY", "LISTO"));
 
             list.Add(E("custom.body.standard", "Standard", "Estándar"));
             list.Add(E("custom.body.slender", "Slender", "Delgado"));
             list.Add(E("custom.body.muscular", "Athletic", "Atlético"));
             list.Add(E("custom.body.heavy", "Heavy", "Robusto"));
 
+            list.Add(E("custom.eyes.01", "Sunglasses", "Gafas de Sol"));
+            list.Add(E("custom.eyes.02", "Calm Glasses", "Gafas Serenas"));
+            list.Add(E("custom.eyes.03", "Starry Eyes", "Ojos Estrellados"));
+            list.Add(E("custom.eyes.04", "Relaxed", "Relajados"));
+            list.Add(E("custom.eyes.05", "Dizzy Spiral", "Espirales"));
+            list.Add(E("custom.eyes.06", "Dot Eyes", "Botón"));
+            list.Add(E("custom.eyes.07", "Sharp Gaze", "Mirada Firme"));
+
+            list.Add(E("custom.eyebrows.01", "Classic", "Clásicas"));
+            list.Add(E("custom.eyebrows.02", "Notched", "Con Corte"));
+            list.Add(E("custom.eyebrows.03", "Pierced", "Con Piercing"));
+            list.Add(E("custom.eyebrows.04", "Thick", "Gruesas"));
+            list.Add(E("custom.eyebrows.05", "Thin", "Finas"));
+            list.Add(E("custom.eyebrows.06", "Straight", "Rectas"));
+            list.Add(E("custom.eyebrows.07", "Short", "Cortas"));
+
             list.Add(E("custom.hair.bald", "Bald", "Calvo"));
+            list.Add(E("custom.hair.01", "Spiky Crest", "Cresta Puntiaguda"));
+            list.Add(E("custom.hair.02", "Side Ponytail", "Coleta Lateral"));
+            list.Add(E("custom.hair.03", "Spiky Crop", "Corto Despeinado"));
+            list.Add(E("custom.hair.04", "Layered Fringe", "Flequillo Largo"));
+            list.Add(E("custom.hair.05", "Long Curls", "Rizos Largos"));
+            list.Add(E("custom.hair.06", "Fluffy Curls", "Rizos Cortos"));
+            list.Add(E("custom.hair.07", "Swept Back", "Tupé"));
+            list.Add(E("custom.hair.08", "Straight Bob", "Media Melena"));
+            list.Add(E("custom.hair.09", "Bangs Bob", "Melena con Flequillo"));
+
+            list.Add(E("custom.top.01", "Wolf Tee", "Camiseta Lobo"));
+            list.Add(E("custom.top.02", "Open Jacket", "Chaqueta Abierta"));
+            list.Add(E("custom.top.03", "Crew Sweater", "Sudadera"));
+            list.Add(E("custom.top.04", "Jersey #16", "Camiseta 16"));
+
+            list.Add(E("custom.bottom.01", "Cargo Pants", "Pantalón Largo"));
+            list.Add(E("custom.bottom.02", "Belted Slacks", "Pantalón con Cinturón"));
+            list.Add(E("custom.bottom.03", "Laced Shorts", "Pantalón Corto"));
+            list.Add(E("custom.bottom.04", "Sport Shorts", "Bermudas"));
             list.Add(E("custom.hair.short", "Short Crop", "Corto"));
             list.Add(E("custom.hair.messy", "Messy Tufts", "Despeinado"));
             list.Add(E("custom.hair.ponytail", "Ponytail", "Coleta"));

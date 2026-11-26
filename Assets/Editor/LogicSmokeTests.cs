@@ -486,6 +486,9 @@ namespace ShiftingWinds.Editor
 
                 // 13. Caza Aérea con Arpón (Física Balística, Colisión Continua, Reintentos y Sprites Procedimentales)
                 RunHarpoonSmokeTests(state, config);
+
+                // 14. Personalización Modular (Personajes en escala de grises, recortes y recoloreado normalizado)
+                RunPersonajesCustomizationSmokeTests();
             }
             finally
             {
@@ -655,6 +658,127 @@ namespace ShiftingWinds.Editor
             Check(duskRim.cloudsHighlightTint.r > duskRim.cloudsBaseTint.r, "clouds have warm golden highlight vs violet base during dusk");
 
             Debug.Log("[ShiftingWinds][SmokeTest] Verificaciones de Astros en Órbita y Degradados Ricos completadas con éxito.");
+        }
+
+        private static void RunPersonajesCustomizationSmokeTests()
+        {
+            CharacterCustomizationLibrary realLib = AssetDatabase.LoadAssetAtPath<CharacterCustomizationLibrary>("Assets/Data/CharacterCustomizationLibrary.asset");
+            if (realLib == null || !CharacterSpriteGenerator.HasLayeredCharacterArt(realLib, new CrewAppearance()))
+            {
+                Debug.Log("[ShiftingWinds][SmokeTest] Saltando test de sprites Personajes (aún no sincronizado).");
+                return;
+            }
+
+            CharacterSpriteGenerator.ClearCache();
+            CrewAppearance app = new CrewAppearance
+            {
+                skinColor = new Color(0.90f, 0.72f, 0.58f, 1f),
+                hairStyleId = "pelo_01",
+                hairStyleIndex = 1,
+                hairColor = new Color(0.85f, 0.25f, 0.20f, 1f),
+                eyesId = "ojos_04",
+                eyesIndex = 3,
+                eyebrowsId = "cejas_01",
+                eyebrowsIndex = 0,
+                topId = "ropaarriba_01",
+                topIndex = 0,
+                bottomId = "ropaabajo_01", // Sprite base oscuro (~41/255): probar recoloreado normalizado
+                bottomIndex = 0,
+                outfitPrimaryColor = new Color(0.20f, 0.55f, 0.90f, 1f),
+                outfitSecondaryColor = new Color(0.92f, 0.22f, 0.22f, 1f)
+            };
+
+            Sprite portrait = CharacterSpriteGenerator.GeneratePortrait(app, realLib);
+            Sprite token = CharacterSpriteGenerator.GenerateCharacterToken(app, realLib);
+
+            Check(portrait != null && portrait.texture != null, "layered portrait sprite generated");
+            Check(token != null && token.texture != null, "layered token sprite generated");
+            Check(token.texture.width == CharacterSpriteGenerator.LayeredTokenWidth &&
+                  token.texture.height == CharacterSpriteGenerator.LayeredTokenHeight, "layered token matches expected 148x256 dimensions");
+
+            // Verificar que el pantalón oscuro (ropaabajo_01) recoloreado a rojo vivo tenga píxeles rojos brillantes y no casi negros
+            Texture2D tex = token.texture;
+            Color[] px = tex.GetPixels();
+            bool foundBrightRedBottom = false;
+            bool foundBrightBlueTop = false;
+            int minYForBottom = 5;
+            int maxYForBottom = Mathf.RoundToInt(tex.height * 0.24f);
+            for (int y = minYForBottom; y < maxYForBottom; y++)
+            {
+                for (int x = 0; x < tex.width; x++)
+                {
+                    Color c = px[y * tex.width + x];
+                    if (c.a > 0.8f && c.r > 0.70f && c.g < 0.35f && c.b < 0.35f)
+                        foundBrightRedBottom = true;
+                }
+            }
+
+            int minYForTop = Mathf.RoundToInt(tex.height * 0.28f);
+            int maxYForTop = Mathf.RoundToInt(tex.height * 0.45f);
+            for (int y = minYForTop; y < maxYForTop; y++)
+            {
+                for (int x = 0; x < tex.width; x++)
+                {
+                    Color c = px[y * tex.width + x];
+                    if (c.a > 0.8f && c.b > 0.70f && c.r < 0.35f)
+                        foundBrightBlueTop = true;
+                }
+            }
+
+            Check(foundBrightRedBottom, "normalized grayscale recolor renders vivid red on dark ropaabajo_01");
+            Check(foundBrightBlueTop, "normalized grayscale recolor renders vivid blue on ropaarriba_01");
+
+            // Verificar que el pelo (pelo_01..09 con relleno 255/255) tome el color elegido sin lavarse a blanco
+            Texture2D portTex = portrait.texture;
+            Color[] portPx = portTex.GetPixels();
+            int redHairPixels = 0;
+            for (int y = Mathf.RoundToInt(portTex.height * 0.72f); y < portTex.height; y++)
+            {
+                for (int x = 0; x < portTex.width; x++)
+                {
+                    Color c = portPx[y * portTex.width + x];
+                    if (c.a > 0.8f && c.r > 0.70f && c.g < 0.35f && c.b < 0.35f)
+                        redHairPixels++;
+                }
+            }
+            Check(redHairPixels > 100, $"hair recoloring renders vivid chosen color without washing to white (redHairPixels={redHairPixels})");
+
+            // Verificar también cambio real de pelo oscuro (que no quede blanco al cambiar de color o peinado)
+            app.hairStyleId = "pelo_04";
+            app.hairStyleIndex = 4;
+            app.hairColor = new Color(0.18f, 0.12f, 0.10f, 1f);
+            Sprite darkHairPortrait = CharacterSpriteGenerator.GeneratePortrait(app, realLib);
+            Color[] darkPx = darkHairPortrait.texture.GetPixels();
+            int darkBrownHairPixels = 0;
+            int washedWhiteHairPixels = 0;
+            for (int y = Mathf.RoundToInt(darkHairPortrait.texture.height * 0.72f); y < darkHairPortrait.texture.height; y++)
+            {
+                for (int x = 0; x < darkHairPortrait.texture.width; x++)
+                {
+                    Color c = darkPx[y * darkHairPortrait.texture.width + x];
+                    if (c.a > 0.8f)
+                    {
+                        if (c.r > 0.10f && c.r < 0.30f && c.g < 0.22f && c.b < 0.20f)
+                            darkBrownHairPixels++;
+                        else if (c.r > 0.75f && c.g > 0.75f && c.b > 0.75f)
+                            washedWhiteHairPixels++;
+                    }
+                }
+            }
+            Check(darkBrownHairPixels > 200 && washedWhiteHairPixels == 0,
+                $"dark hair stays dark without white washout (dark={darkBrownHairPixels}, white={washedWhiteHairPixels})");
+
+            // Prueba de renderizado en vivo sin fugas de memoria
+            Texture2D liveTex = null;
+            Sprite liveSp = null;
+            Sprite live1 = CharacterSpriteGenerator.RenderPortraitLive(ref liveTex, ref liveSp, app, realLib);
+            app.outfitPrimaryColor = new Color(0.2f, 0.85f, 0.35f, 1f);
+            Sprite live2 = CharacterSpriteGenerator.RenderPortraitLive(ref liveTex, ref liveSp, app, realLib);
+            Check(live1 != null && live1 == live2, "live portrait preview reuses Texture2D/Sprite instance cleanly");
+            if (liveSp != null) Object.DestroyImmediate(liveSp);
+            if (liveTex != null) Object.DestroyImmediate(liveTex);
+
+            Debug.Log("[ShiftingWinds][SmokeTest] Verificaciones de Personajes Modulares completadas con éxito.");
         }
 
         private static void Check(bool condition, string label)

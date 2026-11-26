@@ -41,6 +41,8 @@ namespace ShiftingWinds
                 }
             }
             characterCache.Clear();
+
+            layerBufferCache.Clear();
         }
 
         public static CharacterCustomizationLibrary DefaultLibrary;
@@ -83,9 +85,11 @@ namespace ShiftingWinds
         {
             if (lib == null || lib.hairStyles == null || lib.hairStyles.Count == 0 || app == null)
                 return null;
-            if (app.hairStyleIndex >= 0 && app.hairStyleIndex < lib.hairStyles.Count)
+            if (app.hairStyleIndex >= 0 && app.hairStyleIndex < lib.hairStyles.Count && lib.hairStyles[app.hairStyleIndex].id == app.hairStyleId)
                 return lib.hairStyles[app.hairStyleIndex];
-            return lib.hairStyles.Find(h => h.id == app.hairStyleId);
+            CustomizationPartOption found = lib.hairStyles.Find(h => h.id == app.hairStyleId);
+            if (found != null) return found;
+            return lib.hairStyles[Mathf.Clamp(app.hairStyleIndex, 0, lib.hairStyles.Count - 1)];
         }
 
         public static CustomizationPartOption GetFacialHairOption(CharacterCustomizationLibrary lib, CrewAppearance app)
@@ -115,30 +119,34 @@ namespace ShiftingWinds
         {
             if (app == null) return "default";
             lib = ResolveLibrary(lib);
-            int bodySpr = 0, outfitSpr = 0, hairSpr = 0, beardSpr = 0, detailSpr = 0;
+            int bodySpr = 0, eyesSpr = 0, browsSpr = 0, hairSpr = 0, topSpr = 0, botSpr = 0;
             if (lib != null)
             {
                 var b = GetBodyOption(lib, app);
                 if (b != null) bodySpr = isPortrait ? (b.portraitSprite != null ? b.portraitSprite.GetInstanceID() : 0) : (b.fullBodySprite != null ? b.fullBodySprite.GetInstanceID() : 0);
 
-                var o = GetOutfitOption(lib, app);
-                if (o != null) outfitSpr = isPortrait ? (o.portraitSprite != null ? o.portraitSprite.GetInstanceID() : 0) : (o.fullBodySprite != null ? o.fullBodySprite.GetInstanceID() : 0);
+                var ey = GetEyesOption(lib, app);
+                if (ey != null) eyesSpr = isPortrait ? (ey.portraitSprite != null ? ey.portraitSprite.GetInstanceID() : 0) : (ey.fullBodySprite != null ? ey.fullBodySprite.GetInstanceID() : 0);
+
+                var br = GetEyebrowsOption(lib, app);
+                if (br != null) browsSpr = isPortrait ? (br.portraitSprite != null ? br.portraitSprite.GetInstanceID() : 0) : (br.fullBodySprite != null ? br.fullBodySprite.GetInstanceID() : 0);
 
                 var h = GetHairOption(lib, app);
                 if (h != null) hairSpr = isPortrait ? (h.portraitSprite != null ? h.portraitSprite.GetInstanceID() : 0) : (h.fullBodySprite != null ? h.fullBodySprite.GetInstanceID() : 0);
 
-                var f = GetFacialHairOption(lib, app);
-                if (f != null) beardSpr = isPortrait ? (f.portraitSprite != null ? f.portraitSprite.GetInstanceID() : 0) : (f.fullBodySprite != null ? f.fullBodySprite.GetInstanceID() : 0);
+                var tp = GetTopOption(lib, app);
+                if (tp != null) topSpr = isPortrait ? (tp.portraitSprite != null ? tp.portraitSprite.GetInstanceID() : 0) : (tp.fullBodySprite != null ? tp.fullBodySprite.GetInstanceID() : 0);
 
-                var d = GetFaceDetailOption(lib, app);
-                if (d != null) detailSpr = isPortrait ? (d.portraitSprite != null ? d.portraitSprite.GetInstanceID() : 0) : (d.fullBodySprite != null ? d.fullBodySprite.GetInstanceID() : 0);
+                var bt = GetBottomOption(lib, app);
+                if (bt != null) botSpr = isPortrait ? (bt.portraitSprite != null ? bt.portraitSprite.GetInstanceID() : 0) : (bt.fullBodySprite != null ? bt.fullBodySprite.GetInstanceID() : 0);
             }
 
-            return $"{(isPortrait ? "P" : "C")}_{app.bodyTypeId}_{bodySpr}_{app.skinToneIndex}_{ColorUtility.ToHtmlStringRGBA(app.skinColor)}_" +
+            return $"{(isPortrait ? "P" : "C")}_{app.bodyTypeId}_{bodySpr}_{ColorUtility.ToHtmlStringRGBA(app.skinColor)}_" +
+                   $"{app.eyesId}_{eyesSpr}_{app.eyebrowsId}_{browsSpr}_" +
                    $"{app.hairStyleIndex}_{app.hairStyleId}_{hairSpr}_{ColorUtility.ToHtmlStringRGBA(app.hairColor)}_" +
-                   $"{app.facialHairIndex}_{app.facialHairId}_{beardSpr}_{app.faceDetailIndex}_{app.faceDetailId}_{detailSpr}_" +
-                   $"{app.outfitIndex}_{app.outfitId}_{outfitSpr}_" +
-                   $"{ColorUtility.ToHtmlStringRGBA(app.outfitPrimaryColor)}_{ColorUtility.ToHtmlStringRGBA(app.outfitSecondaryColor)}_{app.bodyScale:F2}";
+                   $"{app.topIndex}_{app.topId}_{topSpr}_{ColorUtility.ToHtmlStringRGBA(app.outfitPrimaryColor)}_" +
+                   $"{app.bottomIndex}_{app.bottomId}_{botSpr}_{ColorUtility.ToHtmlStringRGBA(app.outfitSecondaryColor)}_" +
+                   $"{app.facialHairId}_{app.faceDetailId}_{app.outfitId}_{app.bodyScale:F2}";
         }
 
         /// <summary>
@@ -150,9 +158,28 @@ namespace ShiftingWinds
                 appearance = new CrewAppearance();
 
             library = ResolveLibrary(library);
+            appearance.EnsureValidParts(library);
             string key = GetAppearanceKey(appearance, library, true) + $"_{size}";
             if (portraitCache.TryGetValue(key, out Sprite cached) && cached != null)
                 return cached;
+
+            if (HasLayeredCharacterArt(library, appearance))
+            {
+                int layeredSize = Mathf.Max(size, LayeredPortraitSize);
+                Texture2D layeredTex = new Texture2D(layeredSize, layeredSize, TextureFormat.RGBA32, false)
+                {
+                    filterMode = FilterMode.Bilinear,
+                    wrapMode = TextureWrapMode.Clamp
+                };
+                Color32[] layeredPx = new Color32[layeredSize * layeredSize];
+                RenderLayeredCharacterPixels(layeredPx, layeredSize, layeredSize, appearance, library, isPortrait: true);
+                layeredTex.SetPixels32(layeredPx);
+                layeredTex.Apply();
+
+                Sprite layeredSprite = Sprite.Create(layeredTex, new Rect(0, 0, layeredSize, layeredSize), new Vector2(0.5f, 0.5f), 100f);
+                portraitCache[key] = layeredSprite;
+                return layeredSprite;
+            }
 
             CustomizationPartOption bodyOpt = GetBodyOption(library, appearance);
             CustomizationPartOption outfitOpt = GetOutfitOption(library, appearance);
@@ -229,9 +256,29 @@ namespace ShiftingWinds
                 appearance = new CrewAppearance();
 
             library = ResolveLibrary(library);
+            appearance.EnsureValidParts(library);
             string key = GetAppearanceKey(appearance, library, false) + $"_{width}x{height}";
             if (characterCache.TryGetValue(key, out Sprite cached) && cached != null)
                 return cached;
+
+            if (HasLayeredCharacterArt(library, appearance))
+            {
+                int layeredW = LayeredTokenWidth;
+                int layeredH = LayeredTokenHeight;
+                Texture2D layeredTex = new Texture2D(layeredW, layeredH, TextureFormat.RGBA32, false)
+                {
+                    filterMode = FilterMode.Bilinear,
+                    wrapMode = TextureWrapMode.Clamp
+                };
+                Color32[] layeredPx = new Color32[layeredW * layeredH];
+                RenderLayeredCharacterPixels(layeredPx, layeredW, layeredH, appearance, library, isPortrait: false);
+                layeredTex.SetPixels32(layeredPx);
+                layeredTex.Apply();
+
+                Sprite layeredSprite = Sprite.Create(layeredTex, new Rect(0, 0, layeredW, layeredH), new Vector2(0.5f, 0.0f), 100f);
+                characterCache[key] = layeredSprite;
+                return layeredSprite;
+            }
 
             CustomizationPartOption bodyOpt = GetBodyOption(library, appearance);
             CustomizationPartOption outfitOpt = GetOutfitOption(library, appearance);

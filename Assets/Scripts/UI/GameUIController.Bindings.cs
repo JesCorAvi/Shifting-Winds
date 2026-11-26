@@ -435,48 +435,46 @@ namespace ShiftingWinds
             charEditorLblFirstName = root.Q<Label>("char-editor-lbl-firstname");
             charEditorLblSurname = root.Q<Label>("char-editor-lbl-surname");
             charEditorSecBody = root.Q<Label>("char-editor-sec-body");
-            charEditorLblBody = root.Q<Label>("char-editor-lbl-body");
             charEditorLblSkinTone = root.Q<Label>("char-editor-lbl-skintone");
+            charEditorSkinTones = root.Q<VisualElement>("char-editor-skintones");
+
+            charEditorSecFace = root.Q<Label>("char-editor-sec-face");
+            charEditorLblEyes = root.Q<Label>("char-editor-lbl-eyes");
+            charEditorEyesPrev = root.Q<Button>("char-editor-eyes-prev");
+            charEditorEyesNext = root.Q<Button>("char-editor-eyes-next");
+            charEditorEyesLabel = root.Q<Label>("char-editor-eyes-label");
+            charEditorLblEyebrows = root.Q<Label>("char-editor-lbl-eyebrows");
+            charEditorEyebrowsPrev = root.Q<Button>("char-editor-eyebrows-prev");
+            charEditorEyebrowsNext = root.Q<Button>("char-editor-eyebrows-next");
+            charEditorEyebrowsLabel = root.Q<Label>("char-editor-eyebrows-label");
+
             charEditorSecHair = root.Q<Label>("char-editor-sec-hair");
             charEditorLblHairStyle = root.Q<Label>("char-editor-lbl-hairstyle");
+            charEditorHairPrev = root.Q<Button>("char-editor-hair-prev");
+            charEditorHairNext = root.Q<Button>("char-editor-hair-next");
+            charEditorHairLabel = root.Q<Label>("char-editor-hair-label");
             charEditorLblHairColor = root.Q<Label>("char-editor-lbl-haircolor");
-            charEditorLblFacialHair = root.Q<Label>("char-editor-lbl-facialhair");
-            charEditorSecFace = root.Q<Label>("char-editor-sec-face");
-            charEditorLblFaceDetail = root.Q<Label>("char-editor-lbl-facedetail");
+            charEditorHairColors = root.Q<VisualElement>("char-editor-haircolors");
+
             charEditorSecOutfit = root.Q<Label>("char-editor-sec-outfit");
-            charEditorLblOutfit = root.Q<Label>("char-editor-lbl-outfit");
+            charEditorLblTop = root.Q<Label>("char-editor-lbl-top");
+            charEditorTopPrev = root.Q<Button>("char-editor-top-prev");
+            charEditorTopNext = root.Q<Button>("char-editor-top-next");
+            charEditorTopLabel = root.Q<Label>("char-editor-top-label");
             charEditorLblCloth1 = root.Q<Label>("char-editor-lbl-cloth1");
+            charEditorCloth1 = root.Q<VisualElement>("char-editor-cloth1");
+            charEditorLblBottom = root.Q<Label>("char-editor-lbl-bottom");
+            charEditorBottomPrev = root.Q<Button>("char-editor-bottom-prev");
+            charEditorBottomNext = root.Q<Button>("char-editor-bottom-next");
+            charEditorBottomLabel = root.Q<Label>("char-editor-bottom-label");
             charEditorLblCloth2 = root.Q<Label>("char-editor-lbl-cloth2");
+            charEditorCloth2 = root.Q<VisualElement>("char-editor-cloth2");
+
             charEditorRandomAll = root.Q<Button>("char-editor-random-all");
             charEditorRandomName = root.Q<Button>("char-editor-random-name");
             charEditorReset = root.Q<Button>("char-editor-reset");
             charEditorFirstName = root.Q<TextField>("char-editor-firstname");
             charEditorSurname = root.Q<TextField>("char-editor-surname");
-
-            charEditorBodyPrev = root.Q<Button>("char-editor-body-prev");
-            charEditorBodyNext = root.Q<Button>("char-editor-body-next");
-            charEditorBodyLabel = root.Q<Label>("char-editor-body-label");
-            charEditorSkinTones = root.Q<VisualElement>("char-editor-skintones");
-
-            charEditorHairPrev = root.Q<Button>("char-editor-hair-prev");
-            charEditorHairNext = root.Q<Button>("char-editor-hair-next");
-            charEditorHairLabel = root.Q<Label>("char-editor-hair-label");
-            charEditorHairColors = root.Q<VisualElement>("char-editor-haircolors");
-
-            charEditorBeardPrev = root.Q<Button>("char-editor-beard-prev");
-            charEditorBeardNext = root.Q<Button>("char-editor-beard-next");
-            charEditorBeardLabel = root.Q<Label>("char-editor-beard-label");
-
-            charEditorDetailPrev = root.Q<Button>("char-editor-detail-prev");
-            charEditorDetailNext = root.Q<Button>("char-editor-detail-next");
-            charEditorDetailLabel = root.Q<Label>("char-editor-detail-label");
-
-            charEditorOutfitPrev = root.Q<Button>("char-editor-outfit-prev");
-            charEditorOutfitNext = root.Q<Button>("char-editor-outfit-next");
-            charEditorOutfitLabel = root.Q<Label>("char-editor-outfit-label");
-            charEditorCloth1 = root.Q<VisualElement>("char-editor-cloth1");
-            charEditorCloth2 = root.Q<VisualElement>("char-editor-cloth2");
-
             charEditorCancel = root.Q<Button>("char-editor-cancel");
             charEditorSave = root.Q<Button>("char-editor-save");
             carnetCustomizeButton = root.Q<Button>("carnet-customize");
@@ -525,12 +523,18 @@ namespace ShiftingWinds
             embarkTraitsContainer = root.Q<VisualElement>("embark-traits-container");
 
             embarkSecBody = root.Q<Label>("embark-sec-body");
-            embarkLblBody = root.Q<Label>("embark-lbl-body");
-            embarkBodyPrev = root.Q<Button>("embark-body-prev");
-            embarkBodyLabel = root.Q<Label>("embark-body-label");
-            embarkBodyNext = root.Q<Button>("embark-body-next");
             embarkLblSkinTone = root.Q<Label>("embark-lbl-skintone");
             embarkSkinTones = root.Q<VisualElement>("embark-skintones");
+
+            embarkSecFace = root.Q<Label>("embark-sec-face");
+            embarkLblEyes = root.Q<Label>("embark-lbl-eyes");
+            embarkEyesPrev = root.Q<Button>("embark-eyes-prev");
+            embarkEyesLabel = root.Q<Label>("embark-eyes-label");
+            embarkEyesNext = root.Q<Button>("embark-eyes-next");
+            embarkLblEyebrows = root.Q<Label>("embark-lbl-eyebrows");
+            embarkEyebrowsPrev = root.Q<Button>("embark-eyebrows-prev");
+            embarkEyebrowsLabel = root.Q<Label>("embark-eyebrows-label");
+            embarkEyebrowsNext = root.Q<Button>("embark-eyebrows-next");
 
             embarkSecHair = root.Q<Label>("embark-sec-hair");
             embarkLblHairStyle = root.Q<Label>("embark-lbl-hairstyle");
@@ -539,24 +543,18 @@ namespace ShiftingWinds
             embarkHairNext = root.Q<Button>("embark-hair-next");
             embarkLblHairColor = root.Q<Label>("embark-lbl-haircolor");
             embarkHairColors = root.Q<VisualElement>("embark-haircolors");
-            embarkLblFacialHair = root.Q<Label>("embark-lbl-facialhair");
-            embarkBeardPrev = root.Q<Button>("embark-beard-prev");
-            embarkBeardLabel = root.Q<Label>("embark-beard-label");
-            embarkBeardNext = root.Q<Button>("embark-beard-next");
-
-            embarkSecFace = root.Q<Label>("embark-sec-face");
-            embarkLblFaceDetail = root.Q<Label>("embark-lbl-facedetail");
-            embarkDetailPrev = root.Q<Button>("embark-detail-prev");
-            embarkDetailLabel = root.Q<Label>("embark-detail-label");
-            embarkDetailNext = root.Q<Button>("embark-detail-next");
 
             embarkSecOutfit = root.Q<Label>("embark-sec-outfit");
-            embarkLblOutfit = root.Q<Label>("embark-lbl-outfit");
-            embarkOutfitPrev = root.Q<Button>("embark-outfit-prev");
-            embarkOutfitLabel = root.Q<Label>("embark-outfit-label");
-            embarkOutfitNext = root.Q<Button>("embark-outfit-next");
+            embarkLblTop = root.Q<Label>("embark-lbl-top");
+            embarkTopPrev = root.Q<Button>("embark-top-prev");
+            embarkTopLabel = root.Q<Label>("embark-top-label");
+            embarkTopNext = root.Q<Button>("embark-top-next");
             embarkLblCloth1 = root.Q<Label>("embark-lbl-cloth1");
             embarkCloth1 = root.Q<VisualElement>("embark-cloth1");
+            embarkLblBottom = root.Q<Label>("embark-lbl-bottom");
+            embarkBottomPrev = root.Q<Button>("embark-bottom-prev");
+            embarkBottomLabel = root.Q<Label>("embark-bottom-label");
+            embarkBottomNext = root.Q<Button>("embark-bottom-next");
             embarkLblCloth2 = root.Q<Label>("embark-lbl-cloth2");
             embarkCloth2 = root.Q<VisualElement>("embark-cloth2");
 

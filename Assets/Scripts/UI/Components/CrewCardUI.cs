@@ -83,15 +83,16 @@ namespace ShiftingWinds
             else
                 Root.RemoveFromClassList("selected");
 
-            bool hasPortrait = crew.Definition != null && crew.Definition.portrait != null;
+            Sprite portraitSpr = crew.PortraitSprite;
+            bool hasPortrait = portraitSpr != null;
             if (PortraitBox != null)
-                PortraitBox.style.backgroundColor = crew.Definition != null ? crew.Definition.placeholderColor : Color.clear;
+                PortraitBox.style.backgroundColor = hasPortrait ? Color.clear : (crew.Definition != null ? crew.Definition.placeholderColor : Color.clear);
             if (Portrait != null)
-                Portrait.sprite = hasPortrait ? crew.Definition.portrait : null;
+                Portrait.sprite = portraitSpr;
             if (Initials != null)
             {
                 Initials.style.display = hasPortrait ? DisplayStyle.None : DisplayStyle.Flex;
-                Initials.text = crew.Definition != null ? crew.Definition.Initials : "?";
+                Initials.text = crew.Initials;
                 Initials.style.color = GameUIController.GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
             }
 

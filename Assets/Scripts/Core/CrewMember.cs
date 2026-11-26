@@ -72,7 +72,10 @@ namespace ShiftingWinds
                 BaseFaith = definition.faith;
                 BaseMaxHealth = definition.maxHealth;
                 if (definition.appearance != null)
+                {
                     Appearance = definition.appearance.Clone();
+                    Appearance.EnsureValidParts(library);
+                }
                 else
                     Appearance = CrewAppearance.CreateRandom(library);
             }

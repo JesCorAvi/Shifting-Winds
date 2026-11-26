@@ -95,10 +95,11 @@ namespace ShiftingWinds.Editor
         private readonly string[] charCategoryLabels = new string[]
         {
             "Peinados",
-            "Vello Facial / Barbas",
-            "Cicatrices y Accesorios",
-            "Atuendos y Ropas",
-            "Tipos de Cuerpo",
+            "Ojos",
+            "Cejas",
+            "Ropa Arriba",
+            "Ropa Abajo",
+            "Cuerpo Base",
             "Paletas y Nombres"
         };
         private Vector2 charScroll;
@@ -2286,18 +2287,21 @@ private void DrawMapCanvasTab()
                     DrawPartList("Peinados Disponibles", charLib.hairStyles, "custom.hair.");
                     break;
                 case 1:
-                    DrawPartList("Vello Facial y Barbas", charLib.facialHairs, "custom.facial.");
+                    DrawPartList("Ojos Disponibles", charLib.eyes, "custom.eyes.");
                     break;
                 case 2:
-                    DrawPartList("Detalles, Cicatrices y Accesorios", charLib.faceDetails, "custom.detail.");
+                    DrawPartList("Cejas Disponibles", charLib.eyebrows, "custom.eyebrows.");
                     break;
                 case 3:
-                    DrawPartList("Atuendos y Vestimentas", charLib.outfits, "custom.outfit.");
+                    DrawPartList("Ropa Arriba", charLib.topOutfits, "custom.top.");
                     break;
                 case 4:
-                    DrawPartList("Tipos de Cuerpo", charLib.bodyTypes, "custom.body.");
+                    DrawPartList("Ropa Abajo", charLib.bottomOutfits, "custom.bottom.");
                     break;
                 case 5:
+                    DrawPartList("Cuerpo Base", charLib.bodyTypes, "custom.body.");
+                    break;
+                case 6:
                     DrawColorsAndNames();
                     break;
             }

@@ -57,17 +57,17 @@ namespace ShiftingWinds
             if (charEditorLblFirstName != null) charEditorLblFirstName.text = Localization.T("custom.editor.firstname");
             if (charEditorLblSurname != null) charEditorLblSurname.text = Localization.T("custom.editor.surname");
             if (charEditorSecBody != null) charEditorSecBody.text = Localization.T("custom.editor.body_section");
-            if (charEditorLblBody != null) charEditorLblBody.text = Localization.T("custom.editor.body_type");
             if (charEditorLblSkinTone != null) charEditorLblSkinTone.text = Localization.T("custom.editor.skin_tone");
+            if (charEditorSecFace != null) charEditorSecFace.text = Localization.T("custom.editor.face_section");
+            if (charEditorLblEyes != null) charEditorLblEyes.text = Localization.T("custom.editor.eyes");
+            if (charEditorLblEyebrows != null) charEditorLblEyebrows.text = Localization.T("custom.editor.eyebrows");
             if (charEditorSecHair != null) charEditorSecHair.text = Localization.T("custom.editor.hair_section");
             if (charEditorLblHairStyle != null) charEditorLblHairStyle.text = Localization.T("custom.editor.hair_style");
             if (charEditorLblHairColor != null) charEditorLblHairColor.text = Localization.T("custom.editor.hair_color");
-            if (charEditorLblFacialHair != null) charEditorLblFacialHair.text = Localization.T("custom.editor.facial_hair");
-            if (charEditorSecFace != null) charEditorSecFace.text = Localization.T("custom.editor.face_section");
-            if (charEditorLblFaceDetail != null) charEditorLblFaceDetail.text = Localization.T("custom.editor.face_detail");
             if (charEditorSecOutfit != null) charEditorSecOutfit.text = Localization.T("custom.editor.outfit_section");
-            if (charEditorLblOutfit != null) charEditorLblOutfit.text = Localization.T("custom.editor.outfit");
+            if (charEditorLblTop != null) charEditorLblTop.text = Localization.T("custom.editor.top_outfit");
             if (charEditorLblCloth1 != null) charEditorLblCloth1.text = Localization.T("custom.editor.cloth_primary");
+            if (charEditorLblBottom != null) charEditorLblBottom.text = Localization.T("custom.editor.bottom_outfit");
             if (charEditorLblCloth2 != null) charEditorLblCloth2.text = Localization.T("custom.editor.cloth_secondary");
 
             // Localización Modal Expedición Inicial
@@ -86,19 +86,30 @@ namespace ShiftingWinds
             if (embarkSecTraits != null) embarkSecTraits.text = Localization.T("embark.traits_section");
             if (embarkTraitsDesc != null) embarkTraitsDesc.text = Localization.T("embark.traits_hint");
             if (embarkSecBody != null) embarkSecBody.text = Localization.T("custom.editor.body_section");
-            if (embarkLblBody != null) embarkLblBody.text = Localization.T("custom.editor.body_type");
             if (embarkLblSkinTone != null) embarkLblSkinTone.text = Localization.T("custom.editor.skin_tone");
+            if (embarkSecFace != null) embarkSecFace.text = Localization.T("custom.editor.face_section");
+            if (embarkLblEyes != null) embarkLblEyes.text = Localization.T("custom.editor.eyes");
+            if (embarkLblEyebrows != null) embarkLblEyebrows.text = Localization.T("custom.editor.eyebrows");
             if (embarkSecHair != null) embarkSecHair.text = Localization.T("custom.editor.hair_section");
             if (embarkLblHairStyle != null) embarkLblHairStyle.text = Localization.T("custom.editor.hair_style");
             if (embarkLblHairColor != null) embarkLblHairColor.text = Localization.T("custom.editor.hair_color");
-            if (embarkLblFacialHair != null) embarkLblFacialHair.text = Localization.T("custom.editor.facial_hair");
-            if (embarkSecFace != null) embarkSecFace.text = Localization.T("custom.editor.face_section");
-            if (embarkLblFaceDetail != null) embarkLblFaceDetail.text = Localization.T("custom.editor.face_detail");
             if (embarkSecOutfit != null) embarkSecOutfit.text = Localization.T("custom.editor.outfit_section");
-            if (embarkLblOutfit != null) embarkLblOutfit.text = Localization.T("custom.editor.outfit");
+            if (embarkLblTop != null) embarkLblTop.text = Localization.T("custom.editor.top_outfit");
             if (embarkLblCloth1 != null) embarkLblCloth1.text = Localization.T("custom.editor.cloth_primary");
+            if (embarkLblBottom != null) embarkLblBottom.text = Localization.T("custom.editor.bottom_outfit");
             if (embarkLblCloth2 != null) embarkLblCloth2.text = Localization.T("custom.editor.cloth_secondary");
             if (embarkLaunchBtn != null) embarkLaunchBtn.text = Localization.T("embark.launch");
+
+            editorSkinPicker?.UpdateLocalization();
+            editorHairPicker?.UpdateLocalization();
+            editorTopColorPicker?.UpdateLocalization();
+            editorBottomColorPicker?.UpdateLocalization();
+            embarkSkinPicker?.UpdateLocalization();
+            embarkHairPicker?.UpdateLocalization();
+            embarkTopColorPicker?.UpdateLocalization();
+            embarkBottomColorPicker?.UpdateLocalization();
+            if (IsOpen(characterEditorModal)) UpdateEditorControls();
+            if (IsOpen(embarkModal)) { UpdateEmbarkControls(); UpdateEmbarkTabHeaders(); }
             if (carnetCloseBottom != null) carnetCloseBottom.text = Localization.T("ui.carnet.close");
             if (carnetHungerLabel != null) carnetHungerLabel.text = Localization.T("ui.carnet.hunger");
             if (carnetEnergyLabel != null) carnetEnergyLabel.text = Localization.T("ui.carnet.energy");

@@ -40,12 +40,18 @@ namespace ShiftingWinds
         private VisualElement embarkTraitsContainer;
 
         private Label embarkSecBody;
-        private Label embarkLblBody;
-        private Button embarkBodyPrev;
-        private Label embarkBodyLabel;
-        private Button embarkBodyNext;
         private Label embarkLblSkinTone;
         private VisualElement embarkSkinTones;
+
+        private Label embarkSecFace;
+        private Label embarkLblEyes;
+        private Button embarkEyesPrev;
+        private Label embarkEyesLabel;
+        private Button embarkEyesNext;
+        private Label embarkLblEyebrows;
+        private Button embarkEyebrowsPrev;
+        private Label embarkEyebrowsLabel;
+        private Button embarkEyebrowsNext;
 
         private Label embarkSecHair;
         private Label embarkLblHairStyle;
@@ -54,24 +60,18 @@ namespace ShiftingWinds
         private Button embarkHairNext;
         private Label embarkLblHairColor;
         private VisualElement embarkHairColors;
-        private Label embarkLblFacialHair;
-        private Button embarkBeardPrev;
-        private Label embarkBeardLabel;
-        private Button embarkBeardNext;
-
-        private Label embarkSecFace;
-        private Label embarkLblFaceDetail;
-        private Button embarkDetailPrev;
-        private Label embarkDetailLabel;
-        private Button embarkDetailNext;
 
         private Label embarkSecOutfit;
-        private Label embarkLblOutfit;
-        private Button embarkOutfitPrev;
-        private Label embarkOutfitLabel;
-        private Button embarkOutfitNext;
+        private Label embarkLblTop;
+        private Button embarkTopPrev;
+        private Label embarkTopLabel;
+        private Button embarkTopNext;
         private Label embarkLblCloth1;
         private VisualElement embarkCloth1;
+        private Label embarkLblBottom;
+        private Button embarkBottomPrev;
+        private Label embarkBottomLabel;
+        private Button embarkBottomNext;
         private Label embarkLblCloth2;
         private VisualElement embarkCloth2;
 
@@ -84,6 +84,17 @@ namespace ShiftingWinds
         private string[] embarkFirstNames = new string[3];
         private string[] embarkSurnames = new string[3];
         private List<TraitDefinition>[] embarkTraits = new List<TraitDefinition>[3];
+
+        private readonly CrewColorPickerGroup embarkColorPickers = new CrewColorPickerGroup();
+        private CrewColorPickerUI embarkSkinPicker;
+        private CrewColorPickerUI embarkHairPicker;
+        private CrewColorPickerUI embarkTopColorPicker;
+        private CrewColorPickerUI embarkBottomColorPicker;
+
+        private Texture2D liveEmbarkPortraitTex;
+        private Sprite liveEmbarkPortraitSprite;
+        private Texture2D liveEmbarkTokenTex;
+        private Sprite liveEmbarkTokenSprite;
 
         private static readonly string[] RandomShipNamesEs = new string[]
         {
@@ -130,7 +141,7 @@ namespace ShiftingWinds
                 return;
 
             GameState state = controller.State;
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
 
             while (state.Crew.Count < 3)
             {
@@ -153,6 +164,8 @@ namespace ShiftingWinds
                     embarkAppearances[i] = c.Appearance.Clone();
                 else
                     embarkAppearances[i] = CrewAppearance.CreateRandom(lib);
+
+                embarkAppearances[i].EnsureValidParts(lib);
 
                 var generatedName = lib != null ? lib.GenerateRandomName() : (firstName: "Tripulante", surname: "");
                 string fName = !string.IsNullOrWhiteSpace(c.CustomFirstName) && c.CustomFirstName != "Tripulante"
@@ -203,8 +216,8 @@ namespace ShiftingWinds
             BuildEmbarkPalettes();
             BuildEmbarkTraitChips();
             UpdateEmbarkControls();
-            UpdateEmbarkPreview();
             UpdateEmbarkTabHeaders();
+            UpdateEmbarkPreview();
         }
 
         private void BuildEmbarkTraitChips()
@@ -270,144 +283,116 @@ namespace ShiftingWinds
 
         private void UpdateEmbarkControls()
         {
-            if (embarkAppearances[currentEmbarkIndex] == null) return;
-            CrewAppearance app = embarkAppearances[currentEmbarkIndex];
-
-            var bodyOpts = GetBodyOptions();
-            if (embarkBodyLabel != null)
-            {
-                int bIdx = bodyOpts.FindIndex(o => o.id == app.bodyTypeId);
-                string key = bIdx >= 0 ? bodyOpts[bIdx].displayNameKey : "custom.body.standard";
-                embarkBodyLabel.text = Localization.T(key);
-            }
-
-            var hairOpts = GetHairOptions();
-            if (embarkHairLabel != null)
-            {
-                app.hairStyleIndex = Mathf.Clamp(app.hairStyleIndex, 0, hairOpts.Count - 1);
-                embarkHairLabel.text = Localization.T(hairOpts[app.hairStyleIndex].displayNameKey);
-                app.hairStyleId = hairOpts[app.hairStyleIndex].id;
-            }
-
-            var beardOpts = GetBeardOptions();
-            if (embarkBeardLabel != null)
-            {
-                app.facialHairIndex = Mathf.Clamp(app.facialHairIndex, 0, beardOpts.Count - 1);
-                embarkBeardLabel.text = Localization.T(beardOpts[app.facialHairIndex].displayNameKey);
-                app.facialHairId = beardOpts[app.facialHairIndex].id;
-            }
-
-            var detailOpts = GetDetailOptions();
-            if (embarkDetailLabel != null)
-            {
-                app.faceDetailIndex = Mathf.Clamp(app.faceDetailIndex, 0, detailOpts.Count - 1);
-                embarkDetailLabel.text = Localization.T(detailOpts[app.faceDetailIndex].displayNameKey);
-                app.faceDetailId = detailOpts[app.faceDetailIndex].id;
-            }
-
-            var outfitOpts = GetOutfitOptions();
-            if (embarkOutfitLabel != null)
-            {
-                app.outfitIndex = Mathf.Clamp(app.outfitIndex, 0, outfitOpts.Count - 1);
-                embarkOutfitLabel.text = Localization.T(outfitOpts[app.outfitIndex].displayNameKey);
-                app.outfitId = outfitOpts[app.outfitIndex].id;
-            }
-        }
-
-        private void StepEmbarkBody(int dir)
-        {
             CrewAppearance app = embarkAppearances[currentEmbarkIndex];
             if (app == null) return;
-            List<CustomizationPartOption> list = GetBodyOptions();
-            if (list == null || list.Count == 0) return;
-            int idx = list.FindIndex(o => o.id == app.bodyTypeId);
-            if (idx < 0) idx = 0;
-            idx = (idx + dir + list.Count) % list.Count;
-            app.bodyTypeId = list[idx].id;
+
+            SyncPartLabel(embarkEyesLabel, GetEyesOptions(), ref app.eyesIndex, ref app.eyesId);
+            SyncPartLabel(embarkEyebrowsLabel, GetEyebrowsOptions(), ref app.eyebrowsIndex, ref app.eyebrowsId);
+            SyncPartLabel(embarkHairLabel, GetHairOptions(), ref app.hairStyleIndex, ref app.hairStyleId);
+            SyncPartLabel(embarkTopLabel, GetTopOptions(), ref app.topIndex, ref app.topId);
+            SyncPartLabel(embarkBottomLabel, GetBottomOptions(), ref app.bottomIndex, ref app.bottomId);
+        }
+
+        private void StepEmbarkEyes(int dir)
+        {
+            CrewAppearance app = embarkAppearances[currentEmbarkIndex];
+            List<CustomizationPartOption> list = GetEyesOptions();
+            if (app == null || list.Count == 0) return;
+            app.eyesIndex = (app.eyesIndex + dir + list.Count) % list.Count;
+            app.eyesId = list[app.eyesIndex].id;
             UpdateEmbarkControls();
             UpdateEmbarkPreview();
-            UpdateEmbarkTabHeaders();
+        }
+
+        private void StepEmbarkEyebrows(int dir)
+        {
+            CrewAppearance app = embarkAppearances[currentEmbarkIndex];
+            List<CustomizationPartOption> list = GetEyebrowsOptions();
+            if (app == null || list.Count == 0) return;
+            app.eyebrowsIndex = (app.eyebrowsIndex + dir + list.Count) % list.Count;
+            app.eyebrowsId = list[app.eyebrowsIndex].id;
+            UpdateEmbarkControls();
+            UpdateEmbarkPreview();
         }
 
         private void StepEmbarkHair(int dir)
         {
             CrewAppearance app = embarkAppearances[currentEmbarkIndex];
-            if (app == null) return;
             List<CustomizationPartOption> list = GetHairOptions();
-            if (list == null || list.Count == 0) return;
+            if (app == null || list.Count == 0) return;
             app.hairStyleIndex = (app.hairStyleIndex + dir + list.Count) % list.Count;
+            app.hairStyleId = list[app.hairStyleIndex].id;
             UpdateEmbarkControls();
             UpdateEmbarkPreview();
-            UpdateEmbarkTabHeaders();
         }
 
-        private void StepEmbarkBeard(int dir)
+        private void StepEmbarkTop(int dir)
         {
             CrewAppearance app = embarkAppearances[currentEmbarkIndex];
-            if (app == null) return;
-            List<CustomizationPartOption> list = GetBeardOptions();
-            if (list == null || list.Count == 0) return;
-            app.facialHairIndex = (app.facialHairIndex + dir + list.Count) % list.Count;
+            List<CustomizationPartOption> list = GetTopOptions();
+            if (app == null || list.Count == 0) return;
+            app.topIndex = (app.topIndex + dir + list.Count) % list.Count;
+            app.topId = list[app.topIndex].id;
             UpdateEmbarkControls();
             UpdateEmbarkPreview();
-            UpdateEmbarkTabHeaders();
         }
 
-        private void StepEmbarkDetail(int dir)
+        private void StepEmbarkBottom(int dir)
         {
             CrewAppearance app = embarkAppearances[currentEmbarkIndex];
-            if (app == null) return;
-            List<CustomizationPartOption> list = GetDetailOptions();
-            if (list == null || list.Count == 0) return;
-            app.faceDetailIndex = (app.faceDetailIndex + dir + list.Count) % list.Count;
+            List<CustomizationPartOption> list = GetBottomOptions();
+            if (app == null || list.Count == 0) return;
+            app.bottomIndex = (app.bottomIndex + dir + list.Count) % list.Count;
+            app.bottomId = list[app.bottomIndex].id;
             UpdateEmbarkControls();
             UpdateEmbarkPreview();
-            UpdateEmbarkTabHeaders();
-        }
-
-        private void StepEmbarkOutfit(int dir)
-        {
-            CrewAppearance app = embarkAppearances[currentEmbarkIndex];
-            if (app == null) return;
-            List<CustomizationPartOption> list = GetOutfitOptions();
-            if (list == null || list.Count == 0) return;
-            app.outfitIndex = (app.outfitIndex + dir + list.Count) % list.Count;
-            UpdateEmbarkControls();
-            UpdateEmbarkPreview();
-            UpdateEmbarkTabHeaders();
         }
 
         private void BuildEmbarkPalettes()
         {
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
-            Color[] skinTones = lib != null && lib.skinTones != null && lib.skinTones.Length > 0 ? lib.skinTones : CrewAppearance.DefaultSkinTones;
-            Color[] hairColors = lib != null && lib.hairColors != null && lib.hairColors.Length > 0 ? lib.hairColors : CrewAppearance.DefaultHairColors;
-            Color[] clothColors = lib != null && lib.clothingColors != null && lib.clothingColors.Length > 0 ? lib.clothingColors : new Color[] { Color.blue, Color.red, Color.green, Color.gray };
-
             CrewAppearance app = embarkAppearances[currentEmbarkIndex];
             if (app == null) return;
 
-            BuildPaletteRow(embarkSkinTones, skinTones, app.skinColor, col => {
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
+            Color[] skinTones = lib != null && lib.skinTones != null && lib.skinTones.Length > 0 ? lib.skinTones : CrewAppearance.DefaultSkinTones;
+            Color[] hairColors = lib != null && lib.hairColors != null && lib.hairColors.Length > 0 ? lib.hairColors : CrewAppearance.DefaultHairColors;
+            Color[] clothColors = lib != null && lib.clothingColors != null && lib.clothingColors.Length > 0 ? lib.clothingColors : DefaultClothingPresets;
+
+            embarkColorPickers.Clear();
+
+            embarkSkinPicker = new CrewColorPickerUI(embarkSkinTones, skinTones, app.skinColor, col =>
+            {
                 app.skinColor = col;
                 UpdateEmbarkPreview();
-                UpdateEmbarkTabHeaders();
-            });
+            }, embarkColorPickers);
 
-            BuildPaletteRow(embarkHairColors, hairColors, app.hairColor, col => {
+            embarkHairPicker = new CrewColorPickerUI(embarkHairColors, hairColors, app.hairColor, col =>
+            {
                 app.hairColor = col;
                 UpdateEmbarkPreview();
-                UpdateEmbarkTabHeaders();
-            });
+            }, embarkColorPickers);
 
-            BuildPaletteRow(embarkCloth1, clothColors, app.outfitPrimaryColor, col => {
+            embarkTopColorPicker = new CrewColorPickerUI(embarkCloth1, clothColors, app.outfitPrimaryColor, col =>
+            {
                 app.outfitPrimaryColor = col;
                 UpdateEmbarkPreview();
-            });
+            }, embarkColorPickers);
 
-            BuildPaletteRow(embarkCloth2, clothColors, app.outfitSecondaryColor, col => {
+            embarkBottomColorPicker = new CrewColorPickerUI(embarkCloth2, clothColors, app.outfitSecondaryColor, col =>
+            {
                 app.outfitSecondaryColor = col;
                 UpdateEmbarkPreview();
-            });
+            }, embarkColorPickers);
+        }
+
+        private void SyncEmbarkPickerColors()
+        {
+            CrewAppearance app = embarkAppearances[currentEmbarkIndex];
+            if (app == null) return;
+            embarkSkinPicker?.SetColor(app.skinColor);
+            embarkHairPicker?.SetColor(app.hairColor);
+            embarkTopColorPicker?.SetColor(app.outfitPrimaryColor);
+            embarkBottomColorPicker?.SetColor(app.outfitSecondaryColor);
         }
 
         private void UpdateEmbarkPreview()
@@ -434,24 +419,35 @@ namespace ShiftingWinds
                     {
                         if (t != null) names.Add(Localization.TraitName(t));
                     }
-                    embarkPreviewTraits.text = string.Join(" • ", names);
+                    embarkPreviewTraits.text = string.Join(" · ", names);
                 }
             }
 
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             if (embarkPreviewPortrait != null)
-                embarkPreviewPortrait.sprite = CharacterSpriteGenerator.GeneratePortrait(app, lib);
+            {
+                embarkPreviewPortrait.sprite = CharacterSpriteGenerator.RenderPortraitLive(
+                    ref liveEmbarkPortraitTex, ref liveEmbarkPortraitSprite, app, lib);
+                embarkPreviewPortrait.MarkDirtyRepaint();
+            }
 
             if (embarkPreviewToken != null)
-                embarkPreviewToken.sprite = CharacterSpriteGenerator.GenerateCharacterToken(app, lib);
+            {
+                embarkPreviewToken.sprite = CharacterSpriteGenerator.RenderTokenLive(
+                    ref liveEmbarkTokenTex, ref liveEmbarkTokenSprite, app, lib);
+                embarkPreviewToken.MarkDirtyRepaint();
+            }
 
-            if (embarkTabImgs[currentEmbarkIndex] != null)
-                embarkTabImgs[currentEmbarkIndex].sprite = embarkPreviewPortrait != null ? embarkPreviewPortrait.sprite : null;
+            if (embarkTabImgs[currentEmbarkIndex] != null && embarkPreviewPortrait != null)
+            {
+                embarkTabImgs[currentEmbarkIndex].sprite = embarkPreviewPortrait.sprite;
+                embarkTabImgs[currentEmbarkIndex].MarkDirtyRepaint();
+            }
         }
 
         private void UpdateEmbarkTabHeaders()
         {
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             for (int i = 0; i < 3; i++)
             {
                 string fn = embarkFirstNames[i];
@@ -482,7 +478,10 @@ namespace ShiftingWinds
 
                 if (embarkTabImgs[i] != null && embarkAppearances[i] != null)
                 {
-                    embarkTabImgs[i].sprite = CharacterSpriteGenerator.GeneratePortrait(embarkAppearances[i], lib);
+                    if (i == currentEmbarkIndex && embarkPreviewPortrait != null && embarkPreviewPortrait.sprite != null)
+                        embarkTabImgs[i].sprite = embarkPreviewPortrait.sprite;
+                    else
+                        embarkTabImgs[i].sprite = CharacterSpriteGenerator.GeneratePortrait(embarkAppearances[i], lib);
                 }
             }
         }
@@ -501,11 +500,12 @@ namespace ShiftingWinds
 
         private void RandomizeEmbarkCurrentCharacter()
         {
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             if (embarkAppearances[currentEmbarkIndex] == null)
                 embarkAppearances[currentEmbarkIndex] = new CrewAppearance();
 
             embarkAppearances[currentEmbarkIndex].Randomize(lib);
+            embarkAppearances[currentEmbarkIndex].EnsureValidParts(lib);
 
             if (lib != null)
             {
@@ -516,7 +516,7 @@ namespace ShiftingWinds
                 embarkSurnames[currentEmbarkIndex] = names.surname;
             }
 
-            // Pick 1-2 random traits
+            // Elegir 1-2 rasgos aleatorios
             if (database != null && database.traits != null && database.traits.Count > 0)
             {
                 List<TraitDefinition> pool = new List<TraitDefinition>(database.traits);
@@ -532,7 +532,7 @@ namespace ShiftingWinds
             }
 
             UpdateEmbarkControls();
-            BuildEmbarkPalettes();
+            SyncEmbarkPickerColors();
             BuildEmbarkTraitChips();
             UpdateEmbarkPreview();
             UpdateEmbarkTabHeaders();
@@ -540,7 +540,7 @@ namespace ShiftingWinds
 
         private void RandomizeEmbarkCurrentName()
         {
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             if (lib != null)
             {
                 var names = lib.GenerateRandomName();
@@ -569,6 +569,7 @@ namespace ShiftingWinds
             if (controller == null || controller.State == null)
                 return;
 
+            embarkColorPickers.CollapseOthers(null);
             GameState state = controller.State;
 
             if (currentEmbarkIndex >= 0 && currentEmbarkIndex < 3)
@@ -583,7 +584,7 @@ namespace ShiftingWinds
                 if (shipNameLabel != null) shipNameLabel.text = state.ShipName;
             }
 
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
 
             for (int i = 0; i < 3 && i < state.Crew.Count; i++)
             {

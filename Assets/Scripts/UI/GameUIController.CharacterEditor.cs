@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
@@ -39,12 +38,18 @@ namespace ShiftingWinds
         private TextField charEditorSurname;
 
         private Label charEditorSecBody;
-        private Label charEditorLblBody;
-        private Button charEditorBodyPrev;
-        private Label charEditorBodyLabel;
-        private Button charEditorBodyNext;
         private Label charEditorLblSkinTone;
         private VisualElement charEditorSkinTones;
+
+        private Label charEditorSecFace;
+        private Label charEditorLblEyes;
+        private Button charEditorEyesPrev;
+        private Label charEditorEyesLabel;
+        private Button charEditorEyesNext;
+        private Label charEditorLblEyebrows;
+        private Button charEditorEyebrowsPrev;
+        private Label charEditorEyebrowsLabel;
+        private Button charEditorEyebrowsNext;
 
         private Label charEditorSecHair;
         private Label charEditorLblHairStyle;
@@ -53,24 +58,18 @@ namespace ShiftingWinds
         private Button charEditorHairNext;
         private Label charEditorLblHairColor;
         private VisualElement charEditorHairColors;
-        private Label charEditorLblFacialHair;
-        private Button charEditorBeardPrev;
-        private Label charEditorBeardLabel;
-        private Button charEditorBeardNext;
-
-        private Label charEditorSecFace;
-        private Label charEditorLblFaceDetail;
-        private Button charEditorDetailPrev;
-        private Label charEditorDetailLabel;
-        private Button charEditorDetailNext;
 
         private Label charEditorSecOutfit;
-        private Label charEditorLblOutfit;
-        private Button charEditorOutfitPrev;
-        private Label charEditorOutfitLabel;
-        private Button charEditorOutfitNext;
+        private Label charEditorLblTop;
+        private Button charEditorTopPrev;
+        private Label charEditorTopLabel;
+        private Button charEditorTopNext;
         private Label charEditorLblCloth1;
         private VisualElement charEditorCloth1;
+        private Label charEditorLblBottom;
+        private Button charEditorBottomPrev;
+        private Label charEditorBottomLabel;
+        private Button charEditorBottomNext;
         private Label charEditorLblCloth2;
         private VisualElement charEditorCloth2;
 
@@ -83,6 +82,19 @@ namespace ShiftingWinds
         private CrewMember editingCrew;
         private CrewAppearance workingAppearance;
         private bool isEditingFromPrompt;
+
+        private readonly CrewColorPickerGroup editorColorPickers = new CrewColorPickerGroup();
+        private CrewColorPickerUI editorSkinPicker;
+        private CrewColorPickerUI editorHairPicker;
+        private CrewColorPickerUI editorTopColorPicker;
+        private CrewColorPickerUI editorBottomColorPicker;
+
+        private Texture2D liveEditorPortraitTex;
+        private Sprite liveEditorPortraitSprite;
+        private Texture2D liveEditorTokenTex;
+        private Sprite liveEditorTokenSprite;
+
+        private CharacterCustomizationLibrary fallbackDefaultLibrary;
 
         #endregion
 
@@ -144,11 +156,13 @@ namespace ShiftingWinds
             editingCrew = crew;
             isEditingFromPrompt = fromPrompt;
 
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             if (crew.Appearance != null)
                 workingAppearance = crew.Appearance.Clone();
             else
                 workingAppearance = CrewAppearance.CreateRandom(lib);
+
+            workingAppearance.EnsureValidParts(lib);
 
             if (charEditorFirstName != null)
                 charEditorFirstName.value = crew.FirstName;
@@ -164,6 +178,8 @@ namespace ShiftingWinds
 
         private void SaveCharacterEditor()
         {
+            editorColorPickers.CollapseOthers(null);
+
             if (editingCrew != null)
             {
                 if (charEditorFirstName != null)
@@ -178,7 +194,7 @@ namespace ShiftingWinds
                     editingCrew.Appearance = new CrewAppearance();
 
                 editingCrew.Appearance.CopyFrom(workingAppearance);
-                CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+                CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
                 editingCrew.InvalidateSpriteCache(lib);
             }
 
@@ -192,6 +208,7 @@ namespace ShiftingWinds
 
         private void CancelCharacterEditor()
         {
+            editorColorPickers.CollapseOthers(null);
             Hide(characterEditorModal);
             editingCrew = null;
 
@@ -201,11 +218,12 @@ namespace ShiftingWinds
 
         private void RandomizeAllInEditor()
         {
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             if (workingAppearance == null)
                 workingAppearance = new CrewAppearance();
 
             workingAppearance.Randomize(lib);
+            workingAppearance.EnsureValidParts(lib);
 
             if (lib != null)
             {
@@ -215,13 +233,13 @@ namespace ShiftingWinds
             }
 
             UpdateEditorControls();
-            BuildEditorPalettes();
+            SyncEditorPickerColors();
             UpdateEditorPreview();
         }
 
         private void RandomizeNameInEditor()
         {
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             if (lib != null)
             {
                 var names = lib.GenerateRandomName();
@@ -233,6 +251,7 @@ namespace ShiftingWinds
 
         private void ResetEditorValues()
         {
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             if (editingCrew != null)
             {
                 if (editingCrew.Appearance != null)
@@ -240,12 +259,14 @@ namespace ShiftingWinds
                 else
                     workingAppearance = new CrewAppearance();
 
+                workingAppearance.EnsureValidParts(lib);
+
                 if (charEditorFirstName != null) charEditorFirstName.value = editingCrew.FirstName;
                 if (charEditorSurname != null) charEditorSurname.value = editingCrew.Surname;
             }
 
             UpdateEditorControls();
-            BuildEditorPalettes();
+            SyncEditorPickerColors();
             UpdateEditorPreview();
         }
 
@@ -263,17 +284,19 @@ namespace ShiftingWinds
         {
             UpdateEditorPreviewText();
 
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             if (charEditorPortrait != null && workingAppearance != null)
             {
-                Sprite portrait = CharacterSpriteGenerator.GeneratePortrait(workingAppearance, lib);
-                charEditorPortrait.sprite = portrait;
+                charEditorPortrait.sprite = CharacterSpriteGenerator.RenderPortraitLive(
+                    ref liveEditorPortraitTex, ref liveEditorPortraitSprite, workingAppearance, lib);
+                charEditorPortrait.MarkDirtyRepaint();
             }
 
             if (charEditorToken != null && workingAppearance != null)
             {
-                Sprite token = CharacterSpriteGenerator.GenerateCharacterToken(workingAppearance, lib);
-                charEditorToken.sprite = token;
+                charEditorToken.sprite = CharacterSpriteGenerator.RenderTokenLive(
+                    ref liveEditorTokenTex, ref liveEditorTokenSprite, workingAppearance, lib);
+                charEditorToken.MarkDirtyRepaint();
             }
 
             if (charEditorPreviewRole != null && editingCrew != null)
@@ -286,156 +309,169 @@ namespace ShiftingWinds
         {
             if (workingAppearance == null) return;
 
-            // Labels de los steppers
-            var bodyOpts = GetBodyOptions();
-            if (charEditorBodyLabel != null)
-            {
-                int bIdx = bodyOpts.FindIndex(o => o.id == workingAppearance.bodyTypeId);
-                string key = bIdx >= 0 ? bodyOpts[bIdx].displayNameKey : "custom.body.standard";
-                charEditorBodyLabel.text = Localization.T(key);
-            }
-
-            var hairOpts = GetHairOptions();
-            if (charEditorHairLabel != null)
-            {
-                workingAppearance.hairStyleIndex = Mathf.Clamp(workingAppearance.hairStyleIndex, 0, hairOpts.Count - 1);
-                charEditorHairLabel.text = Localization.T(hairOpts[workingAppearance.hairStyleIndex].displayNameKey);
-                workingAppearance.hairStyleId = hairOpts[workingAppearance.hairStyleIndex].id;
-            }
-
-            var beardOpts = GetBeardOptions();
-            if (charEditorBeardLabel != null)
-            {
-                workingAppearance.facialHairIndex = Mathf.Clamp(workingAppearance.facialHairIndex, 0, beardOpts.Count - 1);
-                charEditorBeardLabel.text = Localization.T(beardOpts[workingAppearance.facialHairIndex].displayNameKey);
-                workingAppearance.facialHairId = beardOpts[workingAppearance.facialHairIndex].id;
-            }
-
-            var detailOpts = GetDetailOptions();
-            if (charEditorDetailLabel != null)
-            {
-                workingAppearance.faceDetailIndex = Mathf.Clamp(workingAppearance.faceDetailIndex, 0, detailOpts.Count - 1);
-                charEditorDetailLabel.text = Localization.T(detailOpts[workingAppearance.faceDetailIndex].displayNameKey);
-                workingAppearance.faceDetailId = detailOpts[workingAppearance.faceDetailIndex].id;
-            }
-
-            var outfitOpts = GetOutfitOptions();
-            if (charEditorOutfitLabel != null)
-            {
-                workingAppearance.outfitIndex = Mathf.Clamp(workingAppearance.outfitIndex, 0, outfitOpts.Count - 1);
-                charEditorOutfitLabel.text = Localization.T(outfitOpts[workingAppearance.outfitIndex].displayNameKey);
-                workingAppearance.outfitId = outfitOpts[workingAppearance.outfitIndex].id;
-            }
+            SyncPartLabel(charEditorEyesLabel, GetEyesOptions(), ref workingAppearance.eyesIndex, ref workingAppearance.eyesId);
+            SyncPartLabel(charEditorEyebrowsLabel, GetEyebrowsOptions(), ref workingAppearance.eyebrowsIndex, ref workingAppearance.eyebrowsId);
+            SyncPartLabel(charEditorHairLabel, GetHairOptions(), ref workingAppearance.hairStyleIndex, ref workingAppearance.hairStyleId);
+            SyncPartLabel(charEditorTopLabel, GetTopOptions(), ref workingAppearance.topIndex, ref workingAppearance.topId);
+            SyncPartLabel(charEditorBottomLabel, GetBottomOptions(), ref workingAppearance.bottomIndex, ref workingAppearance.bottomId);
         }
 
-        private void StepOption(ref string currentId, int dir, List<CustomizationPartOption> list)
+        private static void SyncPartLabel(Label label, List<CustomizationPartOption> opts, ref int index, ref string id)
         {
-            if (list == null || list.Count == 0) return;
-            string targetId = currentId;
-            int idx = list.FindIndex(o => o.id == targetId);
-            if (idx < 0) idx = 0;
-            idx = (idx + dir + list.Count) % list.Count;
-            currentId = list[idx].id;
-            UpdateEditorControls();
-            UpdateEditorPreview();
+            if (opts == null || opts.Count == 0)
+            {
+                if (label != null) label.text = "-";
+                return;
+            }
+
+            string targetId = id;
+            if (!string.IsNullOrEmpty(targetId))
+            {
+                int found = opts.FindIndex(o => o != null && o.id == targetId);
+                if (found >= 0) index = found;
+            }
+
+            index = Mathf.Clamp(index, 0, opts.Count - 1);
+            id = opts[index].id;
+            if (label != null)
+                label.text = Localization.T(opts[index].displayNameKey);
         }
 
         private void StepOptionIndex(ref int currentIndex, int dir, List<CustomizationPartOption> list)
         {
-            if (list == null || list.Count == 0) return;
+            if (list == null || list.Count == 0 || workingAppearance == null) return;
             currentIndex = (currentIndex + dir + list.Count) % list.Count;
+
+            if (ReferenceEquals(list, GetEyesOptions()))
+                workingAppearance.eyesId = list[currentIndex].id;
+            else if (ReferenceEquals(list, GetEyebrowsOptions()))
+                workingAppearance.eyebrowsId = list[currentIndex].id;
+            else if (ReferenceEquals(list, GetHairOptions()))
+                workingAppearance.hairStyleId = list[currentIndex].id;
+            else if (ReferenceEquals(list, GetTopOptions()))
+                workingAppearance.topId = list[currentIndex].id;
+            else if (ReferenceEquals(list, GetBottomOptions()))
+                workingAppearance.bottomId = list[currentIndex].id;
+
             UpdateEditorControls();
             UpdateEditorPreview();
         }
 
         private void BuildEditorPalettes()
         {
-            CharacterCustomizationLibrary lib = database != null ? database.characterLibrary : null;
+            if (workingAppearance == null) return;
+            CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             Color[] skinTones = lib != null && lib.skinTones != null && lib.skinTones.Length > 0 ? lib.skinTones : CrewAppearance.DefaultSkinTones;
             Color[] hairColors = lib != null && lib.hairColors != null && lib.hairColors.Length > 0 ? lib.hairColors : CrewAppearance.DefaultHairColors;
-            Color[] clothColors = lib != null && lib.clothingColors != null && lib.clothingColors.Length > 0 ? lib.clothingColors : new Color[] { Color.blue, Color.red, Color.green, Color.gray };
+            Color[] clothColors = lib != null && lib.clothingColors != null && lib.clothingColors.Length > 0 ? lib.clothingColors : DefaultClothingPresets;
 
-            BuildPaletteRow(charEditorSkinTones, skinTones, workingAppearance.skinColor, col => {
+            editorColorPickers.Clear();
+
+            editorSkinPicker = new CrewColorPickerUI(charEditorSkinTones, skinTones, workingAppearance.skinColor, col =>
+            {
                 workingAppearance.skinColor = col;
                 UpdateEditorPreview();
-            });
+            }, editorColorPickers);
 
-            BuildPaletteRow(charEditorHairColors, hairColors, workingAppearance.hairColor, col => {
+            editorHairPicker = new CrewColorPickerUI(charEditorHairColors, hairColors, workingAppearance.hairColor, col =>
+            {
                 workingAppearance.hairColor = col;
                 UpdateEditorPreview();
-            });
+            }, editorColorPickers);
 
-            BuildPaletteRow(charEditorCloth1, clothColors, workingAppearance.outfitPrimaryColor, col => {
+            editorTopColorPicker = new CrewColorPickerUI(charEditorCloth1, clothColors, workingAppearance.outfitPrimaryColor, col =>
+            {
                 workingAppearance.outfitPrimaryColor = col;
                 UpdateEditorPreview();
-            });
+            }, editorColorPickers);
 
-            BuildPaletteRow(charEditorCloth2, clothColors, workingAppearance.outfitSecondaryColor, col => {
+            editorBottomColorPicker = new CrewColorPickerUI(charEditorCloth2, clothColors, workingAppearance.outfitSecondaryColor, col =>
+            {
                 workingAppearance.outfitSecondaryColor = col;
                 UpdateEditorPreview();
-            });
+            }, editorColorPickers);
         }
 
-        private void BuildPaletteRow(VisualElement container, Color[] palette, Color selectedCol, System.Action<Color> onSelect)
+        private void SyncEditorPickerColors()
         {
-            if (container == null) return;
-            container.Clear();
+            if (workingAppearance == null) return;
+            editorSkinPicker?.SetColor(workingAppearance.skinColor);
+            editorHairPicker?.SetColor(workingAppearance.hairColor);
+            editorTopColorPicker?.SetColor(workingAppearance.outfitPrimaryColor);
+            editorBottomColorPicker?.SetColor(workingAppearance.outfitSecondaryColor);
+        }
 
-            for (int i = 0; i < palette.Length; i++)
+        private void CleanupCharacterCustomizationVisuals()
+        {
+            editorColorPickers.Clear();
+            embarkColorPickers.Clear();
+
+            if (liveEditorPortraitSprite != null) Object.DestroyImmediate(liveEditorPortraitSprite);
+            if (liveEditorPortraitTex != null) Object.DestroyImmediate(liveEditorPortraitTex);
+            if (liveEditorTokenSprite != null) Object.DestroyImmediate(liveEditorTokenSprite);
+            if (liveEditorTokenTex != null) Object.DestroyImmediate(liveEditorTokenTex);
+
+            if (liveEmbarkPortraitSprite != null) Object.DestroyImmediate(liveEmbarkPortraitSprite);
+            if (liveEmbarkPortraitTex != null) Object.DestroyImmediate(liveEmbarkPortraitTex);
+            if (liveEmbarkTokenSprite != null) Object.DestroyImmediate(liveEmbarkTokenSprite);
+            if (liveEmbarkTokenTex != null) Object.DestroyImmediate(liveEmbarkTokenTex);
+
+            if (fallbackDefaultLibrary != null)
             {
-                Color c = palette[i];
-                Button swatch = new Button();
-                swatch.AddToClassList("char-editor-color-swatch");
-                swatch.style.backgroundColor = c;
-
-                bool isSelected = Vector4.Distance(c, selectedCol) < 0.05f;
-                if (isSelected)
-                    swatch.AddToClassList("selected");
-
-                swatch.clicked += () => {
-                    foreach (VisualElement child in container.Children())
-                        child.RemoveFromClassList("selected");
-                    swatch.AddToClassList("selected");
-                    onSelect?.Invoke(c);
-                };
-
-                container.Add(swatch);
+                Object.DestroyImmediate(fallbackDefaultLibrary);
+                fallbackDefaultLibrary = null;
             }
         }
 
-        private List<CustomizationPartOption> GetBodyOptions()
+        private CharacterCustomizationLibrary ResolveCustomizationLibrary()
         {
-            if (database != null && database.characterLibrary != null && database.characterLibrary.bodyTypes.Count > 0)
-                return database.characterLibrary.bodyTypes;
-            return CharacterCustomizationLibrary.CreateDefault().bodyTypes;
+            if (database != null && database.characterLibrary != null)
+                return database.characterLibrary;
+            if (fallbackDefaultLibrary == null)
+                fallbackDefaultLibrary = CharacterCustomizationLibrary.CreateDefault();
+            return fallbackDefaultLibrary;
+        }
+
+        private static readonly Color[] DefaultClothingPresets = new Color[]
+        {
+            new Color(0.24f, 0.38f, 0.48f, 1f),
+            new Color(0.55f, 0.28f, 0.22f, 1f),
+            new Color(0.35f, 0.45f, 0.30f, 1f),
+            new Color(0.70f, 0.55f, 0.35f, 1f),
+            new Color(0.30f, 0.30f, 0.32f, 1f),
+            new Color(0.58f, 0.48f, 0.62f, 1f),
+            new Color(0.78f, 0.68f, 0.52f, 1f),
+            new Color(0.20f, 0.20f, 0.22f, 1f)
+        };
+
+        private List<CustomizationPartOption> GetEyesOptions()
+        {
+            var lib = ResolveCustomizationLibrary();
+            return lib != null && lib.eyes != null ? lib.eyes : new List<CustomizationPartOption>();
+        }
+
+        private List<CustomizationPartOption> GetEyebrowsOptions()
+        {
+            var lib = ResolveCustomizationLibrary();
+            return lib != null && lib.eyebrows != null ? lib.eyebrows : new List<CustomizationPartOption>();
         }
 
         private List<CustomizationPartOption> GetHairOptions()
         {
-            if (database != null && database.characterLibrary != null && database.characterLibrary.hairStyles.Count > 0)
-                return database.characterLibrary.hairStyles;
-            return CharacterCustomizationLibrary.CreateDefault().hairStyles;
+            var lib = ResolveCustomizationLibrary();
+            return lib != null && lib.hairStyles != null ? lib.hairStyles : new List<CustomizationPartOption>();
         }
 
-        private List<CustomizationPartOption> GetBeardOptions()
+        private List<CustomizationPartOption> GetTopOptions()
         {
-            if (database != null && database.characterLibrary != null && database.characterLibrary.facialHairs.Count > 0)
-                return database.characterLibrary.facialHairs;
-            return CharacterCustomizationLibrary.CreateDefault().facialHairs;
+            var lib = ResolveCustomizationLibrary();
+            return lib != null && lib.topOutfits != null ? lib.topOutfits : new List<CustomizationPartOption>();
         }
 
-        private List<CustomizationPartOption> GetDetailOptions()
+        private List<CustomizationPartOption> GetBottomOptions()
         {
-            if (database != null && database.characterLibrary != null && database.characterLibrary.faceDetails.Count > 0)
-                return database.characterLibrary.faceDetails;
-            return CharacterCustomizationLibrary.CreateDefault().faceDetails;
-        }
-
-        private List<CustomizationPartOption> GetOutfitOptions()
-        {
-            if (database != null && database.characterLibrary != null && database.characterLibrary.outfits.Count > 0)
-                return database.characterLibrary.outfits;
-            return CharacterCustomizationLibrary.CreateDefault().outfits;
+            var lib = ResolveCustomizationLibrary();
+            return lib != null && lib.bottomOutfits != null ? lib.bottomOutfits : new List<CustomizationPartOption>();
         }
 
         private static string BuildTraits(CrewMember crew)

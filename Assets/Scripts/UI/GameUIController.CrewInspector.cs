@@ -91,15 +91,16 @@ namespace ShiftingWinds
             if (inspectorName != null) inspectorName.text = crew.FullName;
             if (inspectorAssignment != null) inspectorAssignment.text = crew.AssignmentLabel;
 
-            bool hasPortrait = crew.Definition != null && crew.Definition.portrait != null;
+            Sprite portraitSpr = crew.PortraitSprite;
+            bool hasPortrait = portraitSpr != null;
             if (inspectorPortraitBox != null)
-                inspectorPortraitBox.style.backgroundColor = crew.Definition != null ? crew.Definition.placeholderColor : Color.clear;
+                inspectorPortraitBox.style.backgroundColor = hasPortrait ? Color.clear : (crew.Definition != null ? crew.Definition.placeholderColor : Color.clear);
             if (inspectorPortrait != null)
-                inspectorPortrait.sprite = hasPortrait ? crew.Definition.portrait : null;
+                inspectorPortrait.sprite = portraitSpr;
             if (inspectorInitials != null)
             {
                 inspectorInitials.style.display = hasPortrait ? DisplayStyle.None : DisplayStyle.Flex;
-                inspectorInitials.text = crew.Definition != null ? crew.Definition.Initials : "?";
+                inspectorInitials.text = crew.Initials;
                 inspectorInitials.style.color = GetContrastColor(crew.Definition != null ? crew.Definition.placeholderColor : Color.white);
             }
 

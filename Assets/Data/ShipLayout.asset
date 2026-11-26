@@ -17,7 +17,7 @@ MonoBehaviour:
   hullWorldSize: {x: 41.93, y: 31.16}
   shipUiSize: {x: 1200, y: 892}
   roomUiSize: {x: 138, y: 72}
-  crewTokenUiSize: {x: 40, y: 60}
+  crewTokenUiSize: {x: 38, y: 62}
   panelScale: 1
   slotPositions:
   - {x: -1080.5, y: -806}

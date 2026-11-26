@@ -37,19 +37,31 @@ namespace ShiftingWinds
     [CreateAssetMenu(menuName = "Shifting Winds/Character Customization Library", fileName = "CharacterCustomizationLibrary")]
     public class CharacterCustomizationLibrary : ScriptableObject
     {
-        [Header("Tipos de Cuerpo")]
+        [Header("Tipos de Cuerpo / Base")]
         public List<CustomizationPartOption> bodyTypes = new List<CustomizationPartOption>();
+
+        [Header("Ojos")]
+        public List<CustomizationPartOption> eyes = new List<CustomizationPartOption>();
+
+        [Header("Cejas")]
+        public List<CustomizationPartOption> eyebrows = new List<CustomizationPartOption>();
 
         [Header("Peinados")]
         public List<CustomizationPartOption> hairStyles = new List<CustomizationPartOption>();
 
-        [Header("Vello Facial / Barbas")]
+        [Header("Ropa Superior (Arriba)")]
+        public List<CustomizationPartOption> topOutfits = new List<CustomizationPartOption>();
+
+        [Header("Ropa Inferior (Abajo)")]
+        public List<CustomizationPartOption> bottomOutfits = new List<CustomizationPartOption>();
+
+        [Header("Vello Facial / Barbas (Legacy)")]
         public List<CustomizationPartOption> facialHairs = new List<CustomizationPartOption>();
 
-        [Header("Detalles Faciales (Cicatrices, Parches, Gafas)")]
+        [Header("Detalles Faciales (Legacy)")]
         public List<CustomizationPartOption> faceDetails = new List<CustomizationPartOption>();
 
-        [Header("Atuendos / Ropas")]
+        [Header("Atuendos / Ropas (Legacy)")]
         public List<CustomizationPartOption> outfits = new List<CustomizationPartOption>();
 
         [Header("Paletas de Color")]
@@ -111,62 +123,61 @@ namespace ShiftingWinds
         {
             CharacterCustomizationLibrary lib = ScriptableObject.CreateInstance<CharacterCustomizationLibrary>();
 
-            // Tipos de cuerpo
             lib.bodyTypes = new List<CustomizationPartOption>
             {
-                new CustomizationPartOption("standard", "custom.body.standard", 0),
-                new CustomizationPartOption("slender", "custom.body.slender", 1),
-                new CustomizationPartOption("muscular", "custom.body.muscular", 2),
-                new CustomizationPartOption("heavy", "custom.body.heavy", 3)
+                new CustomizationPartOption("standard", "custom.body.standard", 0) { tintWithColor = true }
             };
 
-            // Peinados (10 opciones variadas)
+            lib.eyes = new List<CustomizationPartOption>();
+            for (int i = 1; i <= 7; i++)
+            {
+                lib.eyes.Add(new CustomizationPartOption($"ojos_{i:00}", $"custom.eyes.{i:00}", i - 1) { tintWithColor = false });
+            }
+
+            lib.eyebrows = new List<CustomizationPartOption>();
+            for (int i = 1; i <= 7; i++)
+            {
+                lib.eyebrows.Add(new CustomizationPartOption($"cejas_{i:00}", $"custom.eyebrows.{i:00}", i - 1) { tintWithColor = false });
+            }
+
             lib.hairStyles = new List<CustomizationPartOption>
             {
-                new CustomizationPartOption("bald", "custom.hair.bald", 0),
-                new CustomizationPartOption("short_01", "custom.hair.short", 1),
-                new CustomizationPartOption("messy", "custom.hair.messy", 2),
-                new CustomizationPartOption("ponytail", "custom.hair.ponytail", 3),
-                new CustomizationPartOption("shaved_sides", "custom.hair.shaved", 4),
-                new CustomizationPartOption("braids", "custom.hair.braids", 5),
-                new CustomizationPartOption("long_wild", "custom.hair.long", 6),
-                new CustomizationPartOption("mohawk", "custom.hair.mohawk", 7),
-                new CustomizationPartOption("topknot", "custom.hair.topknot", 8),
-                new CustomizationPartOption("dreadlocks", "custom.hair.dreads", 9)
+                new CustomizationPartOption("bald", "custom.hair.bald", 0) { tintWithColor = true }
             };
+            for (int i = 1; i <= 9; i++)
+            {
+                lib.hairStyles.Add(new CustomizationPartOption($"pelo_{i:00}", $"custom.hair.{i:00}", i) { tintWithColor = true });
+            }
 
-            // Barbas / Vello Facial
+            lib.topOutfits = new List<CustomizationPartOption>();
+            for (int i = 1; i <= 4; i++)
+            {
+                lib.topOutfits.Add(new CustomizationPartOption($"ropaarriba_{i:00}", $"custom.top.{i:00}", i - 1) { tintWithColor = true });
+            }
+
+            lib.bottomOutfits = new List<CustomizationPartOption>();
+            for (int i = 1; i <= 4; i++)
+            {
+                lib.bottomOutfits.Add(new CustomizationPartOption($"ropaabajo_{i:00}", $"custom.bottom.{i:00}", i - 1) { tintWithColor = true });
+            }
+
+            // Legacy lists preserved for save compatibility
             lib.facialHairs = new List<CustomizationPartOption>
             {
-                new CustomizationPartOption("none", "custom.facial.none", 0),
-                new CustomizationPartOption("stubble", "custom.facial.stubble", 1),
-                new CustomizationPartOption("full_beard", "custom.facial.full_beard", 2),
-                new CustomizationPartOption("goatee", "custom.facial.goatee", 3),
-                new CustomizationPartOption("mustache", "custom.facial.mustache", 4),
-                new CustomizationPartOption("braided_beard", "custom.facial.braided", 5)
+                new CustomizationPartOption("none", "custom.facial.none", 0)
             };
 
-            // Detalles Faciales (temática post-apocalíptica)
             lib.faceDetails = new List<CustomizationPartOption>
             {
-                new CustomizationPartOption("none", "custom.detail.none", 0),
-                new CustomizationPartOption("eyepatch", "custom.detail.eyepatch", 1),
-                new CustomizationPartOption("eye_scar", "custom.detail.eye_scar", 2),
-                new CustomizationPartOption("cross_scar", "custom.detail.cross_scar", 3),
-                new CustomizationPartOption("pilot_goggles", "custom.detail.goggles", 4),
-                new CustomizationPartOption("war_paint", "custom.detail.war_paint", 5),
-                new CustomizationPartOption("dust_mask", "custom.detail.dust_mask", 6)
+                new CustomizationPartOption("none", "custom.detail.none", 0)
             };
 
-            // Atuendos
             lib.outfits = new List<CustomizationPartOption>
             {
                 new CustomizationPartOption("pilot_tunic", "custom.outfit.pilot", 0),
                 new CustomizationPartOption("mechanic_overalls", "custom.outfit.mechanic", 1),
                 new CustomizationPartOption("nomad_robes", "custom.outfit.nomad", 2),
-                new CustomizationPartOption("sailor_coat", "custom.outfit.sailor", 3),
-                new CustomizationPartOption("scrap_armor", "custom.outfit.scrap", 4),
-                new CustomizationPartOption("wanderer_vest", "custom.outfit.wanderer", 5)
+                new CustomizationPartOption("sailor_coat", "custom.outfit.sailor", 3)
             };
 
             return lib;

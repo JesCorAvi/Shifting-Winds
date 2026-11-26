@@ -518,6 +518,7 @@ namespace ShiftingWinds
                     if (sc.appearance != null)
                     {
                         c.Appearance = sc.appearance.Clone();
+                        c.Appearance.EnsureValidParts(library);
                     }
 
                     c.CustomTraits.Clear();

@@ -157,21 +157,21 @@ namespace ShiftingWinds
             if (charEditorSurname != null)
                 charEditorSurname.RegisterValueChangedCallback(evt => UpdateEditorPreviewText());
 
-            // Steppers
-            if (charEditorBodyPrev != null) charEditorBodyPrev.clicked += () => StepOption(ref workingAppearance.bodyTypeId, -1, GetBodyOptions());
-            if (charEditorBodyNext != null) charEditorBodyNext.clicked += () => StepOption(ref workingAppearance.bodyTypeId, 1, GetBodyOptions());
+            // Steppers de apariencia modular
+            if (charEditorEyesPrev != null) charEditorEyesPrev.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.eyesIndex, -1, GetEyesOptions()); };
+            if (charEditorEyesNext != null) charEditorEyesNext.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.eyesIndex, 1, GetEyesOptions()); };
 
-            if (charEditorHairPrev != null) charEditorHairPrev.clicked += () => StepOptionIndex(ref workingAppearance.hairStyleIndex, -1, GetHairOptions());
-            if (charEditorHairNext != null) charEditorHairNext.clicked += () => StepOptionIndex(ref workingAppearance.hairStyleIndex, 1, GetHairOptions());
+            if (charEditorEyebrowsPrev != null) charEditorEyebrowsPrev.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.eyebrowsIndex, -1, GetEyebrowsOptions()); };
+            if (charEditorEyebrowsNext != null) charEditorEyebrowsNext.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.eyebrowsIndex, 1, GetEyebrowsOptions()); };
 
-            if (charEditorBeardPrev != null) charEditorBeardPrev.clicked += () => StepOptionIndex(ref workingAppearance.facialHairIndex, -1, GetBeardOptions());
-            if (charEditorBeardNext != null) charEditorBeardNext.clicked += () => StepOptionIndex(ref workingAppearance.facialHairIndex, 1, GetBeardOptions());
+            if (charEditorHairPrev != null) charEditorHairPrev.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.hairStyleIndex, -1, GetHairOptions()); };
+            if (charEditorHairNext != null) charEditorHairNext.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.hairStyleIndex, 1, GetHairOptions()); };
 
-            if (charEditorDetailPrev != null) charEditorDetailPrev.clicked += () => StepOptionIndex(ref workingAppearance.faceDetailIndex, -1, GetDetailOptions());
-            if (charEditorDetailNext != null) charEditorDetailNext.clicked += () => StepOptionIndex(ref workingAppearance.faceDetailIndex, 1, GetDetailOptions());
+            if (charEditorTopPrev != null) charEditorTopPrev.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.topIndex, -1, GetTopOptions()); };
+            if (charEditorTopNext != null) charEditorTopNext.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.topIndex, 1, GetTopOptions()); };
 
-            if (charEditorOutfitPrev != null) charEditorOutfitPrev.clicked += () => StepOptionIndex(ref workingAppearance.outfitIndex, -1, GetOutfitOptions());
-            if (charEditorOutfitNext != null) charEditorOutfitNext.clicked += () => StepOptionIndex(ref workingAppearance.outfitIndex, 1, GetOutfitOptions());
+            if (charEditorBottomPrev != null) charEditorBottomPrev.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.bottomIndex, -1, GetBottomOptions()); };
+            if (charEditorBottomNext != null) charEditorBottomNext.clicked += () => { if (workingAppearance != null) StepOptionIndex(ref workingAppearance.bottomIndex, 1, GetBottomOptions()); };
 
             if (embarkShipRandom != null)
                 embarkShipRandom.clicked += RandomizeShipName;
@@ -208,20 +208,20 @@ namespace ShiftingWinds
             if (embarkSurname != null)
                 embarkSurname.RegisterValueChangedCallback(evt => OnEmbarkNameInputChanged());
 
-            if (embarkBodyPrev != null) embarkBodyPrev.clicked += () => StepEmbarkBody(-1);
-            if (embarkBodyNext != null) embarkBodyNext.clicked += () => StepEmbarkBody(1);
+            if (embarkEyesPrev != null) embarkEyesPrev.clicked += () => StepEmbarkEyes(-1);
+            if (embarkEyesNext != null) embarkEyesNext.clicked += () => StepEmbarkEyes(1);
+
+            if (embarkEyebrowsPrev != null) embarkEyebrowsPrev.clicked += () => StepEmbarkEyebrows(-1);
+            if (embarkEyebrowsNext != null) embarkEyebrowsNext.clicked += () => StepEmbarkEyebrows(1);
 
             if (embarkHairPrev != null) embarkHairPrev.clicked += () => StepEmbarkHair(-1);
             if (embarkHairNext != null) embarkHairNext.clicked += () => StepEmbarkHair(1);
 
-            if (embarkBeardPrev != null) embarkBeardPrev.clicked += () => StepEmbarkBeard(-1);
-            if (embarkBeardNext != null) embarkBeardNext.clicked += () => StepEmbarkBeard(1);
+            if (embarkTopPrev != null) embarkTopPrev.clicked += () => StepEmbarkTop(-1);
+            if (embarkTopNext != null) embarkTopNext.clicked += () => StepEmbarkTop(1);
 
-            if (embarkDetailPrev != null) embarkDetailPrev.clicked += () => StepEmbarkDetail(-1);
-            if (embarkDetailNext != null) embarkDetailNext.clicked += () => StepEmbarkDetail(1);
-
-            if (embarkOutfitPrev != null) embarkOutfitPrev.clicked += () => StepEmbarkOutfit(-1);
-            if (embarkOutfitNext != null) embarkOutfitNext.clicked += () => StepEmbarkOutfit(1);
+            if (embarkBottomPrev != null) embarkBottomPrev.clicked += () => StepEmbarkBottom(-1);
+            if (embarkBottomNext != null) embarkBottomNext.clicked += () => StepEmbarkBottom(1);
             debugClose.clicked += HideDebug;
             eventContinue.clicked += controller.DismissEvent;
             relationsClose.clicked += HideRelations;

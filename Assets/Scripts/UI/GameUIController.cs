@@ -79,6 +79,7 @@ namespace ShiftingWinds
 
 
         private bool initialized;
+        private GameState subscribedCrewState;
 
         private const int RoomCount = 8;
         private const int CrewCardCount = 5;
@@ -140,10 +141,21 @@ namespace ShiftingWinds
             InitializeExpeditionRopes();
             RefreshMainMenu();
 
-            if (controller != null && controller.State != null)
-            {
-                controller.State.OnCrewRecruited += OnCrewRecruitedHandler;
-            }
+            EnsureCrewRecruitedSubscription();
+        }
+
+        private void EnsureCrewRecruitedSubscription()
+        {
+            GameState current = controller != null ? controller.State : null;
+            if (current == subscribedCrewState)
+                return;
+
+            if (subscribedCrewState != null)
+                subscribedCrewState.OnCrewRecruited -= OnCrewRecruitedHandler;
+
+            subscribedCrewState = current;
+            if (subscribedCrewState != null)
+                subscribedCrewState.OnCrewRecruited += OnCrewRecruitedHandler;
         }
 
         private void OnDestroy()
@@ -151,9 +163,16 @@ namespace ShiftingWinds
             if (controller != null)
                 controller.StateChanged -= Refresh;
 
+            if (subscribedCrewState != null)
+            {
+                subscribedCrewState.OnCrewRecruited -= OnCrewRecruitedHandler;
+                subscribedCrewState = null;
+            }
+
             Localization.LanguageChanged -= OnLanguageChanged;
             SaveSystem.OnGameSaved -= OnGameSavedHandler;
             CloudSpriteGenerator.ClearCache();
+            CleanupCharacterCustomizationVisuals();
             HideAllFishingVisuals();
             DisposeTutorialUI();
             CleanupTopBarHUD();
@@ -346,6 +365,7 @@ namespace ShiftingWinds
             if (!initialized || controller == null || controller.State == null)
                 return;
 
+            EnsureCrewRecruitedSubscription();
             GameState state = controller.State;
 
             UpdateTopBarHUD(state);
@@ -417,6 +437,9 @@ namespace ShiftingWinds
 
             if (IsOpen(lootModal))
                 RefreshLootModal();
+
+            if (!isMainMenuActive && !IsOpen(embarkModal) && !IsOpen(eventModal))
+                CheckPendingCustomization();
         }
 
         public static string FormatCapacityDots(int current, int max)
@@ -440,7 +463,7 @@ namespace ShiftingWinds
 
         private Vector2 TokenSize => layout != null && layout.crewTokenUiSize.x > 1f && layout.crewTokenUiSize.y > 1f
             ? layout.crewTokenUiSize
-            : new Vector2(40f, 60f);
+            : new Vector2(38f, 62f);
 
         private static VisualElement InstantiateRoot(VisualTreeAsset asset, string expectedClass)
         {

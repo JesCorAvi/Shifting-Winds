@@ -27,12 +27,27 @@ namespace ShiftingWinds
         {
             if (x >= 0 && x < width && y >= 0 && y < height)
             {
+                float srcA = color.a / 255f;
+                if (srcA <= 0.001f) return;
+
                 Color32 dest = px[y * width + x];
-                float alpha = color.a / 255f;
-                byte r = (byte)(dest.r * (1f - alpha) + color.r * alpha);
-                byte g = (byte)(dest.g * (1f - alpha) + color.g * alpha);
-                byte b = (byte)(dest.b * (1f - alpha) + color.b * alpha);
-                px[y * width + x] = new Color32(r, g, b, 255);
+                float dstA = dest.a / 255f;
+                float outA = srcA + dstA * (1f - srcA);
+                if (outA <= 0.001f)
+                {
+                    px[y * width + x] = new Color32(0, 0, 0, 0);
+                    return;
+                }
+
+                float r = (color.r * srcA + dest.r * dstA * (1f - srcA)) / outA;
+                float g = (color.g * srcA + dest.g * dstA * (1f - srcA)) / outA;
+                float b = (color.b * srcA + dest.b * dstA * (1f - srcA)) / outA;
+                px[y * width + x] = new Color32(
+                    (byte)Mathf.Clamp(Mathf.RoundToInt(r), 0, 255),
+                    (byte)Mathf.Clamp(Mathf.RoundToInt(g), 0, 255),
+                    (byte)Mathf.Clamp(Mathf.RoundToInt(b), 0, 255),
+                    (byte)Mathf.Clamp(Mathf.RoundToInt(outA * 255f), 0, 255)
+                );
             }
         }
 
