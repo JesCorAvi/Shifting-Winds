@@ -61,19 +61,15 @@ namespace ShiftingWinds.Editor
                 shipLayout.crewTokenScale = 1f;
             EditorUtility.SetDirty(shipLayout);
 
-            TraitDefinition manitas = CreateTrait("Manitas", TraitId.Manitas, "Manitas", "Repara el casco un 50% más rápido en el Taller.", new Color(0.86f, 0.65f, 0.32f));
-            TraitDefinition gymrat = CreateTrait("Gymrat", TraitId.Gymrat, "Gymrat", "Trabaja un 20% más rápido en Cocina y Taller.", new Color(0.55f, 0.76f, 0.42f));
-            TraitDefinition optimista = CreateTrait("Optimista", TraitId.Optimista, "Optimista", "+3 de ánimo cada turno.", new Color(0.95f, 0.80f, 0.35f));
-            TraitDefinition pesimista = CreateTrait("Pesimista", TraitId.Pesimista, "Pesimista", "-3 de ánimo cada turno.", new Color(0.46f, 0.48f, 0.55f));
-            TraitDefinition impulsivo = CreateTrait("Impulsivo", TraitId.Impulsivo, "Impulsivo", "Afectará a eventos y decisiones (Fase 2).", new Color(0.87f, 0.43f, 0.30f));
-            TraitDefinition naturalista = CreateTrait("Naturalista", TraitId.Naturalista, "Naturalista", "Afectará al saqueo en bosques y granjas (Fase 3).", new Color(0.40f, 0.68f, 0.38f));
-            TraitDefinition introvertido = CreateTrait("Introvertido", TraitId.Introvertido, "Introvertido", "Afectará a las relaciones al compartir sala (Fase 2).", new Color(0.48f, 0.55f, 0.70f));
-            TraitDefinition extrovertido = CreateTrait("Extrovertido", TraitId.Extrovertido, "Extrovertido", "Afectará a las relaciones al compartir sala (Fase 2).", new Color(0.82f, 0.56f, 0.72f));
-
-            List<TraitDefinition> allTraits = new List<TraitDefinition>
-            {
-                manitas, gymrat, optimista, pesimista, impulsivo, naturalista, introvertido, extrovertido
-            };
+            List<TraitDefinition> allTraits = CreateAllTraits(
+                out TraitDefinition manitas,
+                out TraitDefinition gymrat,
+                out TraitDefinition optimista,
+                out TraitDefinition pesimista,
+                out TraitDefinition impulsivo,
+                out TraitDefinition naturalista,
+                out TraitDefinition introvertido,
+                out TraitDefinition extrovertido);
 
             RoomDefinition bedsStart = CreateRoom(
                 "Beds_Start", RoomType.Beds, "Camas", "C",
@@ -514,6 +510,149 @@ namespace ShiftingWinds.Editor
             return asset;
         }
 
+        [MenuItem("Shifting Winds/Sincronizar Rasgos y Eventos PDF", priority = 105)]
+        public static void SyncTraitsAndPdfEvents()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogWarning("[ShiftingWinds] Sal de Play Mode antes de sincronizar rasgos y eventos.");
+                return;
+            }
+
+            EnsureFolders();
+
+            string[] obsoleteEventFiles =
+            {
+                "storm", "crate", "signal", "fire", "nightmares", "farm", "stowaway",
+                "loot_clinic", "loot_collapse", "loot_dogs", "loot_generator", "loot_survivor",
+                "danger_raiders", "danger_sandstorm", "danger_storm", "ship_event_014049"
+            };
+
+            foreach (string id in obsoleteEventFiles)
+            {
+                string obsoletePath = $"{DataRoot}/Events/{id}.asset";
+                if (System.IO.File.Exists(obsoletePath))
+                    AssetDatabase.DeleteAsset(obsoletePath);
+            }
+
+            GameDatabase database = CreateOrLoad<GameDatabase>($"{DataRoot}/GameDatabase.asset");
+            database.traits = CreateAllTraits(out _, out _, out _, out _, out _, out _, out _, out _);
+
+            TraitCompatibilityMatrix traitMatrix = CreateOrLoad<TraitCompatibilityMatrix>($"{DataRoot}/TraitCompatibilityMatrix.asset");
+            traitMatrix.SetDefaultCompatibilities();
+            EditorUtility.SetDirty(traitMatrix);
+            database.traitCompatibility = traitMatrix;
+
+            database.events = CreateEventAssets();
+            NormalizeArgumentAsset();
+
+            LocalizationDatabase localization = CreateOrLoad<LocalizationDatabase>($"{DataRoot}/Localization.asset");
+            RefreshLocalizationForTraitsAndEvents(localization);
+            database.localization = localization;
+
+            EditorUtility.SetDirty(database);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log($"[ShiftingWinds] Sincronización completada: {database.traits.Count} rasgos y {database.events.Count} eventos activos.");
+        }
+
+        private static List<TraitDefinition> CreateAllTraits(
+            out TraitDefinition manitas,
+            out TraitDefinition gymrat,
+            out TraitDefinition optimista,
+            out TraitDefinition pesimista,
+            out TraitDefinition impulsivo,
+            out TraitDefinition naturalista,
+            out TraitDefinition introvertido,
+            out TraitDefinition extrovertido)
+        {
+            manitas = CreateTrait("Manitas", TraitId.Manitas, "Manitas", "Repara el casco un 50% más rápido en el Taller.", new Color(0.86f, 0.65f, 0.32f));
+            gymrat = CreateTrait("Gymrat", TraitId.Gymrat, "Gymrat", "Trabaja un 20% más rápido en Cocina y Taller.", new Color(0.55f, 0.76f, 0.42f));
+            optimista = CreateTrait("Optimista", TraitId.Optimista, "Optimista", "+3 de ánimo cada turno.", new Color(0.95f, 0.80f, 0.35f));
+            pesimista = CreateTrait("Pesimista", TraitId.Pesimista, "Pesimista", "-3 de ánimo cada turno.", new Color(0.46f, 0.48f, 0.55f));
+            impulsivo = CreateTrait("Impulsivo", TraitId.Impulsivo, "Impulsivo", "Actúa antes de pensar en los eventos.", new Color(0.87f, 0.43f, 0.30f));
+            naturalista = CreateTrait("Naturalista", TraitId.Naturalista, "Naturalista", "Lee el entorno natural y aprovecha mejor bosques.", new Color(0.40f, 0.68f, 0.38f));
+            introvertido = CreateTrait("Introvertido", TraitId.Introvertido, "Introvertido", "Mantiene la calma en soledad.", new Color(0.48f, 0.55f, 0.70f));
+            extrovertido = CreateTrait("Extrovertido", TraitId.Extrovertido, "Extrovertido", "Crea vínculos rápido y destaca en eventos sociales.", new Color(0.82f, 0.56f, 0.72f));
+
+            return new List<TraitDefinition>
+            {
+                manitas,
+                gymrat,
+                optimista,
+                pesimista,
+                impulsivo,
+                naturalista,
+                introvertido,
+                extrovertido,
+                CreateTrait("Biologo", TraitId.Biologo, "Biólogo", "Identifica flora, hongos y peligros biológicos con facilidad.", new Color(0.35f, 0.75f, 0.55f)),
+                CreateTrait("Nudista", TraitId.Nudista, "Nudista", "Se siente verdaderamente libre sin ataduras ni prejuicios.", new Color(0.92f, 0.70f, 0.55f)),
+                CreateTrait("Canibal", TraitId.Canibal, "Caníbal", "Ha cruzado límites oscuros para sobrevivir al fin del mundo.", new Color(0.66f, 0.18f, 0.20f)),
+                CreateTrait("Autoritario", TraitId.Autoritario, "Autoritario", "Espera obediencia estricta y respeto ante su autoridad.", new Color(0.55f, 0.28f, 0.25f)),
+                CreateTrait("Progresista", TraitId.Progresista, "Progresista", "Valora la cooperación, la apertura y las decisiones compartidas.", new Color(0.30f, 0.68f, 0.85f)),
+                CreateTrait("Endogamo", TraitId.Endogamo, "Endógamo", "Se siente cómodo en círculos cerrados y costumbres endogámicas.", new Color(0.62f, 0.50f, 0.38f)),
+                CreateTrait("Discapacitado", TraitId.Discapacitado, "Discapacitado", "Afronta limitaciones físicas con temple y despierta empatía.", new Color(0.52f, 0.64f, 0.74f)),
+                CreateTrait("Perezoso", TraitId.Perezoso, "Perezoso", "Evita el esfuerzo extra y suele tomar atajos arriesgados.", new Color(0.58f, 0.56f, 0.44f)),
+                CreateTrait("Creyente", TraitId.Creyente, "Creyente", "Encuentra propósito y consuelo espiritual entre las ruinas.", new Color(0.92f, 0.82f, 0.45f)),
+                CreateTrait("Ateo", TraitId.Ateo, "Ateo", "Se apoya en la realidad material y la utilidad práctica.", new Color(0.45f, 0.52f, 0.58f)),
+                CreateTrait("Inmaduro", TraitId.Inmaduro, "Inmaduro", "Se toma las situaciones con ligereza e impulsos infantiles.", new Color(0.88f, 0.55f, 0.75f)),
+                CreateTrait("Madurito", TraitId.Madurito, "Madurito", "Juzga cada situación con la experiencia de los años.", new Color(0.56f, 0.44f, 0.62f)),
+                CreateTrait("Filosofo", TraitId.Filosofo, "Filósofo", "Inspira a los demás reflexionando sobre la vida en los cielos.", new Color(0.46f, 0.60f, 0.84f)),
+                CreateTrait("Cientifico", TraitId.Cientifico, "Científico", "Comprende laboratorios, equipo técnico y material médico.", new Color(0.38f, 0.80f, 0.78f))
+            };
+        }
+
+        private static void NormalizeArgumentAsset()
+        {
+            EventDefinition arg = AssetDatabase.LoadAssetAtPath<EventDefinition>($"{DataRoot}/Events/argument.asset");
+            if (arg == null)
+                return;
+
+            arg.requireInjuredCrew = false;
+            arg.minLivingCrew = 2;
+            arg.category = EventCategory.Ship;
+            arg.navigationState = EventNavigationStateRequirement.Any;
+            EditorUtility.SetDirty(arg);
+        }
+
+        private static void RefreshLocalizationForTraitsAndEvents(LocalizationDatabase localization)
+        {
+            if (localization == null)
+                return;
+
+            if (localization.entries == null)
+                localization.entries = new List<LocalizationEntry>();
+
+            Dictionary<string, LocalizationEntry> byKey = new Dictionary<string, LocalizationEntry>();
+            foreach (LocalizationEntry entry in localization.entries)
+            {
+                if (entry != null && !string.IsNullOrEmpty(entry.key))
+                    byKey[entry.key] = entry;
+            }
+
+            foreach (LocalizationEntry def in Localization.GetDefaultEntries())
+            {
+                if (def == null || string.IsNullOrEmpty(def.key))
+                    continue;
+
+                if (byKey.TryGetValue(def.key, out LocalizationEntry current))
+                {
+                    if (def.key.StartsWith("trait.") || def.key.StartsWith("ui.event.") || def.key.StartsWith("event.effect."))
+                    {
+                        current.english = def.english;
+                        current.spanish = def.spanish;
+                    }
+                }
+                else
+                {
+                    localization.entries.Add(def);
+                    byKey[def.key] = def;
+                }
+            }
+
+            EditorUtility.SetDirty(localization);
+        }
+
         private static List<EventDefinition> CreateEventAssets()
         {
             List<EventDefinition> assets = new List<EventDefinition>();
@@ -524,7 +663,11 @@ namespace ShiftingWinds.Editor
                 if (source == null)
                     continue;
 
-                string path = $"{DataRoot}/Events/{source.eventId}.asset";
+                string path = source.eventId == "relationship_breakup" &&
+                              System.IO.File.Exists($"{DataRoot}/Events/event_014133.asset")
+                    ? $"{DataRoot}/Events/event_014133.asset"
+                    : $"{DataRoot}/Events/{source.eventId}.asset";
+
                 EventDefinition asset = AssetDatabase.LoadAssetAtPath<EventDefinition>(path);
                 if (asset == null)
                 {
@@ -533,6 +676,11 @@ namespace ShiftingWinds.Editor
                 }
                 else
                 {
+                    if (source.category == EventCategory.Loot)
+                    {
+                        EditorUtility.CopySerialized(source, asset);
+                        EditorUtility.SetDirty(asset);
+                    }
                     Object.DestroyImmediate(source);
                 }
 

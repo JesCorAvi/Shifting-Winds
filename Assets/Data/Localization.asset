@@ -2839,3 +2839,558 @@ MonoBehaviour:
     english: 'Notice: Atmospheric pressure fluctuates. Wind shift imminent!'
     spanish: "Aviso: La presi\xF3n atmosf\xE9rica fluct\xFAa. \xA1Giro de vientos
       inminente!"
+  - key: ui.build.bay_subtitle
+    english: Bay {0}
+    spanish: "Bah\xEDa {0}"
+  - key: ui.build.balance_materials
+    english: '{0} / {1}'
+    spanish: '{0} / {1}'
+  - key: ui.build.cat_all
+    english: All
+    spanish: Todas
+  - key: ui.build.cat_living
+    english: Living
+    spanish: Vida
+  - key: ui.build.cat_production
+    english: Production
+    spanish: "Producci\xF3n"
+  - key: ui.build.cat_mind
+    english: Mind
+    spanish: Mente
+  - key: ui.build.cat_order
+    english: Order
+    spanish: Orden
+  - key: ui.build.cat_navigation
+    english: Navigation
+    spanish: "Navegaci\xF3n"
+  - key: ui.build.sec_provides
+    english: WHAT IT PROVIDES
+    spanish: "QU\xC9 APORTA"
+  - key: ui.build.sec_best_with
+    english: BEST WITH
+    spanish: MEJOR CON
+  - key: ui.build.sec_cost
+    english: CONSTRUCTION COST
+    spanish: "COSTE DE CONSTRUCCI\xD3N"
+  - key: ui.build.cost_materials
+    english: 'Materials: {0}'
+    spanish: 'Materiales: {0}'
+  - key: ui.build.cost_remaining
+    english: 'Remaining: {0}'
+    spanish: "Te quedar\xE1n: {0}"
+  - key: ui.build.cost_missing
+    english: 'Missing: {0}'
+    spanish: 'Faltan: {0}'
+  - key: ui.build.badge_built
+    english: BUILT
+    spanish: CONSTRUIDA
+  - key: ui.build.badge_unique_limit
+    english: UNIQUE
+    spanish: "\xDANICA"
+  - key: ui.build.badge_missing
+    english: NEED {0}
+    spanish: FALTAN {0}
+  - key: ui.build.button_confirm
+    english: BUILD ROOM
+    spanish: CONSTRUIR SALA
+  - key: ui.build.reason_no_mats
+    english: Insufficient materials to build ({0} needed)
+    spanish: Materiales insuficientes para construir ({0} necesarios)
+  - key: ui.build.reason_unique_built
+    english: This unique room has already been built on the ship
+    spanish: "Esta sala es \xFAnica y ya est\xE1 construida en el dirigible"
+  - key: ui.build.reason_bay_occupied
+    english: This bay is already occupied
+    spanish: "Esta bah\xEDa ya se encuentra ocupada"
+  - key: ui.map.unexplored_title
+    english: UNKNOWN WATERS
+    spanish: AGUAS INEXPLORADAS
+  - key: ui.map.unexplored_desc
+    english: Unexplored territory. Set sail to this node to reveal its biome, name,
+      and resources.
+    spanish: Territorio inexplorado. Zarpa hacia este nodo para descubrir su bioma,
+      nombre y recursos.
+  - key: ui.map.tooltip.unknown_loot
+    english: Unknown resources (unexplored)
+    spanish: Recursos desconocidos (sin explorar)
+  - key: ui.event.requires_trait_blocked
+    english: Requires {0}
+    spanish: Requiere {0}
+  - key: custom.editor.eyes
+    english: 'Eyes:'
+    spanish: 'Ojos:'
+  - key: custom.editor.eyebrows
+    english: 'Eyebrows:'
+    spanish: 'Cejas:'
+  - key: custom.editor.top_outfit
+    english: 'Top Garment:'
+    spanish: 'Ropa Arriba:'
+  - key: custom.editor.bottom_outfit
+    english: 'Bottom Garment:'
+    spanish: 'Ropa Abajo:'
+  - key: custom.picker.open
+    english: PICK
+    spanish: ELEGIR
+  - key: custom.picker.done
+    english: APPLY
+    spanish: LISTO
+  - key: custom.eyes.01
+    english: Sunglasses
+    spanish: Gafas de Sol
+  - key: custom.eyes.02
+    english: Calm Glasses
+    spanish: Gafas Serenas
+  - key: custom.eyes.03
+    english: Starry Eyes
+    spanish: Ojos Estrellados
+  - key: custom.eyes.04
+    english: Relaxed
+    spanish: Relajados
+  - key: custom.eyes.05
+    english: Dizzy Spiral
+    spanish: Espirales
+  - key: custom.eyes.06
+    english: Dot Eyes
+    spanish: "Bot\xF3n"
+  - key: custom.eyes.07
+    english: Sharp Gaze
+    spanish: Mirada Firme
+  - key: custom.eyebrows.01
+    english: Classic
+    spanish: "Cl\xE1sicas"
+  - key: custom.eyebrows.02
+    english: Notched
+    spanish: Con Corte
+  - key: custom.eyebrows.03
+    english: Pierced
+    spanish: Con Piercing
+  - key: custom.eyebrows.04
+    english: Thick
+    spanish: Gruesas
+  - key: custom.eyebrows.05
+    english: Thin
+    spanish: Finas
+  - key: custom.eyebrows.06
+    english: Straight
+    spanish: Rectas
+  - key: custom.eyebrows.07
+    english: Short
+    spanish: Cortas
+  - key: custom.hair.01
+    english: Spiky Crest
+    spanish: Cresta Puntiaguda
+  - key: custom.hair.02
+    english: Side Ponytail
+    spanish: Coleta Lateral
+  - key: custom.hair.03
+    english: Spiky Crop
+    spanish: Corto Despeinado
+  - key: custom.hair.04
+    english: Layered Fringe
+    spanish: Flequillo Largo
+  - key: custom.hair.05
+    english: Long Curls
+    spanish: Rizos Largos
+  - key: custom.hair.06
+    english: Fluffy Curls
+    spanish: Rizos Cortos
+  - key: custom.hair.07
+    english: Swept Back
+    spanish: "Tup\xE9"
+  - key: custom.hair.08
+    english: Straight Bob
+    spanish: Media Melena
+  - key: custom.hair.09
+    english: Bangs Bob
+    spanish: Melena con Flequillo
+  - key: custom.top.01
+    english: Wolf Tee
+    spanish: Camiseta Lobo
+  - key: custom.top.02
+    english: Open Jacket
+    spanish: Chaqueta Abierta
+  - key: custom.top.03
+    english: Crew Sweater
+    spanish: Sudadera
+  - key: custom.top.04
+    english: Jersey #16
+    spanish: Camiseta 16
+  - key: custom.bottom.01
+    english: Cargo Pants
+    spanish: "Pantal\xF3n Largo"
+  - key: custom.bottom.02
+    english: Belted Slacks
+    spanish: "Pantal\xF3n con Cintur\xF3n"
+  - key: custom.bottom.03
+    english: Laced Shorts
+    spanish: "Pantal\xF3n Corto"
+  - key: custom.bottom.04
+    english: Sport Shorts
+    spanish: Bermudas
+  - key: brig.cannot_assign_imprisoned
+    english: '{0} is confined in the Brig. Release them first.'
+    spanish: "{0} est\xE1 en la C\xE1rcel. Lib\xE9ralo primero."
+  - key: breakdown.cannot_assign_broken
+    english: '{0} is broken and cannot accept workers.'
+    spanish: "{0} est\xE1 averiada y no admite trabajadores."
+  - key: ui.alert.food_near_cap
+    english: 'Notice: Food storage almost full ({0}/{1}).'
+    spanish: "Aviso: Almac\xE9n de comida casi lleno ({0}/{1})."
+  - key: ui.alert.food_full_cap
+    english: 'Alert: Food storage at capacity ({0}/{1}). Excess will be discarded.'
+    spanish: "Alerta: Almac\xE9n de comida al l\xEDmite ({0}/{1}). Se descartar\xE1
+      el exceso."
+  - key: ui.alert.materials_near_cap
+    english: 'Notice: Material storage almost full ({0}/{1}).'
+    spanish: "Aviso: Almac\xE9n de materiales casi lleno ({0}/{1})."
+  - key: ui.alert.materials_full_cap
+    english: 'Alert: Material storage at capacity ({0}/{1}). Excess will be discarded.'
+    spanish: "Alerta: Almac\xE9n de materiales al l\xEDmite ({0}/{1}). Se descartar\xE1
+      el exceso."
+  - key: ui.jobs.hide_add
+    english: "\u25B2 Hide Available Tasks"
+    spanish: "\u25B2 Ocultar Tareas Disponibles"
+  - key: ui.jobs.available_header
+    english: 'BUILT STATIONS ON AIRSHIP:'
+    spanish: 'ESTACIONES CONSTRUIDAS EN EL BARCO:'
+  - key: ui.jobs.all_assigned
+    english: All built tasks assigned
+    spanish: Todas las tareas construidas asignadas
+  - key: ui.jobs.drag_tooltip
+    english: Drag to reorder priority
+    spanish: Arrastra para reordenar la prioridad
+  - key: room.stat.crew_cap
+    english: Crew Capacity
+    spanish: Capacidad de tripulantes
+  - key: room.stat.energy_rest
+    english: Energy Recovery
+    spanish: "Recuperaci\xF3n de energ\xEDa"
+  - key: room.stat.food_prod
+    english: Base Food Production
+    spanish: "Producci\xF3n base de comida"
+  - key: room.stat.food_scaling
+    english: Strength Scaling
+    spanish: Escalado por Fuerza
+  - key: room.stat.hull_repair
+    english: Base Hull Repair
+    spanish: "Reparaci\xF3n base de casco"
+  - key: room.stat.breakdown_fix
+    english: Repair Breakdowns
+    spanish: "Repara aver\xEDas de sala"
+  - key: room.stat.morale_boost
+    english: Morale Recovery
+    spanish: "Recuperaci\xF3n de moral"
+  - key: room.stat.trauma_relief
+    english: Trauma Recovery
+    spanish: Alivio de trauma
+  - key: room.stat.storage_food
+    english: Food Capacity Bonus
+    spanish: "Bono almac\xE9n comida"
+  - key: room.stat.storage_mats
+    english: Material Capacity Bonus
+    spanish: "Bono almac\xE9n materiales"
+  - key: room.stat.int_training
+    english: Intelligence Gain
+    spanish: Estudio de Inteligencia
+  - key: room.stat.str_training
+    english: Strength Gain
+    spanish: Entrenamiento de Fuerza
+  - key: room.stat.brig_contain
+    english: Autonomous Lock
+    spanish: "Anula autonom\xEDa"
+  - key: room.stat.brig_contain_val
+    english: Suppresses disobedience
+    spanish: Suprime desobediencia
+  - key: room.stat.brig_fight_stop
+    english: Rivalry Control
+    spanish: Control de rivales
+  - key: room.stat.brig_fight_stop_val
+    english: Prevents fights & riots
+    spanish: Evita peleas y altercados
+  - key: room.stat.travel_speed
+    english: Air Travel Speed
+    spanish: Velocidad de viaje
+  - key: room.stat.wind_forecast
+    english: Wind Forecast
+    spanish: "Predicci\xF3n de viento"
+  - key: room.stat.faith_rehab
+    english: Critical Faith Rehab
+    spanish: "Rehabilitaci\xF3n de Fe"
+  - key: room.stat.trauma_rehab
+    english: Severe Trauma Rehab
+    spanish: Alivio de Trauma severo
+  - key: room.best.strength
+    english: Strength (SHIFT)
+    spanish: Fuerza (SHIFT)
+  - key: room.best.intelligence
+    english: Intelligence (SHIFT)
+    spanish: Inteligencia (SHIFT)
+  - key: room.best.handy
+    english: Handy trait (+50% repair)
+    spanish: "Rasgo Manitas (+50% reparaci\xF3n)"
+  - key: room.best.gymrat
+    english: Gymrat trait (+20% food)
+    spanish: Rasgo Gymrat (+20% comida)
+  - key: room.best.optimist
+    english: Optimist trait (+Morale)
+    spanish: Rasgo Optimista (+Moral)
+  - key: room.best.counselor
+    english: High Faith / Counseling
+    spanish: "Fe alta / Orientaci\xF3n"
+  - key: hunt.sighting
+    english: Prey sighted in the cloud currents!
+    spanish: "\xA1Presa avistada en las corrientes nubosas!"
+  - key: hunt.aiming
+    english: Aiming harpoon...
+    spanish: "Apuntando arp\xF3n..."
+  - key: hunt.throw
+    english: Harpoon away!
+    spanish: "\xA1Lanzamiento de arp\xF3n!"
+  - key: hunt.hit
+    english: Direct hit! Prey harpooned!
+    spanish: "\xA1Blanco directo! Presa arponada"
+  - key: hunt.miss
+    english: Missed! The harpoon plunged into the clouds.
+    spanish: "\xA1Tiro fallido! El arp\xF3n cay\xF3 al vac\xEDo"
+  - key: hunt.retry
+    english: Preparing next attempt ({0}/{1})...
+    spanish: Preparando nuevo intento ({0}/{1})...
+  - key: hunt.catch_reward
+    english: +{0} Food (Catch prepared)
+    spanish: +{0} Comida (Presa faenada)
+  - key: hunt.exhausted
+    english: The prey escaped into the wind currents.
+    spanish: "La presa escap\xF3 entre las corrientes"
+  - key: trait.Biologo.name
+    english: Biologist
+    spanish: "Bi\xF3logo"
+  - key: trait.Biologo.desc
+    english: Identifies edible flora, fungi, and wildlife hazards.
+    spanish: "Identifica flora, hongos y peligros biol\xF3gicos con facilidad."
+  - key: trait.Nudista.name
+    english: Nudist
+    spanish: Nudista
+  - key: trait.Nudista.desc
+    english: Feels most free without clothes or social constraints.
+    spanish: Se siente verdaderamente libre sin ataduras ni prejuicios.
+  - key: trait.Canibal.name
+    english: Cannibal
+    spanish: "Can\xEDbal"
+  - key: trait.Canibal.desc
+    english: Has crossed dark culinary lines to survive the fall.
+    spanish: "Ha cruzado l\xEDmites oscuros para sobrevivir al fin del mundo."
+  - key: trait.Autoritario.name
+    english: Authoritarian
+    spanish: Autoritario
+  - key: trait.Autoritario.desc
+    english: Expects strict obedience and command presence.
+    spanish: Espera obediencia estricta y respeto ante su autoridad.
+  - key: trait.Progresista.name
+    english: Progressive
+    spanish: Progresista
+  - key: trait.Progresista.desc
+    english: Values cooperation, reform, and shared decisions.
+    spanish: "Valora la cooperaci\xF3n, la apertura y las decisiones compartidas."
+  - key: trait.Endogamo.name
+    english: Inbred
+    spanish: "End\xF3gamo"
+  - key: trait.Endogamo.desc
+    english: Clings to closed-circle customs and tight bloodlines.
+    spanish: "Se siente c\xF3modo en c\xEDrculos cerrados y costumbres endog\xE1micas."
+  - key: trait.Discapacitado.name
+    english: Disabled
+    spanish: Discapacitado
+  - key: trait.Discapacitado.desc
+    english: Faces physical hurdles with resilience and draws unexpected empathy.
+    spanish: "Afronta limitaciones f\xEDsicas con temple y despierta empat\xEDa inesperada."
+  - key: trait.Perezoso.name
+    english: Lazy
+    spanish: Perezoso
+  - key: trait.Perezoso.desc
+    english: Prefers cutting corners and avoids exhausting chores.
+    spanish: Evita el esfuerzo extra y suele tomar atajos arriesgados.
+  - key: trait.Creyente.name
+    english: Believer
+    spanish: Creyente
+  - key: trait.Creyente.desc
+    english: Finds meaning and solace in faith amidst ruins.
+    spanish: "Encuentra prop\xF3sito y consuelo espiritual entre las ruinas."
+  - key: trait.Ateo.name
+    english: Atheist
+    spanish: Ateo
+  - key: trait.Ateo.desc
+    english: Focuses on cold reality and practical craftsmanship.
+    spanish: "Se apoya en la realidad material y la utilidad pr\xE1ctica."
+  - key: trait.Inmaduro.name
+    english: Immature
+    spanish: Inmaduro
+  - key: trait.Inmaduro.desc
+    english: Treats strange situations lightly and chases whims.
+    spanish: Se toma las situaciones con ligereza e impulsos infantiles.
+  - key: trait.Madurito.name
+    english: Mature
+    spanish: Madurito
+  - key: trait.Madurito.desc
+    english: Judges situations with seasoned life experience.
+    spanish: "Juzga cada situaci\xF3n con la experiencia de los a\xF1os."
+  - key: trait.Filosofo.name
+    english: Philosopher
+    spanish: "Fil\xF3sofo"
+  - key: trait.Filosofo.desc
+    english: Inspires others by questioning life above and below the clouds.
+    spanish: "Inspira a los dem\xE1s reflexionando sobre la vida en los cielos."
+  - key: trait.Cientifico.name
+    english: Scientist
+    spanish: "Cient\xEDfico"
+  - key: trait.Cientifico.desc
+    english: Understands old-world labs, gear, and medical kits.
+    spanish: "Comprende laboratorios, equipo t\xE9cnico y material m\xE9dico."
+  - key: event.effect.node_replenish
+    english: Fungus regrows (+1 salvage charge)
+    spanish: Vuelve a crecer (+1 carga de saqueo)
+  - key: log.no_wind_route
+    english: No wind current flows in that direction.
+    spanish: "No hay corriente de viento en esa direcci\xF3n."
+  - key: tutorial.welcome.title
+    english: FLIGHT TRAINING
+    spanish: ENTRENAMIENTO DE VUELO
+  - key: tutorial.welcome.subtitle
+    english: Welcome aboard the Wandering Zephyr!
+    spanish: "\xA1Bienvenido a bordo del C\xE9firo Errante!"
+  - key: tutorial.welcome.desc
+    english: Would you like an interactive guided tour across the ship systems (vital
+      resources, circadian clock, crew autonomy, room bays, and sky map)?
+    spanish: "\xBFDeseas realizar un recorrido interactivo guiado por los sistemas
+      del dirigible (recursos vitales, reloj circadiano, autonom\xEDa de tripulantes,
+      bah\xEDas de salas y mapa celeste)?"
+  - key: tutorial.welcome.start
+    english: START FLIGHT TRAINING
+    spanish: INICIAR ENTRENAMIENTO
+  - key: tutorial.welcome.skip
+    english: SKIP & SAIL FREELY
+    spanish: SALTAR Y SURCAR LIBREMENTE
+  - key: tutorial.step_badge
+    english: STEP {0}/7
+    spanish: PASO {0}/7
+  - key: tutorial.btn.next
+    english: "Next \u276F"
+    spanish: "Siguiente \u276F"
+  - key: tutorial.btn.finish
+    english: "Ready to Fly! \u276F"
+    spanish: "\xA1Listo para Volar! \u276F"
+  - key: tutorial.btn.skip
+    english: Skip Tutorial
+    spanish: Saltar Tutorial
+  - key: tutorial.objective_label
+    english: 'Objective:'
+    spanish: 'Objetivo:'
+  - key: tutorial.completed.toast
+    english: Flight training completed! Good luck in the skies.
+    spanish: "\xA1Entrenamiento completado! Buena suerte en los cielos."
+  - key: tutorial.topbar.title
+    english: Vital Resources & Circadian Clock
+    spanish: Recursos Vitales y Reloj Circadiano
+  - key: tutorial.topbar.desc
+    english: The top HUD monitors Food, Materials, and Hull Integrity. Warehouse
+      rooms expand storage caps. On the right, the 24-hour clock progresses through
+      solar phases (Dawn, Day, Dusk, Night) with simulation speeds (0x Pause, 1x,
+      2x, 3x).
+    spanish: "En el HUD superior supervisas Comida, Materiales e Integridad del casco.
+      Las salas de Almac\xE9n ampl\xEDan los topes. A la derecha, el Reloj de 24
+      horas avanza por fases (Amanecer, D\xEDa, Ocaso, Noche) con velocidades de
+      simulaci\xF3n (0x Pausa, 1x, 2x, 3x)."
+  - key: tutorial.topbar.obj
+    english: Click a simulation speed (1x, 2x, 3x) or press Space to toggle pause.
+    spanish: Haz clic en una velocidad (1x, 2x, 3x) o pulsa Espacio para alternar
+      la pausa.
+  - key: tutorial.camera.title
+    english: Camera Controls & Airship Views
+    spanish: "Control de C\xE1mara y Visi\xF3n de la Nave"
+  - key: tutorial.camera.desc
+    english: Drag the mouse or use arrow keys to pan. Use the scroll wheel to zoom
+      in and out. Zooming transitions smoothly between the exterior deck overview
+      and interior living bays.
+    spanish: "Arrastra el rat\xF3n o usa las flechas para mover la vista. Usa la
+      rueda para hacer zoom. El zoom transiciona suavemente entre la panor\xE1mica
+      exterior de cubierta y las bah\xEDas interiores."
+  - key: tutorial.camera.obj
+    english: Scroll the mouse wheel to zoom or drag to pan the camera.
+    spanish: "Usa la rueda del rat\xF3n para hacer zoom o arrastra para mover la
+      c\xE1mara."
+  - key: tutorial.crew.title
+    english: Crew Needs & S-H-I-F-T Attributes
+    spanish: Necesidades de Tripulantes y Atributos S-H-I-F-T
+  - key: tutorial.crew.desc
+    english: Each sailor has biological needs (Hunger, Energy, Morale), unique personality
+      traits, and SHIFT stats (Strength, Health, Intelligence, Faith, Trauma). Critical
+      Faith or high Trauma leads to breakdown or disobedience.
+    spanish: "Cada tripulante tiene necesidades biol\xF3gicas (Hambre, Energ\xEDa,
+      Moral), rasgos \xFAnicos y atributos SHIFT (Fuerza, Salud, Inteligencia, Fe
+      y Trauma). La Fe cr\xEDtica o el Trauma alto provocan colapsos o desobediencia."
+  - key: tutorial.crew.obj
+    english: Click any crew token on deck or open the Crew Carnet inspector.
+    spanish: "Haz clic en un tripulante en cubierta o abre el Carnet de tripulaci\xF3n."
+  - key: tutorial.jobs.title
+    english: Autonomous Priority Queue
+    spanish: "Cola Aut\xF3noma de Prioridades"
+  - key: tutorial.jobs.desc
+    english: 'Sailors act autonomously: they check their ordered JobPriorities queue
+      and seek open stations. If hunger drops below 25%, they pause to eat in the
+      Kitchen; if exhausted, they rest in Bunks.'
+    spanish: "Los tripulantes operan de forma aut\xF3noma: eval\xFAan su cola ordenada
+      de prioridades y buscan puestos libres. Si el hambre baja del 25%, van a comer
+      a la Cocina; si se agotan, duermen en los Camarotes."
+  - key: tutorial.jobs.obj
+    english: Open the Priorities panel and assign or reorder tasks for your sailor.
+    spanish: Abre el panel de Prioridades y asigna o reordena tareas para tu tripulante.
+  - key: tutorial.rooms.title
+    english: Interior Bays, Stations & Breakdowns
+    spanish: "Bah\xEDas Interiores, Estaciones y Aver\xEDas"
+  - key: tutorial.rooms.desc
+    english: 'The airship holds 8 interior bays (10 constructible rooms: Kitchen,
+      Workshop, Gym, Library, Brig, Counselor...) and 3 deck stations (Helm, Mast,
+      Crow''s Nest). Broken rooms halt work and drain hull integrity until Workshop
+      workers repair them.'
+    spanish: "El dirigible dispone de 8 bah\xEDas interiores (10 tipos de salas:
+      Cocina, Taller, Gimnasio, Biblioteca, C\xE1rcel, Orientador...) y 3 estaciones
+      en cubierta (Tim\xF3n, M\xE1stil, Vig\xEDa). Las salas averiadas quedan inoperativas
+      y da\xF1an el casco hasta ser reparadas por operarios del Taller."
+  - key: tutorial.rooms.obj
+    english: Click an interior room bay or deck station to inspect it.
+    spanish: "Haz clic en una bah\xEDa interior o estaci\xF3n de cubierta para examinarla."
+  - key: tutorial.map.title
+    english: Archipelago Map & Wind Currents
+    spanish: "Mapa de Archipi\xE9lago y Corrientes de Viento"
+  - key: tutorial.map.desc
+    english: 'Open the nautical chart to plan flight routes. Wind currents rotate
+      periodically: tailwinds accelerate travel, while headwinds slow you down and
+      increase wear. Cartographers boost voyage speed!'
+    spanish: "Abre la carta n\xE1utica para planificar rutas de vuelo. Las corrientes
+      de viento rotan peri\xF3dicamente: volar a favor acelera tu viaje; volar en
+      contra te ralentiza y desgasta el casco. \xA1Los Cart\xF3grafos aumentan la
+      velocidad de vuelo!"
+  - key: tutorial.map.obj
+    english: Click the Map button to open the nautical chart.
+    spanish: "Haz clic en el bot\xF3n del Mapa para abrir la carta n\xE1utica."
+  - key: tutorial.expeditions.title
+    english: Expeditions, Dilemmas & Mental Health
+    spanish: Expediciones, Dilemas y Salud Mental
+  - key: tutorial.expeditions.desc
+    english: Landing at archipelago nodes allows sending looting expeditions (beware
+      of airship assaults!). The asynchronous Narrative Director presents moral dilemmas
+      affecting faith and trauma. The Counselor helps rehabilitate stressed crew
+      members!
+    spanish: "Al aterrizar en nodos terrestres puedes enviar expediciones a saquear
+      recursos (\xA1cuidado con los asaltos al dirigible!). El Director Narrativo
+      as\xEDncrono plantear\xE1 dilemas morales que afectar\xE1n la fe y el trauma.
+      \xA1El Orientador te ayudar\xE1 a rehabilitarlos!"
+  - key: tutorial.expeditions.obj
+    english: Training complete! Click Finish to begin your voyage across the skies.
+    spanish: "\xA1Entrenamiento completado! Haz clic en Finalizar para comenzar tu
+      traves\xEDa celeste."
+  - key: tutorial.menu.restart
+    english: Restart Flight Tutorial
+    spanish: Reiniciar Tutorial Interactivo
+  - key: tutorial.menu.restart_done
+    english: Flight tutorial restarted!
+    spanish: "\xA1Tutorial interactivo reiniciado!"

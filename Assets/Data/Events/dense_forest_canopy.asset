@@ -1,0 +1,689 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdfd83b7d0cbfdf45974d3700053d8ec, type: 3}
+  m_Name: dense_forest_canopy
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.EventDefinition
+  eventId: dense_forest_canopy
+  category: 1
+  titleKey: 
+  descriptionKey: 
+  titleEnglish: The Pitch-Black Canopy
+  titleSpanish: Bosque Denso
+  descriptionEnglish: Sinking through thick branches, you reach the forest floor
+    where not a single beam of daylight breaks through.
+  descriptionSpanish: Al bajar atraviesas las copas hasta llegar al suelo; ni un
+    solo rayo de luz consigue atravesar el denso follaje.
+  minTurn: 1
+  maxTurn: 0
+  cooldownTurns: 2
+  weight: 1
+  isOneShot: 0
+  minLivingCrew: 1
+  maxLivingCrew: 0
+  requireInjuredCrew: 0
+  requireHighTraumaCrew: 0
+  requireTraitInCrew: 0
+  requiredCrewTrait: 8
+  requireLowFood: 0
+  maxFoodThreshold: 4
+  requireHighFood: 0
+  minFoodThreshold: 15
+  requireLowMaterials: 0
+  maxMaterialsThreshold: 3
+  requireLowIntegrity: 0
+  maxIntegrityThreshold: 40
+  navigationState: 2
+  requireSpecificBiome: 1
+  requiredBiome: 1
+  minThreatTier: 0
+  maxThreatTier: 0
+  requiresBuiltRoom: 0
+  requiredRoom: 0
+  options:
+  - labelKey: 
+    labelEnglish: Light a small candle
+    labelSpanish: "Encender una peque\xF1a vela"
+    requiredTrait: 0
+    requiresTraitPresent: 1
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: At {0}'s spark, unseen creatures scatter from the unfamiliar light,
+        letting the party forage safely.
+      textSpanish: "Al encender {0} la vela se oyen criaturas huir de la luz, permiti\xE9ndoos
+        explorar sin problemas."
+      food: 5
+      materials: 3
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: At {0}'s spark, unseen creatures scatter from the unfamiliar light,
+        letting the party forage safely.
+      textSpanish: "Al encender {0} la vela se oyen criaturas huir de la luz, permiti\xE9ndoos
+        explorar sin problemas."
+      food: 5
+      materials: 3
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+  - labelKey: 
+    labelEnglish: Slip quietly back from the dark
+    labelSpanish: Volver al barco desde las sombras
+    requiredTrait: 6
+    requiresTraitPresent: 1
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: Used to quiet darkness yet sensing hidden eyes, {0} wisely retreats
+        back up to the ship unharmed.
+      textSpanish: Acostumbrado a las sombras pero sintiendo que os observan, {0}
+        vuelve arriba al barco sin arriesgarse.
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 2
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: Used to quiet darkness yet sensing hidden eyes, {0} wisely retreats
+        back up to the ship unharmed.
+      textSpanish: Acostumbrado a las sombras pero sintiendo que os observan, {0}
+        vuelve arriba al barco sin arriesgarse.
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 2
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+  - labelKey: 
+    labelEnglish: Explore in near-total darkness
+    labelSpanish: Explorar sin apenas luz
+    requiredTrait: 8
+    requiresTraitPresent: 0
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: You can barely see your hand before a giant feline predator pounces
+        from the dark and mauls the party!
+      textSpanish: Apenas ves a tres palmos; un gato gigante habituado a la oscuridad
+        se abalanza sobre ti sin dar tregua.
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: -35
+      partyEnergy: 0
+      partyTrauma: 8
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+  - labelKey: 
+    labelEnglish: Push deep into the dark hollow
+    labelSpanish: Adentrarse a oscuras en el bosque
+    requiredTrait: 8
+    requiresTraitPresent: 0
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 1
+    successChancePercent: 35
+    failureOutcome:
+      textKey: 
+      textEnglish: "Fangs flash in the blackness \u2014 a nocturnal beast drags a
+        crewmate into the undergrowth!"
+      textSpanish: Un animal acostumbrado a la oscuridad se abalanza sobre ti en
+        la penumbra y acabas muriendo al instante.
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 14
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 1
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: You grope blindly into a forgotten hunter's cache and sprint back
+        to the rope with supplies.
+      textSpanish: Avanzas a tientas hasta dar con restos de suministros y logras
+        escapar antes de que ataquen las bestias.
+      food: 5
+      materials: 4
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: -10
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0

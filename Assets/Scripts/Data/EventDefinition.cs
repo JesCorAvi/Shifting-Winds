@@ -143,11 +143,25 @@ namespace ShiftingWinds
         public float pairMorale;
         public float pairHealth;
         public float pairEnergy;
+
+        [Header("Fe (Faith), Fuerza (Strength) y Nodos")]
+        [Tooltip("Modifica la Fe de toda la tripulación viva.")]
+        public float groupFaith;
+        [Tooltip("Modifica la Fe de la partida de exploración.")]
+        public float partyFaith;
+        [Tooltip("Modifica la Fe del tripulante implicado.")]
+        public float involvedFaith;
+        [Tooltip("Modifica permanentemente la Fuerza del tripulante implicado.")]
+        public int involvedStrength;
+        [Tooltip("Modifica permanentemente la Fuerza de la partida de exploración.")]
+        public int partyStrength;
+        [Tooltip("Si es true, repone 1 carga de saqueo en el nodo actual al volver.")]
+        public bool replenishCurrentNodeLoot;
     }
 
     /// <summary>
-    /// Opción que el jugador puede elegir en un evento. Si hay un tripulante
-    /// vivo con requiredTrait se usa traitOutcome; si no, defaultOutcome.
+    /// Opción que el jugador puede elegir en un evento. Puede requerir que alguien
+    /// posea el rasgo (requiresTraitPresent = true) o usar un desenlace alternativo.
     /// </summary>
     [Serializable]
     public class EventOption
@@ -175,6 +189,8 @@ namespace ShiftingWinds
 
         [Header("Requisitos de Rasgo y Cama")]
         public TraitId requiredTrait = TraitId.None;
+        [Tooltip("Si es true, la opción solo puede elegirse si un tripulante elegible posee requiredTrait.")]
+        public bool requiresTraitPresent;
         [Tooltip("Solo disponible si hay una cama libre para un nuevo recluta.")]
         public bool requiresFreeBed;
 

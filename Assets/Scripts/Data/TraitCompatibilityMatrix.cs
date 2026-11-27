@@ -178,10 +178,25 @@ namespace ShiftingWinds
             SetCompatibility(TraitId.Impulsivo, TraitId.Extrovertido, 0.8f);      // Aventuras compartidas
             SetCompatibility(TraitId.Impulsivo, TraitId.Optimista, 0.6f);         // Positividad temeraria
 
-            // Naturalista
+            // Naturalista y Biología
             SetCompatibility(TraitId.Naturalista, TraitId.Naturalista, 1.0f);     // Amor común por la naturaleza
             SetCompatibility(TraitId.Naturalista, TraitId.Gymrat, 0.4f);          // Ejercicio al aire libre
             SetCompatibility(TraitId.Naturalista, TraitId.Pesimista, -0.4f);      // Desdén hacia la belleza natural
+            SetCompatibility(TraitId.Naturalista, TraitId.Biologo, 1.1f);         // Pasión compartida por la vida
+            SetCompatibility(TraitId.Biologo, TraitId.Cientifico, 1.0f);          // Método y curiosidad compartidos
+
+            // Pares opuestos y dinámicas del PDF
+            SetCompatibility(TraitId.Creyente, TraitId.Ateo, -1.0f);              // Choque filosófico/espiritual
+            SetCompatibility(TraitId.Creyente, TraitId.Creyente, 0.9f);           // Fe compartida
+            SetCompatibility(TraitId.Ateo, TraitId.Cientifico, 0.8f);             // Racionalismo compartido
+            SetCompatibility(TraitId.Autoritario, TraitId.Progresista, -1.1f);    // Fricción de valores
+            SetCompatibility(TraitId.Autoritario, TraitId.Impulsivo, -0.6f);      // Desobediencia choca con mando
+            SetCompatibility(TraitId.Gymrat, TraitId.Perezoso, -0.9f);            // Ritmos opuestos de esfuerzo
+            SetCompatibility(TraitId.Inmaduro, TraitId.Madurito, -0.7f);          // Brecha generacional
+            SetCompatibility(TraitId.Nudista, TraitId.Introvertido, -0.7f);       // Incomodidad por espacio personal
+            SetCompatibility(TraitId.Nudista, TraitId.Extrovertido, 0.6f);        // Naturalidad social
+            SetCompatibility(TraitId.Filosofo, TraitId.Optimista, 0.5f);          // Reflexión constructiva
+            SetCompatibility(TraitId.Canibal, TraitId.Creyente, -1.2f);           // Rechazo moral profundo
 
             BuildCache();
         }

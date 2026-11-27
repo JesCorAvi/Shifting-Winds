@@ -12,7 +12,7 @@ namespace ShiftingWinds
         private readonly List<CloudItem> cloudItems = new List<CloudItem>();
         private VisualElement shipPropeller;
         private float propellerAngle = 0f;
-        private float currentShipFloatingTop = 80f;
+        private float currentShipFloatingTop = 118f;
         private float currentShipTilt = 0f;
         private float simulatedEnvTime = 0f;
 
@@ -235,7 +235,9 @@ namespace ShiftingWinds
 
             if (simDt > 0f) simulatedEnvTime += simDt;
             float now = isMainMenuActive ? Time.time : simulatedEnvTime;
-            currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, unscaledDt * 14f);
+            // Sincronizar exactamente el mismo factor de suavizado en zoom y paneo para evitar desplazamiento al acercar al puntero
+            float camSmooth = Mathf.Clamp01(unscaledDt * 14f);
+            currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, camSmooth);
 
             GameConfig cfg = (state != null && state.Config != null) ? state.Config : (database != null ? database.config : null);
 
@@ -376,7 +378,7 @@ namespace ShiftingWinds
             if (isLanded)
             {
                 float windBob = Mathf.Sin(now * 1.8f) * 2f;
-                targetTop = 80f + Mathf.Sin(now * 1.1f) * 4.5f + windBob;
+                targetTop = 118f + Mathf.Sin(now * 1.1f) * 4.5f + windBob;
                 targetTilt = Mathf.Sin(now * 0.9f) * 0.35f;
             }
             else
@@ -387,13 +389,13 @@ namespace ShiftingWinds
                 if (isTraveling)
                 {
                     float engineVibe = Mathf.Sin(now * 32f) * 1.2f;
-                    targetTop = 80f + heave + engineVibe;
+                    targetTop = 118f + heave + engineVibe;
                     targetTilt = pitch - 1.2f; // Inclinación aerodinámica hacia adelante al navegar rápido
                 }
                 else
                 {
                     float windBob = Mathf.Sin(now * 2.7f) * 1.8f;
-                    targetTop = 80f + heave + windBob;
+                    targetTop = 118f + heave + windBob;
                     targetTilt = pitch;
                 }
             }
@@ -510,13 +512,14 @@ namespace ShiftingWinds
             shipElement.style.top = currentShipFloatingTop + currentPanOffset.y + elevationVerticalShift;
             shipElement.style.rotate = new Rotate(Angle.Degrees(currentShipTilt + elevationTilt));
 
-            // Escala imponente sin alejarse: la nave conserva su tamaño completo (~1.0x)
-            currentZoom = Mathf.Lerp(currentZoom, targetZoom, unscaledDt * 10f);
-            float displayScale = currentZoom * Mathf.Lerp(1.0f, 0.96f, smoothElevation);
+            // Escala imponente equilibrada en 1920x1080 (+12%) pivoteando en el centro del casco/salas (58%) para que el zoom no empuje las salas fuera
+            float camScaleSmooth = Mathf.Clamp01(unscaledDt * 14f);
+            currentZoom = Mathf.Lerp(currentZoom, targetZoom, camScaleSmooth);
+            float displayScale = ShipWorldBaseScale * currentZoom * Mathf.Lerp(1.0f, 0.96f, smoothElevation);
             shipElement.style.scale = new Scale(new Vector2(displayScale, displayScale));
 
-            // Pivote ajustado a perspectiva 2.5D al elevar la cámara
-            float originY = Mathf.Lerp(55f, 40f, smoothElevation);
+            // Pivote centrado verticalmente en el casco (58%) para acercar hacia las salas sin desplazar el barco
+            float originY = Mathf.Lerp(58f, 44f, smoothElevation);
             shipElement.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(originY));
 
             // Globo superior: en vista picada 45º se eleva (-60px) para despejar toda la superficie ampliada de la cubierta
@@ -601,7 +604,7 @@ namespace ShiftingWinds
             if (stationVigia != null)
             {
                 // Mantener el puesto de vigía alineado sobre la cofa alta del mástil
-                stationVigia.style.top = 88f - deckElevationShift * 0.55f;
+                stationVigia.style.top = 174f - deckElevationShift * 0.55f;
             }
 
             if (crewDeck != null)

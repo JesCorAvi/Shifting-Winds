@@ -212,16 +212,21 @@ namespace ShiftingWinds
                 return false;
             }
 
+            bool isLootExpedition = PendingEvent.category == EventCategory.Loot
+                && pendingLooters != null
+                && pendingLooters.Count > 0;
+            IReadOnlyList<CrewMember> party = isLootExpedition ? pendingLooters : null;
+
             EventOption option = PendingEvent.options[optionIndex];
-            if (!EventSystem.CanChooseOption(State, option))
+            if (!EventSystem.CanChooseOption(State, option, party))
             {
-                AddLog(Localization.T("log.event_no_bed"));
+                if (option.requiresTraitPresent && option.requiredTrait != TraitId.None)
+                    AddLog(Localization.T("ui.event.trait_missing", Localization.TraitName(option.requiredTrait)));
+                else
+                    AddLog(Localization.T("log.event_no_bed"));
                 NotifyStateChanged();
                 return false;
             }
-
-            bool isLootEvent = PendingEvent.category == EventCategory.Loot;
-            IReadOnlyList<CrewMember> party = isLootEvent ? pendingLooters : null;
 
             List<string> eventLog = new List<string>();
             EventSystem.EventResolution resolution = EventSystem.Resolve(
@@ -230,7 +235,7 @@ namespace ShiftingWinds
                 optionIndex,
                 eventLog,
                 party,
-                isLootEvent ? party : null,
+                party,
                 ActiveEventPairA,
                 ActiveEventPairB);
 
@@ -243,7 +248,7 @@ namespace ShiftingWinds
             if (State.Stats != null)
                 State.Stats.EventsResolved++;
 
-            if (isLootEvent)
+            if (isLootExpedition)
             {
                 LootSystem.ApplyBaseLoot(
                     State,
@@ -449,9 +454,7 @@ namespace ShiftingWinds
             if (State == null || State.IsGameOver || PendingEvent != null || eventPool.Count == 0)
                 return;
 
-            EventCategory category = State.Map != null && State.Map.IsLanded
-                ? EventCategory.Danger
-                : EventCategory.Ship;
+            bool isLanded = State.Map != null && State.Map.IsLanded;
 
             for (int i = 0; i < eventPool.Count; i++)
             {
@@ -459,14 +462,29 @@ namespace ShiftingWinds
                 debugEventCursor++;
 
                 if (candidate == null
-                    || candidate.category != category
                     || candidate.options == null
-                    || candidate.options.Count == 0)
+                    || candidate.options.Count == 0
+                    || !EventSystem.IsEligible(State, candidate, true))
                 {
                     continue;
                 }
 
-                BeginEvent(candidate);
+                bool matchesPhase = isLanded
+                    ? (candidate.category == EventCategory.Loot || candidate.category == EventCategory.Danger)
+                    : (candidate.category == EventCategory.Ship || candidate.category == EventCategory.Relationship);
+
+                if (!matchesPhase)
+                    continue;
+
+                if (candidate is RelationshipEventDefinition relEvt)
+                {
+                    relEvt.TryFindEligiblePair(State, out CrewMember pA, out CrewMember pB);
+                    BeginEvent(candidate, pA, pB);
+                }
+                else
+                {
+                    BeginEvent(candidate);
+                }
                 NotifyStateChanged();
                 return;
             }
@@ -580,23 +598,18 @@ namespace ShiftingWinds
                 }
             }
 
-            bool hasShip = false;
+            bool hasShipOrRel = false;
             bool hasLoot = false;
-            bool hasDanger = false;
             foreach (EventDefinition evt in eventPool)
             {
                 if (evt.category == EventCategory.Loot)
                     hasLoot = true;
-                else if (evt.category == EventCategory.Danger)
-                    hasDanger = true;
                 else
-                    hasShip = true;
+                    hasShipOrRel = true;
             }
 
-            // El prototipo funciona aunque el setup no haya creado los assets
-            // o venga de una fase anterior con solo eventos de nave: completa
-            // las categorías que falten con las definiciones integradas.
-            if (eventPool.Count == 0 || !hasShip || !hasLoot || !hasDanger)
+            // Completa con definiciones integradas solo si falta el pool base de relación o biomas.
+            if (eventPool.Count == 0 || !hasShipOrRel || !hasLoot)
             {
                 foreach (EventDefinition evt in EventLibrary.CreateDefaults())
                 {

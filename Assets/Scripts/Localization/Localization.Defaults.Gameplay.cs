@@ -107,76 +107,36 @@ namespace ShiftingWinds
             list.Add(E("trait.Introvertido.desc", "Bonds slowly with roommates, but keeps a cool head in social events.", "Crea vínculos despacio con sus compañeros, pero mantiene la cabeza fría en eventos sociales."));
             list.Add(E("trait.Extrovertido.name", "Extrovert", "Extrovertido"));
             list.Add(E("trait.Extrovertido.desc", "Bonds quickly with roommates and shines in social events.", "Crea vínculos rápido con sus compañeros y brilla en eventos sociales."));
+            list.Add(E("trait.Biologo.name", "Biologist", "Biólogo"));
+            list.Add(E("trait.Biologo.desc", "Identifies edible flora, fungi, and wildlife hazards.", "Identifica flora, hongos y peligros biológicos con facilidad."));
+            list.Add(E("trait.Nudista.name", "Nudist", "Nudista"));
+            list.Add(E("trait.Nudista.desc", "Feels most free without clothes or social constraints.", "Se siente verdaderamente libre sin ataduras ni prejuicios."));
+            list.Add(E("trait.Canibal.name", "Cannibal", "Caníbal"));
+            list.Add(E("trait.Canibal.desc", "Has crossed dark culinary lines to survive the fall.", "Ha cruzado límites oscuros para sobrevivir al fin del mundo."));
+            list.Add(E("trait.Autoritario.name", "Authoritarian", "Autoritario"));
+            list.Add(E("trait.Autoritario.desc", "Expects strict obedience and command presence.", "Espera obediencia estricta y respeto ante su autoridad."));
+            list.Add(E("trait.Progresista.name", "Progressive", "Progresista"));
+            list.Add(E("trait.Progresista.desc", "Values cooperation, reform, and shared decisions.", "Valora la cooperación, la apertura y las decisiones compartidas."));
+            list.Add(E("trait.Endogamo.name", "Inbred", "Endógamo"));
+            list.Add(E("trait.Endogamo.desc", "Clings to closed-circle customs and tight bloodlines.", "Se siente cómodo en círculos cerrados y costumbres endogámicas."));
+            list.Add(E("trait.Discapacitado.name", "Disabled", "Discapacitado"));
+            list.Add(E("trait.Discapacitado.desc", "Faces physical hurdles with resilience and draws unexpected empathy.", "Afronta limitaciones físicas con temple y despierta empatía inesperada."));
+            list.Add(E("trait.Perezoso.name", "Lazy", "Perezoso"));
+            list.Add(E("trait.Perezoso.desc", "Prefers cutting corners and avoids exhausting chores.", "Evita el esfuerzo extra y suele tomar atajos arriesgados."));
+            list.Add(E("trait.Creyente.name", "Believer", "Creyente"));
+            list.Add(E("trait.Creyente.desc", "Finds meaning and solace in faith amidst ruins.", "Encuentra propósito y consuelo espiritual entre las ruinas."));
+            list.Add(E("trait.Ateo.name", "Atheist", "Ateo"));
+            list.Add(E("trait.Ateo.desc", "Focuses on cold reality and practical craftsmanship.", "Se apoya en la realidad material y la utilidad práctica."));
+            list.Add(E("trait.Inmaduro.name", "Immature", "Inmaduro"));
+            list.Add(E("trait.Inmaduro.desc", "Treats strange situations lightly and chases whims.", "Se toma las situaciones con ligereza e impulsos infantiles."));
+            list.Add(E("trait.Madurito.name", "Mature", "Madurito"));
+            list.Add(E("trait.Madurito.desc", "Judges situations with seasoned life experience.", "Juzga cada situación con la experiencia de los años."));
+            list.Add(E("trait.Filosofo.name", "Philosopher", "Filósofo"));
+            list.Add(E("trait.Filosofo.desc", "Inspires others by questioning life above and below the clouds.", "Inspira a los demás reflexionando sobre la vida en los cielos."));
+            list.Add(E("trait.Cientifico.name", "Scientist", "Científico"));
+            list.Add(E("trait.Cientifico.desc", "Understands old-world labs, gear, and medical kits.", "Comprende laboratorios, equipo técnico y material médico."));
 
-            // --- EVENTOS NARRATIVOS (FASE 2) ---
-            list.Add(E("event.storm.title", "A Storm Front", "Frente de tormenta"));
-            list.Add(E("event.storm.desc", "Black clouds churn ahead. The airship groans as the wind tears at the hull.", "Nubes negras se arremolinan delante. El dirigible cruje mientras el viento azota el casco."));
-            list.Add(E("event.storm.opt1.label", "Brace the hull", "Reforzar el casco"));
-            list.Add(E("event.storm.opt1.trait", "{0} crawls along the struts and lashes the seams tight. The storm leaves its mark, but the hull holds.", "{0} recorre los puntales y ata las juntas con fuerza. La tormenta deja su marca, pero el casco aguanta."));
-            list.Add(E("event.storm.opt1.default", "The crew ties down what it can, but a seam bursts under the pressure.", "La tripulación asegura lo que puede, pero una junta revienta por la presión."));
-            list.Add(E("event.storm.opt2.label", "Ride the high winds", "Subir a la corriente alta"));
-            list.Add(E("event.storm.opt2.trait", "{0} reads the clouds and finds a gap in the front. The ship slips through almost untouched.", "{0} lee las nubes y encuentra un hueco en el frente. La nave se cuela casi intacta."));
-            list.Add(E("event.storm.opt2.default", "The helm fights the wind blindly. The hull takes a beating.", "El timón lucha contra el viento a ciegas. El casco recibe una paliza."));
-            list.Add(E("event.storm.opt3.label", "Lighten the load", "Aligerar la carga"));
-            list.Add(E("event.storm.opt3.default", "Crates go overboard to gain height. The storm passes, but the supplies are gone.", "Las cajas caen al vacío para ganar altura. La tormenta pasa, pero los suministros se han ido."));
-
-            list.Add(E("event.crate.title", "A Crate in the Rigging", "Una caja en el aparejo"));
-            list.Add(E("event.crate.desc", "A sealed supply crate is tangled in the ropes. The markings washed away long ago.", "Una caja de suministros sellada está enredada en las cuerdas. Las marcas se borraron hace mucho."));
-            list.Add(E("event.crate.opt1.label", "Pry it open now", "Forzarla ahora"));
-            list.Add(E("event.crate.opt1.trait", "{0} rips the lid off before anyone can stop it. The crate is full of tools — and a sharp surprise.", "{0} arranca la tapa antes de que nadie pueda evitarlo. La caja está llena de herramientas... y de una sorpresa cortante."));
-            list.Add(E("event.crate.opt1.default", "The crew works the lid open carefully. Useful scraps inside.", "La tripulación abre la tapa con cuidado. Dentro hay restos útiles."));
-            list.Add(E("event.crate.opt2.label", "Winch it onto the deck", "Subirla con el cabrestante"));
-            list.Add(E("event.crate.opt2.trait", "{0} secures the crate with a proper harness. Everything inside survives the trip.", "{0} asegura la caja con un arnés adecuado. Todo lo que hay dentro sobrevive al viaje."));
-            list.Add(E("event.crate.opt2.default", "The crate swings wildly and cracks against the hull. Half the contents are lost.", "La caja oscila sin control y choca contra el casco. Se pierde la mitad del contenido."));
-            list.Add(E("event.crate.opt3.label", "Cut it loose", "Cortar las cuerdas"));
-            list.Add(E("event.crate.opt3.default", "The crate vanishes into the clouds. The crew breathes easier.", "La caja desaparece entre las nubes. La tripulación respira más tranquila."));
-
-            list.Add(E("event.signal.title", "A Distress Signal", "Una señal de socorro"));
-            list.Add(E("event.signal.desc", "A cracked relay repeats the same coordinates. Someone down there is still alive.", "Un repetidor agrietado repite las mismas coordenadas. Alguien ahí abajo sigue vivo."));
-            list.Add(E("event.signal.opt1.label", "Answer the call", "Responder a la llamada"));
-            list.Add(E("event.signal.opt1.trait", "{0} talks the survivor through the wreckage. They climb aboard with a shaky smile.", "{0} guía al superviviente entre los restos. Sube a bordo con una sonrisa temblorosa."));
-            list.Add(E("event.signal.opt1.default", "The crew follows the signal and finds a survivor. There is barely room, but no one is left behind.", "La tripulación sigue la señal y encuentra a un superviviente. Apenas hay sitio, pero nadie se queda atrás."));
-            list.Add(E("event.signal.opt2.label", "Broadcast a warning", "Emitir una advertencia"));
-            list.Add(E("event.signal.opt2.trait", "{0} keeps the channel open and lifts the crew's spirits with a steady voice.", "{0} mantiene abierto el canal y anima a la tripulación con una voz firme."));
-            list.Add(E("event.signal.opt2.default", "The warning goes out, but the silence afterward weighs on everyone.", "La advertencia se emite, pero el silencio posterior pesa sobre todos."));
-            list.Add(E("event.signal.opt3.label", "Stay silent", "Mantener silencio"));
-            list.Add(E("event.signal.opt3.trait", "{0} turns the radio off. They have heard too many traps dressed as rescue.", "{0} apaga la radio. Ha oído demasiadas trampas disfrazadas de rescate."));
-            list.Add(E("event.signal.opt3.default", "The signal fades behind the clouds. Nobody says what they are thinking.", "La señal se desvanece tras las nubes. Nadie dice lo que piensa."));
-
-            list.Add(E("event.fire.title", "Fire in the Galley", "Fuego en la cocina"));
-            list.Add(E("event.fire.desc", "Grease has caught fire in the Kitchen. Smoke crawls along the ceiling.", "La grasa se ha incendiado en la cocina. El humo trepa por el techo."));
-            list.Add(E("event.fire.opt1.label", "Smother it with wet cloth", "Sofocarlo con tela húmeda"));
-            list.Add(E("event.fire.opt1.trait", "{0} cuts off the air and beats the flames down. The Kitchen survives.", "{0} corta el aire y sofoca las llamas. La cocina sobrevive."));
-            list.Add(E("event.fire.opt1.default", "The crew throws water and cloth at the flames. The fire dies, but the stores are ruined.", "La tripulación lanza agua y tela a las llamas. El fuego muere, pero los víveres están arruinados."));
-            list.Add(E("event.fire.opt2.label", "Dump the burning stores", "Tirar los víveres ardiendo"));
-            list.Add(E("event.fire.opt2.default", "The burning shelves go out the hatch. The crew is safe, but dinner is gone.", "Los estantes en llamas salen por la escotilla. La tripulación está a salvo, pero la cena se ha ido."));
-            list.Add(E("event.fire.opt3.label", "Fight it bare-handed", "Luchar a mano limpia"));
-            list.Add(E("event.fire.opt3.trait", "{0} charges into the smoke and drags the burning barrel out. The crew cheers.", "{0} entra en el humo y saca el barril ardiendo. La tripulación vitorea."));
-            list.Add(E("event.fire.opt3.default", "The crew fights the fire with whatever is at hand. It costs them.", "La tripulación lucha contra el fuego con lo que tiene a mano. Les cuesta caro."));
-
-            list.Add(E("event.nightmares.title", "Night Terrors", "Pesadillas"));
-            list.Add(E("event.nightmares.desc", "A scream cuts through the night. Someone is reliving the fall of the old world.", "Un grito corta la noche. Alguien revive la caída del viejo mundo."));
-            list.Add(E("event.nightmares.opt1.label", "Sit with them until dawn", "Quedarse con ellos hasta el amanecer"));
-            list.Add(E("event.nightmares.opt1.trait", "{0} sits beside them and talks about the day the winds changed. The shaking stops.", "{0} se sienta a su lado y habla del día en que cambiaron los vientos. El temblor se detiene."));
-            list.Add(E("event.nightmares.opt1.default", "The crew takes turns keeping watch. Nobody sleeps well.", "La tripulación hace turnos de vigilancia. Nadie duerme bien."));
-            list.Add(E("event.nightmares.opt2.label", "Let them cope alone", "Dejar que lo superen solos"));
-            list.Add(E("event.nightmares.opt2.trait", "{0} knows better than to crowd them. By morning, they are steady again.", "{0} sabe que no debe agobiarlos. Por la mañana, vuelven a estar estables."));
-            list.Add(E("event.nightmares.opt2.default", "The sobbing stops eventually. The silence is worse.", "El llanto cesa con el tiempo. El silencio es peor."));
-            list.Add(E("event.nightmares.opt3.label", "Wake everyone for cards", "Despertar a todos para jugar a las cartas"));
-            list.Add(E("event.nightmares.opt3.trait", "{0} deals the cards and starts a ridiculous story. Laughter breaks the tension.", "{0} reparte las cartas y empieza una historia absurda. La risa rompe la tensión."));
-            list.Add(E("event.nightmares.opt3.default", "The game starts badly and ends worse. Everyone goes back to bed tired.", "La partida empieza mal y acaba peor. Todos vuelven a la cama cansados."));
-
-            list.Add(E("event.farm.title", "Ruined Fields", "Campos en ruinas"));
-            list.Add(E("event.farm.desc", "A dead farm drifts below the airship. There might be something left in the silos.", "Una granja muerta pasa bajo el dirigible. Puede que quede algo en los silos."));
-            list.Add(E("event.farm.opt1.label", "Send a foraging party", "Enviar un grupo de búsqueda"));
-            list.Add(E("event.farm.opt1.trait", "{0} finds a dry silo under the ash and fills every sack they can haul.", "{0} encuentra un silo seco bajo la ceniza y llena todos los sacos que pueden cargar."));
-            list.Add(E("event.farm.opt1.default", "The party comes back with a few edible roots and a lot of ash.", "El grupo vuelve con unas pocas raíces comestibles y mucha ceniza."));
-            list.Add(E("event.farm.opt2.label", "Strip the sheds for parts", "Desmantelar los cobertizos"));
-            list.Add(E("event.farm.opt2.trait", "{0} tears the old machinery apart and hauls back a full load of scrap.", "{0} desmonta la vieja maquinaria y trae una carga completa de chatarra."));
-            list.Add(E("event.farm.opt2.default", "The sheds are already picked clean. The crew wastes the day searching.", "Los cobertizos ya están vacíos. La tripulación pierde el día buscando."));
-            list.Add(E("event.farm.opt3.label", "Keep flying", "Seguir volando"));
-            list.Add(E("event.farm.opt3.default", "The farm disappears behind the clouds. The crew saves its strength.", "La granja desaparece tras las nubes. La tripulación ahorra fuerzas."));
-
+            // --- EVENTOS NARRATIVOS (RELACIONES CONSERVADAS) ---
             list.Add(E("event.argument.title", "A Heated Argument", "Una discusión acalorada"));
             list.Add(E("event.argument.desc", "Two crew members are shouting over a spilled ration. The whole deck is watching.", "Dos tripulantes gritan por una ración derramada. Toda la cubierta mira."));
             list.Add(E("event.argument.opt1.label", "Step in and mediate", "Intervenir y mediar"));
@@ -206,110 +166,6 @@ namespace ShiftingWinds
             list.Add(E("event.hate_to_love.opt2.label", "Channel the energy into camaraderie", "Canalizar la energía en pura camaradería"));
             list.Add(E("event.hate_to_love.opt2.trait", "{0} turns their intensity into productive teamwork. They emerge as firm, trusted friends.", "{0} canaliza la energía hacia el trabajo en equipo. Salen de allí como sólidos amigos de confianza."));
             list.Add(E("event.hate_to_love.opt2.default", "They acknowledge mutual respect. Their feud ends and a solid friendship begins.", "Reconocen su respeto mutuo. La enemistad termina y nace una amistad sincera."));
-
-            list.Add(E("event.stowaway.title", "A Stowaway", "Un polizón"));
-            list.Add(E("event.stowaway.desc", "A thin stranger crawls out of the cargo hold. They look more hungry than dangerous.", "Un desconocido flaco sale del depósito de carga. Parece más hambriento que peligroso."));
-            list.Add(E("event.stowaway.opt1.label", "Give them a bunk", "Darles una litera"));
-            list.Add(E("event.stowaway.opt1.trait", "{0} shares a blanket and a few stories. By morning, the stranger is one of the crew.", "{0} comparte una manta y unas historias. Por la mañana, el desconocido es uno más."));
-            list.Add(E("event.stowaway.opt1.default", "The stranger gets a bunk and a ration. The crew watches them all night.", "El desconocido recibe una litera y una ración. La tripulación lo vigila toda la noche."));
-            list.Add(E("event.stowaway.opt2.label", "Share a meal and let them go", "Compartir comida y dejarlos marchar"));
-            list.Add(E("event.stowaway.opt2.trait", "{0} packs a ration and a kind word. The stranger leaves lighter, and so does the crew.", "{0} prepara una ración y una palabra amable. El desconocido se va más ligero, y la tripulación también."));
-            list.Add(E("event.stowaway.opt2.default", "The stranger eats quickly and slips away with a nod. The crew feels the loss.", "El desconocido come rápido y se marcha con un gesto. La tripulación siente la pérdida."));
-            list.Add(E("event.stowaway.opt3.label", "Search them for supplies", "Registrarles en busca de suministros"));
-            list.Add(E("event.stowaway.opt3.trait", "{0} finds a hidden tool roll, then lets the stranger keep their boots. Nobody argues.", "{0} encuentra un rollo de herramientas escondido y deja que el desconocido se quede con sus botas. Nadie protesta."));
-            list.Add(E("event.stowaway.opt3.default", "The search turns ugly. There is little to show for it.", "El registro se vuelve feo. Apenas hay nada que mostrar."));
-
-            // --- EVENTOS DE SAQUEO (FASE 3) ---
-            list.Add(E("event.loot_clinic.title", "The Ruined Clinic", "La clínica en ruinas"));
-            list.Add(E("event.loot_clinic.desc", "Dust and shattered glass. A few sealed cabinets might still hold something useful.", "Polvo y cristales rotos. Puede que algunas vitrinas selladas guarden algo útil."));
-            list.Add(E("event.loot_clinic.opt1.label", "Search the cabinets", "Registrar las vitrinas"));
-            list.Add(E("event.loot_clinic.opt1.trait", "{0} pries the cabinets open without breaking the seals. Bandages and pills — and a little food.", "{0} abre las vitrinas sin romper los sellos. Vendas, pastillas... y algo de comida."));
-            list.Add(E("event.loot_clinic.opt1.default", "The cabinets crumble at the touch. A few supplies survive.", "Las vitrinas se deshacen al tocarlas. Sobreviven unos pocos suministros."));
-            list.Add(E("event.loot_clinic.opt2.label", "Smash and grab", "Romper y coger"));
-            list.Add(E("event.loot_clinic.opt2.trait", "{0} kicks the cabinets apart and grabs everything in reach. Glass cuts deep, but the haul is good.", "{0} derriba las vitrinas a patadas y agarra todo lo que alcanza. El cristal corta, pero el botín es bueno."));
-            list.Add(E("event.loot_clinic.opt2.default", "The noise draws attention. The party grabs what it can and runs.", "El ruido llama la atención. La partida coge lo que puede y corre."));
-            list.Add(E("event.loot_clinic.opt3.label", "Leave it", "Dejarlo"));
-            list.Add(E("event.loot_clinic.opt3.default", "The clinic is too quiet. The party backs out.", "La clínica está demasiado silenciosa. La partida retrocede."));
-
-            list.Add(E("event.loot_generator.title", "The Dead Generator", "El generador muerto"));
-            list.Add(E("event.loot_generator.desc", "A hulking generator sits half-buried in ash. Its copper guts are still intact.", "Un generador enorme está semienterrado en ceniza. Sus tripas de cobre siguen intactas."));
-            list.Add(E("event.loot_generator.opt1.label", "Strip the copper", "Extraer el cobre"));
-            list.Add(E("event.loot_generator.opt1.trait", "{0} knows exactly where to cut. The copper comes free in clean coils.", "{0} sabe exactamente dónde cortar. El cobre sale en bobinas limpias."));
-            list.Add(E("event.loot_generator.opt1.default", "The party hacks at the casing until their arms ache.", "La partida golpea la carcasa hasta que le duelen los brazos."));
-            list.Add(E("event.loot_generator.opt2.label", "Drain the fuel lines", "Vaciar las líneas de combustible"));
-            list.Add(E("event.loot_generator.opt2.trait", "{0} wrenches the lines open and fills every can they brought.", "{0} abre las líneas a la fuerza y llena todas las latas que trajeron."));
-            list.Add(E("event.loot_generator.opt2.default", "The lines are dry and the cans stay empty.", "Las líneas están secas y las latas se quedan vacías."));
-            list.Add(E("event.loot_generator.opt3.label", "Mark it and move on", "Marcarlo y seguir"));
-            list.Add(E("event.loot_generator.opt3.default", "The generator stays where it fell.", "El generador se queda donde cayó."));
-
-            list.Add(E("event.loot_survivor.title", "Someone in the Rubble", "Alguien entre los escombros"));
-            list.Add(E("event.loot_survivor.desc", "A weak voice calls from under a collapsed wall. They are pinned, not dead.", "Una voz débil llama bajo una pared derrumbada. Están atrapados, no muertos."));
-            list.Add(E("event.loot_survivor.opt1.label", "Dig them out", "Sacarlos de ahí"));
-            list.Add(E("event.loot_survivor.opt1.trait", "{0} lifts the slab and pulls the survivor free. They have a bad leg, but they can walk.", "{0} levanta la losa y saca al superviviente. Tiene una pierna mala, pero puede caminar."));
-            list.Add(E("event.loot_survivor.opt1.default", "The party digs with bare hands. The survivor is free, but it takes a toll.", "La partida cava con las manos desnudas. El superviviente queda libre, pero les pasa factura."));
-            list.Add(E("event.loot_survivor.opt2.label", "Pass supplies through the gap", "Pasar suministros por el hueco"));
-            list.Add(E("event.loot_survivor.opt2.trait", "{0} kneels by the gap and talks to them while passing water. The voice grows steadier.", "{0} se arrodilla junto al hueco y les habla mientras les pasa agua. La voz se vuelve más firme."));
-            list.Add(E("event.loot_survivor.opt2.default", "The party leaves a canteen and moves on. The voice follows them.", "La partida deja una cantimplora y sigue. La voz los persigue."));
-            list.Add(E("event.loot_survivor.opt3.label", "Leave", "Marcharse"));
-            list.Add(E("event.loot_survivor.opt3.default", "The rubble settles behind them.", "Los escombros se asientan a sus espaldas."));
-
-            list.Add(E("event.loot_collapse.title", "The Floor Gives Way", "El suelo cede"));
-            list.Add(E("event.loot_collapse.desc", "The floor of the old warehouse groans. Half the party is already inside.", "El suelo del viejo almacén cruje. Media partida ya está dentro."));
-            list.Add(E("event.loot_collapse.opt1.label", "Pull them out", "Sacarlos"));
-            list.Add(E("event.loot_collapse.opt1.trait", "{0} hauls two of them back through the gap before the floor drops.", "{0} saca a dos por el hueco antes de que el suelo caiga."));
-            list.Add(E("event.loot_collapse.opt1.default", "The party drags everyone out, but not before the floor takes its due.", "La partida los saca a todos, pero el suelo se cobra su parte."));
-            list.Add(E("event.loot_collapse.opt2.label", "Cut the packs loose", "Soltar las mochilas"));
-            list.Add(E("event.loot_collapse.opt2.trait", "{0} cuts the straps and shoves them toward the door. The packs fall with the floor.", "{0} corta las correas y los empuja hacia la puerta. Las mochilas caen con el suelo."));
-            list.Add(E("event.loot_collapse.opt2.default", "The packs go down with the floor. The party escapes empty-handed.", "Las mochilas caen con el suelo. La partida escapa con las manos vacías."));
-            list.Add(E("event.loot_collapse.opt3.label", "Freeze", "Quedarse quietos"));
-            list.Add(E("event.loot_collapse.opt3.default", "The floor holds, barely. Everyone backs out slowly.", "El suelo aguanta, apenas. Todos retroceden despacio."));
-
-            list.Add(E("event.loot_dogs.title", "Wild Dogs", "Perros salvajes"));
-            list.Add(E("event.loot_dogs.desc", "A pack of thin dogs circles the salvage. They are hungry, not stupid.", "Una jauría de perros flacos rodea el botín. Tienen hambre, no son tontos."));
-            list.Add(E("event.loot_dogs.opt1.label", "Fight them off", "Ahuyentarlos"));
-            list.Add(E("event.loot_dogs.opt1.trait", "{0} charges the pack with a pipe. The dogs scatter, leaving their den.", "{0} carga contra la jauría con un tubo. Los perros se dispersan y abandonan su guarida."));
-            list.Add(E("event.loot_dogs.opt1.default", "The party fights them off with sticks. It is ugly and close.", "La partida los ahuyenta con palos. Es feo y demasiado cerca."));
-            list.Add(E("event.loot_dogs.opt2.label", "Throw them food", "Lanzarles comida"));
-            list.Add(E("event.loot_dogs.opt2.trait", "{0} tosses a ration wide and calm. The pack follows it, not the party.", "{0} lanza una ración lejos y con calma. La jauría la sigue a ella, no a la partida."));
-            list.Add(E("event.loot_dogs.opt2.default", "The dogs take the ration and keep circling. The party retreats.", "Los perros se llevan la ración y siguen rondando. La partida se retira."));
-            list.Add(E("event.loot_dogs.opt3.label", "Back away", "Retroceder"));
-            list.Add(E("event.loot_dogs.opt3.default", "The party leaves the salvage to the dogs.", "La partida deja el botín a los perros."));
-
-            // --- PELIGROS EN TIERRA ---
-            list.Add(E("event.danger_raiders.title", "Scavengers on the Ridge", "Carroñeros en la cresta"));
-            list.Add(E("event.danger_raiders.desc", "Figures with rifles are working their way down the slope toward the airship. They have seen you.", "Figuras con rifles bajan por la ladera hacia el dirigible. Os han visto."));
-            list.Add(E("event.danger_raiders.opt1.label", "Stand your ground", "Mantener la posición"));
-            list.Add(E("event.danger_raiders.opt1.trait", "{0} organizes the defense and holds the ramp. A few shots, no casualties.", "{0} organiza la defensa y aguanta la rampa. Unos disparos, sin bajas."));
-            list.Add(E("event.danger_raiders.opt1.default", "The crew fires wildly and drives them off. The hull pays for it.", "La tripulación dispara sin orden y los ahuyenta. El casco lo paga."));
-            list.Add(E("event.danger_raiders.opt2.label", "Pay them off", "Pagarles"));
-            list.Add(E("event.danger_raiders.opt2.trait", "{0} counts out a bribe and haggles them down. They leave.", "{0} cuenta un soborno y regatea hasta bajarlo. Se marchan."));
-            list.Add(E("event.danger_raiders.opt2.default", "The scavengers take the offering and keep walking. It costs more than it should.", "Los carroñeros toman la ofrenda y siguen su camino. Cuesta más de lo que debería."));
-            list.Add(E("event.danger_raiders.opt3.label", "Hide and wait", "Esconderse y esperar"));
-            list.Add(E("event.danger_raiders.opt3.trait", "{0} kills the lights and keeps everyone still. The raiders pass.", "{0} apaga las luces y mantiene a todos quietos. Los carroñeros pasan de largo."));
-            list.Add(E("event.danger_raiders.opt3.default", "The crew hides in the hold for hours. The raiders take a crate.", "La tripulación se esconde en la bodega durante horas. Los carroñeros se llevan una caja."));
-
-            list.Add(E("event.danger_storm.title", "A Storm Wall", "Un muro de tormenta"));
-            list.Add(E("event.danger_storm.desc", "The horizon turns black and starts to move. A storm wall is coming across the flats.", "El horizonte se vuelve negro y empieza a moverse. Un muro de tormenta cruza la llanura."));
-            list.Add(E("event.danger_storm.opt1.label", "Climb through it", "Ascender a través"));
-            list.Add(E("event.danger_storm.opt1.trait", "{0} reads the wall and finds the thin edge. The ship climbs through.", "{0} lee el muro y encuentra su borde débil. La nave asciende a través."));
-            list.Add(E("event.danger_storm.opt1.default", "The ship climbs blind and takes the full blow.", "La nave asciende a ciegas y recibe el golpe completo."));
-            list.Add(E("event.danger_storm.opt2.label", "Anchor down and brace", "Anclar y asegurar"));
-            list.Add(E("event.danger_storm.opt2.trait", "{0} lashes the hull to the ground and seals the vents. The ship shakes but holds.", "{0} ata el casco al suelo y sella las ventilaciones. La nave tiembla pero aguanta."));
-            list.Add(E("event.danger_storm.opt2.default", "The anchors tear loose and the hull screams.", "Los anclajes se sueltan y el casco grita."));
-            list.Add(E("event.danger_storm.opt3.label", "Dump ballast", "Soltar lastre"));
-            list.Add(E("event.danger_storm.opt3.default", "The crew dumps cargo to keep the ship steady.", "La tripulación suelta carga para mantener la nave estable."));
-
-            list.Add(E("event.danger_sandstorm.title", "Ash Storm", "Tormenta de ceniza"));
-            list.Add(E("event.danger_sandstorm.desc", "The wind rises and the air turns gray. Ash gets into everything.", "El viento arrecia y el aire se vuelve gris. La ceniza se mete en todo."));
-            list.Add(E("event.danger_sandstorm.opt1.label", "Seal the ship", "Sellar la nave"));
-            list.Add(E("event.danger_sandstorm.opt1.trait", "{0} patches the vents and seals the deck. The crew breathes easy.", "{0} parchea las ventilaciones y sella la cubierta. La tripulación respira tranquila."));
-            list.Add(E("event.danger_sandstorm.opt1.default", "The crew stuffs rags into the gaps. It is not enough.", "La tripulación mete trapos en las grietas. No es suficiente."));
-            list.Add(E("event.danger_sandstorm.opt2.label", "Wait it out", "Esperar a que pase"));
-            list.Add(E("event.danger_sandstorm.opt2.trait", "{0} keeps the crew busy with stories while the storm passes. Spirits hold.", "{0} mantiene a la tripulación entretenida con historias mientras pasa la tormenta. El ánimo aguanta."));
-            list.Add(E("event.danger_sandstorm.opt2.default", "The storm lasts longer than anyone expected. The crew sits in silence.", "La tormenta dura más de lo esperado. La tripulación se sienta en silencio."));
-            list.Add(E("event.danger_sandstorm.opt3.label", "Move deeper into the wreck", "Adentrarse en los restos"));
-            list.Add(E("event.danger_sandstorm.opt3.trait", "{0} leads the crew into a sheltered trench. The ship waits alone.", "{0} guía a la tripulación a una trinchera resguardada. La nave espera sola."));
-            list.Add(E("event.danger_sandstorm.opt3.default", "The party gets lost in the ash and comes back exhausted.", "La partida se pierde en la ceniza y vuelve agotada."));
 
             // --- EFECTOS Y STATS DE EVENTOS ---
             list.Add(E("event.effect.food", "Food {0}", "Comida {0}"));
@@ -343,6 +199,7 @@ namespace ShiftingWinds
             list.Add(E("event.stat.strength", "Strength", "Fuerza"));
             list.Add(E("event.stat.intelligence", "Intelligence", "Inteligencia"));
             list.Add(E("event.stat.faith", "Faith", "Fe"));
+            list.Add(E("event.effect.node_replenish", "Fungus regrows (+1 salvage charge)", "Vuelve a crecer (+1 carga de saqueo)"));
 
             // --- RESULTADOS Y MENSAJES DE LOG ---
             list.Add(E("loot.result", "Loot: {0} food · {1} material", "Botín: {0} comida · {1} material"));

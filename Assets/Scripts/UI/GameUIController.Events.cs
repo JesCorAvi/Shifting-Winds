@@ -96,12 +96,14 @@ namespace ShiftingWinds
                     continue;
 
                 int optionIndex = i;
-                bool canChoose = EventSystem.CanChooseOption(state, option);
                 IReadOnlyList<CrewMember> candidates = controller.PendingEvent != null
                                                        && controller.PendingEvent.category == EventCategory.Loot
+                                                       && controller.PendingLooters != null
+                                                       && controller.PendingLooters.Count > 0
                     ? controller.PendingLooters
                     : null;
                 CrewMember involved = EventSystem.FindInvolvedCrew(state, option, candidates);
+                bool canChoose = EventSystem.CanChooseOption(state, option, candidates);
 
                 VisualElement row = new VisualElement();
                 row.AddToClassList("event-option");
@@ -111,7 +113,7 @@ namespace ShiftingWinds
                 Label label = new Label(option.GetLabel());
                 label.AddToClassList("event-option-label");
 
-                Label hint = new Label(BuildEventOptionHint(evt.category, option, involved, canChoose));
+                Label hint = new Label(BuildEventOptionHint(evt.category, option, involved, canChoose, candidates != null));
                 hint.AddToClassList("event-option-hint");
 
                 Button hit = new Button(() => controller.ChooseEventOption(optionIndex));
@@ -130,7 +132,8 @@ namespace ShiftingWinds
             EventCategory category,
             EventOption option,
             CrewMember involved,
-            bool canChoose)
+            bool canChoose,
+            bool isPartyScoped = false)
         {
             List<string> tags = new List<string>();
 
@@ -139,8 +142,10 @@ namespace ShiftingWinds
                 string traitName = Localization.TraitName(option.requiredTrait);
                 if (involved != null)
                     tags.Add(Localization.T("ui.event.trait_ready", traitName, involved.FirstName));
+                else if (option.requiresTraitPresent)
+                    tags.Add(Localization.T("ui.event.requires_trait_blocked", traitName));
                 else
-                    tags.Add(Localization.T(category == EventCategory.Loot ? "ui.event.trait_missing_party" : "ui.event.trait_missing", traitName));
+                    tags.Add(Localization.T(isPartyScoped ? "ui.event.trait_missing_party" : "ui.event.trait_missing", traitName));
             }
             else
             {

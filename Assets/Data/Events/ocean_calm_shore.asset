@@ -1,0 +1,687 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdfd83b7d0cbfdf45974d3700053d8ec, type: 3}
+  m_Name: ocean_calm_shore
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.EventDefinition
+  eventId: ocean_calm_shore
+  category: 1
+  titleKey: 
+  descriptionKey: 
+  titleEnglish: Tranquil Ocean Horizon
+  titleSpanish: "Oc\xE9ano"
+  descriptionEnglish: The ocean lies impossibly calm, almost paradisiacal; soft waves
+    tap against rocks while fish splash in the sun.
+  descriptionSpanish: "El oc\xE9ano est\xE1 sumamente tranquilo, casi paradis\xEDaco;
+    las olas golpean suave las rocas y alg\xFAn pez chapotea bajo el sol."
+  minTurn: 1
+  maxTurn: 0
+  cooldownTurns: 2
+  weight: 1
+  isOneShot: 0
+  minLivingCrew: 1
+  maxLivingCrew: 0
+  requireInjuredCrew: 0
+  requireHighTraumaCrew: 0
+  requireTraitInCrew: 0
+  requiredCrewTrait: 8
+  requireLowFood: 0
+  maxFoodThreshold: 4
+  requireHighFood: 0
+  minFoodThreshold: 15
+  requireLowMaterials: 0
+  maxMaterialsThreshold: 3
+  requireLowIntegrity: 0
+  maxIntegrityThreshold: 40
+  navigationState: 2
+  requireSpecificBiome: 1
+  requiredBiome: 6
+  minThreatTier: 0
+  maxThreatTier: 0
+  requiresBuiltRoom: 0
+  requiredRoom: 0
+  options:
+  - labelKey: 
+    labelEnglish: Strip bare and bask in freedom
+    labelSpanish: Desnudarse y disfrutar del sol
+    requiredTrait: 10
+    requiresTraitPresent: 1
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: "Finally free from watchful eyes, {0} sunbathes naked far too
+        long \u2014 returning lobster-red yet deeply uplifted."
+      textSpanish: "Sin nadie que le juzgue, {0} disfruta desnudo demasiado rato
+        bajo el sol; vuelve quemado entero, pero vali\xF3 la pena."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: -16
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 14
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: "Finally free from watchful eyes, {0} sunbathes naked far too
+        long \u2014 returning lobster-red yet deeply uplifted."
+      textSpanish: "Sin nadie que le juzgue, {0} disfruta desnudo demasiado rato
+        bajo el sol; vuelve quemado entero, pero vali\xF3 la pena."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: -16
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 14
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+  - labelKey: 
+    labelEnglish: Unwind in peaceful solitude
+    labelSpanish: Disfrutar de la soledad frente al mar
+    requiredTrait: 6
+    requiresTraitPresent: 1
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: With precious space away from deck chatter, {0} finds calm listening
+        to the quiet tide.
+      textSpanish: Por fin con espacio personal sin preguntas ni agobios, {0} encuentra
+        paz y fuerzas frente al mar en calma.
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 6
+      involvedHealth: 10
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 10
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: With precious space away from deck chatter, {0} finds calm listening
+        to the quiet tide.
+      textSpanish: Por fin con espacio personal sin preguntas ni agobios, {0} encuentra
+        paz y fuerzas frente al mar en calma.
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 6
+      involvedHealth: 10
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 10
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+  - labelKey: 
+    labelEnglish: Improvise bait and fish
+    labelSpanish: Improvisar un cebo y pescar
+    requiredTrait: 8
+    requiresTraitPresent: 0
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: Using stray shipboard insects as makeshift bait, you haul in a
+        healthy catch for the galley.
+      textSpanish: Aprovechas algunos insectos del barco como cebo improvisado y
+        logras pescar varias piezas.
+      food: 5
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+  - labelKey: 
+    labelEnglish: Go for a swim
+    labelSpanish: "Darse un chapuz\xF3n y entrenar"
+    requiredTrait: 8
+    requiresTraitPresent: 0
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: In the biggest swimming pool on Earth, you swim hard to clear
+        your mind and build real strength.
+      textSpanish: "Nadas en la piscina m\xE1s grande del mundo para desahogarte
+        y ganar algo de fuerza haciendo ejercicio."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 4
+      partyHealth: 0
+      partyEnergy: -8
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 1
+      replenishCurrentNodeLoot: 0

@@ -151,14 +151,14 @@ namespace ShiftingWinds
         {
             switch (index)
             {
-                case 0: return new Vector2(-1080.5f,  -806.0f); // Taller (Upper Aft)
-                case 1: return new Vector2( -550.5f,  -788.0f); // Camarotes (Upper Mid-Aft)
-                case 2: return new Vector2(  235.5f,  -768.0f); // Cocina (Upper Mid-Fore)
-                case 3: return new Vector2(  765.5f,  -748.0f); // Hueco superior (Upper Bow)
-                case 4: return new Vector2(-1074.5f, -1096.0f); // Hueco inferior (Lower Aft)
-                case 5: return new Vector2( -544.5f, -1078.0f); // Hueco inferior (Lower Mid-Aft)
-                case 6: return new Vector2(  231.5f, -1058.0f); // Hueco inferior (Lower Mid-Fore)
-                default: return new Vector2(-1634.5f,  -528.0f); // Slot 7: Camarote popa (Stern Cabin)
+                case 0: return new Vector2( -999.5f,  -787.2f); // Taller (Upper Aft)
+                case 1: return new Vector2( -450.5f,  -774.2f); // Camarotes (Upper Mid-Aft)
+                case 2: return new Vector2(  320.5f,  -754.2f); // Cocina (Upper Mid-Fore)
+                case 3: return new Vector2(  869.5f,  -738.2f); // Hueco superior (Upper Bow)
+                case 4: return new Vector2( -996.5f, -1093.1f); // Hueco inferior (Lower Aft)
+                case 5: return new Vector2( -446.5f, -1079.1f); // Hueco inferior (Lower Mid-Aft)
+                case 6: return new Vector2(  322.5f, -1061.1f); // Hueco inferior (Lower Mid-Fore)
+                default: return new Vector2(-1559.5f,  -533.2f); // Slot 7: Camarote popa (Stern Cabin)
             }
         }
 
@@ -166,11 +166,11 @@ namespace ShiftingWinds
         {
             switch (index)
             {
-                case 0: return new Vector2(-996.5f, -582.0f);
-                case 1: return new Vector2(-596.5f, -582.0f);
-                case 2: return new Vector2(-146.5f, -582.0f);
-                case 3: return new Vector2( 303.5f, -582.0f);
-                default: return new Vector2( 753.5f, -582.0f);
+                case 0: return new Vector2(-556.0f, -582.0f);
+                case 1: return new Vector2(-276.0f, -582.0f);
+                case 2: return new Vector2(   3.0f, -582.0f);
+                case 3: return new Vector2( 283.0f, -582.0f);
+                default: return new Vector2( 562.0f, -582.0f);
             }
         }
 

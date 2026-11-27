@@ -111,7 +111,11 @@ namespace ShiftingWinds
                 if (evt == null) continue;
                 if (isLanded)
                 {
-                    if (evt.category != EventCategory.Danger) continue;
+                    if (evt.category != EventCategory.Danger &&
+                        evt.category != EventCategory.Loot &&
+                        evt.category != EventCategory.Relationship &&
+                        evt.category != EventCategory.Ship)
+                        continue;
                 }
                 else
                 {

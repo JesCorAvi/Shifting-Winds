@@ -714,6 +714,8 @@ namespace ShiftingWinds.Editor
                 EditorGUILayout.LabelField("Requisitos y Costes para Elegir la Opción:", EditorStyles.miniBoldLabel);
                 EditorGUIUtility.labelWidth = 200f;
                 opt.requiredTrait = (TraitId)EditorGUILayout.EnumPopup("Rasgo Requerido:", opt.requiredTrait);
+                if (opt.requiredTrait != TraitId.None)
+                    opt.requiresTraitPresent = EditorGUILayout.ToggleLeft(" Bloquear si nadie elegible tiene el rasgo", opt.requiresTraitPresent);
                 opt.requiresFreeBed = EditorGUILayout.ToggleLeft(" Requiere cama libre para nuevo recluta", opt.requiresFreeBed);
 
                 EditorGUILayout.BeginHorizontal();
@@ -793,6 +795,7 @@ namespace ShiftingWinds.Editor
             EditorGUIUtility.labelWidth = 60f;
             outcome.integrity = EditorGUILayout.FloatField("Casco:", outcome.integrity);
             EditorGUILayout.EndHorizontal();
+            outcome.replenishCurrentNodeLoot = EditorGUILayout.ToggleLeft(" Reponer +1 carga de saqueo en el nodo actual", outcome.replenishCurrentNodeLoot);
 
             // Navegación y Vientos
             EditorGUILayout.Space(2);
@@ -829,8 +832,31 @@ namespace ShiftingWinds.Editor
             outcome.groupTrauma = EditorGUILayout.FloatField("Trauma:", outcome.groupTrauma);
             EditorGUIUtility.labelWidth = 60f;
             outcome.groupHunger = EditorGUILayout.FloatField("Hambre:", outcome.groupHunger);
+            EditorGUIUtility.labelWidth = 45f;
+            outcome.groupFaith = EditorGUILayout.FloatField("Fe:", outcome.groupFaith);
             EditorGUIUtility.labelWidth = 100f;
             outcome.lowestPairAffinity = EditorGUILayout.FloatField("Afinidad Pareja:", outcome.lowestPairAffinity);
+            EditorGUILayout.EndHorizontal();
+
+            // Partida de Expedición / Tierra
+            EditorGUILayout.Space(4);
+            EditorGUILayout.LabelField("Partida de Expedición / Tierra (Exploradores):", EditorStyles.miniBoldLabel);
+            EditorGUILayout.BeginHorizontal();
+            EditorGUIUtility.labelWidth = 55f;
+            outcome.partyMorale = EditorGUILayout.FloatField("Moral:", outcome.partyMorale);
+            EditorGUIUtility.labelWidth = 55f;
+            outcome.partyHealth = EditorGUILayout.FloatField("Salud:", outcome.partyHealth);
+            EditorGUIUtility.labelWidth = 60f;
+            outcome.partyEnergy = EditorGUILayout.FloatField("Energía:", outcome.partyEnergy);
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.BeginHorizontal();
+            EditorGUIUtility.labelWidth = 60f;
+            outcome.partyTrauma = EditorGUILayout.FloatField("Trauma:", outcome.partyTrauma);
+            EditorGUIUtility.labelWidth = 45f;
+            outcome.partyFaith = EditorGUILayout.FloatField("Fe:", outcome.partyFaith);
+            EditorGUIUtility.labelWidth = 60f;
+            outcome.partyStrength = EditorGUILayout.IntField("Fuerza:", outcome.partyStrength);
             EditorGUILayout.EndHorizontal();
 
             // Tripulante Implicado
@@ -850,6 +876,10 @@ namespace ShiftingWinds.Editor
             outcome.involvedTrauma = EditorGUILayout.FloatField("Trauma:", outcome.involvedTrauma);
             EditorGUIUtility.labelWidth = 60f;
             outcome.involvedHunger = EditorGUILayout.FloatField("Hambre:", outcome.involvedHunger);
+            EditorGUIUtility.labelWidth = 45f;
+            outcome.involvedFaith = EditorGUILayout.FloatField("Fe:", outcome.involvedFaith);
+            EditorGUIUtility.labelWidth = 60f;
+            outcome.involvedStrength = EditorGUILayout.IntField("Fuerza:", outcome.involvedStrength);
             EditorGUILayout.EndHorizontal();
 
             EditorGUIUtility.labelWidth = 240f;
@@ -1419,6 +1449,8 @@ namespace ShiftingWinds.Editor
 
             EditorGUIUtility.labelWidth = 200f;
             opt.requiredTrait = (TraitId)EditorGUILayout.EnumPopup("Rasgo Exclusivo:", opt.requiredTrait);
+            if (opt.requiredTrait != TraitId.None)
+                opt.requiresTraitPresent = EditorGUILayout.ToggleLeft(" Bloquear opción si nadie elegible tiene el rasgo", opt.requiresTraitPresent);
             opt.requiresFreeBed = EditorGUILayout.ToggleLeft(" Requiere tener al menos una cama libre en la nave", opt.requiresFreeBed);
 
             EditorGUILayout.BeginHorizontal();
@@ -1581,6 +1613,7 @@ namespace ShiftingWinds.Editor
                     currentOutcome.food = 0;
                     currentOutcome.materials = 0;
                     currentOutcome.integrity = 0f;
+                    currentOutcome.replenishCurrentNodeLoot = false;
                 }
                 EditorGUILayout.EndHorizontal();
 
@@ -1592,6 +1625,7 @@ namespace ShiftingWinds.Editor
                 EditorGUIUtility.labelWidth = 60f;
                 currentOutcome.integrity = EditorGUILayout.FloatField("Casco:", currentOutcome.integrity);
                 EditorGUILayout.EndHorizontal();
+                currentOutcome.replenishCurrentNodeLoot = EditorGUILayout.ToggleLeft(" Reponer +1 carga de saqueo en el nodo actual", currentOutcome.replenishCurrentNodeLoot);
                 EditorGUILayout.EndVertical();
             }
 
@@ -1610,11 +1644,20 @@ namespace ShiftingWinds.Editor
                     currentOutcome.groupEnergy = 0f;
                     currentOutcome.groupTrauma = 0f;
                     currentOutcome.groupHunger = 0f;
+                    currentOutcome.groupFaith = 0f;
+                    currentOutcome.partyMorale = 0f;
+                    currentOutcome.partyHealth = 0f;
+                    currentOutcome.partyEnergy = 0f;
+                    currentOutcome.partyTrauma = 0f;
+                    currentOutcome.partyFaith = 0f;
+                    currentOutcome.partyStrength = 0;
                     currentOutcome.involvedMorale = 0f;
                     currentOutcome.involvedHealth = 0f;
                     currentOutcome.involvedEnergy = 0f;
                     currentOutcome.involvedTrauma = 0f;
                     currentOutcome.involvedHunger = 0f;
+                    currentOutcome.involvedFaith = 0f;
+                    currentOutcome.involvedStrength = 0;
                 }
                 EditorGUILayout.EndHorizontal();
 
@@ -1630,6 +1673,28 @@ namespace ShiftingWinds.Editor
                 currentOutcome.groupTrauma = EditorGUILayout.FloatField("Trauma:", currentOutcome.groupTrauma);
                 EditorGUIUtility.labelWidth = 60f;
                 currentOutcome.groupHunger = EditorGUILayout.FloatField("Hambre:", currentOutcome.groupHunger);
+                EditorGUIUtility.labelWidth = 40f;
+                currentOutcome.groupFaith = EditorGUILayout.FloatField("Fe:", currentOutcome.groupFaith);
+                EditorGUILayout.EndHorizontal();
+
+                EditorGUILayout.Space(2);
+                EditorGUILayout.LabelField("Partida de Expedición / Tierra (Exploradores):", EditorStyles.miniBoldLabel);
+                EditorGUILayout.BeginHorizontal();
+                EditorGUIUtility.labelWidth = 55f;
+                currentOutcome.partyMorale = EditorGUILayout.FloatField("Moral:", currentOutcome.partyMorale);
+                EditorGUIUtility.labelWidth = 55f;
+                currentOutcome.partyHealth = EditorGUILayout.FloatField("Salud:", currentOutcome.partyHealth);
+                EditorGUIUtility.labelWidth = 60f;
+                currentOutcome.partyEnergy = EditorGUILayout.FloatField("Energía:", currentOutcome.partyEnergy);
+                EditorGUILayout.EndHorizontal();
+
+                EditorGUILayout.BeginHorizontal();
+                EditorGUIUtility.labelWidth = 60f;
+                currentOutcome.partyTrauma = EditorGUILayout.FloatField("Trauma:", currentOutcome.partyTrauma);
+                EditorGUIUtility.labelWidth = 45f;
+                currentOutcome.partyFaith = EditorGUILayout.FloatField("Fe:", currentOutcome.partyFaith);
+                EditorGUIUtility.labelWidth = 60f;
+                currentOutcome.partyStrength = EditorGUILayout.IntField("Fuerza:", currentOutcome.partyStrength);
                 EditorGUILayout.EndHorizontal();
 
                 EditorGUILayout.Space(2);
@@ -1641,10 +1706,17 @@ namespace ShiftingWinds.Editor
                 currentOutcome.involvedHealth = EditorGUILayout.FloatField("Salud:", currentOutcome.involvedHealth);
                 EditorGUIUtility.labelWidth = 60f;
                 currentOutcome.involvedEnergy = EditorGUILayout.FloatField("Energía:", currentOutcome.involvedEnergy);
+                EditorGUILayout.EndHorizontal();
+
+                EditorGUILayout.BeginHorizontal();
                 EditorGUIUtility.labelWidth = 60f;
                 currentOutcome.involvedTrauma = EditorGUILayout.FloatField("Trauma:", currentOutcome.involvedTrauma);
                 EditorGUIUtility.labelWidth = 60f;
                 currentOutcome.involvedHunger = EditorGUILayout.FloatField("Hambre:", currentOutcome.involvedHunger);
+                EditorGUIUtility.labelWidth = 45f;
+                currentOutcome.involvedFaith = EditorGUILayout.FloatField("Fe:", currentOutcome.involvedFaith);
+                EditorGUIUtility.labelWidth = 60f;
+                currentOutcome.involvedStrength = EditorGUILayout.IntField("Fuerza:", currentOutcome.involvedStrength);
                 EditorGUILayout.EndHorizontal();
                 EditorGUILayout.EndVertical();
             }
@@ -1879,7 +1951,7 @@ namespace ShiftingWinds.Editor
                     if (opt.requiredFood > 0) costs.Add($"{opt.requiredFood} Comida");
                     if (opt.requiredMaterials > 0) costs.Add($"{opt.requiredMaterials} Materiales");
                     if (opt.requiredStat != CrewStatType.None) costs.Add($"Prueba: {opt.requiredStat} >= {opt.minStatValue}");
-                    if (opt.requiredTrait != TraitId.None) costs.Add($"Rasgo requerido: {opt.requiredTrait}");
+                    if (opt.requiredTrait != TraitId.None) costs.Add(opt.requiresTraitPresent ? $"Rasgo obligatorio: {opt.requiredTrait}" : $"Rasgo requerido: {opt.requiredTrait}");
                     if (opt.requiresFreeBed) costs.Add("Cama libre");
 
                     if (costs.Count > 0)
@@ -1979,12 +2051,18 @@ namespace ShiftingWinds.Editor
         private void SyncOutcomeModuleFlags(EventOutcome outcome)
         {
             if (outcome == null) return;
-            showEffectResources = outcome.food != 0 || outcome.materials != 0 || Mathf.Abs(outcome.integrity) > 0.01f;
+            showEffectResources = outcome.food != 0 || outcome.materials != 0 || Mathf.Abs(outcome.integrity) > 0.01f ||
+                                  outcome.replenishCurrentNodeLoot;
             showEffectCrew = Mathf.Abs(outcome.groupMorale) > 0.01f || Mathf.Abs(outcome.groupHealth) > 0.01f ||
                              Mathf.Abs(outcome.groupEnergy) > 0.01f || Mathf.Abs(outcome.groupTrauma) > 0.01f ||
-                             Mathf.Abs(outcome.groupHunger) > 0.01f || Mathf.Abs(outcome.involvedMorale) > 0.01f ||
-                             Mathf.Abs(outcome.involvedHealth) > 0.01f || Mathf.Abs(outcome.involvedEnergy) > 0.01f ||
-                             Mathf.Abs(outcome.involvedTrauma) > 0.01f || Mathf.Abs(outcome.involvedHunger) > 0.01f;
+                             Mathf.Abs(outcome.groupHunger) > 0.01f || Mathf.Abs(outcome.groupFaith) > 0.01f ||
+                             Mathf.Abs(outcome.partyMorale) > 0.01f || Mathf.Abs(outcome.partyHealth) > 0.01f ||
+                             Mathf.Abs(outcome.partyEnergy) > 0.01f || Mathf.Abs(outcome.partyTrauma) > 0.01f ||
+                             Mathf.Abs(outcome.partyFaith) > 0.01f || outcome.partyStrength != 0 ||
+                             Mathf.Abs(outcome.involvedMorale) > 0.01f || Mathf.Abs(outcome.involvedHealth) > 0.01f ||
+                             Mathf.Abs(outcome.involvedEnergy) > 0.01f || Mathf.Abs(outcome.involvedTrauma) > 0.01f ||
+                             Mathf.Abs(outcome.involvedHunger) > 0.01f || Mathf.Abs(outcome.involvedFaith) > 0.01f ||
+                             outcome.involvedStrength != 0;
             showEffectRelationship = outcome.applyDrasticRelationshipChange || Mathf.Abs(outcome.relationshipAffinityDelta) > 0.01f ||
                                      outcome.forceRelationshipTier || Mathf.Abs(outcome.lowestPairAffinity) > 0.01f ||
                                      Mathf.Abs(outcome.pairMorale) > 0.01f || Mathf.Abs(outcome.pairHealth) > 0.01f ||

@@ -435,8 +435,8 @@
 
 .room-slot {
     position: absolute;
-    width: 138px;
-    height: 72px;
+    width: 149px;
+    height: 77px;
     background-color: var(--panel);
     -unity-background-scale-mode: stretch-to-fill;
     border-radius: 6px;
@@ -457,18 +457,19 @@
 
 .room-badge {
     position: absolute;
-    left: 6px;
-    top: 6px;
+    left: 4px;
+    top: 4px;
+    height: 16px;
     flex-direction: row;
     align-items: center;
     background-color: rgba(12, 18, 26, 0.88);
     border-width: 1px;
     border-color: rgba(212, 162, 54, 0.7);
-    border-radius: 8px;
-    padding-left: 6px;
-    padding-right: 6px;
-    padding-top: 2px;
-    padding-bottom: 2px;
+    border-radius: 7px;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
 .room-slot:hover .room-badge {
@@ -478,26 +479,28 @@
 
 .room-badge-icon {
     display: none;
-    font-size: 11px;
-    margin-right: 0;
+    font-size: 10px;
+    margin: 0;
     padding: 0;
 }
 
 .room-badge-name {
     display: flex;
-    font-size: 9px;
+    font-size: 8px;
     -unity-font-style: bold;
     color: #ffd875;
-    letter-spacing: 0.5px;
-    margin-right: 5px;
+    letter-spacing: 0.4px;
+    margin: 0;
+    margin-right: 4px;
     padding: 0;
 }
 
 .room-badge-count {
-    font-size: 11px;
+    font-size: 9px;
     -unity-font-style: bold;
     color: #ffd875;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
+    margin: 0;
     padding: 0;
 }
 
@@ -526,7 +529,7 @@
     top: 50%;
     left: 50%;
     translate: -50% -50%;
-    height: 32px;
+    height: 28px;
     padding-left: 14px;
     padding-right: 14px;
     font-size: 11px;
@@ -1182,8 +1185,8 @@
 
 .crew-token {
     position: absolute;
-    width: 38px;
-    height: 62px;
+    width: 27px;
+    height: 46px;
     padding: 0;
     background-color: rgba(0, 0, 0, 0.001);
     border-width: 0;
@@ -1199,8 +1202,8 @@
 .token-shadow {
     position: absolute;
     bottom: 0;
-    width: 28px;
-    height: 8px;
+    width: 22px;
+    height: 6px;
     border-radius: 50%;
     background-color: rgba(12, 16, 22, 0.40);
     -unity-background-scale-mode: scale-to-fit;
@@ -3294,7 +3297,7 @@
 /* --- Indicadores de Estado y Animación de Personajes --- */
 .token-status-icon {
     position: absolute;
-    top: -30px;
+    top: -18px;
     font-size: 14px;
     -unity-text-align: middle-center;
     opacity: 0.95;
@@ -3454,16 +3457,16 @@
 }
 
 .station-helm {
-    left: 215px;
-    top: 478px;
+    left: 222px;
+    top: 474px;
     width: 75px;
-    height: 75px;
+    height: 72px;
 }
 
 .ship-prop-wheel {
     position: absolute;
     left: 14px;
-    top: 14px;
+    top: 12px;
     width: 48px;
     height: 48px;
     background-image: url('project://database/Assets/Sprites/ShipWheel.png');
@@ -3471,17 +3474,17 @@
 }
 
 .station-mast {
-    left: 352px;
-    top: 558px;
-    width: 80px;
+    left: 392px;
+    top: 539px;
+    width: 76px;
     height: 75px;
 }
 
 .station-vigia {
-    left: 360px;
-    top: 88px;
-    width: 65px;
-    height: 65px;
+    left: 383px;
+    top: 174px;
+    width: 66px;
+    height: 60px;
 }
 
 .station-badge {

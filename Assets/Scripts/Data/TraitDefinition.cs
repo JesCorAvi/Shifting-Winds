@@ -13,8 +13,22 @@ namespace ShiftingWinds
         Introvertido,
         Extrovertido,
         // Solo se usa en opciones de evento sin control de rasgo.
-        // Se añade al final para no alterar los valores ya serializados.
-        None
+        // Se conserva en índice 8 para no alterar los assets y saves ya serializados.
+        None,
+        Biologo,
+        Nudista,
+        Canibal,
+        Autoritario,
+        Progresista,
+        Endogamo,
+        Discapacitado,
+        Perezoso,
+        Creyente,
+        Ateo,
+        Inmaduro,
+        Madurito,
+        Filosofo,
+        Cientifico
     }
 
     /// <summary>

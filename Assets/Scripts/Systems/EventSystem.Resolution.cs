@@ -7,8 +7,19 @@ namespace ShiftingWinds
     {
         public static bool CanChooseOption(GameState state, EventOption option)
         {
+            return CanChooseOption(state, option, null);
+        }
+
+        public static bool CanChooseOption(GameState state, EventOption option, IReadOnlyList<CrewMember> candidates)
+        {
             if (state == null || option == null)
                 return false;
+
+            if (option.requiresTraitPresent && option.requiredTrait != TraitId.None)
+            {
+                if (FindInvolvedCrew(state, option, candidates) == null)
+                    return false;
+            }
 
             if (option.requiresFreeBed)
             {
@@ -96,7 +107,7 @@ namespace ShiftingWinds
             }
 
             EventOption option = evt.options[optionIndex];
-            if (!CanChooseOption(state, option))
+            if (!CanChooseOption(state, option, candidateCrew))
                 return null;
 
             // Consumir costes de la opción
@@ -187,11 +198,15 @@ namespace ShiftingWinds
             AddGroupEffect(parts, "event.stat.energy", outcome.groupEnergy);
             AddGroupEffect(parts, "event.stat.trauma", outcome.groupTrauma);
             AddGroupEffect(parts, "event.stat.hunger", outcome.groupHunger);
+            AddGroupEffect(parts, "event.stat.faith", outcome.groupFaith);
 
             AddPartyEffect(parts, "event.stat.morale", outcome.partyMorale);
             AddPartyEffect(parts, "event.stat.health", outcome.partyHealth);
             AddPartyEffect(parts, "event.stat.energy", outcome.partyEnergy);
             AddPartyEffect(parts, "event.stat.trauma", outcome.partyTrauma);
+            AddPartyEffect(parts, "event.stat.faith", outcome.partyFaith);
+            if (outcome.partyStrength != 0)
+                AddPartyEffect(parts, "event.stat.strength", outcome.partyStrength);
 
             if (involved != null)
             {
@@ -200,20 +215,26 @@ namespace ShiftingWinds
                 AddInvolvedEffect(parts, involved, "event.stat.energy", outcome.involvedEnergy);
                 AddInvolvedEffect(parts, involved, "event.stat.trauma", outcome.involvedTrauma);
                 AddInvolvedEffect(parts, involved, "event.stat.hunger", outcome.involvedHunger);
+                AddInvolvedEffect(parts, involved, "event.stat.faith", outcome.involvedFaith);
+                if (outcome.involvedStrength != 0)
+                    AddInvolvedEffect(parts, involved, "event.stat.strength", outcome.involvedStrength);
 
                 if (outcome.killInvolved)
                     parts.Add(Localization.T("event.effect.crew_killed", involved.FirstName));
 
                 if (outcome.grantTraitToInvolved && outcome.traitToGrant != TraitId.None)
-                    parts.Add(Localization.T("event.effect.trait_granted", involved.FirstName, Localization.T($"trait.{outcome.traitToGrant.ToString().ToLower()}.name")));
+                    parts.Add(Localization.T("event.effect.trait_granted", involved.FirstName, Localization.T($"trait.{outcome.traitToGrant}.name")));
 
                 if (outcome.removeTraitFromInvolved && outcome.traitToRemove != TraitId.None)
-                    parts.Add(Localization.T("event.effect.trait_removed", involved.FirstName, Localization.T($"trait.{outcome.traitToRemove.ToString().ToLower()}.name")));
+                    parts.Add(Localization.T("event.effect.trait_removed", involved.FirstName, Localization.T($"trait.{outcome.traitToRemove}.name")));
             }
             else if (outcome.killRandomCrew)
             {
                 parts.Add(Localization.T("event.effect.random_killed"));
             }
+
+            if (outcome.replenishCurrentNodeLoot)
+                parts.Add(Localization.T("event.effect.node_replenish", "Node loot +1"));
 
             if (outcome.travelTurnsDelta != 0)
                 parts.Add(Localization.T("event.effect.travel_turns", Signed(outcome.travelTurnsDelta)));
@@ -285,6 +306,7 @@ namespace ShiftingWinds
                 crew.Energy += outcome.groupEnergy;
                 crew.Trauma += outcome.groupTrauma;
                 crew.Hunger += outcome.groupHunger;
+                crew.Faith += outcome.groupFaith;
                 crew.ClampValues();
             }
 
@@ -296,13 +318,16 @@ namespace ShiftingWinds
                 involved.Energy += outcome.involvedEnergy;
                 involved.Trauma += outcome.involvedTrauma;
                 involved.Hunger += outcome.involvedHunger;
+                involved.Faith += outcome.involvedFaith;
+                if (outcome.involvedStrength != 0)
+                    involved.Strength = Mathf.Max(1, involved.Strength + outcome.involvedStrength);
                 involved.ClampValues();
 
                 if (outcome.grantTraitToInvolved && outcome.traitToGrant != TraitId.None)
                 {
                     if (involved.AddTrait(outcome.traitToGrant, state.Database))
                     {
-                        string tName = Localization.T($"trait.{outcome.traitToGrant.ToString().ToLower()}.name");
+                        string tName = Localization.TraitName(outcome.traitToGrant);
                         log?.Add(Localization.T("event.effect.trait_granted", involved.FirstName, tName));
                     }
                 }
@@ -311,7 +336,7 @@ namespace ShiftingWinds
                 {
                     if (involved.RemoveTrait(outcome.traitToRemove))
                     {
-                        string tName = Localization.T($"trait.{outcome.traitToRemove.ToString().ToLower()}.name");
+                        string tName = Localization.TraitName(outcome.traitToRemove);
                         log?.Add(Localization.T("event.effect.trait_removed", involved.FirstName, tName));
                     }
                 }
@@ -352,20 +377,44 @@ namespace ShiftingWinds
                 pairB.ClampValues();
             }
 
-            // Partida de saqueo
-            if (party != null)
-            {
-                foreach (CrewMember looter in party)
-                {
-                    if (looter == null || !looter.IsAlive || !state.Crew.Contains(looter))
-                        continue;
+            // Partida de saqueo (o toda la tripulación si el evento saltó directamente en tierra sin expedición)
+            bool hasPartyEffects = !Mathf.Approximately(outcome.partyMorale, 0f)
+                || !Mathf.Approximately(outcome.partyHealth, 0f)
+                || !Mathf.Approximately(outcome.partyEnergy, 0f)
+                || !Mathf.Approximately(outcome.partyTrauma, 0f)
+                || !Mathf.Approximately(outcome.partyFaith, 0f)
+                || outcome.partyStrength != 0;
 
-                    looter.Morale += outcome.partyMorale;
-                    looter.Health += outcome.partyHealth;
-                    looter.Energy += outcome.partyEnergy;
-                    looter.Trauma += outcome.partyTrauma;
-                    looter.ClampValues();
+            if (hasPartyEffects)
+            {
+                IReadOnlyList<CrewMember> effectiveParty = (party != null && party.Count > 0) ? party : state.Crew;
+                if (effectiveParty != null)
+                {
+                    foreach (CrewMember looter in effectiveParty)
+                    {
+                        if (looter == null || !looter.IsAlive || !state.Crew.Contains(looter))
+                            continue;
+
+                        looter.Morale += outcome.partyMorale;
+                        looter.Health += outcome.partyHealth;
+                        looter.Energy += outcome.partyEnergy;
+                        looter.Trauma += outcome.partyTrauma;
+                        looter.Faith += outcome.partyFaith;
+                        if (outcome.partyStrength != 0)
+                            looter.Strength = Mathf.Max(1, looter.Strength + outcome.partyStrength);
+                        looter.ClampValues();
+                    }
                 }
+            }
+
+            // Reposición de carga de saqueo en nodo actual (ej. seta respetando micelio)
+            if (outcome.replenishCurrentNodeLoot && state.Map != null && state.Map.CurrentNodeState != null)
+            {
+                MapNodeDefinition nodeDef = state.MapNodes != null && state.Map.CurrentNodeIndex >= 0 && state.Map.CurrentNodeIndex < state.MapNodes.Count
+                    ? state.MapNodes[state.Map.CurrentNodeIndex]
+                    : null;
+                int maxCharges = nodeDef != null ? Mathf.Max(1, nodeDef.EffectiveLootCharges) : 2;
+                state.Map.CurrentNodeState.LootCharges = Mathf.Min(maxCharges, state.Map.CurrentNodeState.LootCharges + 1);
             }
 
             // Navegación: Modificar turnos de viaje

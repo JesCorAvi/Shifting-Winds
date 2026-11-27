@@ -6,8 +6,9 @@ namespace ShiftingWinds
 {
     public partial class GameUIController
     {
+        private const float deckWalkBaselineOffsetY = 0f;
+
         [Header("Crew Visual Integration")]
-        [SerializeField] private float deckWalkBaselineOffsetY = 24f;
         [SerializeField] private float crewWalkBobAmplitude = 2.4f;
         [SerializeField] private float crewAtmosphereTintStrength = 0.80f;
         [SerializeField] private bool showCrewNamesOnlyOnHover = true;
@@ -189,13 +190,13 @@ namespace ShiftingWinds
 
         private static ShipZone ClassifyShipZone(Vector2 pos)
         {
-            if (pos.y < 250f)
+            if (pos.y < 260f)
                 return ShipZone.Vigia;
-            if (pos.y < 525f && pos.x < 315f)
+            if (pos.y < 540f && pos.x < 330f)
                 return ShipZone.Quarterdeck;
-            if (pos.y < 615f && pos.x >= 315f)
+            if (pos.y < 605f && pos.x >= 330f)
                 return ShipZone.MainDeck;
-            if (pos.y < 695f)
+            if (pos.y < 690f)
                 return ShipZone.UpperFloor;
             return ShipZone.LowerFloor;
         }
@@ -207,16 +208,17 @@ namespace ShiftingWinds
         private void BuildShipPath(Vector2 from, Vector2 to, List<Vector2> path, float deckElevationShift)
         {
             path.Clear();
-            float stairsX = 535f;
-            float deckY = (613f - 60f + deckWalkBaselineOffsetY) + deckElevationShift;
-            float upperY = 644f;
-            float lowerY = 727f;
+            float th = TokenSize.y;
+            float stairsX = 570f;
+            float deckY = (613f - th + deckWalkBaselineOffsetY) + deckElevationShift;
+            float upperY = 645f;
+            float lowerY = 730f;
 
-            float qdeckX = 275f;
-            float qdeckY = (544f - 60f + deckWalkBaselineOffsetY * 0.92f) + deckElevationShift;
+            float qdeckX = 258f;
+            float qdeckY = (545f - th + deckWalkBaselineOffsetY * 0.92f) + deckElevationShift;
 
-            float mastX = 372f;
-            float vigiaY = 120f - 60f + deckElevationShift * 0.45f;
+            float mastX = 416f;
+            float vigiaY = (225f - th) + deckElevationShift * 0.45f;
 
             ShipZone fz = ClassifyShipZone(from);
             ShipZone tz = ClassifyShipZone(to);
@@ -240,9 +242,9 @@ namespace ShiftingWinds
             {
                 // Descenso fluido por los escalones del alcázar hacia la cubierta principal
                 path.Add(new Vector2(qdeckX, qdeckY));
-                path.Add(new Vector2(298f, Mathf.Lerp(deckY, qdeckY, 0.70f)));
-                path.Add(new Vector2(315f, Mathf.Lerp(deckY, qdeckY, 0.35f)));
-                curr = new Vector2(330f, deckY);
+                path.Add(new Vector2(305f, Mathf.Lerp(deckY, qdeckY, 0.70f)));
+                path.Add(new Vector2(335f, Mathf.Lerp(deckY, qdeckY, 0.35f)));
+                curr = new Vector2(375f, deckY);
                 path.Add(curr);
                 fz = ShipZone.MainDeck;
             }
@@ -304,9 +306,9 @@ namespace ShiftingWinds
                     path.Add(new Vector2(stairsX, deckY));
 
                 // Ascenso fluido por los escalones hacia el timón de popa
-                path.Add(new Vector2(330f, deckY));
-                path.Add(new Vector2(315f, Mathf.Lerp(deckY, qdeckY, 0.35f)));
-                path.Add(new Vector2(298f, Mathf.Lerp(deckY, qdeckY, 0.70f)));
+                path.Add(new Vector2(375f, deckY));
+                path.Add(new Vector2(335f, Mathf.Lerp(deckY, qdeckY, 0.35f)));
+                path.Add(new Vector2(305f, Mathf.Lerp(deckY, qdeckY, 0.70f)));
                 path.Add(new Vector2(qdeckX, qdeckY));
             }
             else if (tz == ShipZone.Vigia)

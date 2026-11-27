@@ -6,10 +6,11 @@ namespace ShiftingWinds
     public partial class GameUIController
     {
         // Sistema de Cámara, Elevación y Zoom de la Nave
+        internal const float ShipWorldBaseScale = 1.12f;
         private float currentZoom = 1.0f;
         private float targetZoom = 1.0f;
         private const float MinZoom = 0.65f;
-        // MaxZoom 7.68f: permite que una sala interior (250px) abarque exactamente los 1920px de la pantalla (250 * 7.68 = 1920px)
+        // MaxZoom 7.68f: permite que una sala interior abarque la pantalla horizontalmente
         private const float MaxZoom = 7.68f;
 
         // Bandera de control: modo isométrico exterior desactivado temporalmente (preservado sin borrar)
@@ -48,15 +49,18 @@ namespace ShiftingWinds
             if (isMainMenuActive || IsAnyModalOpen())
                 return;
 
+            VisualElement shipParent = shipElement != null && shipElement.parent != null ? shipElement.parent : root;
+            Vector2? focalPos = shipParent != null ? shipParent.WorldToLocal(evt.mousePosition) : (Vector2?)null;
+
             if (evt.delta.y < -0.1f)
-                AdjustZoom(0.08f);
+                AdjustZoom(0.08f, focalPos);
             else if (evt.delta.y > 0.1f)
-                AdjustZoom(-0.08f);
+                AdjustZoom(-0.08f, focalPos);
 
             evt.StopPropagation();
         }
 
-        private void AdjustZoom(float delta)
+        private void AdjustZoom(float delta, Vector2? focalParentPos = null)
         {
             // Modo isométrico exterior al alejar cámara (desactivado temporalmente según petición, código preservado)
             if (EnableIsometricElevationOnZoomOut)
@@ -88,10 +92,49 @@ namespace ShiftingWinds
                 return;
             }
 
-            // Modo transversal 2D directo (sin cambio isométrico al alejar):
-            // Paso proporcional al nivel de zoom para una transición fluida y natural
-            float step = Mathf.Max(0.10f, targetZoom * 0.16f);
-            float newZoom = targetZoom + (delta > 0f ? step : -step);
+            // Modo transversal 2D directo con anclaje al puntero del ratón:
+            float oldZoom = targetZoom;
+            float step = Mathf.Max(0.10f, oldZoom * 0.16f);
+            float newZoom = Mathf.Clamp(oldZoom + (delta > 0f ? step : -step), MinZoom, MaxZoom);
+
+            if (!Mathf.Approximately(oldZoom, newZoom) && shipElement != null)
+            {
+                float oldScale = ShipWorldBaseScale * oldZoom;
+                float newScale = ShipWorldBaseScale * newZoom;
+                float scaleRatio = newScale / Mathf.Max(0.01f, oldScale);
+
+                if (focalParentPos.HasValue)
+                {
+                    float smoothElev = cameraElevation * cameraElevation * (3f - 2f * cameraElevation);
+                    float originYFrac = Mathf.Lerp(58f, 44f, smoothElev) * 0.01f;
+                    float elevShift = Mathf.Lerp(0f, 120f, smoothElev);
+                    float baseLeft = (ReferenceWidth - ShipSize.x) * 0.5f;
+                    float baseTop = (currentShipFloatingTop > 1f ? currentShipFloatingTop : 118f) + elevShift;
+                    Vector2 pivotBase = new Vector2(baseLeft + ShipSize.x * 0.5f, baseTop + ShipSize.y * originYFrac);
+
+                    Vector2 newPan = targetPanOffset + (focalParentPos.Value - pivotBase - targetPanOffset) * (1f - scaleRatio);
+
+                    // Al alejar de vuelta hacia <= 100%, recentrar suavemente para no dejar la nave en una esquina
+                    if (delta < 0f && newZoom <= 1.02f)
+                    {
+                        float recenterT = Mathf.InverseLerp(1.02f, 0.88f, newZoom);
+                        newPan = Vector2.Lerp(newPan, Vector2.zero, recenterT);
+                    }
+
+                    float dynamicMaxPanX = Mathf.Max(MaxPanX, ShipSize.x * newScale * 0.65f);
+                    float dynamicMaxPanY = Mathf.Max(MaxPanY, ShipSize.y * newScale * 0.65f);
+                    targetPanOffset = new Vector2(
+                        Mathf.Clamp(newPan.x, -dynamicMaxPanX, dynamicMaxPanX),
+                        Mathf.Clamp(newPan.y, -dynamicMaxPanY, dynamicMaxPanY)
+                    );
+                }
+                else if (delta < 0f && newZoom <= 1.02f)
+                {
+                    float recenterT = Mathf.InverseLerp(1.02f, 0.88f, newZoom);
+                    targetPanOffset = Vector2.Lerp(targetPanOffset, Vector2.zero, recenterT);
+                }
+            }
+
             SetTargetZoom(newZoom);
         }
 
@@ -203,8 +246,9 @@ namespace ShiftingWinds
 
             hasMovedPan = true;
             // Los límites de paneo se adaptan dinámicamente al nivel de zoom para poder centrar cualquier habitación
-            float dynamicMaxPanX = Mathf.Max(MaxPanX, (ShipSize.x * currentZoom * 0.5f));
-            float dynamicMaxPanY = Mathf.Max(MaxPanY, (ShipSize.y * currentZoom * 0.5f));
+            float activeScale = ShipWorldBaseScale * Mathf.Max(currentZoom, targetZoom);
+            float dynamicMaxPanX = Mathf.Max(MaxPanX, ShipSize.x * activeScale * 0.65f);
+            float dynamicMaxPanY = Mathf.Max(MaxPanY, ShipSize.y * activeScale * 0.65f);
 
             targetPanOffset = new Vector2(
                 Mathf.Clamp(panOffsetStart.x + delta.x, -dynamicMaxPanX, dynamicMaxPanX),

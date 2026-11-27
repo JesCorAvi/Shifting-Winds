@@ -96,7 +96,7 @@ namespace ShiftingWinds
                 phase = HarpoonHuntPhase.WaitingForNaturalAnt,
                 phaseTimer = 0f,
                 cookDeckPos = deckSpot,
-                cookHandPos = new Vector2(deckSpot.x + 38f, deckSpot.y + 42f),
+                cookHandPos = new Vector2(deckSpot.x + TokenSize.x * 0.90f, deckSpot.y + TokenSize.y * 0.65f),
                 model = new HarpoonHuntModel()
             };
 

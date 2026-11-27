@@ -271,6 +271,7 @@ namespace ShiftingWinds
             list.Add(E("ui.event.trait_ready", "TRAIT · {0} — {1}", "RASGO · {0} — {1}"));
             list.Add(E("ui.event.trait_missing", "TRAIT · {0} — no crew aboard", "RASGO · {0} — nadie a bordo"));
             list.Add(E("ui.event.trait_missing_party", "TRAIT · {0} — not in the party", "RASGO · {0} — no está en la partida"));
+            list.Add(E("ui.event.requires_trait_blocked", "Requires {0}", "Requiere {0}"));
             list.Add(E("ui.event.plain", "NO TRAIT CHECK", "SIN CONTROL DE RASGO"));
             list.Add(E("ui.event.no_bed", "NO FREE BUNK", "SIN LITERA LIBRE"));
             list.Add(E("ui.event.no_survivors", "NO SURVIVORS LEFT", "NO QUEDAN SUPERVIVIENTES"));

@@ -133,37 +133,37 @@ namespace ShiftingWinds
                         switch (spot)
                         {
                             case 0:
-                                token.TargetLeft = 252f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-10f, 10f);
-                                token.TargetTop = 544f - tokenSize.y + (deckWalkBaselineOffsetY * 0.92f);
+                                token.TargetLeft = 258f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-10f, 10f);
+                                token.TargetTop = 545f - tokenSize.y + (deckWalkBaselineOffsetY * 0.92f);
                                 break;
                             case 1:
-                                token.TargetLeft = 816f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-20f, 20f);
+                                token.TargetLeft = 755f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-15f, 15f);
                                 token.TargetTop = 613f - tokenSize.y + deckWalkBaselineOffsetY;
                                 break;
                             case 2:
-                                token.TargetLeft = 558f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-25f, 25f);
+                                token.TargetLeft = 615f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-25f, 25f);
                                 token.TargetTop = 613f - tokenSize.y + deckWalkBaselineOffsetY;
                                 break;
                             case 3:
-                                token.TargetLeft = 392f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-15f, 15f);
+                                token.TargetLeft = 435f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-12f, 12f);
                                 token.TargetTop = 613f - tokenSize.y + deckWalkBaselineOffsetY;
                                 break;
                             case 4:
                                 if (i == 2)
                                 {
-                                    token.TargetLeft = 392f - tokenSize.x * 0.5f;
-                                    token.TargetTop = 120f - tokenSize.y;
+                                    token.TargetLeft = 416f - tokenSize.x * 0.5f;
+                                    token.TargetTop = 225f - tokenSize.y;
                                 }
                                 else
                                 {
-                                    token.TargetLeft = 315f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-20f, 20f);
+                                    token.TargetLeft = 510f - tokenSize.x * 0.5f + UnityEngine.Random.Range(-20f, 20f);
                                     token.TargetTop = 613f - tokenSize.y + deckWalkBaselineOffsetY;
                                 }
                                 break;
                         }
                         token.NextWanderTime = now + UnityEngine.Random.Range(4f, 8f);
                     }
-                    float spotShift = (token.TargetTop <= 150f) ? (deckElevationShift * 0.45f) : deckElevationShift;
+                    float spotShift = (token.TargetTop <= 240f) ? (deckElevationShift * 0.45f) : deckElevationShift;
                     target = new Vector2(token.TargetLeft, token.TargetTop + spotShift);
                 }
                 else
@@ -213,19 +213,19 @@ namespace ShiftingWinds
                         if (room.Type == RoomType.ExteriorHelm)
                         {
                             // Puesto 0: Timón en popa (quarterdeck)
-                            target = new Vector2(252f - tokenSize.x * 0.5f, (544f - tokenSize.y + deckWalkBaselineOffsetY * 0.92f) + deckElevationShift);
+                            target = new Vector2(258f - tokenSize.x * 0.5f, (545f - tokenSize.y + deckWalkBaselineOffsetY * 0.92f) + deckElevationShift);
                         }
                         else if (room.Type == RoomType.Mast)
                         {
                             // Puesto 1: Mástil principal en cubierta
-                            float mastX = (workerIndex == 0 ? 375f : 410f) - tokenSize.x * 0.5f;
+                            float mastX = (workerIndex == 0 ? 416f : 444f) - tokenSize.x * 0.5f;
                             float mastY = (613f - tokenSize.y + deckWalkBaselineOffsetY) + deckElevationShift;
                             target = new Vector2(mastX, mastY);
                         }
                         else if (room.Type == RoomType.CrowNest)
                         {
                             // Puesto 2: Vigía en lo alto del mástil principal
-                            target = new Vector2(392f - tokenSize.x * 0.5f, 120f - tokenSize.y + deckElevationShift * 0.45f);
+                            target = new Vector2(416f - tokenSize.x * 0.5f, 225f - tokenSize.y + deckElevationShift * 0.45f);
                         }
                         else
                         {
@@ -243,7 +243,7 @@ namespace ShiftingWinds
                         float deckFloorY = (613f - tokenSize.y) + deckWalkBaselineOffsetY;
                         if (now >= token.NextWanderTime || Vector2.Distance(current, wanderTarget) < 4f)
                         {
-                            token.TargetLeft = UnityEngine.Random.Range(340f, 800f) - tokenSize.x * 0.5f;
+                            token.TargetLeft = UnityEngine.Random.Range(425f, 775f) - tokenSize.x * 0.5f;
                             token.TargetTop = deckFloorY;
                             token.NextWanderTime = now + UnityEngine.Random.Range(4f, 8f);
                         }
@@ -348,14 +348,14 @@ namespace ShiftingWinds
                             token.StatusIcon.style.backgroundImage = new StyleBackground(GameIconGenerator.SleepIcon);
                             token.StatusIcon.style.width = 16f;
                             token.StatusIcon.style.height = 16f;
-                            token.StatusIcon.style.top = -30f + Mathf.Sin(now * 2.2f + i) * 3f;
+                            token.StatusIcon.style.top = -20f + Mathf.Sin(now * 2.2f + i) * 3f;
                         }
                         float breath = Mathf.Sin(now * 1.5f + i) * 1.2f;
                         token.Character.style.scale = new Scale(new Vector2(1f, 1f));
                         token.Character.style.rotate = new Rotate(Angle.Degrees(-82f));
                         token.Character.style.translate = new Translate(0, 0, 0);
-                        token.Root.style.left = token.CurrentLeft + 8f;
-                        token.Root.style.top = token.CurrentTop + 18f + breath;
+                        token.Root.style.left = token.CurrentLeft + 6f;
+                        token.Root.style.top = token.CurrentTop + 6f + breath;
                         if (token.Shadow != null) token.Shadow.style.display = DisplayStyle.None;
                     }
                     else if (token.Crew.ActivityState == CrewActivityState.Eating)
@@ -366,7 +366,7 @@ namespace ShiftingWinds
                             token.StatusIcon.style.backgroundImage = new StyleBackground(GameIconGenerator.EatIcon);
                             token.StatusIcon.style.width = 16f;
                             token.StatusIcon.style.height = 16f;
-                            token.StatusIcon.style.top = -30f;
+                            token.StatusIcon.style.top = -20f;
                         }
                         float munchHop = Mathf.Abs(Mathf.Sin(now * 6f + i)) * 2f;
                         token.Character.style.scale = new Scale(new Vector2(token.FacingDirection, 1f));

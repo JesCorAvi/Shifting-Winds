@@ -489,6 +489,9 @@ namespace ShiftingWinds.Editor
 
                 // 14. Personalización Modular (Personajes en escala de grises, recortes y recoloreado normalizado)
                 RunPersonajesCustomizationSmokeTests();
+
+                // 15. Eventos del PDF, Biomas, Rasgos Gated, Fe, Fuerza y Reposición de Saqueo
+                RunPdfEventsAndTraitsSmokeTests(state, config);
             }
             finally
             {

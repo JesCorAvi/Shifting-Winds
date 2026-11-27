@@ -29,7 +29,7 @@ MonoBehaviour:
   isOneShot: 0
   minLivingCrew: 2
   maxLivingCrew: 0
-  requireInjuredCrew: 1
+  requireInjuredCrew: 0
   requireHighTraumaCrew: 0
   requireTraitInCrew: 0
   requiredCrewTrait: 8
@@ -53,6 +53,7 @@ MonoBehaviour:
     labelEnglish: Step in and mediate
     labelSpanish: Intervenir y mediar
     requiredTrait: 7
+    requiresTraitPresent: 0
     requiresFreeBed: 0
     requiredFood: 0
     requiredMaterials: 0
@@ -102,6 +103,12 @@ MonoBehaviour:
       pairMorale: 0
       pairHealth: 0
       pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
     traitOutcome:
       textKey: event.argument.opt1.trait
       textEnglish: '{0} gets both of them talking instead of shouting. The ration
@@ -146,6 +153,12 @@ MonoBehaviour:
       pairMorale: 0
       pairHealth: 0
       pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
     defaultOutcome:
       textKey: event.argument.opt1.default
       textEnglish: The crew separates them before someone throws a punch. Nothing
@@ -190,10 +203,17 @@ MonoBehaviour:
       pairMorale: 0
       pairHealth: 0
       pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
   - labelKey: event.argument.opt2.label
     labelEnglish: Let them settle it
     labelSpanish: Dejar que lo resuelvan
     requiredTrait: 4
+    requiresTraitPresent: 0
     requiresFreeBed: 0
     requiredFood: 0
     requiredMaterials: 0
@@ -243,6 +263,12 @@ MonoBehaviour:
       pairMorale: 0
       pairHealth: 0
       pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
     traitOutcome:
       textKey: event.argument.opt2.trait
       textEnglish: '{0} lets them shout it out, then drags both to the galley. It
@@ -286,6 +312,12 @@ MonoBehaviour:
       pairMorale: 0
       pairHealth: 0
       pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
     defaultOutcome:
       textKey: event.argument.opt2.default
       textEnglish: The argument ends with a split lip and a cold silence.
@@ -328,10 +360,17 @@ MonoBehaviour:
       pairMorale: 0
       pairHealth: 0
       pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
   - labelKey: event.argument.opt3.label
     labelEnglish: Take away the ration
     labelSpanish: "Quitarles la raci\xF3n"
     requiredTrait: 3
+    requiresTraitPresent: 0
     requiresFreeBed: 0
     requiredFood: 0
     requiredMaterials: 0
@@ -381,6 +420,12 @@ MonoBehaviour:
       pairMorale: 0
       pairHealth: 0
       pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
     traitOutcome:
       textKey: event.argument.opt3.trait
       textEnglish: '{0} coldly reminds them what real hunger feels like. The fight
@@ -425,6 +470,12 @@ MonoBehaviour:
       pairMorale: 0
       pairHealth: 0
       pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
     defaultOutcome:
       textKey: event.argument.opt3.default
       textEnglish: The punishment shames them both. The deck stays quiet.
@@ -467,3 +518,9 @@ MonoBehaviour:
       pairMorale: 0
       pairHealth: 0
       pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0

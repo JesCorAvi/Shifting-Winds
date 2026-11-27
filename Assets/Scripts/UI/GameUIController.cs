@@ -459,11 +459,11 @@ namespace ShiftingWinds
 
         private Vector2 RoomSize => layout != null && layout.roomUiSize.x > 1f && layout.roomUiSize.y > 1f
             ? layout.roomUiSize
-            : new Vector2(138f, 72f);
+            : new Vector2(149f, 77f);
 
         private Vector2 TokenSize => layout != null && layout.crewTokenUiSize.x > 1f && layout.crewTokenUiSize.y > 1f
             ? layout.crewTokenUiSize
-            : new Vector2(38f, 62f);
+            : new Vector2(27f, 46f);
 
         private static VisualElement InstantiateRoot(VisualTreeAsset asset, string expectedClass)
         {

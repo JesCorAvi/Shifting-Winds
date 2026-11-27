@@ -117,11 +117,31 @@ namespace ShiftingWinds.Editor
             // 7. Limpiar referencias rotas de Assets/Sprites/PJ en Crew/*.asset y asignar apariencias curadas
             SyncStarterCrewDefinitions(lib);
 
-            // 8. Ajustar proporción del token en ShipLayout.asset para encajar con salas (138x72) y cubierta
+            // 8. Ajustar proporción de salas (149x77 sobre barco_sprite_v3) y tokens (27x46) en ShipLayout.asset
             ShipLayout layout = AssetDatabase.LoadAssetAtPath<ShipLayout>(LayoutPath);
             if (layout != null)
             {
-                layout.crewTokenUiSize = new Vector2(38f, 62f);
+                layout.roomUiSize = new Vector2(149f, 77f);
+                layout.crewTokenUiSize = new Vector2(27f, 46f);
+                layout.slotPositions = new List<Vector2>
+                {
+                    new Vector2( -999.5f,  -787.2f),
+                    new Vector2( -450.5f,  -774.2f),
+                    new Vector2(  320.5f,  -754.2f),
+                    new Vector2(  869.5f,  -738.2f),
+                    new Vector2( -996.5f, -1093.1f),
+                    new Vector2( -446.5f, -1079.1f),
+                    new Vector2(  322.5f, -1061.1f),
+                    new Vector2(-1559.5f,  -533.2f)
+                };
+                layout.crewDeckPositions = new List<Vector2>
+                {
+                    new Vector2(-556.0f, -582.0f),
+                    new Vector2(-276.0f, -582.0f),
+                    new Vector2(   3.0f, -582.0f),
+                    new Vector2( 283.0f, -582.0f),
+                    new Vector2( 562.0f, -582.0f)
+                };
                 EditorUtility.SetDirty(layout);
             }
 
