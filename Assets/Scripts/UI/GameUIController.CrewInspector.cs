@@ -486,10 +486,12 @@ namespace ShiftingWinds
             {
                 brigBtn = new Button();
                 brigBtn.name = "brig-action-btn";
-                brigBtn.style.marginTop = 6;
-                brigBtn.style.height = 28;
-                brigBtn.style.unityFontStyleAndWeight = FontStyle.Bold;
-                var targetSlot = container.Q<VisualElement>("inspector-action-slot") ?? container;
+                brigBtn.AddToClassList("btn");
+                brigBtn.AddToClassList("secondary");
+                brigBtn.AddToClassList("brig-action-btn");
+                var targetSlot = container.Q<VisualElement>("inspector-action-slot")
+                    ?? container.Q<VisualElement>(className: "carnet-actions")
+                    ?? container;
                 targetSlot.Add(brigBtn);
             }
 
@@ -520,7 +522,9 @@ namespace ShiftingWinds
                 badges.style.flexDirection = FlexDirection.Row;
                 badges.style.flexWrap = Wrap.Wrap;
                 badges.style.marginTop = 4;
-                var targetSlot = container.Q<VisualElement>("inspector-badges-slot") ?? container;
+                var targetSlot = container.Q<VisualElement>("inspector-badges-slot")
+                    ?? container.Q<VisualElement>(className: "carnet-info")
+                    ?? container;
                 targetSlot.Add(badges);
             }
             badges.Clear();

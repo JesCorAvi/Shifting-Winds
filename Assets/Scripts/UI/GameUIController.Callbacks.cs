@@ -42,6 +42,7 @@ namespace ShiftingWinds
                 crewCards.Add(card);
             }
 
+            crewBehindSails?.Clear();
             crewDeck.Clear();
             for (int i = 0; i < CrewCardCount; i++)
             {
@@ -91,7 +92,10 @@ namespace ShiftingWinds
                 card.Hit.clicked += () =>
                 {
                     if (card.Crew != null)
+                    {
                         controller.SelectCrew(card.Crew);
+                        NotifyTutorialCrewSelected();
+                    }
                 };
             }
 

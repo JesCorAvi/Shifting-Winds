@@ -78,19 +78,20 @@ namespace ShiftingWinds
                 tutorialGuideCard.style.marginLeft = -280f;
                 tutorialGuideCard.style.width = 560f;
                 tutorialGuideCard.style.minHeight = 160f;
-                tutorialGuideCard.style.backgroundColor = new Color(0.08f, 0.11f, 0.16f, 0.96f);
-                tutorialGuideCard.style.borderLeftWidth = 2f;
-                tutorialGuideCard.style.borderRightWidth = 2f;
-                tutorialGuideCard.style.borderTopWidth = 2f;
-                tutorialGuideCard.style.borderBottomWidth = 2f;
-                tutorialGuideCard.style.borderLeftColor = new Color(0.82f, 0.65f, 0.32f, 0.90f);
-                tutorialGuideCard.style.borderRightColor = new Color(0.82f, 0.65f, 0.32f, 0.90f);
-                tutorialGuideCard.style.borderTopColor = new Color(0.82f, 0.65f, 0.32f, 0.90f);
-                tutorialGuideCard.style.borderBottomColor = new Color(0.82f, 0.65f, 0.32f, 0.90f);
-                tutorialGuideCard.style.borderTopLeftRadius = 10f;
-                tutorialGuideCard.style.borderTopRightRadius = 10f;
-                tutorialGuideCard.style.borderBottomLeftRadius = 10f;
-                tutorialGuideCard.style.borderBottomRightRadius = 10f;
+                tutorialGuideCard.AddToClassList("tutorial-guide-card");
+                tutorialGuideCard.style.backgroundColor = new Color(0.95f, 0.90f, 0.78f, 0.98f);
+                tutorialGuideCard.style.borderLeftWidth = 2.5f;
+                tutorialGuideCard.style.borderRightWidth = 2.5f;
+                tutorialGuideCard.style.borderTopWidth = 2.5f;
+                tutorialGuideCard.style.borderBottomWidth = 2.5f;
+                tutorialGuideCard.style.borderLeftColor = new Color(0.16f, 0.11f, 0.07f, 0.95f);
+                tutorialGuideCard.style.borderRightColor = new Color(0.16f, 0.11f, 0.07f, 0.95f);
+                tutorialGuideCard.style.borderTopColor = new Color(0.16f, 0.11f, 0.07f, 0.95f);
+                tutorialGuideCard.style.borderBottomColor = new Color(0.16f, 0.11f, 0.07f, 0.95f);
+                tutorialGuideCard.style.borderTopLeftRadius = 4f;
+                tutorialGuideCard.style.borderTopRightRadius = 4f;
+                tutorialGuideCard.style.borderBottomLeftRadius = 4f;
+                tutorialGuideCard.style.borderBottomRightRadius = 4f;
                 tutorialGuideCard.style.paddingLeft = 18f;
                 tutorialGuideCard.style.paddingRight = 18f;
                 tutorialGuideCard.style.paddingTop = 14f;
@@ -106,30 +107,30 @@ namespace ShiftingWinds
 
                 tutorialStepBadge = new Label("PASO 1/7");
                 tutorialStepBadge.style.fontSize = 11f;
-                tutorialStepBadge.style.color = new Color(0.08f, 0.11f, 0.16f, 1f);
-                tutorialStepBadge.style.backgroundColor = new Color(0.95f, 0.78f, 0.28f, 1f);
+                tutorialStepBadge.style.color = new Color(0.97f, 0.92f, 0.82f, 1f);
+                tutorialStepBadge.style.backgroundColor = new Color(0.22f, 0.14f, 0.09f, 1f);
                 tutorialStepBadge.style.paddingLeft = 8f;
                 tutorialStepBadge.style.paddingRight = 8f;
                 tutorialStepBadge.style.paddingTop = 2f;
                 tutorialStepBadge.style.paddingBottom = 2f;
-                tutorialStepBadge.style.borderTopLeftRadius = 10f;
-                tutorialStepBadge.style.borderTopRightRadius = 10f;
-                tutorialStepBadge.style.borderBottomLeftRadius = 10f;
-                tutorialStepBadge.style.borderBottomRightRadius = 10f;
+                tutorialStepBadge.style.borderTopLeftRadius = 3f;
+                tutorialStepBadge.style.borderTopRightRadius = 3f;
+                tutorialStepBadge.style.borderBottomLeftRadius = 3f;
+                tutorialStepBadge.style.borderBottomRightRadius = 3f;
                 tutorialStepBadge.style.marginRight = 10f;
                 headerRow.Add(tutorialStepBadge);
 
                 tutorialStepTitle = new Label("Título del Paso");
-                tutorialStepTitle.style.fontSize = 15f;
+                tutorialStepTitle.style.fontSize = 16f;
                 tutorialStepTitle.style.unityFontStyleAndWeight = FontStyle.Bold;
-                tutorialStepTitle.style.color = new Color(0.95f, 0.96f, 0.98f, 1f);
+                tutorialStepTitle.style.color = new Color(0.12f, 0.08f, 0.05f, 1f);
                 headerRow.Add(tutorialStepTitle);
                 tutorialGuideCard.Add(headerRow);
 
                 // Explicación detallada
                 tutorialStepDesc = new Label("Descripción detallada...");
-                tutorialStepDesc.style.fontSize = 12f;
-                tutorialStepDesc.style.color = new Color(0.82f, 0.86f, 0.90f, 1f);
+                tutorialStepDesc.style.fontSize = 13f;
+                tutorialStepDesc.style.color = new Color(0.26f, 0.19f, 0.13f, 1f);
                 tutorialStepDesc.style.whiteSpace = WhiteSpace.Normal;
                 tutorialStepDesc.style.marginBottom = 10f;
                 tutorialGuideCard.Add(tutorialStepDesc);
@@ -138,16 +139,16 @@ namespace ShiftingWinds
                 tutorialObjBox = new VisualElement();
                 tutorialObjBox.style.flexDirection = FlexDirection.Row;
                 tutorialObjBox.style.alignItems = Align.Center;
-                tutorialObjBox.style.backgroundColor = new Color(0.12f, 0.17f, 0.24f, 0.90f);
+                tutorialObjBox.style.backgroundColor = new Color(0.89f, 0.81f, 0.65f, 0.95f);
                 tutorialObjBox.style.borderLeftWidth = 3f;
-                tutorialObjBox.style.borderLeftColor = new Color(0.28f, 0.75f, 0.88f, 1f);
+                tutorialObjBox.style.borderLeftColor = new Color(0.62f, 0.35f, 0.11f, 1f);
                 tutorialObjBox.style.paddingLeft = 10f;
                 tutorialObjBox.style.paddingRight = 10f;
                 tutorialObjBox.style.paddingTop = 6f;
                 tutorialObjBox.style.paddingBottom = 6f;
                 tutorialObjBox.style.marginBottom = 12f;
-                tutorialObjBox.style.borderTopRightRadius = 6f;
-                tutorialObjBox.style.borderBottomRightRadius = 6f;
+                tutorialObjBox.style.borderTopRightRadius = 3f;
+                tutorialObjBox.style.borderBottomRightRadius = 3f;
 
                 Image objIcon = new Image();
                 objIcon.sprite = GameIconGenerator.ObjectiveIcon;
@@ -160,7 +161,7 @@ namespace ShiftingWinds
                 tutorialObjText = new Label("Objetivo interactivo");
                 tutorialObjText.style.fontSize = 12f;
                 tutorialObjText.style.unityFontStyleAndWeight = FontStyle.Bold;
-                tutorialObjText.style.color = new Color(0.55f, 0.88f, 0.98f, 1f);
+                tutorialObjText.style.color = new Color(0.45f, 0.24f, 0.07f, 1f);
                 tutorialObjText.style.whiteSpace = WhiteSpace.Normal;
                 tutorialObjBox.Add(tutorialObjText);
                 tutorialGuideCard.Add(tutorialObjBox);
@@ -210,22 +211,22 @@ namespace ShiftingWinds
                 // Título y Subtítulo
                 tutorialWelcomeTitle = new Label("ENTRENAMIENTO DE VUELO");
                 tutorialWelcomeTitle.AddToClassList("modal-title");
-                tutorialWelcomeTitle.style.fontSize = 20f;
-                tutorialWelcomeTitle.style.color = new Color(0.95f, 0.80f, 0.35f, 1f);
+                tutorialWelcomeTitle.style.fontSize = 24f;
+                tutorialWelcomeTitle.style.color = new Color(0.12f, 0.08f, 0.05f, 1f);
                 tutorialWelcomeTitle.style.marginBottom = 6f;
                 welcomePanel.Add(tutorialWelcomeTitle);
 
                 tutorialWelcomeSubtitle = new Label("¡Bienvenido a bordo del Céfiro Errante!");
-                tutorialWelcomeSubtitle.style.fontSize = 14f;
+                tutorialWelcomeSubtitle.style.fontSize = 15f;
                 tutorialWelcomeSubtitle.style.unityFontStyleAndWeight = FontStyle.Bold;
-                tutorialWelcomeSubtitle.style.color = new Color(0.92f, 0.94f, 0.96f, 1f);
-                tutorialWelcomeSubtitle.style.marginBottom = 14f;
+                tutorialWelcomeSubtitle.style.color = new Color(0.45f, 0.25f, 0.09f, 1f);
+                tutorialWelcomeSubtitle.style.marginBottom = 12f;
                 welcomePanel.Add(tutorialWelcomeSubtitle);
 
                 // Explicación
                 tutorialWelcomeDesc = new Label("¿Deseas realizar un recorrido interactivo guiado por los sistemas del dirigible?");
-                tutorialWelcomeDesc.style.fontSize = 13f;
-                tutorialWelcomeDesc.style.color = new Color(0.80f, 0.85f, 0.90f, 1f);
+                tutorialWelcomeDesc.style.fontSize = 14f;
+                tutorialWelcomeDesc.style.color = new Color(0.24f, 0.17f, 0.11f, 1f);
                 tutorialWelcomeDesc.style.whiteSpace = WhiteSpace.Normal;
                 tutorialWelcomeDesc.style.marginBottom = 20f;
                 welcomePanel.Add(tutorialWelcomeDesc);

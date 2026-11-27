@@ -63,6 +63,7 @@ namespace ShiftingWinds
                 CrewTokenUI token = crewTokens[i];
                 if (token.Crew == null || (token.Crew.IsOnExpedition && !IsRopeAnimationActive(token.Crew)))
                 {
+                    SyncTokenLayerPosition(token, false);
                     token.Root.style.display = DisplayStyle.None;
                     continue;
                 }
@@ -70,6 +71,7 @@ namespace ShiftingWinds
                 if (IsRopeAnimationActive(token.Crew))
                 {
                     // La posición y animación del tripulante en la cuerda la gestiona ExpeditionRopes
+                    SyncTokenLayerPosition(token, false);
                     if (token.Shadow != null) token.Shadow.style.display = DisplayStyle.None;
                     continue;
                 }
@@ -78,6 +80,7 @@ namespace ShiftingWinds
 
                 if (token.Pressed)
                 {
+                    SyncTokenLayerPosition(token, false);
                     token.Root.style.opacity = 1f;
                     if (token.StatusIcon != null) token.StatusIcon.text = "";
                     token.Character.style.rotate = new Rotate(Angle.Degrees(Mathf.Sin(now * 9f) * 8f));
@@ -111,6 +114,7 @@ namespace ShiftingWinds
                 // evitando conflictos con el bucle estándar de salas y evitando teletransportes al hacer Refresh.
                 if (!isMainMenuActive && isAssigned && token.Crew.AssignedRoom != null && token.Crew.AssignedRoom.Type == RoomType.Kitchen && IsCookInActiveFishingRoutine(token.Crew))
                 {
+                    SyncTokenLayerPosition(token, false);
                     UpdateActiveCookFishingToken(token, now, smoothElevation, deckElevationShift);
                     continue;
                 }
@@ -602,10 +606,46 @@ namespace ShiftingWinds
                         token.Root.style.top = token.CurrentTop;
                     }
                 }
+
+                bool behindSails = ShouldRenderTokenBehindSails(token, tokenSize, deckElevationShift);
+                SyncTokenLayerPosition(token, behindSails);
             }
 
             UpdateCookFishingRoutines(dt, smoothElevation, deckElevationShift);
             UpdateCrewNameLabels();
+        }
+
+        private bool ShouldRenderTokenBehindSails(CrewTokenUI token, Vector2 tokenSize, float deckElevationShift)
+        {
+            if (crewBehindSails == null || token == null)
+                return false;
+
+            float mastClimbTopY = (578f - tokenSize.y) + deckElevationShift;
+            float aboveQuarterdeckTopY = (470f - tokenSize.y) + deckElevationShift;
+            bool nearMastColumn = token.CurrentLeft >= 355f && token.CurrentLeft <= 465f;
+            return (nearMastColumn && token.CurrentTop < mastClimbTopY) || token.CurrentTop < aboveQuarterdeckTopY;
+        }
+
+        private void SyncTokenLayerPosition(CrewTokenUI token, bool behindSails)
+        {
+            if (token == null || token.Root == null)
+                return;
+
+            VisualElement desiredParent = (behindSails && crewBehindSails != null) ? crewBehindSails : crewDeck;
+            bool changedParent = desiredParent != null && token.Root.parent != desiredParent;
+            if (changedParent)
+                desiredParent.Add(token.Root);
+
+            if (behindSails && crewBehindSails != null)
+            {
+                token.Root.style.left = token.CurrentLeft - shipArtOffsetX;
+                token.Root.style.top = token.CurrentTop - shipArtOffsetY;
+            }
+            else if (changedParent)
+            {
+                token.Root.style.left = token.CurrentLeft;
+                token.Root.style.top = token.CurrentTop;
+            }
         }
 
         private void OnTokenPointerDown(PointerDownEvent evt, CrewTokenUI token)
@@ -616,7 +656,7 @@ namespace ShiftingWinds
             token.HideFishingKit();
             ResetCookFishingRoutine(token.Crew);
             controller.SelectCrew(token.Crew);
-            OpenCarnet(token.Crew);
+            NotifyTutorialCrewSelected();
             evt.StopPropagation();
         }
 
@@ -630,8 +670,8 @@ namespace ShiftingWinds
             if (evt.button != 0 || token.Crew == null)
                 return;
 
-            controller.SelectCrew(token.Crew);
-            OpenCarnet(token.Crew);
+            if (controller.SelectedCrew != token.Crew)
+                controller.SelectCrew(token.Crew);
             evt.StopPropagation();
         }
 

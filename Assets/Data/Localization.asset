@@ -53,8 +53,8 @@ MonoBehaviour:
     english: DEBUG (F1)
     spanish: DEBUG (F1)
   - key: ui.carnet
-    english: VIEW ID CARD
-    spanish: VER CARNET
+    english: OPEN FULL PROFILE
+    spanish: ABRIR FICHA COMPLETA
   - key: ui.help
     english: 'Click or drag a crew token to a room.
 

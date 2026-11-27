@@ -2,6 +2,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="GameUI.uss" />
     <Style src="BuildRoomModal.uss" />
+    <Style src="ParchmentTheme.uss" />
     <ui:VisualElement name="app" class="app">
         <ui:VisualElement name="sky" class="sky" picking-mode="Ignore">
             <ui:VisualElement name="sky-bg-track" class="sky-bg-track" picking-mode="Ignore">
@@ -49,6 +50,7 @@
             <ui:VisualElement name="ship-interior-hull" class="ship-interior-hull" picking-mode="Ignore" />
             <ui:VisualElement name="ship-art-container" class="ship-art-container" picking-mode="Ignore">
                 <ui:VisualElement name="ship-hull-layer" class="ship-hull-layer" picking-mode="Ignore" />
+                <ui:VisualElement name="crew-behind-sails" class="layer" picking-mode="Ignore" />
                 <ui:VisualElement name="ship-sails-layer" class="ship-sails-layer" picking-mode="Ignore">
                     <ui:VisualElement name="ship-sail-3" class="ship-sail ship-sail-3" picking-mode="Ignore" />
                     <ui:VisualElement name="ship-sail-2" class="ship-sail ship-sail-2" picking-mode="Ignore" />
@@ -94,23 +96,23 @@
             <ui:VisualElement name="top-left-pill" class="hud-pill top-left-pill" picking-mode="Position">
                 <ui:VisualElement name="resource-row" class="resource-row-compact" picking-mode="Ignore">
                     <ui:VisualElement name="food-chip" class="chip-compact food">
-                        <ui:Label name="food-label" text="COM" class="chip-badge" />
+                        <ui:Label name="food-label" text="" class="chip-badge" />
                         <ui:Label name="food-value" text="10" class="chip-value" />
                     </ui:VisualElement>
                     <ui:VisualElement name="material-chip" class="chip-compact material">
-                        <ui:Label name="material-label" text="MAT" class="chip-badge" />
+                        <ui:Label name="material-label" text="" class="chip-badge" />
                         <ui:Label name="material-value" text="30" class="chip-value" />
                     </ui:VisualElement>
                     <ui:VisualElement name="people-chip" class="chip-compact people">
-                        <ui:Label name="people-label" text="POB" class="chip-badge" />
+                        <ui:Label name="people-label" text="" class="chip-badge" />
                         <ui:Label name="people-value" text="3/3" class="chip-value" />
                     </ui:VisualElement>
                     <ui:VisualElement name="morale-chip" class="chip-compact morale">
-                        <ui:Label name="morale-label" text="MOR" class="chip-badge" />
+                        <ui:Label name="morale-label" text="" class="chip-badge" />
                         <ui:Label name="morale-value" text="70" class="chip-value" />
                     </ui:VisualElement>
                     <ui:VisualElement name="integrity-chip" class="chip-compact integrity">
-                        <ui:Label name="integrity-label" text="INT" class="chip-badge" />
+                        <ui:Label name="integrity-label" text="" class="chip-badge" />
                         <ui:Label name="integrity-value" text="100%" class="chip-value" />
                     </ui:VisualElement>
                 </ui:VisualElement>
@@ -121,12 +123,12 @@
                 <ui:Label name="turn-label" text="Turn 1" class="turn-compact" />
                 <ui:VisualElement class="pill-divider" />
                 <ui:VisualElement name="location-chip" class="chip-compact location">
-                    <ui:Label name="location-label" text="LOC" class="chip-badge" />
+                    <ui:Label name="location-label" text="" class="chip-badge" />
                     <ui:Label name="location-value" text="The Nest" class="chip-value-alt" />
                 </ui:VisualElement>
                 <ui:VisualElement class="pill-divider" />
                 <ui:VisualElement name="threat-chip" class="chip-compact threat">
-                    <ui:Label name="threat-label" text="PRES" class="chip-badge" />
+                    <ui:Label name="threat-label" text="" class="chip-badge" />
                     <ui:Label name="threat-value" text="CALM" class="chip-value-alt" />
                 </ui:VisualElement>
                 <ui:VisualElement class="pill-divider" />
@@ -222,9 +224,9 @@
 
                     <!-- Acciones contextuales del tripulante -->
                     <ui:VisualElement class="inspector-actions" picking-mode="Position">
+                        <ui:Button name="carnet-button" text="ABRIR FICHA COMPLETA" class="btn primary action-inspector-btn inspector-carnet-btn" />
                         <ui:Button name="rest-button" text="DESCANSAR" class="btn secondary action-inspector-btn" />
                         <ui:Button name="unassign-button" text="QUITAR SALA" class="btn secondary action-inspector-btn" />
-                        <ui:Button name="carnet-button" text="VER CARNET" class="btn secondary action-inspector-btn" />
                         <ui:Button name="relations-button" text="RELACIONES" class="btn secondary action-inspector-btn" />
                     </ui:VisualElement>
                 </ui:VisualElement>
@@ -244,10 +246,12 @@
                 </ui:VisualElement>
                 <ui:VisualElement class="nav-actions-pod hud-pill" picking-mode="Position">
                     <ui:VisualElement name="speed-controls-group" class="speed-controls-group">
-                        <ui:Button name="speed-pause-btn" text="⏸" class="speed-pill-btn" />
-                        <ui:Button name="speed-1x-btn" text="▶ 1x" class="speed-pill-btn speed-btn-active" />
-                        <ui:Button name="speed-2x-btn" text="▶▶ 2x" class="speed-pill-btn" />
-                        <ui:Button name="speed-3x-btn" text="▶▶▶ 3x" class="speed-pill-btn" />
+                        <ui:Button name="speed-pause-btn" text="" class="speed-pill-btn speed-pause-btn">
+                            <ui:VisualElement class="speed-pause-glyph" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button name="speed-1x-btn" text="1x" class="speed-pill-btn speed-btn-active" />
+                        <ui:Button name="speed-2x-btn" text="2x" class="speed-pill-btn" />
+                        <ui:Button name="speed-3x-btn" text="3x" class="speed-pill-btn" />
                     </ui:VisualElement>
                     <ui:VisualElement name="cycle-progress-container" class="cycle-progress-container">
                         <ui:VisualElement class="cycle-progress-bar">
@@ -256,7 +260,7 @@
                         <ui:Label name="cycle-time-label" text="60s" class="cycle-time-label" />
                     </ui:VisualElement>
                     <ui:Button name="map-button" text="MAPA Y VIENTOS" class="btn secondary map-button-sub" />
-                    <ui:Button name="advance-button" text="❯" class="btn primary advance-button-compact hidden" style="display: none;" />
+                    <ui:Button name="advance-button" text=">" class="btn primary advance-button-compact hidden" style="display: none;" />
                 </ui:VisualElement>
             </ui:VisualElement>
 
@@ -277,7 +281,7 @@
                             <ui:VisualElement name="build-materials-icon" class="build-materials-icon" />
                             <ui:Label name="build-materials-balance" text="35 / 60" class="build-materials-text" />
                         </ui:VisualElement>
-                        <ui:Button name="build-close" text="✕" class="icon-button build-close-btn" />
+                        <ui:Button name="build-close" text="X" class="icon-button build-close-btn" />
                     </ui:VisualElement>
                 </ui:VisualElement>
 
@@ -866,7 +870,7 @@
                 <!-- Emblema y Título -->
                 <ui:VisualElement class="main-menu-brand">
                     <ui:VisualElement class="main-menu-icon-box">
-                        <ui:Label name="menu-brand-icon" text="SW" class="main-menu-icon" />
+                        <ui:Label name="menu-brand-icon" text="" class="main-menu-icon" />
                     </ui:VisualElement>
                     <ui:Label name="menu-title" text="SHIFTING WINDS" class="main-menu-title" />
                     <ui:Label name="menu-subtitle" text="EXPEDICIÓN EN LOS CIELOS" class="main-menu-subtitle" />
@@ -915,6 +919,26 @@
                 <ui:VisualElement class="main-menu-footer">
                     <ui:Label name="menu-version" text="v0.9.4 Prototipo" class="main-menu-version" />
                     <ui:Button name="menu-btn-quick-lang" text="ES / EN" class="btn secondary menu-quick-lang-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Modal de Pausa en Partida (ESC) -->
+        <ui:VisualElement name="pause-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel pause-panel">
+                <ui:VisualElement class="pause-header">
+                    <ui:Label name="pause-title" text="EXPEDICIÓN EN PAUSA" class="pause-title" />
+                    <ui:Label name="pause-subtitle" text="Céfiro Errante • Turno 1" class="pause-subtitle" />
+                    <ui:Label name="pause-toast" text="" class="pause-toast hidden" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="pause-actions">
+                    <ui:Button name="pause-btn-resume" text="CONTINUAR EXPEDICIÓN" class="btn primary pause-btn" />
+                    <ui:Button name="pause-btn-save" text="GUARDAR PARTIDA" class="btn secondary pause-btn" />
+                    <ui:Button name="pause-btn-load" text="CARGAR PARTIDA" class="btn secondary pause-btn" />
+                    <ui:Button name="pause-btn-settings" text="AJUSTES" class="btn secondary pause-btn" />
+                    <ui:Button name="pause-btn-main-menu" text="MENÚ PRINCIPAL" class="btn secondary pause-btn" />
+                    <ui:Button name="pause-btn-quit" text="SALIR AL ESCRITORIO" class="btn danger pause-btn" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
@@ -974,26 +998,6 @@
 
                 <ui:VisualElement class="modal-actions">
                     <ui:Button name="settings-close-bottom" text="VOLVER" class="btn primary" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-
-        <!-- Modal de Pausa en Partida (ESC) -->
-        <ui:VisualElement name="pause-modal" class="modal-overlay hidden">
-            <ui:VisualElement class="modal-panel pause-panel">
-                <ui:VisualElement class="pause-header">
-                    <ui:Label name="pause-title" text="EXPEDICIÓN EN PAUSA" class="pause-title" />
-                    <ui:Label name="pause-subtitle" text="Céfiro Errante • Turno 1" class="pause-subtitle" />
-                    <ui:Label name="pause-toast" text="" class="pause-toast hidden" />
-                </ui:VisualElement>
-
-                <ui:VisualElement class="pause-actions">
-                    <ui:Button name="pause-btn-resume" text="CONTINUAR EXPEDICIÓN" class="btn primary pause-btn" />
-                    <ui:Button name="pause-btn-save" text="GUARDAR PARTIDA" class="btn secondary pause-btn" />
-                    <ui:Button name="pause-btn-load" text="CARGAR PARTIDA" class="btn secondary pause-btn" />
-                    <ui:Button name="pause-btn-settings" text="AJUSTES" class="btn secondary pause-btn" />
-                    <ui:Button name="pause-btn-main-menu" text="MENÚ PRINCIPAL" class="btn secondary pause-btn" />
-                    <ui:Button name="pause-btn-quit" text="SALIR AL ESCRITORIO" class="btn danger pause-btn" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

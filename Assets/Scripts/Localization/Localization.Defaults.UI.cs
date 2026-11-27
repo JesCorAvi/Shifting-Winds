@@ -104,7 +104,7 @@ namespace ShiftingWinds
             list.Add(E("ui.rest", "REST", "DESCANSAR"));
             list.Add(E("ui.unassign", "UNASSIGN", "QUITAR DE SALA"));
             list.Add(E("ui.debug", "DEBUG (F1)", "DEBUG (F1)"));
-            list.Add(E("ui.carnet", "VIEW ID CARD", "VER CARNET"));
+            list.Add(E("ui.carnet", "OPEN FULL PROFILE", "ABRIR FICHA COMPLETA"));
             list.Add(E("ui.help", "Click or drag a crew token to a room.\nOpen MAP & WINDS to sail, land and loot nodes.\nCurrents shift every 3 turns; a route commits when you set sail.\nWhile landed, loot with 1-3 crew and take off before danger finds you.", "Clica o arrastra una ficha a una sala.\nAbre MAPA Y VIENTOS para navegar, aterrizar y saquear nodos.\nLas corrientes cambian cada 3 turnos; la ruta se compromete al zarpar.\nEn tierra, saquea con 1-3 tripulantes y despega antes de que llegue el peligro."));
             list.Add(E("ui.help.button", "HOW TO PLAY", "CÓMO JUGAR"));
             list.Add(E("ui.help.title", "HOW TO FLY", "CÓMO VOLAR"));
@@ -272,6 +272,7 @@ namespace ShiftingWinds
             list.Add(E("ui.event.trait_missing", "TRAIT · {0} — no crew aboard", "RASGO · {0} — nadie a bordo"));
             list.Add(E("ui.event.trait_missing_party", "TRAIT · {0} — not in the party", "RASGO · {0} — no está en la partida"));
             list.Add(E("ui.event.requires_trait_blocked", "Requires {0}", "Requiere {0}"));
+            list.Add(E("ui.event.blocked", "LOCKED", "BLOQUEADA"));
             list.Add(E("ui.event.plain", "NO TRAIT CHECK", "SIN CONTROL DE RASGO"));
             list.Add(E("ui.event.no_bed", "NO FREE BUNK", "SIN LITERA LIBRE"));
             list.Add(E("ui.event.no_survivors", "NO SURVIVORS LEFT", "NO QUEDAN SUPERVIVIENTES"));

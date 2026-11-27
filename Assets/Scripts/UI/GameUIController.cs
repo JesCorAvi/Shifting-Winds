@@ -40,6 +40,7 @@ namespace ShiftingWinds
         private VisualElement shipElement;
         private VisualElement roomLayer;
         private VisualElement crewDeck;
+        private VisualElement crewBehindSails;
         private VisualElement crewCardsContainer;
         private VisualElement buildRowsContainer;
 

@@ -6,11 +6,16 @@ namespace ShiftingWinds
     {
         private void ApplyLocalization()
         {
-            if (foodLabel != null) foodLabel.text = Localization.T("ui.food.abbr");
-            if (materialLabel != null) materialLabel.text = Localization.T("ui.material.abbr");
-            if (peopleLabel != null) peopleLabel.text = Localization.T("ui.people.abbr");
-            if (moraleLabel != null) moraleLabel.text = Localization.T("ui.morale.abbr");
-            if (integrityLabel != null) integrityLabel.text = Localization.T("ui.integrity.abbr");
+            if (foodLabel != null) foodLabel.text = string.Empty;
+            if (materialLabel != null) materialLabel.text = string.Empty;
+            if (peopleLabel != null) peopleLabel.text = string.Empty;
+            if (moraleLabel != null) moraleLabel.text = string.Empty;
+            if (integrityLabel != null) integrityLabel.text = string.Empty;
+            if (foodChip != null) foodChip.tooltip = Localization.T("ui.food");
+            if (materialChip != null) materialChip.tooltip = Localization.T("ui.material");
+            if (peopleLabel != null && peopleLabel.parent != null) peopleLabel.parent.tooltip = Localization.T("ui.people");
+            if (moraleLabel != null && moraleLabel.parent != null) moraleLabel.parent.tooltip = Localization.T("ui.morale");
+            if (integrityLabel != null && integrityLabel.parent != null) integrityLabel.parent.tooltip = Localization.T("ui.integrity");
             if (phaseLabel != null) phaseLabel.text = Localization.T("ui.phase");
             if (logTitle != null) logTitle.text = Localization.T("ui.log.history_title");
             if (helpText != null) helpText.text = Localization.T("ui.help");
@@ -28,8 +33,16 @@ namespace ShiftingWinds
             if (relationsButton != null) relationsButton.text = Localization.T("ui.relations");
             if (mapButton != null) mapButton.text = Localization.T("ui.map");
             if (helpButton != null) helpButton.text = Localization.T("ui.help.button");
-            if (locationLabel != null) locationLabel.text = Localization.T("ui.location");
-            if (threatLabel != null) threatLabel.text = Localization.T("ui.threat");
+            if (locationLabel != null)
+            {
+                locationLabel.text = string.Empty;
+                if (locationLabel.parent != null) locationLabel.parent.tooltip = Localization.T("ui.location");
+            }
+            if (threatLabel != null)
+            {
+                threatLabel.text = string.Empty;
+                if (threatLabel.parent != null) threatLabel.parent.tooltip = Localization.T("ui.threat");
+            }
 
             RefreshBuildModalLocalization();
             if (carnetTitle != null) carnetTitle.text = Localization.T("ui.carnet.title");

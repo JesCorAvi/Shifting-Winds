@@ -165,6 +165,9 @@ namespace ShiftingWinds
             InitShipSails();
 
             propFlatMast = root.Q<VisualElement>("prop-mast");
+            crewBehindSails = root.Q<VisualElement>("crew-behind-sails");
+            if (crewBehindSails != null)
+                crewBehindSails.pickingMode = PickingMode.Ignore;
             crewDeck = root.Q<VisualElement>("crew-deck");
 
             cloudShadowsContainer = root.Q<VisualElement>("cloud-shadows-container");

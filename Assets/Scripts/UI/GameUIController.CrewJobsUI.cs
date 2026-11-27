@@ -417,7 +417,8 @@ namespace ShiftingWinds
                         addBtn.Add(btnIcon);
 
                         Label btnLabel = new Label($"+ {Localization.JobName(candidate)}");
-                        btnLabel.style.color = Color.white;
+                        btnLabel.AddToClassList("job-add-pill-label");
+                        btnLabel.style.color = new Color(0.12f, 0.08f, 0.05f, 1f);
                         btnLabel.style.fontSize = 11;
                         addBtn.Add(btnLabel);
 
@@ -488,7 +489,8 @@ namespace ShiftingWinds
                             addBtn.Add(btnIcon);
 
                             Label btnLabel = new Label($"+ {Localization.JobName(candidate)}");
-                            btnLabel.style.color = Color.white;
+                            btnLabel.AddToClassList("job-add-pill-label");
+                            btnLabel.style.color = new Color(0.12f, 0.08f, 0.05f, 1f);
                             btnLabel.style.fontSize = 11;
                             addBtn.Add(btnLabel);
 
