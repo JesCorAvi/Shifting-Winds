@@ -8,7 +8,7 @@ namespace ShiftingWinds.Editor
         private static void RunPdfEventsAndTraitsSmokeTests(GameState state, GameConfig config)
         {
             List<EventDefinition> defaults = EventLibrary.CreateDefaults();
-            Check(defaults.Count == 15, $"default event count is exactly 15 (4 relationship + 11 PDF), got {defaults.Count}");
+            Check(defaults.Count == 22, $"default event count is 22 (4 relationship + 11 PDF + 3 Danger + 4 Ship), got {defaults.Count}");
 
             HashSet<string> expectedIds = new HashSet<string>
             {

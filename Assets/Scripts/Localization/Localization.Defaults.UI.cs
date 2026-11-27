@@ -313,7 +313,8 @@ namespace ShiftingWinds
             list.Add(E("ui.map.turns", "turns", "turnos"));
             list.Add(E("wind.favorable", "Favorable wind", "Viento favorable"));
             list.Add(E("wind.unfavorable", "Unfavorable wind", "Viento desfavorable"));
-            list.Add(E("ui.map.tooltip.loot", "Salvage: {0}/{1} charges (+{2} food, +{3} mat.) · {4}t expedition", "Botín: {0}/{1} cargas (+{2} com., +{3} mat.) · {4}t de expedición"));
+            list.Add(E("ui.map.tooltip.loot", "Salvage: {0}/{1} charges (+{2} food, +{3} mat.) · ~{4}s", "Botín: {0}/{1} cargas (+{2} com., +{3} mat.) · ~{4}s"));
+            list.Add(E("ui.map.cannot_takeoff_tooltip", "Wait for the scavenging party to return aboard before taking off.", "Espera a que la partida regrese a bordo antes de despegar."));
             list.Add(E("ui.map.tooltip.no_loot", "Shelter Zone · No salvageable loot", "Zona de Refugio · Sin botín de saqueo"));
             list.Add(E("ui.map.tooltip.here_landed", "Your ship is here (Landed)", "Tu nave está aquí (Aterrizada)"));
             list.Add(E("ui.map.tooltip.here_anchored", "Your ship is here (Anchored)", "Tu nave está aquí (Anclada)"));

@@ -19,6 +19,8 @@ namespace ShiftingWinds
         private Label breakdownLabel;
         private VisualElement repairProgressBar;
         private VisualElement repairProgressFill;
+        private Sprite lastAppliedRoomSprite;
+        private bool hasAppliedRoomSprite;
 
         public RoomSlotUI(VisualElement root, int slotIndex)
         {
@@ -69,16 +71,36 @@ namespace ShiftingWinds
             }
         }
 
+        private void ApplyRoomBackgroundSprite(Sprite sprite, Color fallbackColor)
+        {
+            if (sprite != null)
+            {
+                if (!hasAppliedRoomSprite || lastAppliedRoomSprite != sprite)
+                {
+                    Root.style.backgroundImage = new StyleBackground(sprite);
+                    lastAppliedRoomSprite = sprite;
+                    hasAppliedRoomSprite = true;
+                }
+            }
+            else
+            {
+                if (!hasAppliedRoomSprite || lastAppliedRoomSprite != null)
+                {
+                    Root.style.backgroundImage = StyleKeyword.None;
+                    lastAppliedRoomSprite = null;
+                    hasAppliedRoomSprite = true;
+                }
+                Root.style.backgroundColor = fallbackColor;
+            }
+        }
+
         public void SetRoom(RoomState room, GameState state, Sprite emptyRoomSprite)
         {
             CurrentRoom = room;
             if (room == null || !room.IsBuilt)
             {
                 Root.AddToClassList("empty");
-                if (emptyRoomSprite != null)
-                    Root.style.backgroundImage = new StyleBackground(emptyRoomSprite);
-                else
-                    Root.style.backgroundColor = new Color(0.12f, 0.09f, 0.07f, 1f);
+                ApplyRoomBackgroundSprite(emptyRoomSprite, new Color(0.12f, 0.09f, 0.07f, 1f));
 
                 if (Badge != null)
                     Badge.style.display = DisplayStyle.None;
@@ -94,10 +116,7 @@ namespace ShiftingWinds
 
             RoomDefinition definition = room.Definition;
             Root.RemoveFromClassList("empty");
-            if (definition.backgroundSprite != null)
-                Root.style.backgroundImage = new StyleBackground(definition.backgroundSprite);
-            else
-                Root.style.backgroundColor = definition.placeholderColor;
+            ApplyRoomBackgroundSprite(definition.backgroundSprite, definition.placeholderColor);
 
             Action.style.display = DisplayStyle.None;
 

@@ -312,7 +312,7 @@ namespace ShiftingWinds
 
             foreach (CrewMember looter in looters)
             {
-                if (looter == null || !looter.IsAlive || !State.Crew.Contains(looter) || party.Contains(looter))
+                if (looter == null || !looter.IsAlive || looter.IsImprisoned || looter.IsOnExpedition || !State.Crew.Contains(looter) || party.Contains(looter))
                     continue;
 
                 party.Add(looter);
@@ -333,8 +333,8 @@ namespace ShiftingWinds
             int nodeIndex = State.Map.CurrentNodeIndex;
             MapNodeDefinition node = State.MapNodes[nodeIndex];
             int expeditionTurns = node != null ? node.EffectiveExpeditionTurns : 1;
-            float cycleSecs = State.Config != null && State.Config.secondsPerCycle > 0f ? State.Config.secondsPerCycle : 60f;
-            float totalSecs = Mathf.Max(5f, expeditionTurns * cycleSecs);
+            float expCycleSecs = State.Config != null ? State.Config.EffectiveExpeditionSecondsPerTurn : 25f;
+            float totalSecs = Mathf.Max(5f, expeditionTurns * expCycleSecs);
 
             // Desasignar de salas y marcar que están fuera de la nave
             foreach (CrewMember looter in party)
@@ -360,7 +360,7 @@ namespace ShiftingWinds
                 State.Stats.LootRuns++;
 
             string nodeName = MapSystem.GetNodeName(State, nodeIndex);
-            AddLog(Localization.T("log.loot_dispatched", nodeName, party.Count, expeditionTurns));
+            AddLog(Localization.T("log.loot_dispatched", nodeName, party.Count, Mathf.RoundToInt(totalSecs)));
 
             MapNodeState nodeState = State.Map.CurrentNodeState;
             if (nodeState != null && nodeState.LootCharges <= 0)
@@ -370,7 +370,7 @@ namespace ShiftingWinds
             return true;
         }
 
-        private void CheckExpeditionReturn()
+        public void CheckExpeditionReturn()
         {
             if (State == null || State.Map == null || State.Map.Expedition == null)
                 return;
@@ -391,6 +391,7 @@ namespace ShiftingWinds
                 {
                     looter.IsOnExpedition = false;
                     looter.ExpeditionTurnsRemaining = 0;
+                    if (looter.IsAlive) looter.ActivityState = CrewActivityState.Idle;
                 }
             }
 
@@ -424,6 +425,7 @@ namespace ShiftingWinds
                 pendingLootNodeIndex = -1;
                 logEntries.AddRange(lootLog);
                 TrimLog();
+                NotifyStateChanged();
             }
         }
 
@@ -598,18 +600,21 @@ namespace ShiftingWinds
                 }
             }
 
-            bool hasShipOrRel = false;
+            bool hasShip = false;
             bool hasLoot = false;
+            bool hasDanger = false;
             foreach (EventDefinition evt in eventPool)
             {
                 if (evt.category == EventCategory.Loot)
                     hasLoot = true;
-                else
-                    hasShipOrRel = true;
+                else if (evt.category == EventCategory.Danger)
+                    hasDanger = true;
+                else if (evt.category == EventCategory.Ship)
+                    hasShip = true;
             }
 
-            // Completa con definiciones integradas solo si falta el pool base de relación o biomas.
-            if (eventPool.Count == 0 || !hasShipOrRel || !hasLoot)
+            // Completa con definiciones integradas si falta cualquier pool clave (nave, botín o peligro en tierra).
+            if (eventPool.Count == 0 || !hasShip || !hasLoot || !hasDanger)
             {
                 foreach (EventDefinition evt in EventLibrary.CreateDefaults())
                 {
@@ -653,8 +658,9 @@ namespace ShiftingWinds
             if (State == null || State.Config == null)
                 return;
 
-            float dangerChance = Mathf.Clamp01(
-                State.Config.landedDangerChance + DifficultySystem.GetLandedDangerBonus(State));
+            MapNodeDefinition landedNode = State.Map != null ? MapSystem.GetNodeDefinition(State, State.Map.CurrentNodeIndex) : null;
+            float baseDanger = landedNode != null && landedNode.biome != null ? landedNode.biome.dangerChance : State.Config.landedDangerChance;
+            float dangerChance = Mathf.Clamp01(baseDanger + DifficultySystem.GetLandedDangerBonus(State));
 
             if (dangerChance <= 0f || UnityEngine.Random.value > dangerChance)
                 return;
@@ -761,7 +767,7 @@ namespace ShiftingWinds
                 logEntries.RemoveRange(0, logEntries.Count - MaxLogEntries);
         }
 
-        private void NotifyStateChanged()
+        public void NotifyStateChanged()
         {
             if (SelectedCrew != null && (!State.Crew.Contains(SelectedCrew) || !SelectedCrew.IsAlive))
                 SelectedCrew = null;

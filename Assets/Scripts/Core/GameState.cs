@@ -522,6 +522,19 @@ namespace ShiftingWinds
                 // Anular peleas activas
                 StopFightInvolving(crew);
 
+                // Retirar de expediciones activas si muriera mientras estaba registrada
+                crew.IsOnExpedition = false;
+                crew.ExpeditionTurnsRemaining = 0;
+                if (Map != null && Map.Expedition != null && Map.Expedition.Looters != null)
+                {
+                    Map.Expedition.Looters.Remove(crew);
+                    if (Map.Expedition.Looters.Count == 0)
+                    {
+                        Map.Expedition.RemainingSeconds = 0f;
+                        Map.Expedition.TurnsRemaining = 0;
+                    }
+                }
+
                 if (crew.AssignedRoom != null)
                     crew.AssignedRoom.Unassign(crew);
 

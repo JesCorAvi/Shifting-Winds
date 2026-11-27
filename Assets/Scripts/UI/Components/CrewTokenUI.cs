@@ -135,7 +135,8 @@ namespace ShiftingWinds
 
             Sprite character = crew.CharacterSprite;
 
-            Character.sprite = character;
+            if (Character.sprite != character)
+                Character.sprite = character;
             Character.style.backgroundColor = character == null && crew.Definition != null
                 ? crew.Definition.placeholderColor
                 : Color.clear;

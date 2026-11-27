@@ -106,7 +106,7 @@ namespace ShiftingWinds
                     crew = crew,
                     phase = CookFishingPhase.CookingInKitchen,
                     timer = 0f,
-                    phaseDuration = 10f + indexInKitchen * 8f
+                    phaseDuration = 14f + indexInKitchen * 9f
                 };
                 cookRoutines[crew] = data;
             }
@@ -120,7 +120,7 @@ namespace ShiftingWinds
             {
                 data.phase = CookFishingPhase.CookingInKitchen;
                 data.timer = 0f;
-                data.phaseDuration = UnityEngine.Random.Range(16f, 26f);
+                data.phaseDuration = UnityEngine.Random.Range(20f, 30f);
                 data.beastSprite = null;
                 data.foodAwarded = false;
             }
@@ -352,7 +352,7 @@ namespace ShiftingWinds
                             {
                                 routine.phase = CookFishingPhase.CookingInKitchen;
                                 routine.timer = 0f;
-                                routine.phaseDuration = UnityEngine.Random.Range(18f, 28f);
+                                routine.phaseDuration = UnityEngine.Random.Range(20f, 30f);
                             }
                         }
                         break;
@@ -366,7 +366,7 @@ namespace ShiftingWinds
                             routine.foodAwarded = true;
                             GameState state = controller.State;
                             GameConfig cfg = state.Config ?? (database != null ? database.config : null);
-                            int reward = cfg != null ? cfg.harpoonFoodReward : 4;
+                            int reward = cfg != null ? cfg.harpoonFoodReward : 3;
                             state.Food = Mathf.Min(state.MaxFood, state.Food + reward);
                         }
 
@@ -374,7 +374,7 @@ namespace ShiftingWinds
                         {
                             routine.phase = CookFishingPhase.CookingInKitchen;
                             routine.timer = 0f;
-                            routine.phaseDuration = UnityEngine.Random.Range(18f, 28f);
+                            routine.phaseDuration = UnityEngine.Random.Range(20f, 30f);
                             routine.beastSprite = null;
                             if (kitchenPrepBeastElements[workerIndex] != null)
                                 kitchenPrepBeastElements[workerIndex].style.display = DisplayStyle.None;

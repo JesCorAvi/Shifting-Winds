@@ -80,12 +80,12 @@ namespace ShiftingWinds
                 ? Localization.T("ui.loot.hint", state.Config.lootMaxParty)
                 : Localization.T("ui.loot.no_charges");
 
-            lootSelection.RemoveAll(crew => crew == null || !crew.IsAlive || !state.Crew.Contains(crew));
+            lootSelection.RemoveAll(crew => crew == null || !crew.IsAlive || crew.IsImprisoned || crew.IsOnExpedition || !state.Crew.Contains(crew));
             lootRows.Clear();
 
             foreach (CrewMember crew in state.Crew)
             {
-                if (crew == null || !crew.IsAlive)
+                if (crew == null || !crew.IsAlive || crew.IsImprisoned || crew.IsOnExpedition)
                     continue;
 
                 bool selected = lootSelection.Contains(crew);

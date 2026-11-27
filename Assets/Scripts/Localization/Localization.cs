@@ -111,7 +111,13 @@ namespace ShiftingWinds
             "custom.editor.cloth_primary",
             "custom.editor.cloth_secondary",
             "custom.picker.open",
-            "custom.picker.done"
+            "custom.picker.done",
+            "assignment.expedition",
+            "log.loot_dispatched",
+            "log.expedition_progress",
+            "log.cannot_takeoff_expedition",
+            "ui.map.tooltip.loot",
+            "ui.map.cannot_takeoff_tooltip"
         };
 
         static Localization()

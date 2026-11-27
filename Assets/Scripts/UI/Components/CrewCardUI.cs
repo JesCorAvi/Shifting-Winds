@@ -87,7 +87,7 @@ namespace ShiftingWinds
             bool hasPortrait = portraitSpr != null;
             if (PortraitBox != null)
                 PortraitBox.style.backgroundColor = hasPortrait ? Color.clear : (crew.Definition != null ? crew.Definition.placeholderColor : Color.clear);
-            if (Portrait != null)
+            if (Portrait != null && Portrait.sprite != portraitSpr)
                 Portrait.sprite = portraitSpr;
             if (Initials != null)
             {

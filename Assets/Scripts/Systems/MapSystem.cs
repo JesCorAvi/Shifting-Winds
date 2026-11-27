@@ -89,8 +89,8 @@ namespace ShiftingWinds
             if (expedition != null && expedition.TurnsRemaining > 0)
             {
                 expedition.TurnsRemaining--;
-                float cycleSecs = state.Config != null && state.Config.secondsPerCycle > 0f ? state.Config.secondsPerCycle : 60f;
-                expedition.RemainingSeconds = Mathf.Max(0f, expedition.TurnsRemaining * cycleSecs);
+                float expCycleSecs = state.Config != null ? state.Config.EffectiveExpeditionSecondsPerTurn : 25f;
+                expedition.RemainingSeconds = Mathf.Max(0f, expedition.TurnsRemaining * expCycleSecs);
                 for (int i = 0; i < expedition.Looters.Count; i++)
                 {
                     if (expedition.Looters[i] != null)
@@ -131,7 +131,7 @@ namespace ShiftingWinds
                 return false;
             }
 
-            if (state.Map.IsExpeditionActive)
+            if (state.Map.IsExpeditionActive || HasCrewOnExpedition(state))
             {
                 message = Localization.T("log.cannot_leave_expedition");
                 return false;
@@ -204,9 +204,14 @@ namespace ShiftingWinds
                 return false;
             }
 
-            if (state.Map.IsExpeditionActive)
+            if (state.Map.IsExpeditionActive || HasCrewOnExpedition(state))
             {
-                message = Localization.T("log.cannot_takeoff_expedition", state.Map.Expedition.TurnsRemaining);
+                string remLabel = state.Map.Expedition != null
+                    ? (state.Map.Expedition.RemainingSeconds > 0f
+                        ? $"{Mathf.CeilToInt(state.Map.Expedition.RemainingSeconds)}s"
+                        : $"{Mathf.Max(1, state.Map.Expedition.TurnsRemaining)}")
+                    : "1";
+                message = Localization.T("log.cannot_takeoff_expedition", remLabel);
                 return false;
             }
 
@@ -214,6 +219,20 @@ namespace ShiftingWinds
             state.Map.IsLanded = false;
             message = Localization.T("log.takeoff", nodeName);
             return true;
+        }
+
+        public static bool HasCrewOnExpedition(GameState state)
+        {
+            if (state == null || state.Crew == null)
+                return false;
+
+            for (int i = 0; i < state.Crew.Count; i++)
+            {
+                CrewMember c = state.Crew[i];
+                if (c != null && c.IsAlive && c.IsOnExpedition)
+                    return true;
+            }
+            return false;
         }
 
         public static bool CanLoot(GameState state)
@@ -224,11 +243,13 @@ namespace ShiftingWinds
             if (!state.Map.IsLanded || state.Map.Travel != null)
                 return false;
 
-            // No se puede iniciar otra expedición si ya hay una en curso
-            if (state.Map.IsExpeditionActive)
+            // No se puede iniciar otra expedición si ya hay una en curso o queda gente fuera
+            if (state.Map.IsExpeditionActive || HasCrewOnExpedition(state))
                 return false;
 
-            if (state.LivingCrewCount <= 0)
+            bool hasAvailableCrew = state.Crew != null && state.Crew.Exists(
+                c => c != null && c.IsAlive && !c.IsImprisoned && !c.IsOnExpedition);
+            if (!hasAvailableCrew)
                 return false;
 
             MapNodeState nodeState = state.Map.CurrentNodeState;

@@ -256,12 +256,13 @@ namespace ShiftingWinds.Editor
 
                 // Reset para dificultad
                 looter.IsOnExpedition = false;
+                int tierStep = Mathf.Max(1, config.difficultyTierTurns);
                 state.Turn = 1;
                 Check(DifficultySystem.GetTier(state) == 0, "calm difficulty at turn 1");
-                state.Turn = 9;
-                Check(DifficultySystem.GetTier(state) == 1, "difficulty tier 1 at turn 9");
-                state.Turn = 17;
-                Check(DifficultySystem.GetTier(state) == 2, "difficulty tier 2 at turn 17");
+                state.Turn = 1 + tierStep;
+                Check(DifficultySystem.GetTier(state) == 1, $"difficulty tier 1 at turn {1 + tierStep}");
+                state.Turn = 1 + tierStep * 2;
+                Check(DifficultySystem.GetTier(state) == 2, $"difficulty tier 2 at turn {1 + tierStep * 2}");
                 state.Turn = 999;
                 Check(DifficultySystem.GetTier(state) == config.difficultyMaxTier, "difficulty caps");
 
@@ -416,33 +417,87 @@ namespace ShiftingWinds.Editor
                 Check(state.Map.Travel.RemainingSeconds < initialRemaining, "travel remaining seconds counts down with continuous simulation update");
                 Check(state.EventDirectorTimer < eventTimerBefore, "async event director timer counts down");
 
-                // 6b. Expedición en Tiempo Real y Cuenta Atrás en Segundos
-                looter.IsOnExpedition = true;
-                looter.ExpeditionTurnsRemaining = 1;
-                state.Map.Expedition = new MapExpedition
+                // 6b. Expedición en Tiempo Real: Despacho, Bloqueo de Despegue, Retorno Automático y Balance
+                GameObject tempExpGo = new GameObject("SmokeTestExpeditionCtrl");
+                try
                 {
-                    NodeIndex = state.Map.CurrentNodeIndex,
-                    TotalTurns = 1,
-                    TurnsRemaining = 1,
-                    TotalDurationSeconds = 60f,
-                    RemainingSeconds = 60f
-                };
-                state.Map.Expedition.Looters.Add(looter);
-                Check(state.Map.IsExpeditionActive, "expedition is active in real-time");
+                    GameController expCtrl = tempExpGo.AddComponent<GameController>();
+                    expCtrl.Initialize(database);
+                    GameState expState = expCtrl.State;
+                    expState.IsInitialEmbarkationPending = false;
+                    expState.Map.CurrentNodeIndex = 1; // Bosque con botín
+                    expState.Map.IsLanded = true;
+                    CrewMember expLooter = expState.Crew[0];
+                    int foodBefore = expState.Food;
+                    int matsBefore = expState.Materials;
 
-                float expInitialRemaining = state.Map.Expedition.RemainingSeconds;
-                simTime.UpdateSimulation(state, 1.0f, null);
-                Check(state.Map.Expedition.RemainingSeconds < expInitialRemaining, "expedition remaining seconds counts down with simulation update");
+                    bool dispatched = expCtrl.StartLoot(new[] { expLooter });
+                    Check(dispatched && expState.Map.Expedition != null, "real expedition dispatched via GameController");
+                    Check(expState.Map.IsExpeditionActive && expLooter.IsOnExpedition, "expedition active and looter flagged off-ship");
+                    Check(Mathf.Approximately(expState.Map.Expedition.TotalDurationSeconds, config.EffectiveExpeditionSecondsPerTurn), "expedition uses balanced EffectiveExpeditionSecondsPerTurn");
 
-                // Avance directo de expedición completada
-                state.Map.Expedition.RemainingSeconds = 0.05f;
-                simTime.UpdateSimulation(state, 1.0f, null);
-                Check(state.Map.Expedition.RemainingSeconds == 0f, "expedition remaining seconds reached 0");
-                Check(state.Map.Expedition.TurnsRemaining == 0, "expedition turns remaining set to 0 on completion");
-                Check(looter.ExpeditionTurnsRemaining == 0, "looter expedition turns remaining synchronized to 0");
+                    // No debe permitir despegar ni iniciar viaje mientras hay expedición activa
+                    Check(!expCtrl.TakeOff() && expState.Map.IsLanded, "takeoff blocked while expedition is active");
+                    Check(!MapSystem.CanLoot(expState), "cannot start second expedition while one is active");
 
-                state.Map.Expedition = null;
-                looter.IsOnExpedition = false;
+                    float expInitRem = expState.Map.Expedition.RemainingSeconds;
+                    expCtrl.SimulationTime.UpdateSimulation(expState, 0.2f, expCtrl);
+                    Check(expState.Map.Expedition.RemainingSeconds < expInitRem, "expedition remaining seconds counts down continuously");
+
+                    // Completar el tiempo de expedición simulando ticks continuos reales (clamped 0.2s/frame)
+                    int safetyTicks = 0;
+                    while (expState.Map.Expedition != null && safetyTicks++ < 250)
+                    {
+                        expCtrl.SimulationTime.UpdateSimulation(expState, 0.2f, expCtrl);
+                    }
+                    Check(expState.Map.Expedition == null, "real-time expedition automatically completes and clears Map.Expedition");
+                    Check(!expLooter.IsOnExpedition && expLooter.ExpeditionTurnsRemaining == 0, "looter automatically returned on ship when timer expires");
+
+                    // Si abrió evento de saqueo (y opcionalmente un evento de peligro posterior), resolver opciones elegibles
+                    int eventSafety = 0;
+                    while (expCtrl.HasPendingEvent && eventSafety++ < 4)
+                    {
+                        EventDefinition pending = expCtrl.PendingEvent;
+                        int chosenIdx = 0;
+                        IReadOnlyList<CrewMember> party = pending.category == EventCategory.Loot ? expCtrl.PendingLooters : null;
+                        for (int optIdx = 0; optIdx < pending.options.Count; optIdx++)
+                        {
+                            if (EventSystem.CanChooseOption(expState, pending.options[optIdx], party))
+                            {
+                                chosenIdx = optIdx;
+                                break;
+                            }
+                        }
+                        expCtrl.ChooseEventOption(chosenIdx);
+                        expCtrl.DismissEvent();
+                    }
+
+                    Check(!expCtrl.HasPendingEvent, "all expedition return events resolved cleanly");
+                    Check(expState.Stats.FoodLooted > 0 || expState.Stats.MaterialsLooted > 0 || expState.Food > foodBefore || expState.Materials > matsBefore,
+                        "base loot applied automatically after expedition resolution");
+
+                    // Ahora sí debe permitir despegar
+                    Check(expCtrl.TakeOff() && !expState.Map.IsLanded, "takeoff allowed cleanly once expedition has returned");
+
+                    // Salvaguarda adicional: si quedara un tripulante marcado IsOnExpedition sin Expedition activo, tampoco despega
+                    expState.Map.IsLanded = true;
+                    expLooter.IsOnExpedition = true;
+                    Check(!MapSystem.TryTakeOff(expState, out _), "takeoff strictly blocked whenever any crew has IsOnExpedition");
+                    expLooter.IsOnExpedition = false;
+
+                    // Escalado por tamaño de grupo y respeto de topes de almacenamiento en LootSystem
+                    LootSystem.EstimateBaseLoot(expState.MapNodes[1], 1, config, out int f1, out int m1);
+                    LootSystem.EstimateBaseLoot(expState.MapNodes[1], 3, config, out int f3, out int m3);
+                    Check(f3 > f1 && m3 > m1, "larger expedition party scales rewards cleanly");
+
+                    expState.Food = expState.MaxFood - 1;
+                    LootSystem.ApplyBaseLoot(expState, 1, new[] { expLooter }, out _, out _, out _, null);
+                    Check(expState.Food <= expState.MaxFood, "LootSystem respects MaxFood storage cap");
+                }
+                finally
+                {
+                    Object.DestroyImmediate(tempExpGo);
+                }
 
                 // 7. Persistencia de Prioridades, Reloj Circadiano y Viaje
                 testWorker1.JobPriorities = new List<CrewJobType> { CrewJobType.Cook, CrewJobType.Scout, CrewJobType.Sail };
@@ -492,6 +547,59 @@ namespace ShiftingWinds.Editor
 
                 // 15. Eventos del PDF, Biomas, Rasgos Gated, Fe, Fuerza y Reposición de Saqueo
                 RunPdfEventsAndTraitsSmokeTests(state, config);
+
+                // 16. Balanceo integral: Recreación en tiempo real, desgaste en vuelo, dificultad y pool Danger/Ship
+                {
+                    GameState balState = GameState.Create(database);
+                    balState.IsInitialEmbarkationPending = false;
+                    CrewMember recWorker = balState.Crew[0];
+                    CrewMember bystander = balState.Crew[1];
+                    recWorker.Hunger = 80f; recWorker.Energy = 80f; recWorker.Morale = 50f; recWorker.Trauma = 20f;
+                    bystander.Hunger = 80f; bystander.Energy = 80f; bystander.Morale = 50f;
+
+                    RoomState recBay = balState.Rooms.Find(r => !r.IsBuilt);
+                    recBay.Definition = recreation;
+                    recBay.Assign(recWorker);
+                    recWorker.ActivityState = CrewActivityState.Working;
+                    recWorker.CurrentJob = CrewJobType.Recreation;
+
+                    CrewAutonomousAISystem.Update(balState, 2.0f);
+                    Check(recWorker.Morale > 50f && recWorker.Trauma < 20f,
+                        "Recreation room actively heals worker morale and light trauma in real-time");
+
+                    // Desgaste estructural mayor en vuelo y mitigado por Timonel
+                    SimulationTimeSystem wearSim = new SimulationTimeSystem();
+                    balState.Map.IsLanded = false;
+                    balState.Map.Travel = null;
+                    balState.Integrity = 100f;
+                    wearSim.UpdateSimulation(balState, 0.2f, null);
+                    float anchoredLoss = 100f - balState.Integrity;
+
+                    balState.Map.Travel = new MapTravel { FromNodeIndex = 0, ToNodeIndex = 1, TotalTurns = 2, TurnsRemaining = 2, TotalDurationSeconds = 120f, RemainingSeconds = 120f };
+                    balState.Integrity = 100f;
+                    wearSim.UpdateSimulation(balState, 0.2f, null);
+                    float flyingLoss = 100f - balState.Integrity;
+                    Check(flyingLoss > anchoredLoss * 1.2f, "Airship suffers stronger hull wear while flying through currents");
+
+                    balState.ExteriorHelm.Assign(bystander);
+                    bystander.ActivityState = CrewActivityState.Working;
+                    balState.Integrity = 100f;
+                    wearSim.UpdateSimulation(balState, 0.2f, null);
+                    float pilotedFlyingLoss = 100f - balState.Integrity;
+                    Check(pilotedFlyingLoss < flyingLoss, "Active helmsman significantly mitigates flying hull wear");
+
+                    // Cobertura del pool Danger y Ship incluso si database solo contiene eventos Loot
+                    List<EventDefinition> defaults = EventLibrary.CreateDefaults();
+                    int dangerCount = defaults.FindAll(e => e != null && e.category == EventCategory.Danger).Count;
+                    int shipCount = defaults.FindAll(e => e != null && e.category == EventCategory.Ship).Count;
+                    Check(dangerCount >= 3 && shipCount >= 4, "EventLibrary provides Danger ambushes and Ship contingencies");
+
+                    Check(config.hungerDecayPerSecond >= 0.80f && config.integrityWearPerTurn >= 2.5f && config.difficultyTierTurns <= 5,
+                        "Balanced survival pressure values configured");
+
+                    foreach (var dEvt in defaults)
+                        if (dEvt != null) Object.DestroyImmediate(dEvt);
+                }
             }
             finally
             {

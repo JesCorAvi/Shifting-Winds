@@ -21,9 +21,10 @@ namespace ShiftingWinds
 
         private void UpdateEventModal(GameState state)
         {
-            if (controller.PendingEvent == null)
+            if (controller.PendingEvent == null || IsRopeAscentActive())
             {
-                Hide(eventModal);
+                if (IsOpen(eventModal))
+                    Hide(eventModal);
                 return;
             }
 

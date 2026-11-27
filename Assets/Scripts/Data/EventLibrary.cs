@@ -20,6 +20,7 @@ namespace ShiftingWinds
             };
 
             AddPdfBiomeAndBunkerEvents(list);
+            AddSurvivalAndDangerEvents(list);
             return list;
         }
 

@@ -78,7 +78,7 @@ namespace ShiftingWinds
         public MapExpedition Expedition;
 
         public bool IsTraveling => Travel != null;
-        public bool IsExpeditionActive => Expedition != null && (Expedition.TurnsRemaining > 0 || Expedition.RemainingSeconds > 0f);
+        public bool IsExpeditionActive => Expedition != null;
 
         public MapNodeState GetNodeState(int index)
         {

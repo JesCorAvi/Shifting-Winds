@@ -211,9 +211,21 @@ namespace ShiftingWinds
                 {
                     UpdateEventModal(controller.State);
                 }
-                if (IsOpen(mapModal) && controller.State.Map != null && controller.State.Map.Travel != null)
+                if (IsOpen(mapModal) && controller.State.Map != null)
                 {
-                    RefreshMap();
+                    if (controller.State.Map.Travel != null)
+                    {
+                        RefreshMap();
+                    }
+                    else if (controller.State.Map.Expedition != null)
+                    {
+                        int expSec = Mathf.CeilToInt(controller.State.Map.Expedition.RemainingSeconds);
+                        if (expSec != lastMapExpeditionCountdownSec)
+                        {
+                            lastMapExpeditionCountdownSec = expSec;
+                            RefreshMap();
+                        }
+                    }
                 }
                 if (controller.SelectedCrew != null && crewInspectorDrawer != null && !crewInspectorDrawer.ClassListContains("hidden"))
                 {

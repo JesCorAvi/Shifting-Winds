@@ -248,6 +248,8 @@ namespace ShiftingWinds
 
             float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
             float wearRate = (config.integrityWearPerTurn + DifficultySystem.GetExtraHullWear(state)) / cycleSecs;
+            if (state.Map != null && state.Map.IsTraveling)
+                wearRate *= 1.35f; // Mayor estrés estructural al surcar corrientes activas
             if (hasPilot)
                 wearRate *= config.pilotWearMultiplier;
 
@@ -304,6 +306,7 @@ namespace ShiftingWinds
                 }
 
                 controller?.AddLog(Localization.T("log.arrived", destination));
+                controller?.NotifyStateChanged();
             }
         }
 
@@ -316,7 +319,7 @@ namespace ShiftingWinds
                 return;
 
             MapExpedition expedition = state.Map.Expedition;
-            float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
+            float cycleSecs = config.EffectiveExpeditionSecondsPerTurn;
 
             if (expedition.TotalDurationSeconds <= 0f)
             {
@@ -345,6 +348,15 @@ namespace ShiftingWinds
             {
                 expedition.RemainingSeconds = 0f;
                 expedition.TurnsRemaining = 0;
+
+                for (int i = 0; i < expedition.Looters.Count; i++)
+                {
+                    if (expedition.Looters[i] != null)
+                        expedition.Looters[i].ExpeditionTurnsRemaining = 0;
+                }
+
+                // Resolver retorno automático e inicio de evento/botín de saqueo en tiempo real
+                controller?.CheckExpeditionReturn();
             }
         }
 

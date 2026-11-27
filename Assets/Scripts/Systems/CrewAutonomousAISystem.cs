@@ -26,13 +26,18 @@ namespace ShiftingWinds
             if (crewList == null || crewList.Count == 0)
                 return;
 
+            bool hasActiveRecreation = state.BuiltRooms(RoomType.Recreation).Any(r =>
+                r != null && !r.IsBroken && r.Workers.Any(w =>
+                    w != null && w.IsAlive && !w.IsImprisoned && !w.IsFighting && !w.IsOnExpedition &&
+                    w.ActivityState == CrewActivityState.Working));
+
             for (int i = 0; i < crewList.Count; i++)
             {
                 CrewMember crew = crewList[i];
                 if (crew == null || !crew.IsAlive || crew.IsOnExpedition)
                     continue;
 
-                UpdateCrewNeeds(crew, state, config, dt);
+                UpdateCrewNeeds(crew, state, config, dt, hasActiveRecreation);
                 UpdateCrewStateMachine(crew, state, config, dt);
             }
 
@@ -43,7 +48,7 @@ namespace ShiftingWinds
         /// <summary>
         /// Desgaste continuo de necesidades (hambre, energía, moral y salud) según la actividad actual.
         /// </summary>
-        private static void UpdateCrewNeeds(CrewMember crew, GameState state, GameConfig config, float dt)
+        private static void UpdateCrewNeeds(CrewMember crew, GameState state, GameConfig config, float dt, bool hasActiveRecreation)
         {
             // Decaimiento continuo de hambre (salvo mientras come)
             if (crew.ActivityState != CrewActivityState.Eating)
@@ -86,17 +91,35 @@ namespace ShiftingWinds
                     break;
             }
 
-            // Decaimiento continuo de moral
-            float moraleDecay = (config.moraleBaseDecay / config.secondsPerCycle) * dt;
-            if (crew.Hunger < config.criticalHungerThreshold || crew.Energy < config.criticalEnergyThreshold)
-                moraleDecay += (config.moraleLowNeedPenalty / config.secondsPerCycle) * dt;
+            // Decaimiento y recuperación continua de moral / Recreación en tiempo real
+            float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
+            bool workingInRecreation = crew.ActivityState == CrewActivityState.Working &&
+                                       crew.AssignedRoom != null && crew.AssignedRoom.IsBuilt &&
+                                       !crew.AssignedRoom.IsBroken && crew.AssignedRoom.Type == RoomType.Recreation;
 
-            if (crew.HasTrait(TraitId.Optimista))
-                moraleDecay -= (config.optimistMoraleBonus / config.secondsPerCycle) * dt;
-            else if (crew.HasTrait(TraitId.Pesimista))
-                moraleDecay += (config.pessimistMoralePenalty / config.secondsPerCycle) * dt;
+            if (workingInRecreation)
+            {
+                float recGain = (config.recreationMoraleGain / cycleSecs) * crew.Efficiency(config) * dt;
+                float recTraumaHeal = (config.traumaRecoveryRecreation / cycleSecs) * dt;
+                crew.Morale = Mathf.Clamp(crew.Morale + recGain, 0f, 100f);
+                crew.Trauma = Mathf.Clamp(crew.Trauma - recTraumaHeal, 0f, 100f);
+            }
+            else
+            {
+                float moraleDecay = (config.moraleBaseDecay / cycleSecs) * dt;
+                if (crew.Hunger < config.criticalHungerThreshold || crew.Energy < config.criticalEnergyThreshold)
+                    moraleDecay += (config.moraleLowNeedPenalty / cycleSecs) * dt;
 
-            crew.Morale = Mathf.Clamp(crew.Morale - moraleDecay, 0f, 100f);
+                if (hasActiveRecreation)
+                    moraleDecay -= (1.5f / cycleSecs) * dt;
+
+                if (crew.HasTrait(TraitId.Optimista))
+                    moraleDecay -= (config.optimistMoraleBonus / cycleSecs) * dt;
+                else if (crew.HasTrait(TraitId.Pesimista))
+                    moraleDecay += (config.pessimistMoralePenalty / cycleSecs) * dt;
+
+                crew.Morale = Mathf.Clamp(crew.Morale - moraleDecay, 0f, 100f);
+            }
 
             // Daño por inanición o agotamiento extremo
             if (crew.Hunger <= 0f)

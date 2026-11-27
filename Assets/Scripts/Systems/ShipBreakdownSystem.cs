@@ -35,7 +35,8 @@ namespace ShiftingWinds
         {
             if (state == null || config == null) return false;
 
-            float chance = config.roomBreakdownChancePerCycle;
+            int tier = DifficultySystem.GetTier(state);
+            float chance = Mathf.Clamp01(config.roomBreakdownChancePerCycle + tier * 0.04f);
             if (Random.value > chance)
                 return false;
 

@@ -7,6 +7,7 @@ namespace ShiftingWinds
     public partial class GameUIController
     {
         private int selectedMapNode = -1;
+        private int lastMapExpeditionCountdownSec = -1;
 
         private VisualElement mapModal;
         private Label mapTitle;
@@ -507,9 +508,11 @@ namespace ShiftingWinds
                     int charges = MapSystem.GetLootCharges(state, index);
                     int maxCharges = definition.EffectiveLootCharges;
                     int turnsExpedition = definition.EffectiveExpeditionTurns;
+                    float expSecsPerTurn = state.Config != null ? state.Config.EffectiveExpeditionSecondsPerTurn : 25f;
+                    int estExpSeconds = Mathf.RoundToInt(Mathf.Max(5f, turnsExpedition * expSecsPerTurn));
                     if (maxCharges > 0)
                     {
-                        mapTooltipLoot.text = Localization.T("ui.map.tooltip.loot", charges, maxCharges, definition.EffectiveFood, definition.EffectiveMaterials, turnsExpedition);
+                        mapTooltipLoot.text = Localization.T("ui.map.tooltip.loot", charges, maxCharges, definition.EffectiveFood, definition.EffectiveMaterials, estExpSeconds);
                     }
                     else
                     {
@@ -722,8 +725,10 @@ namespace ShiftingWinds
 
             if (landed)
             {
-                mapLoot.SetEnabled(MapSystem.CanLoot(state));
-                mapTakeoff.SetEnabled(true);
+                bool expeditionBusy = state.Map.IsExpeditionActive || MapSystem.HasCrewOnExpedition(state) || ropePhase != ExpeditionRopePhase.None;
+                mapLoot.SetEnabled(MapSystem.CanLoot(state) && ropePhase == ExpeditionRopePhase.None);
+                mapTakeoff.SetEnabled(!expeditionBusy);
+                mapTakeoff.tooltip = expeditionBusy ? Localization.T("ui.map.cannot_takeoff_tooltip") : string.Empty;
             }
         }
 

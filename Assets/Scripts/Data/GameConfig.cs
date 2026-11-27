@@ -10,8 +10,8 @@ namespace ShiftingWinds
     public class GameConfig : ScriptableObject
     {
         [Header("Recursos iniciales")]
-        public int startingFood = 12;
-        public int startingMaterials = 35;
+        public int startingFood = 10;
+        public int startingMaterials = 20;
         public int startingCrew = 3;
         public int maxCrew = 5;
         public float startingIntegrity = 100f;
@@ -32,17 +32,17 @@ namespace ShiftingWinds
         public float energyWorkCost = 15f;
         public float energyRestGain = 30f;
         public float energyIdleGain = 5f;
-        public float moraleBaseDecay = 3f;
-        public float moraleLowNeedPenalty = 5f;
+        public float moraleBaseDecay = 4.8f;
+        public float moraleLowNeedPenalty = 7.5f;
         public float lowNeedThreshold = 30f;
         public float restingMoraleGain = 2f;
-        public float recreationMoraleGain = 12f;
+        public float recreationMoraleGain = 14f;
         public float traumaRecoveryRest = 1f;
-        public float traumaRecoveryRecreation = 2f;
-        public float healthLossNoFood = 5f;
-        public float healthLossNoEnergy = 3f;
-        public float healthRecovery = 2f;
-        public float healthRecoveryThreshold = 50f;
+        public float traumaRecoveryRecreation = 2.5f;
+        public float healthLossNoFood = 9f;
+        public float healthLossNoEnergy = 6f;
+        public float healthRecovery = 1.5f;
+        public float healthRecoveryThreshold = 60f;
 
         [Header("Simulación en Tiempo Real (Reloj Circadiano de 24 Horas)")]
         [Tooltip("Duración en segundos reales de 1 día completo (24h) de simulación a velocidad normal (1x).")]
@@ -56,21 +56,21 @@ namespace ShiftingWinds
         [Tooltip("Umbral de energía durante la noche (< 45%) para retirarse a dormir a los camarotes de forma autónoma.")]
         [Range(20f, 70f)] public float nightEnergyRestThreshold = 45f;
         [Tooltip("Tiempo en segundos que tarda un tripulante en comer en la cocina.")]
-        [Min(1f)] public float eatingDuration = 10f;
+        [Min(1f)] public float eatingDuration = 8f;
         [Tooltip("Hambre recuperada al comer una ración en la cocina.")]
         [Min(5f)] public float eatingHungerRestore = 80f;
         [Tooltip("Tasa de recuperación progresiva de hambre por segundo al comer en la cocina.")]
-        [Min(0.5f)] public float hungerRecoveryPerSecond = 8f;
+        [Min(0.5f)] public float hungerRecoveryPerSecond = 10f;
         [Tooltip("Tasa de recuperación progresiva de energía por segundo al dormir en camarotes.")]
-        [Min(0.5f)] public float sleepEnergyRecoveryPerSecond = 4f;
+        [Min(0.5f)] public float sleepEnergyRecoveryPerSecond = 3.2f;
         [Tooltip("Tasa de cambio de afinidad continua por segundo entre tripulantes que comparten sala.")]
         [Min(0.005f)] public float affinityRatePerSecond = 0.08f;
         [Tooltip("Consumo de energía por segundo mientras se trabaja en un puesto.")]
-        [Min(0f)] public float workEnergyCostPerSecond = 0.5f;
+        [Min(0f)] public float workEnergyCostPerSecond = 0.70f;
         [Tooltip("Recuperación pasiva de energía por segundo cuando el tripulante está inactivo en cubierta.")]
-        [Min(0f)] public float idleEnergyRecoveryPerSecond = 0.2f;
+        [Min(0f)] public float idleEnergyRecoveryPerSecond = 0.10f;
         [Tooltip("Decaimiento de hambre por segundo en tiempo real.")]
-        [Min(0f)] public float hungerDecayPerSecond = 0.35f;
+        [Min(0f)] public float hungerDecayPerSecond = 0.85f;
         [Tooltip("Intervalo en segundos para reevaluar la cola de prioridades autónomas.")]
         [Min(0.5f)] public float aiPriorityEvaluationInterval = 1.5f;
 
@@ -78,7 +78,7 @@ namespace ShiftingWinds
         [Tooltip("Tiempo mínimo en segundos de simulación entre comprobaciones aleatorias de eventos narrativos.")]
         [Min(10f)] public float minEventIntervalSeconds = 45f;
         [Tooltip("Tiempo máximo en segundos de simulación entre comprobaciones aleatorias de eventos narrativos.")]
-        [Min(20f)] public float maxEventIntervalSeconds = 120f;
+        [Min(20f)] public float maxEventIntervalSeconds = 95f;
         [Tooltip("Horas de juego mínimas entre giros meteorológicos en las corrientes de viento.")]
         [Min(2f)] public float minWindShiftHours = 8f;
         [Tooltip("Horas de juego máximas entre giros meteorológicos en las corrientes de viento.")]
@@ -89,7 +89,7 @@ namespace ShiftingWinds
         [Header("Producción")]
         public float foodBasePerWorker = 2.2f;
         public float foodPerStrength = 0.25f;
-        public float repairBasePerWorker = 1.4f;
+        public float repairBasePerWorker = 1.35f;
         public float repairPerStrength = 0.15f;
         public float manitasRepairMultiplier = 1.5f;
         public float gymratWorkMultiplier = 1.2f;
@@ -118,11 +118,11 @@ namespace ShiftingWinds
         [Tooltip("Duración del hit-stop en impacto exitoso (s).")]
         public float harpoonHitStopDuration = 0.08f;
         [Tooltip("Comida otorgada por cada acierto exitoso de caza (compensa el esfuerzo y la espera de la caza).")]
-        public int harpoonFoodReward = 4;
+        public int harpoonFoodReward = 3;
 
         [Header("Integridad del casco")]
-        public float integrityWearPerTurn = 1f;
-        public float pilotWearMultiplier = 0.5f;
+        public float integrityWearPerTurn = 2.8f;
+        public float pilotWearMultiplier = 0.55f;
         public int repairMaterialCost = 5;
         public float repairAmount = 10f;
 
@@ -191,11 +191,16 @@ namespace ShiftingWinds
 
         [Header("Vientos, viajes y saqueo (Fase 3)")]
         [Min(1)] public int windCycleTurns = 3;
+        [Tooltip("Duración en segundos reales por cada turno de expedición en tierra a velocidad normal (1x).")]
+        [Min(5f)] public float expeditionSecondsPerTurn = 25f;
         [Min(1)] public int lootMaxParty = 3;
-        [Range(0f, 1f)] public float landedDangerChance = 0.65f;
+        [Range(0f, 1f)] public float landedDangerChance = 0.45f;
         [Tooltip("Factor base del botín según el tamaño de la partida.")]
-        public float lootPartyBaseFactor = 0.75f;
-        public float lootPartyFactorPerCrew = 0.15f;
+        public float lootPartyBaseFactor = 0.55f;
+        public float lootPartyFactorPerCrew = 0.25f;
+
+        public float EffectiveExpeditionSecondsPerTurn =>
+            expeditionSecondsPerTurn > 0f ? expeditionSecondsPerTurn : Mathf.Max(5f, secondsPerCycle * 0.45f);
 
         [Header("Generación Procedural y Rejugabilidad")]
         [Tooltip("Si es true, en cada inicio de partida los biomas y tipos de cada nodo exterior se asignan de forma aleatoria.")]
@@ -205,11 +210,11 @@ namespace ShiftingWinds
 
         [Header("Dificultad infinita (Fase 4)")]
         [Tooltip("Turnos que hay que sobrevivir para subir un nivel de presión.")]
-        [Min(1)] public int difficultyTierTurns = 8;
+        [Min(1)] public int difficultyTierTurns = 4;
         [Min(0)] public int difficultyMaxTier = 4;
-        public float difficultyHullWearPerTier = 0.35f;
-        [Range(0f, 0.2f)] public float difficultyEventChancePerTier = 0.04f;
-        [Range(0f, 0.2f)] public float difficultyLandedDangerPerTier = 0.02f;
+        public float difficultyHullWearPerTier = 0.75f;
+        [Range(0f, 0.2f)] public float difficultyEventChancePerTier = 0.06f;
+        [Range(0f, 0.2f)] public float difficultyLandedDangerPerTier = 0.05f;
 
         [Header("Almacenamiento y Capacidad de Recursos")]
         [Tooltip("Capacidad base inicial de Comida del dirigible.")]
@@ -223,9 +228,9 @@ namespace ShiftingWinds
 
         [Header("Entrenamiento SHIFT (Biblioteca y Gimnasio)")]
         [Tooltip("Segundos de estudio continuo requeridos en la Biblioteca para aumentar permanentemente +1 de Inteligencia.")]
-        [Min(5f)] public float libraryStudySecondsPerPoint = 30f;
+        [Min(5f)] public float libraryStudySecondsPerPoint = 40f;
         [Tooltip("Segundos de entrenamiento continuo requeridos en el Gimnasio para aumentar permanentemente +1 de Fuerza.")]
-        [Min(5f)] public float gymTrainSecondsPerPoint = 30f;
+        [Min(5f)] public float gymTrainSecondsPerPoint = 40f;
 
         [Header("Cartógrafo y Predicción de Viento")]
         [Tooltip("Bonificación porcentual de reducción de tiempo de viaje por cada punto de Inteligencia del cartógrafo asignado.")]
@@ -239,7 +244,7 @@ namespace ShiftingWinds
         [Tooltip("Umbral de Fe crítica (< 15%). Ignora el 100% de prioridades y trabaja solo en lo que quiere.")]
         [Range(5f, 30f)] public float faithCriticalThreshold = 15f;
         [Tooltip("Probabilidad de que un tripulante en Fe moderada desobedezca la cola de prioridades.")]
-        [Range(0f, 1f)] public float faithDisobeyChance = 0.40f;
+        [Range(0f, 1f)] public float faithDisobeyChance = 0.45f;
         [Tooltip("Margen de histéresis de Fe para evitar oscilaciones rápidas entre estados.")]
         public float faithHysteresisMargin = 3f;
 
@@ -254,17 +259,17 @@ namespace ShiftingWinds
 
         [Header("Tasas de Recuperación Psicológica y Orientador")]
         [Tooltip("Tasa de recuperación natural muy lenta por segundo en estado crítico de Fe.")]
-        public float faithCriticalRecoveryRate = 0.04f;
+        public float faithCriticalRecoveryRate = 0.03f;
         [Tooltip("Tasa de recuperación natural muy lenta por segundo en estado severo de Trauma.")]
-        public float traumaSevereRecoveryRate = 0.04f;
+        public float traumaSevereRecoveryRate = 0.03f;
         [Tooltip("Tasa de recuperación asistida por un Orientador activo para Fe crítica (hasta moderada).")]
         public float counselorFaithRecoveryRate = 0.60f;
         [Tooltip("Tasa de recuperación asistida por un Orientador activo para Trauma severo (hasta moderado).")]
         public float counselorTraumaRecoveryRate = 0.60f;
         [Tooltip("Tasa de recuperación pasiva normal de Fe en estado moderado.")]
-        public float faithPassiveRecoveryRate = 0.20f;
+        public float faithPassiveRecoveryRate = 0.12f;
         [Tooltip("Tasa de recuperación pasiva normal de Trauma en estado moderado.")]
-        public float traumaPassiveRecoveryRate = 0.20f;
+        public float traumaPassiveRecoveryRate = 0.10f;
 
         [Header("Duelo por Muerte de un Allegado")]
         [Tooltip("Aumento de Trauma base por la muerte de un tripulante.")]
@@ -284,15 +289,15 @@ namespace ShiftingWinds
         [Tooltip("Umbral de escasez de comida por debajo del cual desciende la Fe.")]
         public int foodShortageThreshold = 5;
         [Tooltip("Umbral de integridad del casco por debajo del cual desciende la Fe.")]
-        public float integrityDamageThreshold = 40f;
+        public float integrityDamageThreshold = 55f;
         [Tooltip("Tasa de caída de Fe por segundo cuando hay escasez severa de comida.")]
-        public float faithDecayRateHunger = 0.30f;
+        public float faithDecayRateHunger = 0.48f;
         [Tooltip("Tasa de caída de Fe por segundo cuando el casco está por debajo del umbral de integridad.")]
-        public float faithDecayRateShipDamage = 0.20f;
+        public float faithDecayRateShipDamage = 0.35f;
         [Tooltip("Tasa adicional de caída de Fe por segundo por cada sala con avería localizada activa.")]
-        public float faithDecayRatePerBrokenRoom = 0.10f;
+        public float faithDecayRatePerBrokenRoom = 0.20f;
         [Tooltip("Tope máximo de caída de Fe combinada por tick/segundo.")]
-        public float faithDecayMaxPerTick = 0.60f;
+        public float faithDecayMaxPerTick = 0.90f;
 
         [Header("Sinergias de Amigos y Peleas de Rivales")]
         [Tooltip("Bonificación de eficiencia de trabajo al compartir sala con un Amigo (+20%).")]
@@ -302,23 +307,23 @@ namespace ShiftingWinds
         [Tooltip("Recuperación suave de Moral por segundo al compartir sala con un Amigo.")]
         public float friendSynergyMoraleRecovery = 0.15f;
         [Tooltip("Intervalo en segundos entre chequeos de pelea para rivales en la misma sala.")]
-        public float rivalFightInterval = 25f;
+        public float rivalFightInterval = 20f;
         [Tooltip("Probabilidad de disparar una pelea en cada chequeo entre rivales.")]
-        public float rivalFightChance = 0.35f;
+        public float rivalFightChance = 0.42f;
         [Tooltip("Duración en segundos de una pelea entre rivales.")]
         public float rivalFightDuration = 8f;
         [Tooltip("Daño de Salud por segundo que sufren ambos participantes durante una pelea.")]
-        public float rivalFightDamagePerSecond = 2.5f;
+        public float rivalFightDamagePerSecond = 3.5f;
 
         [Header("Averías Localizadas y Reparación del Taller")]
         [Tooltip("Probabilidad por ciclo de que ocurra una avería localizada en una sala aleatoria.")]
-        public float roomBreakdownChancePerCycle = 0.08f;
+        public float roomBreakdownChancePerCycle = 0.22f;
         [Tooltip("Drenaje continuo extra de Integridad de casco por segundo por cada sala averiada.")]
-        public float roomBreakdownIntegrityDrainPerSecond = 0.25f;
+        public float roomBreakdownIntegrityDrainPerSecond = 0.42f;
         [Tooltip("Tiempo en segundos que un operario del Taller debe trabajar para reparar una avería.")]
-        public float roomBreakdownRepairDuration = 8f;
+        public float roomBreakdownRepairDuration = 10f;
         [Tooltip("Coste en Materiales consumidos al reparar una avería localizada.")]
-        public int roomBreakdownMaterialCost = 3;
+        public int roomBreakdownMaterialCost = 4;
 
         [Header("Ciclo Solar y Tintes Atmosféricos (4 Capas)")]
         [Tooltip("Capa 1: Tinte de Cielo en Amanecer (Rosa / Melocotón).")]

@@ -52,7 +52,7 @@ TextField {
     color: var(--ink);
     padding-left: 14px;
     padding-right: 14px;
-    transition-property: scale, opacity, background-image;
+    transition-property: scale, opacity;
     transition-duration: 0.1s;
 }
 

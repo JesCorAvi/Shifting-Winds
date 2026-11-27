@@ -190,20 +190,28 @@ namespace ShiftingWinds
             }
 
             isSailsMeshInitialized = true;
+            sailsSpritesInitialized = false;
             UpdateShipSailsSprites();
         }
+
+        private bool sailsSpritesInitialized;
 
         /// <summary>
         /// Asigna y cachea las texturas de las 3 velas desde GameDatabase para renderizado dinámico por malla.
         /// </summary>
         private void UpdateShipSailsSprites()
         {
-            if (database != null)
-            {
-                sail1Tex = database.ShipSail1 != null ? database.ShipSail1.texture : null;
-                sail2Tex = database.ShipSail2 != null ? database.ShipSail2.texture : null;
-                sail3Tex = database.ShipSail3 != null ? database.ShipSail3.texture : null;
-            }
+            Texture2D s1 = (database != null && database.ShipSail1 != null) ? database.ShipSail1.texture : null;
+            Texture2D s2 = (database != null && database.ShipSail2 != null) ? database.ShipSail2.texture : null;
+            Texture2D s3 = (database != null && database.ShipSail3 != null) ? database.ShipSail3.texture : null;
+
+            if (sailsSpritesInitialized && sail1Tex == s1 && sail2Tex == s2 && sail3Tex == s3)
+                return;
+
+            sail1Tex = s1;
+            sail2Tex = s2;
+            sail3Tex = s3;
+            sailsSpritesInitialized = true;
 
             // Asegurar que el fondo estático de UI Toolkit no dibuje doble imagen
             if (shipSail1 != null) shipSail1.style.backgroundImage = StyleKeyword.None;

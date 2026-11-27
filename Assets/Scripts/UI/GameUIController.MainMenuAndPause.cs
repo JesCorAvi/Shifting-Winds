@@ -479,6 +479,10 @@ namespace ShiftingWinds
             HideRelations();
             HideBuild();
             HideDebug();
+            ClearRopes();
+            wasExpeditionActiveLastFrame = false;
+            wasTravelingLastFrame = false;
+            cachedExpeditionLooters.Clear();
 
             isMainMenuActive = true;
             root.AddToClassList("in-main-menu");

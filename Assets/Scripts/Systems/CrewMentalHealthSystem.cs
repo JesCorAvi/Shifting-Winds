@@ -76,7 +76,7 @@ namespace ShiftingWinds
             for (int i = 0; i < crewList.Count; i++)
             {
                 CrewMember c = crewList[i];
-                if (c == null || !c.IsAlive || c.IsImprisoned || c.IsFighting)
+                if (c == null || !c.IsAlive || c.IsImprisoned || c.IsFighting || c.IsOnExpedition)
                     continue;
 
                 bool isFaithCrit = c.Faith < config.faithCriticalThreshold;

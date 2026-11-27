@@ -282,12 +282,12 @@ namespace ShiftingWinds
             list.Add(E("log.new_run_hint", "Click a crew token and then a room.", "Clica un tripulante y luego una sala."));
 
             // --- EXPEDICIONES Y VIENTOS DINÁMICOS ---
-            list.Add(E("assignment.expedition", "EXPEDITION ({0} turns)", "EXPEDICIÓN ({0} turnos)"));
-            list.Add(E("log.loot_dispatched", "Party sent to {0} ({1} crew, returns in {2} turns).", "Partida enviada a {0} ({1} tripulantes, regreso en {2} turnos)."));
-            list.Add(E("log.expedition_progress", "The party is still scavenging {0} ({1} turns left).", "La expedición continúa explorando {0} ({1} turnos restantes)."));
+            list.Add(E("assignment.expedition", "ON EXPEDITION", "EN EXPEDICIÓN"));
+            list.Add(E("log.loot_dispatched", "Party sent to {0} ({1} crew, ~{2}s).", "Partida enviada a {0} ({1} tripulantes, ~{2}s)."));
+            list.Add(E("log.expedition_progress", "The party is still scavenging {0} ({1} cycles left).", "La expedición continúa explorando {0} ({1} ciclos restantes)."));
             list.Add(E("log.expedition_returned", "The scavenging party has returned safely from {0}!", "¡La partida de saqueo ha regresado con vida de {0}!"));
             list.Add(E("log.cannot_leave_expedition", "Cannot set sail while a party is on the ground.", "No puedes zarpar mientras tengas una expedición en tierra."));
-            list.Add(E("log.cannot_takeoff_expedition", "Cannot take off: party is still scavenging ({0} turns left).", "No puedes despegar con una expedición en tierra ({0} turnos restantes)."));
+            list.Add(E("log.cannot_takeoff_expedition", "Cannot take off: party is still scavenging ({0} remaining).", "No puedes despegar con una expedición en tierra ({0} restante)."));
             list.Add(E("log.wind_shift", "WIND SHIFT! Currents have changed: {0}.", "¡CAMBIO DE VIENTO! Las corrientes han cambiado: {0}."));
             list.Add(E("log.wind_favorable", "tailwind", "viento a favor"));
             list.Add(E("log.wind_unfavorable", "crosswind", "viento cruzado"));

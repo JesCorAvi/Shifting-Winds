@@ -327,6 +327,19 @@ namespace ShiftingWinds
                     if (cycleTimeLabel != null)
                         cycleTimeLabel.text = $"{state.SolarPhaseSymbol} {state.FormattedTime} • {Mathf.CeilToInt(travel.RemainingSeconds)}s";
                 }
+                else if (state.Map != null && state.Map.IsExpeditionActive)
+                {
+                    MapExpedition exp = state.Map.Expedition;
+                    float expSecsPerTurn = state.Config != null ? state.Config.EffectiveExpeditionSecondsPerTurn : 25f;
+                    float total = exp.TotalDurationSeconds > 0f ? exp.TotalDurationSeconds : Mathf.Max(5f, exp.TotalTurns * expSecsPerTurn);
+                    float expProgress = Mathf.Clamp01(1f - (exp.RemainingSeconds / total));
+
+                    if (cycleProgressFill != null)
+                        cycleProgressFill.style.width = Length.Percent(expProgress * 100f);
+
+                    if (cycleTimeLabel != null)
+                        cycleTimeLabel.text = $"{state.SolarPhaseSymbol} {state.FormattedTime} • EXP {Mathf.CeilToInt(exp.RemainingSeconds)}s";
+                }
                 else
                 {
                     float dayProgress = state.DayTimeNormalized;

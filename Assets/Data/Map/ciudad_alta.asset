@@ -23,5 +23,5 @@ MonoBehaviour:
   lootFood: 0
   lootMaterials: 0
   maxLootCharges: 0
-  replenishTurns: 1
+  replenishTurns: 0
   customExpeditionTurns: 0

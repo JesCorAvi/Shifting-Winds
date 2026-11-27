@@ -508,7 +508,7 @@ namespace ShiftingWinds
 
                         if (cookToken.FishingCatchFloat != null)
                         {
-                            int reward = cfg != null ? cfg.harpoonFoodReward : 4;
+                            int reward = cfg != null ? cfg.harpoonFoodReward : 3;
                             cookToken.FishingCatchFloat.style.display = DisplayStyle.Flex;
                             cookToken.FishingCatchFloat.text = $"+{reward}";
                             cookToken.FishingCatchFloat.style.top = Mathf.Lerp(-22f, -48f, t);
@@ -521,7 +521,7 @@ namespace ShiftingWinds
                         if (!session.foodAwarded && controller != null && controller.State != null)
                         {
                             session.foodAwarded = true;
-                            int reward = cfg != null ? cfg.harpoonFoodReward : 4;
+                            int reward = cfg != null ? cfg.harpoonFoodReward : 3;
                             controller.State.Food = Mathf.Min(controller.State.MaxFood, controller.State.Food + reward);
                         }
 

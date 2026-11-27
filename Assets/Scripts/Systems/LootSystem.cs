@@ -72,13 +72,13 @@ namespace ShiftingWinds
             }
 
             EstimateBaseLoot(node, survivors, state.Config, out food, out materials);
-            state.Food += food;
-            state.Materials += materials;
+            state.AddFood(food, out int discFood);
+            state.AddMaterials(materials, out int discMats);
 
             if (state.Stats != null)
             {
-                state.Stats.FoodLooted += food;
-                state.Stats.MaterialsLooted += materials;
+                state.Stats.FoodLooted += Mathf.Max(0, food - discFood);
+                state.Stats.MaterialsLooted += Mathf.Max(0, materials - discMats);
             }
 
             log?.Add(Localization.T("log.loot_base", food, materials));
@@ -94,12 +94,12 @@ namespace ShiftingWinds
                 {
                     food += bonusFood;
                     materials += bonusMaterials;
-                    state.Food += bonusFood;
-                    state.Materials += bonusMaterials;
+                    state.AddFood(bonusFood, out int discBonusFood);
+                    state.AddMaterials(bonusMaterials, out int discBonusMats);
                     if (state.Stats != null)
                     {
-                        state.Stats.FoodLooted += bonusFood;
-                        state.Stats.MaterialsLooted += bonusMaterials;
+                        state.Stats.FoodLooted += Mathf.Max(0, bonusFood - discBonusFood);
+                        state.Stats.MaterialsLooted += Mathf.Max(0, bonusMaterials - discBonusMats);
                     }
                     log?.Add(Localization.T("log.lookout_bonus", bonusFood, bonusMaterials));
                 }

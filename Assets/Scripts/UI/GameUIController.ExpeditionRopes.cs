@@ -96,11 +96,20 @@ namespace ShiftingWinds
         }
 
         /// <summary>
-        /// Indica si el grupo de expedición está subiendo por las cuerdas (para diferir modales hasta llegar a cubierta).
+        /// Indica si el grupo de expedición está subiendo por las cuerdas (o esperando su ascenso en este frame)
+        /// para diferir modales hasta que pisen cubierta.
         /// </summary>
         public bool IsRopeAscentActive()
         {
-            return ropePhase == ExpeditionRopePhase.Ascending;
+            if (ropePhase == ExpeditionRopePhase.Ascending || ropePhase == ExpeditionRopePhase.Retracting)
+                return true;
+
+            GameState state = controller != null ? controller.State : null;
+            return wasExpeditionActiveLastFrame
+                && state != null
+                && state.Map != null
+                && state.Map.Expedition == null
+                && (ropePhase == ExpeditionRopePhase.Descending || ropePhase == ExpeditionRopePhase.RopesHanging);
         }
 
         /// <summary>
@@ -251,6 +260,17 @@ namespace ShiftingWinds
 
             GameState state = controller.State;
 
+            // 0. Salvaguarda si el dirigible está en vuelo sin expedición ni gente fuera: nunca dejar cuerdas colgadas en el aire
+            if (state.Map != null && !state.Map.IsLanded && state.Map.Expedition == null && !MapSystem.HasCrewOnExpedition(state))
+            {
+                if (ropePhase == ExpeditionRopePhase.Descending || ropePhase == ExpeditionRopePhase.RopesHanging)
+                {
+                    ClearRopes();
+                    wasExpeditionActiveLastFrame = false;
+                    cachedExpeditionLooters.Clear();
+                }
+            }
+
             // 1. Detección de llegada tras un viaje: el barco se detiene y pregunta qué tripulantes deben ir
             bool isTraveling = state.Map != null && state.Map.Travel != null;
             if (wasTravelingLastFrame && !isTraveling && state.Map != null && state.Map.IsLanded)
@@ -262,14 +282,18 @@ namespace ShiftingWinds
             }
             wasTravelingLastFrame = isTraveling;
 
-            // 2. Detección del fin de una expedición activa: los tripulantes vuelven a subir por las cuerdas
+            // 2. Detección del fin o inicio externo de una expedición activa
             bool isExpeditionActive = state.Map != null && state.Map.Expedition != null;
             if (wasExpeditionActiveLastFrame && !isExpeditionActive)
             {
-                if (cachedExpeditionLooters.Count > 0 && ropePhase != ExpeditionRopePhase.Ascending)
+                if (cachedExpeditionLooters.Count > 0 && ropePhase != ExpeditionRopePhase.Ascending && ropePhase != ExpeditionRopePhase.Retracting)
                 {
                     TriggerRopeAscent(cachedExpeditionLooters);
                 }
+            }
+            else if (isExpeditionActive && ropePhase == ExpeditionRopePhase.None && state.Map.Expedition.Looters.Count > 0)
+            {
+                DeployRopesForExpedition(state.Map.Expedition.Looters, ExpeditionRopePhase.RopesHanging);
             }
             if (isExpeditionActive && state.Map.Expedition != null)
             {
@@ -401,10 +425,8 @@ namespace ShiftingWinds
                 if (t >= 1f)
                 {
                     ClearRopes();
-                    if (controller.HasPendingEvent && !IsOpen(eventModal))
-                    {
-                        UpdateEventModal(state);
-                    }
+                    cachedExpeditionLooters.Clear();
+                    Refresh();
                 }
             }
         }

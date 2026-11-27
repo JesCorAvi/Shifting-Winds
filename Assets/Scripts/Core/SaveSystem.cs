@@ -653,9 +653,9 @@ namespace ShiftingWinds
 
                     if (data.map.hasExpedition)
                     {
-                        float cycleSecs = state.Config != null && state.Config.secondsPerCycle > 0f ? state.Config.secondsPerCycle : 60f;
-                        float totalSecs = data.map.expeditionTotalDurationSeconds > 0f ? data.map.expeditionTotalDurationSeconds : Mathf.Max(5f, data.map.expeditionTotalTurns * cycleSecs);
-                        float remSecs = data.map.expeditionRemainingSeconds > 0f ? data.map.expeditionRemainingSeconds : Mathf.Max(5f, data.map.expeditionTurnsRemaining * cycleSecs);
+                        float expCycleSecs = state.Config != null ? state.Config.EffectiveExpeditionSecondsPerTurn : 25f;
+                        float totalSecs = data.map.expeditionTotalDurationSeconds > 0f ? data.map.expeditionTotalDurationSeconds : Mathf.Max(5f, data.map.expeditionTotalTurns * expCycleSecs);
+                        float remSecs = data.map.expeditionRemainingSeconds > 0f ? data.map.expeditionRemainingSeconds : Mathf.Max(5f, data.map.expeditionTurnsRemaining * expCycleSecs);
 
                         state.Map.Expedition = new MapExpedition
                         {
@@ -674,10 +674,22 @@ namespace ShiftingWinds
                                     state.Map.Expedition.Looters.Add(state.Crew[cIdx]);
                             }
                         }
+
+                        if (state.Map.Expedition.Looters.Count == 0)
+                            state.Map.Expedition = null;
                     }
                     else
                     {
                         state.Map.Expedition = null;
+                    }
+
+                    // Reconciliar bandera IsOnExpedition para evitar tripulantes atascados de guardados corruptos
+                    foreach (CrewMember crewMember in state.Crew)
+                    {
+                        if (crewMember == null) continue;
+                        bool inExp = state.Map.Expedition != null && state.Map.Expedition.Looters.Contains(crewMember);
+                        crewMember.IsOnExpedition = inExp;
+                        crewMember.ExpeditionTurnsRemaining = inExp ? state.Map.Expedition.TurnsRemaining : 0;
                     }
                 }
 

@@ -78,48 +78,71 @@ namespace ShiftingWinds
         private Label stationMastTitle;
         private Label stationVigiaTitle;
 
+        private bool initialSkyApplied;
+
+        private static void SetBackgroundIfChanged(VisualElement el, Sprite sprite)
+        {
+            if (el == null) return;
+            StyleBackground current = el.style.backgroundImage;
+            if (sprite == null)
+            {
+                if (current.keyword != StyleKeyword.None)
+                    el.style.backgroundImage = StyleKeyword.None;
+                return;
+            }
+            if (current.keyword != StyleKeyword.None && current.value.sprite == sprite)
+                return;
+            el.style.backgroundImage = new StyleBackground(sprite);
+        }
+
         private void ApplyLandscapeSprites()
         {
             if (database == null) return;
 
-            Sprite skyDay = AtmosphericTextureUtility.GetOrCreateNeutralSky(database != null ? database.SkyDay : null);
-            if (skyBgTile0 != null) skyBgTile0.style.backgroundImage = skyDay != null ? new StyleBackground(skyDay) : StyleKeyword.None;
-            if (skyBgTile1 != null) skyBgTile1.style.backgroundImage = skyDay != null ? new StyleBackground(skyDay) : StyleKeyword.None;
+            if (!initialSkyApplied)
+            {
+                Sprite skyDay = AtmosphericTextureUtility.GetOrCreateNeutralSky(database.SkyDay);
+                SetBackgroundIfChanged(skyBgTile0, skyDay);
+                SetBackgroundIfChanged(skyBgTile1, skyDay);
+                initialSkyApplied = true;
+            }
 
             Sprite ocean = database.Ocean;
-            if (oceanTile0 != null) oceanTile0.style.backgroundImage = ocean != null ? new StyleBackground(ocean) : StyleKeyword.None;
-            if (oceanTile1 != null) oceanTile1.style.backgroundImage = ocean != null ? new StyleBackground(ocean) : StyleKeyword.None;
+            SetBackgroundIfChanged(oceanTile0, ocean);
+            SetBackgroundIfChanged(oceanTile1, ocean);
 
             Sprite m3 = database.Mountain3;
-            if (mountain3Tile0 != null) mountain3Tile0.style.backgroundImage = m3 != null ? new StyleBackground(m3) : StyleKeyword.None;
-            if (mountain3Tile1 != null) mountain3Tile1.style.backgroundImage = m3 != null ? new StyleBackground(m3) : StyleKeyword.None;
+            SetBackgroundIfChanged(mountain3Tile0, m3);
+            SetBackgroundIfChanged(mountain3Tile1, m3);
 
             Sprite m2 = database.Mountain2;
-            if (mountain2Tile0 != null) mountain2Tile0.style.backgroundImage = m2 != null ? new StyleBackground(m2) : StyleKeyword.None;
-            if (mountain2Tile1 != null) mountain2Tile1.style.backgroundImage = m2 != null ? new StyleBackground(m2) : StyleKeyword.None;
+            SetBackgroundIfChanged(mountain2Tile0, m2);
+            SetBackgroundIfChanged(mountain2Tile1, m2);
 
             Sprite m1 = database.Mountain1;
-            if (mountain1Tile0 != null) mountain1Tile0.style.backgroundImage = m1 != null ? new StyleBackground(m1) : StyleKeyword.None;
-            if (mountain1Tile1 != null) mountain1Tile1.style.backgroundImage = m1 != null ? new StyleBackground(m1) : StyleKeyword.None;
+            SetBackgroundIfChanged(mountain1Tile0, m1);
+            SetBackgroundIfChanged(mountain1Tile1, m1);
 
             Sprite mist = database.Mist;
-            if (mistTile0 != null) mistTile0.style.backgroundImage = mist != null ? new StyleBackground(mist) : StyleKeyword.None;
-            if (mistTile1 != null) mistTile1.style.backgroundImage = mist != null ? new StyleBackground(mist) : StyleKeyword.None;
+            SetBackgroundIfChanged(mistTile0, mist);
+            SetBackgroundIfChanged(mistTile1, mist);
 
             Sprite prairie = database.GroundPrairie;
-            if (skyForeTile0 != null) skyForeTile0.style.backgroundImage = prairie != null ? new StyleBackground(prairie) : StyleKeyword.None;
-            if (skyForeTile1 != null) skyForeTile1.style.backgroundImage = prairie != null ? new StyleBackground(prairie) : StyleKeyword.None;
+            SetBackgroundIfChanged(skyForeTile0, prairie);
+            SetBackgroundIfChanged(skyForeTile1, prairie);
 
             Sprite shadow = database.CloudGroundShadow;
-            if (shipGroundShadow != null && shadow != null)
-                shipGroundShadow.style.backgroundImage = new StyleBackground(shadow);
-
-            if (cloudItems != null && shadow != null)
+            if (shadow != null)
             {
-                for (int i = 0; i < cloudItems.Count; i++)
+                SetBackgroundIfChanged(shipGroundShadow, shadow);
+
+                if (cloudItems != null)
                 {
-                    if (cloudItems[i] != null && cloudItems[i].ShadowElement != null)
-                        cloudItems[i].ShadowElement.style.backgroundImage = new StyleBackground(shadow);
+                    for (int i = 0; i < cloudItems.Count; i++)
+                    {
+                        if (cloudItems[i] != null && cloudItems[i].ShadowElement != null)
+                            SetBackgroundIfChanged(cloudItems[i].ShadowElement, shadow);
+                    }
                 }
             }
         }
@@ -186,10 +209,10 @@ namespace ShiftingWinds
                 : null;
 
             if (shipExteriorCover != null && coverSprite != null)
-                shipExteriorCover.style.backgroundImage = new StyleBackground(coverSprite);
+                SetBackgroundIfChanged(shipExteriorCover, coverSprite);
 
             if (shipPerspectiveMasts != null && database != null && database.shipPerspectiveMastsSprite != null)
-                shipPerspectiveMasts.style.backgroundImage = new StyleBackground(database.shipPerspectiveMastsSprite);
+                SetBackgroundIfChanged(shipPerspectiveMasts, database.shipPerspectiveMastsSprite);
 
             Vector2 shipSize = ShipSize;
             shipElement.style.width = shipSize.x;
@@ -199,17 +222,17 @@ namespace ShiftingWinds
             // El dirigible vuela y flota majestuoso en el cielo en todo momento (no aterriza en el suelo)
             if (database != null && database.shipBalloonSprite != null && database.shipInteriorHullSprite != null)
             {
-                shipElement.style.backgroundImage = StyleKeyword.None;
-                if (shipBalloon != null) shipBalloon.style.backgroundImage = new StyleBackground(database.shipBalloonSprite);
-                if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = new StyleBackground(database.shipInteriorHullSprite);
-                if (shipHullLayer != null) shipHullLayer.style.backgroundImage = StyleKeyword.None;
+                SetBackgroundIfChanged(shipElement, null);
+                SetBackgroundIfChanged(shipBalloon, database.shipBalloonSprite);
+                SetBackgroundIfChanged(shipInteriorHull, database.shipInteriorHullSprite);
+                SetBackgroundIfChanged(shipHullLayer, null);
             }
             else if (database != null && database.shipHullSprite != null)
             {
-                shipElement.style.backgroundImage = StyleKeyword.None;
-                if (shipHullLayer != null) shipHullLayer.style.backgroundImage = new StyleBackground(database.shipHullSprite);
-                if (shipBalloon != null) shipBalloon.style.backgroundImage = StyleKeyword.None;
-                if (shipInteriorHull != null) shipInteriorHull.style.backgroundImage = StyleKeyword.None;
+                SetBackgroundIfChanged(shipElement, null);
+                SetBackgroundIfChanged(shipHullLayer, database.shipHullSprite);
+                SetBackgroundIfChanged(shipBalloon, null);
+                SetBackgroundIfChanged(shipInteriorHull, null);
             }
 
             ApplyShipArtTransform();
@@ -225,7 +248,7 @@ namespace ShiftingWinds
 
             ApplyLandscapeSprites();
 
-            sky.style.backgroundImage = StyleKeyword.None;
+            SetBackgroundIfChanged(sky, null);
         }
 
         private void CheckWindShiftModal(GameState state)

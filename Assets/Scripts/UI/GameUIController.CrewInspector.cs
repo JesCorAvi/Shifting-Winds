@@ -495,22 +495,30 @@ namespace ShiftingWinds
                 targetSlot.Add(brigBtn);
             }
 
-            if (crew.IsImprisoned)
+            bool isImprisoned = crew.IsImprisoned;
+            bool canImprison = !isImprisoned && state.HasBrigSpace && state.GetFirstBrigWithSpace() != null;
+            string brigCacheKey = $"{isImprisoned}_{canImprison}_{Localization.CurrentLanguage}";
+            if (!(brigBtn.userData is string prevBrigKey) || prevBrigKey != brigCacheKey)
             {
-                brigBtn.text = Localization.T("brig.btn_release");
-                brigBtn.SetEnabled(true);
-                brigBtn.tooltip = Localization.T("brig.tooltip_release");
-                brigBtn.clicked -= OnReleaseClicked;
-                brigBtn.clicked += OnReleaseClicked;
-            }
-            else
-            {
-                bool canImprison = state.HasBrigSpace && state.GetFirstBrigWithSpace() != null;
-                brigBtn.text = Localization.T("brig.btn_imprison");
-                brigBtn.SetEnabled(canImprison);
-                brigBtn.tooltip = canImprison ? Localization.T("brig.tooltip_imprison") : Localization.T("brig.tooltip_no_space");
-                brigBtn.clicked -= OnImprisonClicked;
-                brigBtn.clicked += OnImprisonClicked;
+                brigBtn.userData = brigCacheKey;
+                if (isImprisoned)
+                {
+                    brigBtn.text = Localization.T("brig.btn_release");
+                    brigBtn.SetEnabled(true);
+                    brigBtn.tooltip = Localization.T("brig.tooltip_release");
+                    brigBtn.clicked -= OnImprisonClicked;
+                    brigBtn.clicked -= OnReleaseClicked;
+                    brigBtn.clicked += OnReleaseClicked;
+                }
+                else
+                {
+                    brigBtn.text = Localization.T("brig.btn_imprison");
+                    brigBtn.SetEnabled(canImprison);
+                    brigBtn.tooltip = canImprison ? Localization.T("brig.tooltip_imprison") : Localization.T("brig.tooltip_no_space");
+                    brigBtn.clicked -= OnReleaseClicked;
+                    brigBtn.clicked -= OnImprisonClicked;
+                    brigBtn.clicked += OnImprisonClicked;
+                }
             }
 
             // 2. Contenedor de Badges e Iconos de Estado Psicológico
@@ -527,37 +535,66 @@ namespace ShiftingWinds
                     ?? container;
                 targetSlot.Add(badges);
             }
+
+            bool faithCrit = crew.IsFaithCritical(config);
+            bool faithMod = !faithCrit && crew.IsFaithModerate(config);
+            bool traumaSev = crew.IsTraumaSevere(config);
+            bool traumaMod = !traumaSev && crew.IsTraumaModerate(config);
+            bool counseling = crew.ActivityState == CrewActivityState.Counseling || crew.ActivityState == CrewActivityState.BeingCounseled;
+            bool mourning = crew.Trauma > 20f && state.ProcessedBereavementDeaths.Count > 0;
+            bool faithHunger = crew.FaithDroppingFromHunger;
+            bool faithDamage = crew.FaithDroppingFromShipDamage;
+            bool fighting = crew.IsFighting;
+            bool friendSynergy = RoomSynergyAndFightsSystem.HasFriendSynergy(state, crew);
+
+            int badgeMask = (isImprisoned ? 1 : 0)
+                | (faithCrit ? 2 : 0)
+                | (faithMod ? 4 : 0)
+                | (traumaSev ? 8 : 0)
+                | (traumaMod ? 16 : 0)
+                | (counseling ? 32 : 0)
+                | (mourning ? 64 : 0)
+                | (faithHunger ? 128 : 0)
+                | (faithDamage ? 256 : 0)
+                | (fighting ? 512 : 0)
+                | (friendSynergy ? 1024 : 0);
+
+            string badgesCacheKey = $"{crew.GetHashCode()}_{badgeMask}_{Localization.CurrentLanguage}";
+            if (badges.userData is string prevBadgesKey && prevBadgesKey == badgesCacheKey)
+                return;
+
+            badges.userData = badgesCacheKey;
             badges.Clear();
 
-            if (crew.IsImprisoned)
+            if (isImprisoned)
                 AddStatusBadge(badges, GameIconGenerator.Imprisoned, Localization.T("status.imprisoned"), Localization.T("status.imprisoned_desc"), new Color(0.4f, 0.4f, 0.45f));
 
-            if (crew.IsFaithCritical(config))
+            if (faithCrit)
                 AddStatusBadge(badges, GameIconGenerator.FaithLow, Localization.T("status.faith_critical"), Localization.T("status.faith_critical_desc"), new Color(0.9f, 0.2f, 0.2f));
-            else if (crew.IsFaithModerate(config))
+            else if (faithMod)
                 AddStatusBadge(badges, GameIconGenerator.FaithLow, Localization.T("status.faith_moderate"), Localization.T("status.faith_moderate_desc"), new Color(0.9f, 0.6f, 0.2f));
 
-            if (crew.IsTraumaSevere(config))
+            if (traumaSev)
                 AddStatusBadge(badges, GameIconGenerator.TraumaHigh, Localization.T("status.trauma_severe"), Localization.T("status.trauma_severe_desc"), new Color(0.7f, 0.15f, 0.2f));
-            else if (crew.IsTraumaModerate(config))
+            else if (traumaMod)
                 AddStatusBadge(badges, GameIconGenerator.WarningIcon, Localization.T("status.trauma_moderate"), Localization.T("status.trauma_moderate_desc"), new Color(0.85f, 0.5f, 0.15f));
 
-            if (crew.ActivityState == CrewActivityState.Counseling || crew.ActivityState == CrewActivityState.BeingCounseled)
+            if (counseling)
                 AddStatusBadge(badges, GameIconGenerator.Counseling, Localization.T("status.counseling"), Localization.T("status.counseling_desc"), new Color(0.2f, 0.7f, 0.6f));
 
-            if (crew.Trauma > 20f && state.ProcessedBereavementDeaths.Count > 0)
+            if (mourning)
                 AddStatusBadge(badges, GameIconGenerator.Mourning, Localization.T("status.mourning"), Localization.T("status.mourning_desc"), new Color(0.25f, 0.2f, 0.3f));
 
-            if (crew.FaithDroppingFromHunger)
+            if (faithHunger)
                 AddStatusBadge(badges, GameIconGenerator.FaithDropHunger, Localization.T("status.faith_drop_hunger"), Localization.T("status.faith_drop_hunger_desc"), new Color(0.85f, 0.45f, 0.15f));
 
-            if (crew.FaithDroppingFromShipDamage)
+            if (faithDamage)
                 AddStatusBadge(badges, GameIconGenerator.FaithDropShipDamage, Localization.T("status.faith_drop_damage"), Localization.T("status.faith_drop_damage_desc"), new Color(0.85f, 0.25f, 0.2f));
 
-            if (crew.IsFighting)
+            if (fighting)
                 AddStatusBadge(badges, GameIconGenerator.RivalFight, Localization.T("status.fighting"), Localization.T("status.fighting_desc"), new Color(0.95f, 0.2f, 0.2f));
 
-            if (RoomSynergyAndFightsSystem.HasFriendSynergy(state, crew))
+            if (friendSynergy)
                 AddStatusBadge(badges, GameIconGenerator.FriendSynergy, Localization.T("status.friend_synergy"), Localization.T("status.friend_synergy_desc"), new Color(0.2f, 0.8f, 0.4f));
         }
 
