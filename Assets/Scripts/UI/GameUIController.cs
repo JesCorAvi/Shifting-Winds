@@ -179,6 +179,7 @@ namespace ShiftingWinds
             CleanupTopBarHUD();
             CleanupAmbientFauna();
             CleanupExpeditionCinematicVisuals();
+            CleanupFurledSails();
         }
 
         private void OnLanguageChanged()
@@ -198,7 +199,9 @@ namespace ShiftingWinds
             float simSpeed = (controller != null && !isMainMenuActive) ? controller.SpeedMultiplier : 1f;
             float simDt = dt * simSpeed;
             TickTooltipSuppression();
-            UpdateTravelTransitions(Time.unscaledDeltaTime);
+            bool isTransitionPaused = controller != null && controller.SimulationTime != null
+                && (controller.SimulationTime.IsPausedByModal || controller.SimulationTime.CurrentSpeed == SimulationSpeed.Paused);
+            UpdateTravelTransitions(isTransitionPaused ? 0f : dt);
             AnimateEnvironment(simDt, dt);
             UpdateSailsAnimation(simDt, dt);
             CheckShipArtInspectorUpdate();
@@ -313,8 +316,6 @@ namespace ShiftingWinds
                     controller.SetSimulationSpeed(SimulationSpeed.Normal);
                 else if (Keyboard.current.digit2Key.wasPressedThisFrame || Keyboard.current.numpad2Key.wasPressedThisFrame)
                     controller.SetSimulationSpeed(SimulationSpeed.Fast);
-                else if (Keyboard.current.digit3Key.wasPressedThisFrame || Keyboard.current.numpad3Key.wasPressedThisFrame)
-                    controller.SetSimulationSpeed(SimulationSpeed.Ultra);
                 else if (Keyboard.current.numpadPlusKey.wasPressedThisFrame || Keyboard.current.pageUpKey.wasPressedThisFrame)
                     AdjustZoom(0.12f);
                 else if (Keyboard.current.numpadMinusKey.wasPressedThisFrame || Keyboard.current.pageDownKey.wasPressedThisFrame)

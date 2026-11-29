@@ -26,11 +26,11 @@ namespace ShiftingWinds
             // Paso 1/7: TopBar & Circadian Clock
             list.Add(E("tutorial.topbar.title", "Vital Resources & Circadian Clock", "Recursos Vitales y Reloj Circadiano"));
             list.Add(E("tutorial.topbar.desc",
-                "The top HUD monitors Food, Materials, and Hull Integrity. Warehouse rooms expand storage caps. On the right, the 24-hour clock progresses through solar phases (Dawn, Day, Dusk, Night) with simulation speeds (0x Pause, 1x, 2x, 3x).",
-                "En el HUD superior supervisas Comida, Materiales e Integridad del casco. Las salas de Almacén amplían los topes. A la derecha, el Reloj de 24 horas avanza por fases (Amanecer, Día, Ocaso, Noche) con velocidades de simulación (0x Pausa, 1x, 2x, 3x)."));
+                "The top HUD monitors Food, Materials, and Hull Integrity. Warehouse rooms expand storage caps. On the right, the 24-hour clock progresses through solar phases (Dawn, Day, Dusk, Night) with simulation speeds (0x Pause, 1x, 2x).",
+                "En el HUD superior supervisas Comida, Materiales e Integridad del casco. Las salas de Almacén amplían los topes. A la derecha, el Reloj de 24 horas avanza por fases (Amanecer, Día, Ocaso, Noche) con velocidades de simulación (0x Pausa, 1x, 2x)."));
             list.Add(E("tutorial.topbar.obj",
-                "Click a simulation speed (1x, 2x, 3x) or press Space to toggle pause.",
-                "Haz clic en una velocidad (1x, 2x, 3x) o pulsa Espacio para alternar la pausa."));
+                "Click a simulation speed (1x, 2x) or press Space to toggle pause.",
+                "Haz clic en una velocidad (1x, 2x) o pulsa Espacio para alternar la pausa."));
 
             // Paso 2/7: Camera & Views
             list.Add(E("tutorial.camera.title", "Camera Controls & Airship Views", "Control de Cámara y Visión de la Nave"));

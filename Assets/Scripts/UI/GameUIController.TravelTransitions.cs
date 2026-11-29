@@ -18,22 +18,23 @@ namespace ShiftingWinds
             TakeoffSequence
         }
 
-        // Duraciones coreográficas de llegada (Aproximación/Frenado -> Plegado solapado -> Respiro)
-        private const float ArrivalBrakeDuration = 1.20f;
-        private const float ArrivalFoldStart = 0.45f;
-        private const float ArrivalFoldPerSailDuration = 0.62f;
-        private const float ArrivalCascadeStep = 0.14f;
-        private const float ArrivalSettleDuration = 0.30f;
-        // Fin del plegado = 0.45 + 2*0.14 + 0.62 = 1.35s; fin total con respiro = 1.65s
-        private const float ArrivalTotalDuration = 1.35f + ArrivalSettleDuration;
+        // Duraciones coreográficas de llegada (Frenado -> Enrollado ~1.12s en cascada Popa->Centro->Proa -> Respiro 0.4s)
+        private const float ArrivalBrakeDuration = 1.25f;
+        private const float ArrivalFoldStart = 0.35f;
+        private const float ArrivalFoldPerSailDuration = 0.72f;
+        private const float ArrivalCascadeStep = 0.20f;
+        private const float ArrivalSettleDuration = 0.40f;
+        // Fin del enrollado = 0.35 + 2*0.20 + 0.72 = 1.47s; fin total con respiro = 1.87s
+        private const float ArrivalTotalDuration = 1.47f + ArrivalSettleDuration;
 
-        // Duraciones coreográficas de despegue (Despliegue con hinchado -> Aceleración solapada)
-        private const float TakeoffUnfoldPerSailDuration = 0.59f;
-        private const float TakeoffCascadeStep = 0.13f;
-        private const float TakeoffAccelStart = 0.40f;
-        private const float TakeoffAccelDuration = 0.95f;
-        // Fin de despliegue = 2*0.13 + 0.59 = 0.85s; fin de aceleración = 0.40 + 0.95 = 1.35s
-        private const float TakeoffTotalDuration = 1.35f;
+        // Duraciones coreográficas de despegue (Desenrollado ~1.15s Proa->Centro->Popa -> Aceleración solapada)
+        private const float TakeoffUnfoldPerSailDuration = 0.75f;
+        private const float TakeoffCascadeStep = 0.20f;
+        private const float TakeoffAccelStart = 0.60f;
+        private const float TakeoffAccelDuration = 1.10f;
+        // Fin de desenrollado = 2*0.20 + 0.75 = 1.15s; fin de aceleración = 0.60 + 1.10 = 1.70s
+        private const float TakeoffTotalDuration = 1.70f;
+        private const float ApproachPreBrakeStartProgress = 0.93f;
 
         private TravelTransitionPhase travelPhase = TravelTransitionPhase.IdleAir;
         private bool travelTransitionInitialized = false;
@@ -46,6 +47,7 @@ namespace ShiftingWinds
         private float currentAirborneBlend = 1f;     // 0 = fondeado/parado, 1 = en vuelo
         private float currentCruiseBlend = 0f;       // 0 = anclado/esperando ruta, 1 = velocidad de crucero
         private float currentBobDampFactor = 1f;     // 1 = cabeceo aéreo libre, ~0.42 = reposo fondeado
+        private float currentApproachPreBrake = 0f;  // 0..1 suavizado en el último 7% del viaje antes de fondear
 
         // Estado por vela [0=Popa(3), 1=Centro(2), 2=Proa(1)]
         private readonly float[] sailDeployValues = { 1f, 1f, 1f };
@@ -136,6 +138,18 @@ namespace ShiftingWinds
             wasTravelingStateLastFrame = isTraveling;
             wasLandedStateLastFrame = isLanded;
 
+            // Pre-frenado sutil en el tramo final del viaje (>93%) para enlazar sin escalón con el fondeo
+            currentApproachPreBrake = 0f;
+            if (isTraveling && state.Map != null && state.Map.Travel != null && state.Map.Travel.TotalDurationSeconds > 0.01f)
+            {
+                float progress = 1f - Mathf.Clamp01(state.Map.Travel.RemainingSeconds / state.Map.Travel.TotalDurationSeconds);
+                if (progress > ApproachPreBrakeStartProgress)
+                {
+                    float t = Mathf.Clamp01((progress - ApproachPreBrakeStartProgress) / (1f - ApproachPreBrakeStartProgress));
+                    currentApproachPreBrake = t * t * (3f - 2f * t);
+                }
+            }
+
             float dt = Mathf.Max(0f, unscaledDt);
             switch (travelPhase)
             {
@@ -160,7 +174,7 @@ namespace ShiftingWinds
                     break;
 
                 case TravelTransitionPhase.Cruising:
-                    StepAirborneCruiseBlend(targetCruise: 1f, dt);
+                    StepAirborneCruiseBlend(targetCruise: Mathf.Lerp(1f, 0.58f, currentApproachPreBrake), dt);
                     break;
 
                 case TravelTransitionPhase.IdleAir:
@@ -257,10 +271,11 @@ namespace ShiftingWinds
         {
             transitionElapsed += dt;
 
-            // Fase 1: Despliegue en cascada (Popa -> Centro -> Proa) con EaseOutCubic y pulso elástico de viento
+            // Fase 1: Desenrollado en cascada inversa (Proa -> Centro -> Popa) con EaseOutCubic y pulso elástico de viento
             for (int i = 0; i < 3; i++)
             {
-                float sailStart = i * TakeoffCascadeStep;
+                int reverseCascadeIdx = 2 - i;
+                float sailStart = reverseCascadeIdx * TakeoffCascadeStep;
                 float localT = Mathf.Clamp01((transitionElapsed - sailStart) / TakeoffUnfoldPerSailDuration);
                 float deployEase = EaseOutCubic(localT);
                 sailDeployValues[i] = Mathf.Lerp(transitionStartDeploys[i], 1f, deployEase);
@@ -308,7 +323,8 @@ namespace ShiftingWinds
             float step = dt / Mathf.Max(0.25f, travelTransitionDuration);
             currentAirborneBlend = Mathf.MoveTowards(currentAirborneBlend, 1f, step);
             currentBobDampFactor = Mathf.MoveTowards(currentBobDampFactor, 1f, step);
-            currentCruiseBlend = Mathf.MoveTowards(currentCruiseBlend, targetCruise, step);
+            float cruiseStep = currentApproachPreBrake > 0f ? step * 2.2f : step;
+            currentCruiseBlend = Mathf.MoveTowards(currentCruiseBlend, targetCruise, cruiseStep);
 
             for (int i = 0; i < 3; i++)
             {
@@ -363,12 +379,17 @@ namespace ShiftingWinds
             fold = 1f - deploy;
             swellPulse = sailWindSwellValues[arrIdx];
 
-            // Durante los primeros instantes del frenado de llegada, el viento aparente cede primero
+            // Durante los primeros instantes del frenado de llegada, el viento aparente cede primero;
+            // al final del viaje (>93%) ya empieza a suavizarse antes de fondear.
             if (travelPhase == TravelTransitionPhase.ArrivalSequence)
             {
                 float windDropT = EaseOutCubic(Mathf.Clamp01(transitionElapsed / 0.65f));
                 float startNorm = Mathf.Clamp01(transitionStartWind);
                 windAttenuation = Mathf.Lerp(Mathf.Max(0.45f, startNorm), 0.18f, windDropT);
+            }
+            else if (travelPhase == TravelTransitionPhase.Cruising && currentApproachPreBrake > 0f)
+            {
+                windAttenuation = Mathf.Lerp(1f, 0.72f, currentApproachPreBrake);
             }
             else
             {

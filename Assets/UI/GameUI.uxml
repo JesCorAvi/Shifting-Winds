@@ -252,7 +252,6 @@
                         </ui:Button>
                         <ui:Button name="speed-1x-btn" text="1x" class="speed-pill-btn speed-btn-active" />
                         <ui:Button name="speed-2x-btn" text="2x" class="speed-pill-btn" />
-                        <ui:Button name="speed-3x-btn" text="3x" class="speed-pill-btn" />
                     </ui:VisualElement>
                     <ui:VisualElement name="cycle-progress-container" class="cycle-progress-container">
                         <ui:VisualElement class="cycle-progress-bar">

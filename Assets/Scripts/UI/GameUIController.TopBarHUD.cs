@@ -34,7 +34,6 @@ namespace ShiftingWinds
         private Button speedPauseBtn;
         private Button speed1xBtn;
         private Button speed2xBtn;
-        private Button speed3xBtn;
         private VisualElement cycleProgressFill;
         private Label cycleTimeLabel;
 
@@ -286,7 +285,6 @@ namespace ShiftingWinds
             speedPauseBtn = root.Q<Button>("speed-pause-btn");
             speed1xBtn = root.Q<Button>("speed-1x-btn");
             speed2xBtn = root.Q<Button>("speed-2x-btn");
-            speed3xBtn = root.Q<Button>("speed-3x-btn");
             cycleProgressFill = root.Q<VisualElement>("cycle-progress-fill");
             cycleTimeLabel = root.Q<Label>("cycle-time-label");
 
@@ -296,8 +294,6 @@ namespace ShiftingWinds
                 speed1xBtn.clicked += () => { controller.SetSimulationSpeed(SimulationSpeed.Normal); NotifyTutorialSpeedChanged(); };
             if (speed2xBtn != null)
                 speed2xBtn.clicked += () => { controller.SetSimulationSpeed(SimulationSpeed.Fast); NotifyTutorialSpeedChanged(); };
-            if (speed3xBtn != null)
-                speed3xBtn.clicked += () => { controller.SetSimulationSpeed(SimulationSpeed.Ultra); NotifyTutorialSpeedChanged(); };
         }
 
         private void UpdateSpeedControls(GameState state)
@@ -311,7 +307,6 @@ namespace ShiftingWinds
             SetButtonActive(speedPauseBtn, isPaused);
             SetButtonActive(speed1xBtn, !isPaused && current == SimulationSpeed.Normal);
             SetButtonActive(speed2xBtn, !isPaused && current == SimulationSpeed.Fast);
-            SetButtonActive(speed3xBtn, !isPaused && current == SimulationSpeed.Ultra);
 
             if (controller.SimulationTime != null && state != null && state.Config != null)
             {

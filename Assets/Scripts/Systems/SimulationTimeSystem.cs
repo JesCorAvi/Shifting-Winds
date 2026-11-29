@@ -30,9 +30,8 @@ namespace ShiftingWinds
                     case SimulationSpeed.Normal:
                         return 1f;
                     case SimulationSpeed.Fast:
-                        return 2f;
                     case SimulationSpeed.Ultra:
-                        return 3f;
+                        return 2f;
                     default:
                         return 1f;
                 }
@@ -52,7 +51,7 @@ namespace ShiftingWinds
 
         public void SetSpeed(SimulationSpeed speed)
         {
-            CurrentSpeed = speed;
+            CurrentSpeed = speed == SimulationSpeed.Ultra ? SimulationSpeed.Fast : speed;
         }
 
         public void TogglePause()
