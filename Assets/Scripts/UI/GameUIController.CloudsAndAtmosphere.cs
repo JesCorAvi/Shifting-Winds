@@ -231,7 +231,7 @@ namespace ShiftingWinds
             bool isLanded = state.Map != null && state.Map.IsLanded && state.Map.Travel == null;
             bool isTraveling = state.Map != null && state.Map.Travel != null;
 
-            float speedMult = isTraveling ? 2.6f : (isLanded ? 0.25f : 1.0f);
+            GetShipMotionValues(out float speedMult, out float baseBgSpeed, out float baseDeepSpeed, out float baseForeSpeed, out float spinSpeed, out float groundShadowOp);
 
             if (simDt > 0f) simulatedEnvTime += simDt;
             float now = isMainMenuActive ? Time.time : simulatedEnvTime;
@@ -371,34 +371,14 @@ namespace ShiftingWinds
                 item.Element.style.opacity = cameraElevation * item.TargetOpacity;
             }
 
-            // Física y flotación suave del barco volador
-            float targetTop;
-            float targetTilt;
-
-            if (isLanded)
-            {
-                float windBob = Mathf.Sin(now * 1.8f) * 2f;
-                targetTop = 118f + Mathf.Sin(now * 1.1f) * 4.5f + windBob;
-                targetTilt = Mathf.Sin(now * 0.9f) * 0.35f;
-            }
-            else
-            {
-                float heave = Mathf.Sin(now * 1.3f) * 6.5f;
-                float pitch = Mathf.Sin(now * 0.85f) * 0.75f;
-
-                if (isTraveling)
-                {
-                    float engineVibe = Mathf.Sin(now * 32f) * 1.2f;
-                    targetTop = 118f + heave + engineVibe;
-                    targetTilt = pitch - 1.2f; // Inclinación aerodinámica hacia adelante al navegar rápido
-                }
-                else
-                {
-                    float windBob = Mathf.Sin(now * 2.7f) * 1.8f;
-                    targetTop = 118f + heave + windBob;
-                    targetTilt = pitch;
-                }
-            }
+            // Física y flotación suave amortiguada según fase de vuelo/fondeo
+            GetShipBobFactors(out float bobDamp, out float cruiseMotionFactor);
+            float heave = Mathf.Sin(now * 1.25f) * (6.2f * bobDamp);
+            float pitch = Mathf.Sin(now * 0.85f) * (0.72f * bobDamp);
+            float engineVibe = Mathf.Sin(now * 32f) * (1.2f * cruiseMotionFactor);
+            float windBob = Mathf.Sin(now * 2.2f) * (1.8f * (1f - cruiseMotionFactor) * bobDamp);
+            float targetTop = 118f + heave + engineVibe + windBob;
+            float targetTilt = pitch - (1.2f * cruiseMotionFactor);
 
             currentShipFloatingTop = Mathf.Lerp(currentShipFloatingTop, targetTop, unscaledDt * 8f);
             currentShipTilt = Mathf.Lerp(currentShipTilt, targetTilt, unscaledDt * 8f);
@@ -447,8 +427,7 @@ namespace ShiftingWinds
 
             // Desplazamiento continuo horizontal cíclico con doble capa de parallax:
             // 0. Capa de Cielo Diurno Panorámico: desplazamiento atmosférico sereno
-            float baseBgSpeed = isTraveling ? 35f : (isLanded ? 0f : 12f);
-            float bgScrollSpeed = baseBgSpeed * (isLanded ? 1f : speedMult);
+            float bgScrollSpeed = baseBgSpeed * (baseBgSpeed > 0.01f ? speedMult : 1f);
             skyBgScrollX -= bgScrollSpeed * simDt;
             if (skyBgScrollX <= -2083f)
                 skyBgScrollX += 2083f;
@@ -462,8 +441,7 @@ namespace ShiftingWinds
 
             // 1. Fondo Trasero (Back Parallax: Océano, Montañas, Neblina)
             // Desplazamiento lento y majestuoso en el horizonte lejano
-            float baseDeepSpeed = isTraveling ? 50f : (isLanded ? 0f : 20f);
-            float deepScrollSpeed = baseDeepSpeed * (isLanded ? 1f : speedMult);
+            float deepScrollSpeed = baseDeepSpeed * (baseDeepSpeed > 0.01f ? speedMult : 1f);
             skyDeepScrollX -= deepScrollSpeed * simDt;
             if (skyDeepScrollX <= -2083f)
                 skyDeepScrollX += 2083f;
@@ -477,8 +455,7 @@ namespace ShiftingWinds
 
             // 2. Fondo Frontal (Front Parallax: Tierra con hierba y arbustos)
             // Desplazamiento más rápido en primer plano para relieve y velocidad
-            float baseForeSpeed = isTraveling ? 220f : (isLanded ? 0f : 95f);
-            float foreScrollSpeed = baseForeSpeed * (isLanded ? 1f : speedMult);
+            float foreScrollSpeed = baseForeSpeed * (baseForeSpeed > 0.01f ? speedMult : 1f);
             skyForeScrollX -= foreScrollSpeed * simDt;
             if (skyForeScrollX <= -2083f)
                 skyForeScrollX += 2083f;
@@ -500,7 +477,7 @@ namespace ShiftingWinds
                 shipGroundShadow.style.bottom = Mathf.Clamp(shadowBottom, 4f, 20f);
                 shipGroundShadow.style.scale = new Scale(new Vector2(shadowSway * 1.10f, shadowSway * 0.95f));
                 shipGroundShadow.style.rotate = new Rotate(Angle.Degrees(currentShipTilt * 0.5f));
-                shipGroundShadow.style.opacity = isLanded ? 0.80f : 0.65f;
+                shipGroundShadow.style.opacity = groundShadowOp;
             }
 
             // Transición vertical fluida: al elevarse la cámara, la nave se desplaza hacia abajo en el encuadre
@@ -631,7 +608,6 @@ namespace ShiftingWinds
             // Rotación suave continua de la hélice según la velocidad de propulsión
             if (shipPropeller != null)
             {
-                float spinSpeed = isTraveling ? 2800f : (isLanded ? 100f : 1400f);
                 propellerAngle = (propellerAngle + spinSpeed * simDt) % 360f;
                 shipPropeller.style.rotate = new Rotate(Angle.Degrees(propellerAngle));
             }

@@ -481,7 +481,7 @@ namespace ShiftingWinds
             HideDebug();
             ClearRopes();
             wasExpeditionActiveLastFrame = false;
-            wasTravelingLastFrame = false;
+            ResetTravelTransitionState();
             cachedExpeditionLooters.Clear();
 
             isMainMenuActive = true;

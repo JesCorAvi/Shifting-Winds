@@ -198,6 +198,7 @@ namespace ShiftingWinds
             float simSpeed = (controller != null && !isMainMenuActive) ? controller.SpeedMultiplier : 1f;
             float simDt = dt * simSpeed;
             TickTooltipSuppression();
+            UpdateTravelTransitions(Time.unscaledDeltaTime);
             AnimateEnvironment(simDt, dt);
             UpdateSailsAnimation(simDt, dt);
             CheckShipArtInspectorUpdate();

@@ -760,7 +760,12 @@ namespace ShiftingWinds
 
         private void OnTakeOffClicked()
         {
-            controller.TakeOff();
+            if (controller != null && controller.TakeOff())
+            {
+                HideMap();
+                SuppressTooltipsAfterModalReturn();
+                BeginTakeoffTransition();
+            }
         }
 
         private static Vector2 MapNodeUiPosition(MapNodeDefinition node)

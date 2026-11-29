@@ -32,25 +32,45 @@ namespace ShiftingWinds
         private const int SailVertexCount = (SailMeshCols + 1) * (SailMeshRows + 1);
         private const int SailIndexCount = SailMeshCols * SailMeshRows * 6;
 
-        // Bounding boxes normalizados [0..1] sobre el lienzo 7000x3500 con margen de seguridad
-        private const float Sail3MinX = 0.1511f;
-        private const float Sail3MaxX = 0.6680f;
-        private const float Sail3MinY = 0.2994f;
-        private const float Sail3MaxY = 0.6609f;
+        // Geometría limpia por vela sobre lienzo normalizado 7000x3500 (sin residuos de alfa tenue)
+        // Incluye límites de malla UV 1:1, segmento clamped de estáy (x0,y0)->(x1,y1) y eje de mástil
+        private readonly struct SailGeometrySpec
+        {
+            public readonly float MinX, MaxX, MinY, MaxY;
+            public readonly float StayX0, StayY0, StayX1, StayY1;
+            public readonly float MastNx;
+            public readonly float TackNormX, TackNormY;
+            public readonly bool OnlyTuckForwardOfMast;
 
-        private const float Sail2MinX = 0.2810f;
-        private const float Sail2MaxX = 0.7321f;
-        private const float Sail2MinY = 0.3649f;
-        private const float Sail2MaxY = 0.6717f;
+            public SailGeometrySpec(
+                float minX, float maxX, float minY, float maxY,
+                float stayX0, float stayY0, float stayX1, float stayY1,
+                float mastNx, bool onlyTuckForwardOfMast,
+                float tackNormX = -1f, float tackNormY = -1f)
+            {
+                MinX = minX; MaxX = maxX; MinY = minY; MaxY = maxY;
+                StayX0 = stayX0; StayY0 = stayY0; StayX1 = stayX1; StayY1 = stayY1;
+                MastNx = mastNx;
+                OnlyTuckForwardOfMast = onlyTuckForwardOfMast;
+                TackNormX = tackNormX; TackNormY = tackNormY;
+            }
+        }
 
-        private const float Sail1MinX = 0.4040f;
-        private const float Sail1MaxX = 0.7981f;
-        private const float Sail1MinY = 0.3120f;
-        private const float Sail1MaxY = 0.6997f;
+        private static readonly SailGeometrySpec Sail3Spec = new SailGeometrySpec(
+            0.3710f, 0.6660f, 0.3140f, 0.6560f,
+            0.4300f, 0.3396f, 0.6420f, 0.6049f,
+            0.4000f, false);
 
-        // Punto de anclaje exacto del nudo de la vela 1 a la cuerda del bauprés en lienzo 7000x3500
-        private const float Sail1TackNormX = 5561f / 7000f; // 0.7944286f
-        private const float Sail1TackNormY = 2395f / 3500f; // 0.6842857f
+        private static readonly SailGeometrySpec Sail2Spec = new SailGeometrySpec(
+            0.4720f, 0.7310f, 0.3880f, 0.6670f,
+            0.5250f, 0.3921f, 0.7080f, 0.6212f,
+            0.4874f, false);
+
+        private static readonly SailGeometrySpec Sail1Spec = new SailGeometrySpec(
+            0.4840f, 0.7965f, 0.3180f, 0.6880f,
+            0.4866f, 0.3260f, 0.7944f, 0.6843f,
+            0.5700f, true,
+            5561f / 7000f, 2395f / 3500f);
 
         [Header("Animación de Tela y Deformación de Malla")]
         [Tooltip("Amplitud de la onda viajera principal a lo largo de la lona en píxeles UI.")]
@@ -75,10 +95,10 @@ namespace ShiftingWinds
         [Tooltip("Intensidad y modulación de ráfagas estocásticas periódicas.")]
         [SerializeField] private float sailGustStrength = 0.75f;
 
-        [Tooltip("Duración en segundos de la transición suave al zarpar o fondear.")]
+        [Tooltip("Duración en segundos de la transición suave entre crucero y vuelo estacionario.")]
         [SerializeField] private float travelTransitionDuration = 1.8f;
 
-        // Estado interno de la simulación de telas
+        // Estado interno de simulación de viento sobre las telas
         private float sailWaveTime = 0f;
         private float currentWindIntensity = 0.45f;
         private float targetWindIntensity = 0.45f;
@@ -289,7 +309,8 @@ namespace ShiftingWinds
                 return;
 
             GameState state = controller.State;
-            bool isTraveling = state.Map != null && state.Map.IsTraveling;
+            bool isLanded = !isMainMenuActive && state.Map != null && state.Map.IsLanded && state.Map.Travel == null;
+            bool isTraveling = !isLanded && state.Map != null && state.Map.IsTraveling;
 
             // Determinar la intensidad del viento aparente (Ambiente base + Velocidad de viaje)
             float ambient = sailAmbientWind;
@@ -301,16 +322,17 @@ namespace ShiftingWinds
 
             if (isTraveling)
             {
-                // En viaje de crucero: viento aparente vigoroso incluso en aguas en calma
                 targetWindIntensity = Mathf.Max(ambient, sailTravelApparentWind);
+            }
+            else if (isLanded)
+            {
+                targetWindIntensity = ambient * 0.40f;
             }
             else
             {
-                // En reposo / fondeado: vaivén suave y majestuoso
                 targetWindIntensity = ambient;
             }
 
-            // Transición suave al zarpar o detenerse (rampa de ~1.8s)
             float transitionStep = unscaledDt / Mathf.Max(0.1f, travelTransitionDuration);
             currentWindIntensity = Mathf.MoveTowards(currentWindIntensity, targetWindIntensity, transitionStep);
 
@@ -330,44 +352,30 @@ namespace ShiftingWinds
 
         private void OnGenerateVisualContentSail3(MeshGenerationContext mgc)
         {
-            GenerateDeformedSailMesh(
-                mgc, GetSailTexture(3), 3,
-                Sail3MinX, Sail3MaxX, Sail3MinY, Sail3MaxY,
-                0.0f
-            );
+            GenerateDeformedSailMesh(mgc, GetSailTexture(3), 3, Sail3Spec, 0.0f);
         }
 
         private void OnGenerateVisualContentSail2(MeshGenerationContext mgc)
         {
-            GenerateDeformedSailMesh(
-                mgc, GetSailTexture(2), 2,
-                Sail2MinX, Sail2MaxX, Sail2MinY, Sail2MaxY,
-                0.35f
-            );
+            GenerateDeformedSailMesh(mgc, GetSailTexture(2), 2, Sail2Spec, 0.35f);
         }
 
         private void OnGenerateVisualContentSail1(MeshGenerationContext mgc)
         {
-            GenerateDeformedSailMesh(
-                mgc, GetSailTexture(1), 1,
-                Sail1MinX, Sail1MaxX, Sail1MinY, Sail1MaxY,
-                0.70f,
-                Sail1TackNormX, Sail1TackNormY
-            );
+            GenerateDeformedSailMesh(mgc, GetSailTexture(1), 1, Sail1Spec, 0.70f);
         }
 
         /// <summary>
         /// Genera la geometría deformada en tiempo real para una vela mediante UI Toolkit MeshWriteData.
-        /// Aplica una máscara de anclaje (pinning) exacta para mástiles y cuerda del bauprés.
+        /// Al plegarse (fold: 0 -> 1), recoge la lona sobre su segmento real de estáy y mástil
+        /// manteniendo grosor proporcional al sprite, UVs 1:1 y cero inversión de triángulos.
         /// </summary>
         private void GenerateDeformedSailMesh(
             MeshGenerationContext mgc,
             Texture2D tex,
             int sailIndex,
-            float minX, float maxX,
-            float minY, float maxY,
-            float cascadeDelay,
-            float tackNormX = -1f, float tackNormY = -1f)
+            SailGeometrySpec spec,
+            float wavePhaseDelay)
         {
             if (mgc == null || tex == null)
                 return;
@@ -387,32 +395,64 @@ namespace ShiftingWinds
 
             Color finalTint = currentSailsTint * new Color(1f, 1f, 1f, currentSailsOpacity);
 
-            float gxTack = tackNormX > 0f ? Mathf.Clamp01((tackNormX - minX) / (maxX - minX)) : -1f;
-            float gyTack = tackNormY > 0f ? Mathf.Clamp01((tackNormY - minY) / (maxY - minY)) : -1f;
+            float gxTack = spec.TackNormX > 0f ? Mathf.Clamp01((spec.TackNormX - spec.MinX) / (spec.MaxX - spec.MinX)) : -1f;
+            float gyTack = spec.TackNormY > 0f ? Mathf.Clamp01((spec.TackNormY - spec.MinY) / (spec.MaxY - spec.MinY)) : -1f;
 
-            float gust = EvaluateGustEnvelope(sailWaveTime - cascadeDelay) * sailGustStrength;
-            float effectiveWind = currentWindIntensity + gust * 0.25f;
+            GetSailTransitionState(sailIndex, out float fold, out float swellPulse, out float windAttenuation);
+            float gust = EvaluateGustEnvelope(sailWaveTime - wavePhaseDelay) * sailGustStrength;
+            float baseWind = (currentWindIntensity * windAttenuation) + gust * 0.25f * (1f - fold * 0.85f);
+            float effectiveWind = baseWind * (1f - fold * 0.90f);
+            float billowMultiplier = effectiveWind * (1f + swellPulse);
+
+            float staySpanX = Mathf.Max(0.0001f, spec.StayX1 - spec.StayX0);
 
             // Generación de vértices de la rejilla (SailMeshRows + 1) x (SailMeshCols + 1)
             for (int r = 0; r <= SailMeshRows; r++)
             {
                 float gy = (float)r / SailMeshRows;
-                float ny = Mathf.Lerp(minY, maxY, gy);
-                float baseY = ny * h;
+                float ny = Mathf.Lerp(spec.MinY, spec.MaxY, gy);
 
                 for (int c = 0; c <= SailMeshCols; c++)
                 {
                     float gx = (float)c / SailMeshCols;
-                    float nx = Mathf.Lerp(minX, maxX, gx);
-                    float baseX = nx * w;
+                    float nx = Mathf.Lerp(spec.MinX, spec.MaxX, gx);
 
-                    // 1. Anclaje al mástil (borde izquierdo gx = 0): peso 0.0 absoluto
-                    float mastPin = Mathf.SmoothStep(0f, 1f, gx / 0.16f);
+                    // Segmento real de estáy clamped en X (sin extrapolar fuera del aparejo)
+                    float clampedStayX = Mathf.Clamp(nx, spec.StayX0, spec.StayX1);
+                    float stayT = (clampedStayX - spec.StayX0) / staySpanX;
+                    float stayY = Mathf.Lerp(spec.StayY0, spec.StayY1, stayT);
+                    float dyBelowStay = ny - stayY;
 
-                    // 2. Anclaje a la verga / stay superior (gy = 0): tensión controlada
-                    float topPin = Mathf.Lerp(0.20f, 1.0f, Mathf.SmoothStep(0f, 1f, gy / 0.22f));
+                    // Los vértices en o sobre el estáy (ej. driza superior de Vela 1) permanecen anclados
+                    float furledNx = nx;
+                    float furledNy = ny;
+                    float clothMask = 0f;
+                    if (dyBelowStay > 0f)
+                    {
+                        float compDy = 0.08f * dyBelowStay + 0.014f * (dyBelowStay / (dyBelowStay + 0.05f));
+                        furledNy = stayY + compDy;
 
-                    // 3. Anclaje a la cuerda del bauprés (tack de proa en Vela 1): peso 0.0 absoluto
+                        float tuckMask = SmoothStepRange(0f, 0.04f, dyBelowStay);
+                        if (!spec.OnlyTuckForwardOfMast || nx > spec.MastNx)
+                            furledNx = nx + (spec.MastNx - nx) * (0.18f * tuckMask);
+
+                        clothMask = SmoothStepRange(0f, 0.06f, dyBelowStay);
+                    }
+
+                    float finalNx = Mathf.Lerp(nx, furledNx, fold);
+                    float finalNy = Mathf.Lerp(ny, furledNy, fold);
+                    float baseX = finalNx * w;
+                    float baseY = finalNy * h;
+
+                    // Pliegue sutil normalizado a mitad del arriado (nulo en 0 y 1, sin invertir quads)
+                    float pleatRipple = Mathf.Sin(fold * Mathf.PI) * Mathf.Sin(gx * 12f) * (0.0020f * h) * clothMask;
+
+                    // Anclajes en reposo: borde sobre estáy (dy <= 0 -> 0), mástil y nudo de bauprés
+                    float stayPin = dyBelowStay <= 0f ? 0f : Mathf.Lerp(0.08f, 1.0f, clothMask);
+                    float mastPin = SmoothStepRange(0f, 0.045f, Mathf.Abs(nx - spec.MastNx));
+                    if (spec.OnlyTuckForwardOfMast && nx <= spec.MastNx)
+                        mastPin *= stayPin;
+
                     float tackPin = 1.0f;
                     if (gxTack >= 0f && gyTack >= 0f)
                     {
@@ -422,10 +462,10 @@ namespace ShiftingWinds
                         tackPin = Mathf.SmoothStep(0f, 1f, distToTack / 0.22f);
                     }
 
-                    float pinWeight = mastPin * topPin * tackPin;
+                    float pinWeight = mastPin * stayPin * tackPin;
 
                     // Onda viajera aerodinámica de popa a proa
-                    float wavePhase = sailWaveTime * 2.8f - gx * 4.2f + cascadeDelay;
+                    float wavePhase = sailWaveTime * 2.8f - gx * 4.2f + wavePhaseDelay;
                     float wave1 = Mathf.Sin(wavePhase);
                     float wave2 = Mathf.Sin(wavePhase * 2.2f + 0.85f) * 0.35f;
                     float flutter = isTraveling
@@ -433,18 +473,16 @@ namespace ShiftingWinds
                         : 0.0f;
                     float totalWave = (wave1 + wave2 + flutter);
 
-                    // Hinchamiento del vientre (curvatura sinusoidal hacia fuera y hacia arriba)
+                    // Hinchamiento del vientre (con pulso elástico en el despliegue de despegue)
                     float bellyCurve = Mathf.Sin(gx * Mathf.PI);
                     float billowX = bellyCurve * (4.2f * sailBillowStrength);
-                    // Negativo en Y eleva la tela hacia arriba, alejándola de barandillas y estaciones
                     float billowY = -bellyCurve * (3.8f * sailBillowStrength) * (0.35f + 0.65f * gy);
 
-                    // Desplazamientos combinados y escalados por peso de anclaje
                     float waveDispY = totalWave * sailWaveAmplitude;
                     float waveDispX = Mathf.Cos(wavePhase) * (sailWaveAmplitude * 0.35f);
 
-                    float dispX = (billowX * effectiveWind + waveDispX * effectiveWind) * pinWeight;
-                    float dispY = (billowY * effectiveWind + waveDispY * effectiveWind) * pinWeight;
+                    float dispX = (billowX * billowMultiplier + waveDispX * effectiveWind) * pinWeight;
+                    float dispY = (billowY * billowMultiplier + waveDispY * effectiveWind) * pinWeight + pleatRipple;
 
                     Vertex v = new Vertex
                     {
@@ -466,7 +504,6 @@ namespace ShiftingWinds
                     ushort i2 = (ushort)((r + 1) * (SailMeshCols + 1) + c);
                     ushort i3 = (ushort)(i2 + 1);
 
-                    // 2 triángulos por quad
                     mwd.SetNextIndex(i0);
                     mwd.SetNextIndex(i1);
                     mwd.SetNextIndex(i2);
@@ -475,6 +512,12 @@ namespace ShiftingWinds
                     mwd.SetNextIndex(i3);
                 }
             }
+        }
+
+        private static float SmoothStepRange(float edge0, float edge1, float value)
+        {
+            float t = Mathf.Clamp01((value - edge0) / Mathf.Max(0.0001f, edge1 - edge0));
+            return t * t * (3f - 2f * t);
         }
     }
 }

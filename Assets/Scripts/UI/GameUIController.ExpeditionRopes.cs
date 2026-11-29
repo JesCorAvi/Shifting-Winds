@@ -32,7 +32,6 @@ namespace ShiftingWinds
         private const float RopeTopAnchorY = 592f;
         private const float RopeLineHeight = 560f;
 
-        private bool wasTravelingLastFrame = false;
         private bool wasExpeditionActiveLastFrame = false;
         private readonly List<CrewMember> cachedExpeditionLooters = new List<CrewMember>();
 
@@ -72,7 +71,6 @@ namespace ShiftingWinds
             GameState state = controller != null ? controller.State : null;
             if (state != null && state.Map != null)
             {
-                wasTravelingLastFrame = state.Map.Travel != null;
                 wasExpeditionActiveLastFrame = state.Map.Expedition != null;
 
                 if (state.Map.Expedition != null && state.Map.Expedition.Looters.Count > 0)
@@ -278,18 +276,7 @@ namespace ShiftingWinds
                 }
             }
 
-            // 1. Detección de llegada tras un viaje: el barco se detiene y pregunta qué tripulantes deben ir
-            bool isTraveling = state.Map != null && state.Map.Travel != null;
-            if (wasTravelingLastFrame && !isTraveling && state.Map != null && state.Map.IsLanded)
-            {
-                if (MapSystem.CanLoot(state) && !IsOpen(lootModal) && !IsOpen(eventModal) && !IsExpeditionCinematicActive)
-                {
-                    OpenLoot();
-                }
-            }
-            wasTravelingLastFrame = isTraveling;
-
-            // 2. Detección del fin o inicio externo de una expedición activa
+            // 1. Detección del fin o inicio externo de una expedición activa
             bool isExpeditionActive = state.Map != null && state.Map.Expedition != null;
             if (wasExpeditionActiveLastFrame && !isExpeditionActive && !IsExpeditionCinematicActive)
             {
