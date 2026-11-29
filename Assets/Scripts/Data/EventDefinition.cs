@@ -306,6 +306,8 @@ namespace ShiftingWinds
 
         [Header("Requisitos de Entorno y Navegación")]
         public EventNavigationStateRequirement navigationState = EventNavigationStateRequirement.Any;
+        [Tooltip("Si es true, este evento pertenece al casco o barquilla del dirigible y se excluye de las expediciones a pie en tierra.")]
+        public bool isShipHullEvent;
         public bool requireSpecificBiome;
         public BiomeCategory requiredBiome = BiomeCategory.Forest;
         [Range(0, 4)] public int minThreatTier = 0;
@@ -314,6 +316,10 @@ namespace ShiftingWinds
         [Header("Requisitos de Salas")]
         public bool requiresBuiltRoom;
         public RoomType requiredRoom;
+
+        [Header("Arte Cinematográfico (Expediciones)")]
+        [Tooltip("Si está asignado, anula el splash art del bioma al mostrarse este evento (ej. Búnker).")]
+        public Sprite splashArtOverride;
 
         [Header("Opciones")]
         public List<EventOption> options = new List<EventOption>();

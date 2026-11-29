@@ -25,10 +25,10 @@ namespace ShiftingWinds
         {
             EventDefinition evt = CreateBilingual(
                 "danger_scavenger_ambush",
-                "Ground Scavenger Raid",
+                "Ground Scavenger Ambush",
                 "Emboscada de Saqueadores",
-                "Armed silhouettes emerge from the ruins while the mooring ropes are down, aiming makeshift rifles at the gondola!",
-                "Siluetas armadas surgen entre las ruinas mientras el barco sigue amarrado en tierra y apuntan sus rifles improvisados a la barquilla.",
+                "Armed silhouettes emerge from ruined walls along the trail back, cutting off the expedition's path with makeshift rifles!",
+                "Siluetas armadas surgen entre los muros en ruinas del sendero de regreso, cortando el paso al equipo con rifles improvisados.",
                 BiomeCategory.CentralHub,
                 requireSpecificBiome: false,
                 weight: 1.2f);
@@ -36,33 +36,33 @@ namespace ShiftingWinds
             evt.cooldownTurns = 2;
 
             evt.options.Add(TraitGatedOption(
-                "Hold the boarding gangway by force",
-                "Repeler el abordaje en la pasarela",
+                "Break through their flank by force",
+                "Romper su flanco a la carga",
                 TraitId.Gymrat,
                 RichOutcome(
-                    "{0} leads the counter-charge at the ramp, scattering the raiders and seizing their ammo pouch as materials.",
-                    "{0} encabeza la defensa en la pasarela, ahuyenta a los asaltantes y confisca chatarra útil.",
+                    "{0} leads a fierce charge through the rubble, scattering the raiders and seizing their scrap pouch.",
+                    "{0} encabeza una carga decidida entre los escombros, dispersa a los asaltantes y confisca chatarra útil.",
                     materials: 4,
                     involvedHealth: -10f,
                     partyMorale: 3f)));
 
             evt.options.Add(PlainOption(
-                "Buy them off with food crates",
+                "Buy safe passage with food rations",
                 "Sobornarles con raciones de comida",
                 RichOutcome(
-                    "You toss down precious food crates. They grab the rations and vanish before any shot is fired.",
-                    "Arrojas cajas de víveres por la borda; recogen la comida y se retiran sin disparar.",
+                    "You toss down precious food packs. They grab the rations and fade back into the ruins without firing.",
+                    "Arrojas paquetes de víveres al suelo; recogen la comida y se retiran entre las ruinas sin disparar.",
                     food: -3,
                     partyMorale: -3f)));
 
             evt.options.Add(PlainOption(
-                "Cut the lines under fire",
-                "Soltar amarras bajo fuego",
+                "Dash for the ropes under fire",
+                "Correr hacia las cuerdas bajo fuego",
                 RichOutcome(
-                    "Slugs punch into the wooden planking and injure a defender as you scramble to break free.",
-                    "Los disparos perforan la cubierta y hieren a la tripulación mientras forcejeáis para soltar amarras.",
-                    integrity: -11f,
-                    partyHealth: -14f,
+                    "Slugs kick up dust and graze the expedition team as everyone sprints back toward the extraction lines.",
+                    "Las balas levantan polvo e hieren al grupo mientras todos corren a cubierto hacia las cuerdas de regreso.",
+                    partyHealth: -15f,
+                    partyEnergy: -10f,
                     partyFaith: -5f)));
 
             return evt;
@@ -74,8 +74,8 @@ namespace ShiftingWinds
                 "danger_spore_squall",
                 "Corrosive Ash Squall",
                 "Turbonada de Ceniza Corrosiva",
-                "A toxic wind gusts off the wasteland, coating the hull ribs and choking anyone caught near the hatches.",
-                "Un viento cargado de ceniza ácida azota desde la superficie, mordiendo los costados del casco y asfixiando las escotillas.",
+                "A toxic squall sweeps across the open ground, stinging eyes and choking the party miles from shelter.",
+                "Un vendaval cargado de ceniza tóxica barre el terreno abierto, abrasando ojos y gargantas lejos de cualquier refugio.",
                 BiomeCategory.CentralHub,
                 requireSpecificBiome: false,
                 weight: 1.0f);
@@ -83,33 +83,34 @@ namespace ShiftingWinds
             evt.cooldownTurns = 2;
 
             evt.options.Add(TraitGatedOption(
-                "Caulk the vents and oil the joints",
-                "Sellar compuertas y engrasar juntas",
+                "Rig improvised filter masks",
+                "Improvisar máscaras de filtro",
                 TraitId.Manitas,
                 RichOutcome(
-                    "{0} seals the lower valves before the ash bites deep into the frame, keeping damage minimal.",
-                    "{0} sella las válvulas inferiores antes de que la ceniza corroa la estructura, limitando el daño.",
-                    integrity: -4f,
-                    materials: -1)));
+                    "{0} quickly crafts dampened cloth filters with spare metal clips, keeping the party shielded from the acid dust.",
+                    "{0} improvisa filtros de tela húmeda con piezas de chatarra y protege al grupo del polvo corrosivo.",
+                    materials: -1,
+                    partyEnergy: -5f,
+                    partyMorale: 2f)));
 
             evt.options.Add(PlainOption(
-                "Seal hatches with spare scrap",
-                "Blindar escotillas con chatarra",
+                "Shield packs with spare scrap tarps",
+                "Cubrirse con lonas y planchas de chatarra",
                 RichOutcome(
-                    "You sacrifice spare scrap plates to shield the vital seams from the acid dust.",
-                    "Sacrificas planchas de chatarra para proteger las juntas vitales del polvo corrosivo.",
+                    "You sacrifice spare salvage plates to build a makeshift windbreak until the worst of the gust blows over.",
+                    "Sacrificas planchas de chatarra para levantar un parapeto improvisado hasta que pasa lo peor de la racha.",
                     materials: -3,
-                    integrity: -3f)));
+                    partyEnergy: -7f)));
 
             evt.options.Add(PlainOption(
-                "Weather the squall exposed",
-                "Aguantar el vendaval al descubierto",
+                "Push through the squall exposed",
+                "Atravesar la nube tóxica a paso firme",
                 RichOutcome(
-                    "Corrosive grit scours the envelope and burns everyone's lungs until the gust finally passes.",
-                    "La nube ácida castiga el dirigible y quema los pulmones de la tripulación hasta que amaina.",
-                    integrity: -12f,
-                    partyHealth: -10f,
-                    partyEnergy: -10f)));
+                    "Corrosive grit burns lungs and skin before the team breaks clear of the choking cloud.",
+                    "La ceniza ácida quema la piel y los pulmones del equipo hasta que logran dejar atrás la nube tóxica.",
+                    partyHealth: -12f,
+                    partyEnergy: -12f,
+                    partyTrauma: 4f)));
 
             return evt;
         }
@@ -118,10 +119,10 @@ namespace ShiftingWinds
         {
             EventDefinition evt = CreateBilingual(
                 "danger_feral_pack",
-                "Swarm Below the Hull",
-                "Enjambre Bajo la Quilla",
-                "Hungry surface beasts converge beneath the gondola, gnawing at the lower rigging while the airship sits low.",
-                "Bestias famélicas se congregan bajo la barquilla y desgarran los aparejos inferiores aprovechando la poca altura.",
+                "Feral Pack on the Trail",
+                "Manada Salvaje en el Sendero",
+                "Hungry surface beasts stalk out of the mist and surround the party on foot, blocking the route back toward the ropes.",
+                "Bestias famélicas emergen de la bruma y rodean al grupo a pie, cortando el camino de vuelta hacia las cuerdas.",
                 BiomeCategory.CentralHub,
                 requireSpecificBiome: false,
                 weight: 1.0f);
@@ -129,30 +130,29 @@ namespace ShiftingWinds
             evt.cooldownTurns = 2;
 
             evt.options.Add(TraitGatedOption(
-                "Drive them off with harpoon flares",
-                "Ahuyentarlas con bengalas de arpón",
+                "Scatter the pack with flare sparks",
+                "Dispersarlas con bengalas de mano",
                 TraitId.Naturalista,
                 RichOutcome(
-                    "{0} reads the pack's panic trigger and scatters them cleanly, even dragging one carcass aboard.",
-                    "{0} aprovecha el comportamiento de la manada para dispersarla y subir una presa abatida a cubierta.",
+                    "{0} reads the alpha's panic cues, scatters the pack cleanly, and recovers edible meat for the galley.",
+                    "{0} aprovecha el instinto de huida de la manada para dispersarla y recoger carne aprovechable.",
                     food: 2,
                     partyEnergy: -6f)));
 
             evt.options.Add(PlainOption(
-                "Drop bait to distract the pack",
-                "Lanzar cebo para distraerlas",
+                "Toss ration bait to break away",
+                "Lanzar cebo para abrir paso",
                 RichOutcome(
-                    "Rations hit the dirt and buy just enough breathing room to retract the lower tackle.",
-                    "Las raciones caen al suelo y compran segundos suficientes para recoger los cabos.",
+                    "Rations hit the dirt and distract the beasts long enough for the party to slip away toward the clearing.",
+                    "Las raciones caen al suelo y distraen a las bestias el tiempo justo para escapar hacia el claro.",
                     food: -2)));
 
             evt.options.Add(PlainOption(
-                "Fight them off with tools",
-                "Hacerlas retroceder a golpes",
+                "Fight them off with field tools",
+                "Hacerlas retroceder con herramientas",
                 RichOutcome(
-                    "Teeth and claws tear through sleeves and lower cables before the beasts scatter into the haze.",
-                    "Garras y fauces desgarran cabos y extremidades antes de que las bestias huyan entre la bruma.",
-                    integrity: -8f,
+                    "Teeth and claws tear through packs and sleeves before the beasts finally retreat into the haze.",
+                    "Garras y fauces desgarran macutos y brazos antes de que las bestias huyan entre la bruma.",
                     partyHealth: -16f,
                     partyTrauma: 6f)));
 

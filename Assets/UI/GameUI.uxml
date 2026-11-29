@@ -3,6 +3,7 @@
     <Style src="GameUI.uss" />
     <Style src="BuildRoomModal.uss" />
     <Style src="ParchmentTheme.uss" />
+    <Style src="ExpeditionCinematic.uss" />
     <ui:VisualElement name="app" class="app">
         <ui:VisualElement name="sky" class="sky" picking-mode="Ignore">
             <ui:VisualElement name="sky-bg-track" class="sky-bg-track" picking-mode="Ignore">
@@ -456,6 +457,7 @@
                     <ui:Button name="debug-defeat" text="FORCE DEFEAT" class="btn secondary debug-button" />
                     <ui:Button name="debug-event" text="TRIGGER EVENT" class="btn secondary debug-button" />
                     <ui:Button name="debug-language" text="LANGUAGE: ENGLISH" class="btn secondary debug-button" />
+                    <ui:Button name="debug-exp-intro" text="INTRO: A (MARCH)" class="btn secondary debug-button" />
                 </ui:VisualElement>
                 <ui:Label name="debug-note" text="Test shortcuts. F1 or ESC to close." class="debug-note" />
             </ui:VisualElement>
@@ -537,11 +539,20 @@
                     <ui:Label name="loot-title" text="LOOTING PARTY" class="modal-title" />
                     <ui:Button name="loot-close" text="X" class="icon-button" />
                 </ui:VisualElement>
-                <ui:Label name="loot-node" text="" class="loot-node" />
-                <ui:Label name="loot-info" text="" class="loot-info" />
-                <ui:Label name="loot-hint" text="" class="loot-hint" />
-                <ui:Label name="loot-selected" text="" class="loot-selected" />
-                <ui:ScrollView name="loot-rows" class="loot-rows" />
+                <ui:VisualElement class="loot-site-banner">
+                    <ui:VisualElement class="loot-site-header-row">
+                        <ui:Label name="loot-node" text="" class="loot-node" />
+                        <ui:Label name="loot-selected" text="" class="loot-selected" />
+                    </ui:VisualElement>
+                    <ui:Label name="loot-info" text="" class="loot-info" />
+                    <ui:Label name="loot-hint" text="" class="loot-hint" />
+                </ui:VisualElement>
+                <ui:ScrollView name="loot-rows" class="loot-rows" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+                <ui:VisualElement name="loot-party-summary" class="loot-party-summary">
+                    <ui:Label name="loot-summary-title" text="TACTICAL PARTY SUMMARY" class="loot-summary-title" />
+                    <ui:Label name="loot-summary-stats" text="" class="loot-summary-stats" />
+                    <ui:Label name="loot-summary-traits" text="" class="loot-summary-traits" />
+                </ui:VisualElement>
                 <ui:VisualElement class="loot-actions">
                     <ui:Button name="loot-cancel" text="CANCEL" class="btn secondary loot-action" />
                     <ui:Button name="loot-confirm" text="SEND THE PARTY" class="btn primary loot-action" />
@@ -1018,7 +1029,7 @@
                     <ui:Label name="slots-feedback-toast" text="" class="slots-feedback-toast hidden" />
                 </ui:VisualElement>
 
-                <ui:ScrollView class="slots-scroll">
+                <ui:ScrollView class="slots-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
                     <!-- Slot 0 (Ranura 1) -->
                     <ui:VisualElement name="slot-card-0" class="slot-card">
                         <ui:VisualElement class="slot-card-header">
@@ -1093,6 +1104,101 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+
+        <!-- ==================== CINEMATICA DE EXPEDICION (Splash + Storytelling) ==================== -->
+        <ui:VisualElement name="expedition-cinematic-overlay" class="expedition-cinematic-overlay hidden">
+            <ui:VisualElement name="expedition-backdrop-image" class="expedition-backdrop-image" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-vignette-layer" class="expedition-vignette-layer" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-danger-tint" class="expedition-danger-tint" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-particles-layer" class="expedition-particles-layer" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-damage-flash" class="expedition-damage-flash" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-top-scrim" class="expedition-top-scrim" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-bottom-scrim" class="expedition-bottom-scrim" picking-mode="Ignore" />
+
+            <ui:VisualElement name="expedition-hud-top" class="expedition-hud-top" picking-mode="Ignore">
+                <ui:VisualElement class="expedition-loc-pill" picking-mode="Ignore">
+                    <ui:VisualElement class="expedition-loc-icon" picking-mode="Ignore" />
+                    <ui:Label name="expedition-loc-badge" text="BOSQUE" class="expedition-loc-badge" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="expedition-hud-resources" picking-mode="Ignore">
+                    <ui:VisualElement class="expedition-hud-pill" picking-mode="Ignore">
+                        <ui:VisualElement class="expedition-hud-icon icon-food" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-food-val" text="10/50" class="expedition-hud-val" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-food-delta" text="" class="expedition-hud-delta hidden" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="expedition-hud-divider" picking-mode="Ignore" />
+                    <ui:VisualElement class="expedition-hud-pill" picking-mode="Ignore">
+                        <ui:VisualElement class="expedition-hud-icon icon-materials" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-mats-val" text="20/50" class="expedition-hud-val" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-mats-delta" text="" class="expedition-hud-delta hidden" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="expedition-hud-divider" picking-mode="Ignore" />
+                    <ui:VisualElement class="expedition-hud-pill" picking-mode="Ignore">
+                        <ui:VisualElement class="expedition-hud-icon icon-integrity" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-integrity-val" text="100%" class="expedition-hud-val" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-integrity-delta" text="" class="expedition-hud-delta hidden" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="expedition-stage-area" picking-mode="Ignore">
+                <ui:VisualElement name="expedition-stage-actors" class="expedition-stage-actors" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="expedition-portraits-column" class="expedition-portraits-column" picking-mode="Ignore" />
+
+            <ui:VisualElement name="expedition-chronicle-panel" class="expedition-chronicle-panel">
+                <ui:VisualElement class="expedition-narrative-column">
+                    <ui:VisualElement class="expedition-narrative-header" picking-mode="Ignore">
+                        <ui:Label name="expedition-phase-badge" text="TIERRA · LLEGADA" class="expedition-phase-badge" picking-mode="Ignore" />
+                        <ui:Label name="expedition-narrative-title" text="Bosque de Pinos" class="expedition-narrative-title" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="expedition-narrative-body" text="" class="expedition-narrative-body" picking-mode="Ignore" />
+                    <ui:VisualElement name="expedition-outcome-effects-box" class="expedition-outcome-effects-box hidden" picking-mode="Ignore">
+                        <ui:VisualElement name="expedition-outcome-pills" class="expedition-outcome-pills" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:ScrollView name="expedition-options-scroll" class="expedition-options-scroll hidden" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                        <ui:VisualElement name="expedition-options-container" class="expedition-options-container" />
+                    </ui:ScrollView>
+                    <ui:VisualElement class="expedition-chronicle-footer">
+                        <ui:Label name="expedition-narrative-hint" text="Pulsa en el panel o Espacio para continuar" class="expedition-narrative-hint" picking-mode="Ignore" />
+                        <ui:VisualElement class="expedition-footer-actions">
+                            <ui:Button name="expedition-intro-mode-btn" text="MODE: A" class="btn secondary expedition-intro-mode-btn hidden" />
+                            <ui:Button name="expedition-continue-btn" text="CONTINUAR" class="btn primary expedition-continue-btn" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="expedition-summary-backdrop" class="expedition-summary-backdrop hidden">
+                <ui:VisualElement name="expedition-summary-card" class="modal-panel expedition-summary-card">
+                    <ui:Label name="expedition-summary-title" text="INFORME DE EXPEDICION" class="modal-title expedition-summary-title" />
+                    <ui:Label name="expedition-summary-subtitle" text="Lugar" class="expedition-summary-subtitle" />
+                    <ui:VisualElement class="expedition-summary-divider" />
+                    <ui:Label name="expedition-summary-loot-heading" text="BOTIN OBTENIDO" class="expedition-summary-section-heading" />
+                    <ui:VisualElement class="expedition-summary-loot-row">
+                        <ui:VisualElement class="expedition-summary-loot-box">
+                            <ui:VisualElement class="expedition-summary-loot-icon icon-food" />
+                            <ui:Label name="expedition-summary-food-num" text="+0" class="expedition-summary-loot-num" />
+                            <ui:Label name="expedition-summary-food-lbl" text="Comida" class="expedition-summary-loot-lbl" />
+                            <ui:Label name="expedition-summary-food-breakdown" text="" class="expedition-summary-loot-breakdown hidden" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="expedition-summary-loot-box">
+                            <ui:VisualElement class="expedition-summary-loot-icon icon-materials" />
+                            <ui:Label name="expedition-summary-mats-num" text="+0" class="expedition-summary-loot-num" />
+                            <ui:Label name="expedition-summary-mats-lbl" text="Materiales" class="expedition-summary-loot-lbl" />
+                            <ui:Label name="expedition-summary-mats-breakdown" text="" class="expedition-summary-loot-breakdown hidden" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="expedition-summary-extras" text="" class="expedition-summary-extras" />
+                    <ui:Label name="expedition-summary-party-heading" text="ESTADO DEL GRUPO" class="expedition-summary-section-heading" />
+                    <ui:VisualElement name="expedition-summary-party-row" class="expedition-summary-party-row" />
+                    <ui:Button name="expedition-return-btn" text="VOLVER AL CEFIRO" class="btn primary expedition-return-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="expedition-fade-overlay" class="expedition-fade-overlay hidden" picking-mode="Ignore" />
 
         <!-- Tooltip Universal para Salas Interiores y Estaciones de Cubierta -->
         <ui:VisualElement name="game-tooltip" class="game-tooltip hidden" picking-mode="Ignore">

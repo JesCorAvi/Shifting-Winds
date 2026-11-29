@@ -178,6 +178,7 @@ namespace ShiftingWinds
             DisposeTutorialUI();
             CleanupTopBarHUD();
             CleanupAmbientFauna();
+            CleanupExpeditionCinematicVisuals();
         }
 
         private void OnLanguageChanged()
@@ -196,18 +197,20 @@ namespace ShiftingWinds
             float dt = Time.deltaTime;
             float simSpeed = (controller != null && !isMainMenuActive) ? controller.SpeedMultiplier : 1f;
             float simDt = dt * simSpeed;
+            TickTooltipSuppression();
             AnimateEnvironment(simDt, dt);
             UpdateSailsAnimation(simDt, dt);
             CheckShipArtInspectorUpdate();
             AnimateTokens(simDt);
             UpdateExpeditionRopes(simDt > 0f ? simDt : dt);
+            UpdateExpeditionCinematic(dt);
             UpdateTutorialHighlighterPulse(dt);
             UpdateAmbientFauna(simDt, dt);
 
             if (!isMainMenuActive && controller != null && controller.State != null)
             {
                 UpdateTopBarHUD(controller.State);
-                if (controller.HasPendingEvent && !IsOpen(eventModal) && !IsRopeAscentActive())
+                if (controller.HasPendingEvent && !IsOpen(eventModal) && !IsRopeAscentActive() && !IsExpeditionCinematicActive)
                 {
                     UpdateEventModal(controller.State);
                 }
@@ -285,8 +288,11 @@ namespace ShiftingWinds
             if (Keyboard.current == null)
                 return;
 
-            // Mientras hay un evento pendiente, el modal manda: no se abren
-            // otras ventanas ni se avanza el turno con atajos.
+            // Mientras hay un evento pendiente o la cinemática de expedición activa, el modal manda:
+            // no se abren otras ventanas ni se avanza el turno con atajos.
+            if (IsExpeditionCinematicActive || ropePhase == ExpeditionRopePhase.Descending)
+                return;
+
             if (controller != null && controller.HasPendingEvent)
                 return;
 
@@ -415,7 +421,7 @@ namespace ShiftingWinds
 
             bool gameOver = state.IsGameOver;
             bool pendingEvent = controller.HasPendingEvent;
-            bool interactable = !gameOver && !pendingEvent;
+            bool interactable = !gameOver && !pendingEvent && !IsExpeditionCinematicActive && ropePhase != ExpeditionRopePhase.Descending;
             bool hasSelection = controller.SelectedCrew != null && interactable;
 
             advanceButton.SetEnabled(interactable);
@@ -451,7 +457,7 @@ namespace ShiftingWinds
             if (IsOpen(lootModal))
                 RefreshLootModal();
 
-            if (!isMainMenuActive && !IsOpen(embarkModal) && !IsOpen(eventModal))
+            if (!isMainMenuActive && !IsOpen(embarkModal) && !IsOpen(eventModal) && !IsExpeditionCinematicActive && !IsRopeAscentActive())
                 CheckPendingCustomization();
         }
 

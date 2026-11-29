@@ -49,6 +49,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: -6812255469674709557, guid: 785ee43a4621d894987a8b43758b095e, type: 3}
   options:
   - labelKey: 
     labelEnglish: Investigate the bunker laboratory

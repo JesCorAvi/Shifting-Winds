@@ -148,6 +148,7 @@ namespace ShiftingWinds
             if (mapCloseBottom != null) mapCloseBottom.text = Localization.T("ui.map.close");
 
             if (lootTitle != null) lootTitle.text = Localization.T("ui.loot.title");
+            if (lootSummaryTitle != null) lootSummaryTitle.text = Localization.T("ui.loot.summary_title");
             if (lootConfirm != null) lootConfirm.text = Localization.T("ui.loot.confirm");
             if (lootCancel != null) lootCancel.text = Localization.T("ui.loot.cancel");
 
@@ -171,6 +172,7 @@ namespace ShiftingWinds
             SetButtonText("debug-event", "ui.debug.event");
             if (debugLanguageButton != null)
                 debugLanguageButton.text = Localization.T("ui.debug.language", Localization.LanguageLabel(Localization.CurrentLanguage));
+            RefreshExpeditionIntroModeButtons();
             if (debugNote != null) debugNote.text = Localization.T("ui.debug.note");
 
             if (gameOverTitle != null) gameOverTitle.text = Localization.T("ui.gameover.title");
@@ -237,6 +239,7 @@ namespace ShiftingWinds
             if (embarkRandomBtn != null) embarkRandomBtn.text = Localization.T("embark.random");
 
             UpdateTutorialLocalization();
+            RefreshExpeditionCinematicLocalization();
         }
 
         private void SetButtonText(string elementName, string key)

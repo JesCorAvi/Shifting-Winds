@@ -311,6 +311,7 @@ namespace ShiftingWinds
             debugNote = root.Q<Label>("debug-note");
             debugClose = root.Q<Button>("debug-close");
             debugLanguageButton = root.Q<Button>("debug-language");
+            debugExpIntroButton = root.Q<Button>("debug-exp-intro");
 
             eventModal = root.Q<VisualElement>("event-modal");
             eventTitle = root.Q<Label>("event-title");
@@ -373,6 +374,10 @@ namespace ShiftingWinds
             lootConfirm = root.Q<Button>("loot-confirm");
             lootCancel = root.Q<Button>("loot-cancel");
             lootClose = root.Q<Button>("loot-close");
+            lootPartySummary = root.Q<VisualElement>("loot-party-summary");
+            lootSummaryTitle = root.Q<Label>("loot-summary-title");
+            lootSummaryStats = root.Q<Label>("loot-summary-stats");
+            lootSummaryTraits = root.Q<Label>("loot-summary-traits");
 
             helpModal = root.Q<VisualElement>("help-modal");
             helpTitle = root.Q<Label>("help-title");
@@ -642,6 +647,8 @@ namespace ShiftingWinds
 
             autosaveToast = root.Q<VisualElement>("autosave-toast");
             autosaveText = root.Q<Label>("autosave-text");
+
+            BindExpeditionCinematic(root);
         }
     }
 }

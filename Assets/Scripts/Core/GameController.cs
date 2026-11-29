@@ -665,9 +665,9 @@ namespace ShiftingWinds
             if (dangerChance <= 0f || UnityEngine.Random.value > dangerChance)
                 return;
 
-            EventDefinition danger = EventSystem.SelectEvent(State, eventPool, EventCategory.Danger);
+            EventDefinition danger = EventSystem.SelectGroundEvent(State, eventPool, EventCategory.Danger);
             if (danger == null)
-                danger = EventSystem.SelectEvent(State, eventPool, EventCategory.Danger, true);
+                danger = EventSystem.SelectGroundEvent(State, eventPool, EventCategory.Danger, true);
 
             if (danger == null)
                 return;

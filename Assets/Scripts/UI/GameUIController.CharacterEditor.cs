@@ -110,6 +110,9 @@ namespace ShiftingWinds
             if (controller == null || controller.State == null || controller.State.IsGameOver)
                 return;
 
+            if (IsExpeditionCinematicActive || IsRopeAscentActive())
+                return;
+
             if (IsOpen(customPromptModal) || IsOpen(characterEditorModal))
                 return;
 

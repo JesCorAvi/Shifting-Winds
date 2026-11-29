@@ -236,6 +236,8 @@ namespace ShiftingWinds
 
         private void OnRootPointerMove(PointerMoveEvent evt)
         {
+            NotifyTooltipPointerMoved(evt.position);
+
             if (!isPanningCamera || evt.pointerId != panPointerId || !root.HasPointerCapture(panPointerId))
                 return;
 

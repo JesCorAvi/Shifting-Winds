@@ -231,6 +231,12 @@ namespace ShiftingWinds
         [Tooltip("Flecha o indicador de predicción meteorológica del Cartógrafo.")]
         public Sprite windPredictionArrowSprite;
 
+        [Header("Splash Arts de Expedición (Assets/Sprites/Eventos)")]
+        [Tooltip("Mapeo por bioma de los splash arts usados durante la cinemática de expedición.")]
+        public List<ExpeditionSplashEntry> expeditionSplashEntries = new List<ExpeditionSplashEntry>();
+        [Tooltip("Splash art dedicado para el evento/bioma del Búnker.")]
+        public Sprite bunkerSplashSprite;
+
         public Sprite BrokenRoomOverlay => brokenRoomOverlaySprite != null ? brokenRoomOverlaySprite : GameIconGenerator.BrokenRoomOverlay;
         public Sprite RepairingRoomIcon => repairingRoomIconSprite != null ? repairingRoomIconSprite : GameIconGenerator.RepairingRoom;
         public Sprite FaithLowIcon => faithLowIconSprite != null ? faithLowIconSprite : GameIconGenerator.FaithLow;
@@ -277,6 +283,155 @@ namespace ShiftingWinds
             int safeIndex = ((index % windPatterns.Count) + windPatterns.Count) % windPatterns.Count;
             return windPatterns[safeIndex];
         }
+
+        /// <summary>
+        /// Resuelve el splash art cinematográfico de una expedición priorizando:
+        /// evento específico (ej. Búnker), artwork único del nodo, lista del bioma y mapa global.
+        /// </summary>
+        public Sprite ResolveExpeditionSplash(EventDefinition evt, MapNodeDefinition node)
+        {
+            if (evt != null && evt.splashArtOverride != null)
+                return evt.splashArtOverride;
+
+            bool isBunkerEvent = evt != null && !string.IsNullOrEmpty(evt.eventId) && evt.eventId.Contains("bunker");
+            if (isBunkerEvent)
+            {
+                if (bunkerSplashSprite != null)
+                    return bunkerSplashSprite;
+                Sprite bunkerMapped = PickSplashForBiome(BiomeCategory.Bunker);
+                if (bunkerMapped != null)
+                    return bunkerMapped;
+            }
+
+            if (node != null && node.uniqueArtworkOverride != null)
+                return node.uniqueArtworkOverride;
+
+            if (node != null && node.biome != null && node.biome.expeditionSplashSprites != null)
+            {
+                Sprite biomeSplash = PickRandomValidSprite(node.biome.expeditionSplashSprites);
+                if (biomeSplash != null)
+                    return biomeSplash;
+            }
+
+            BiomeCategory targetBiome = node != null && node.biome != null
+                ? node.biome.category
+                : (evt != null && evt.requireSpecificBiome ? evt.requiredBiome : BiomeCategory.Forest);
+
+            Sprite mapped = PickSplashForBiome(targetBiome);
+            if (mapped != null)
+                return mapped;
+
+#if UNITY_EDITOR
+            return LoadEditorFallbackSplash(isBunkerEvent ? BiomeCategory.Bunker : targetBiome);
+#else
+            return bunkerSplashSprite;
+#endif
+        }
+
+        private Sprite PickSplashForBiome(BiomeCategory biome)
+        {
+            if (expeditionSplashEntries == null)
+                return null;
+
+            for (int i = 0; i < expeditionSplashEntries.Count; i++)
+            {
+                ExpeditionSplashEntry entry = expeditionSplashEntries[i];
+                if (entry != null && entry.biome == biome)
+                {
+                    Sprite picked = PickRandomValidSprite(entry.sprites);
+                    if (picked != null)
+                        return picked;
+                }
+            }
+
+            return null;
+        }
+
+        private static Sprite PickRandomValidSprite(List<Sprite> list)
+        {
+            if (list == null || list.Count == 0)
+                return null;
+
+            int validCount = 0;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null)
+                    validCount++;
+            }
+
+            if (validCount == 0)
+                return null;
+
+            int target = Random.Range(0, validCount);
+            int current = 0;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] == null)
+                    continue;
+                if (current == target)
+                    return list[i];
+                current++;
+            }
+
+            return null;
+        }
+
+#if UNITY_EDITOR
+        private static Sprite LoadEditorFallbackSplash(BiomeCategory biome)
+        {
+            string[] paths;
+            switch (biome)
+            {
+                case BiomeCategory.Forest:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_bosque_v01.png", "Assets/Sprites/Eventos/evento_bosque_v02.png" };
+                    break;
+                case BiomeCategory.DenseForest:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_bosque_denso_v01.png", "Assets/Sprites/Eventos/evento_bosque_v02.png" };
+                    break;
+                case BiomeCategory.RuinedCity:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_ciudad_v01.png" };
+                    break;
+                case BiomeCategory.SmallTown:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_pueblo_v01.png", "Assets/Sprites/Eventos/evento_ciudad_v01.png" };
+                    break;
+                case BiomeCategory.NomadSettlement:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_asentamiento_nomada_v01.png" };
+                    break;
+                case BiomeCategory.Desert:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_desierto_v01.png" };
+                    break;
+                case BiomeCategory.Ocean:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_oceano_v01.png", "Assets/Sprites/Eventos/evento_oceano_v02.png" };
+                    break;
+                case BiomeCategory.Farm:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_granja_v01.png" };
+                    break;
+                case BiomeCategory.ThemePark:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_parquedeatracciones_v01.png" };
+                    break;
+                case BiomeCategory.AbandonedChurch:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_iglesia_v01.png" };
+                    break;
+                case BiomeCategory.Bunker:
+                case BiomeCategory.CentralHub:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_bunker_v01.png" };
+                    break;
+                default:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_bosque_v01.png" };
+                    break;
+            }
+
+            string path = paths[Random.Range(0, paths.Length)];
+            return UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+#endif
+    }
+
+    [System.Serializable]
+    public class ExpeditionSplashEntry
+    {
+        public BiomeCategory biome;
+        public List<Sprite> sprites = new List<Sprite>();
     }
 
     [System.Serializable]

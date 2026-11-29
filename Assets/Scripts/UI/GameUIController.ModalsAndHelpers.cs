@@ -14,6 +14,8 @@ namespace ShiftingWinds
         private Label debugNote;
         private Button debugClose;
         private Button debugLanguageButton;
+        private Button debugExpIntroButton;
+        private const string ExpIntroModePrefsKey = "ShiftingWinds.ExpIntroMode.v1";
 
         private VisualElement helpModal;
         private Label helpTitle;
@@ -75,7 +77,7 @@ namespace ShiftingWinds
 
         private void UpdateGameOver(GameState state)
         {
-            if (state.IsGameOver)
+            if (state.IsGameOver && !IsExpeditionCinematicActive)
             {
                 HideBuild();
                 HideCarnet();
@@ -193,6 +195,44 @@ namespace ShiftingWinds
             Hide(debugModal);
         }
 
+        private ExpeditionBiomeIntroMode GetActiveExpeditionIntroMode()
+        {
+            int fallback = database != null && database.config != null
+                ? (int)database.config.expeditionIntroMode
+                : (int)ExpeditionBiomeIntroMode.OptionA_MarchIntoBiome;
+            int raw = PlayerPrefs.GetInt(ExpIntroModePrefsKey, fallback);
+            return raw == (int)ExpeditionBiomeIntroMode.OptionB_ScatterAndForage
+                ? ExpeditionBiomeIntroMode.OptionB_ScatterAndForage
+                : ExpeditionBiomeIntroMode.OptionA_MarchIntoBiome;
+        }
+
+        private void ToggleExpeditionIntroMode()
+        {
+            ExpeditionBiomeIntroMode next = GetActiveExpeditionIntroMode() == ExpeditionBiomeIntroMode.OptionA_MarchIntoBiome
+                ? ExpeditionBiomeIntroMode.OptionB_ScatterAndForage
+                : ExpeditionBiomeIntroMode.OptionA_MarchIntoBiome;
+
+            PlayerPrefs.SetInt(ExpIntroModePrefsKey, (int)next);
+            PlayerPrefs.Save();
+            if (database != null && database.config != null)
+                database.config.expeditionIntroMode = next;
+
+            RefreshExpeditionIntroModeButtons();
+        }
+
+        private void RefreshExpeditionIntroModeButtons()
+        {
+            bool isB = GetActiveExpeditionIntroMode() == ExpeditionBiomeIntroMode.OptionB_ScatterAndForage;
+            if (debugExpIntroButton != null)
+                debugExpIntroButton.text = Localization.T(isB ? "ui.debug.exp_intro_b" : "ui.debug.exp_intro_a");
+
+            if (expeditionIntroModeBtn != null)
+                expeditionIntroModeBtn.text = Localization.T(isB ? "ui.exp_cinematic.intro_toggle_b" : "ui.exp_cinematic.intro_toggle_a");
+
+            if (IsExpeditionCinematicActive && cinematicPhase == ExpeditionCinematicPhase.VignetteArrival && expeditionContinueBtn != null)
+                expeditionContinueBtn.text = Localization.T(isB ? "ui.exp_cinematic.explore_b" : "ui.exp_cinematic.explore_a");
+        }
+
         private bool IsAnyModalOpen()
         {
             return IsOpen(embarkModal)
@@ -210,7 +250,8 @@ namespace ShiftingWinds
                 || IsOpen(windShiftModal)
                 || IsOpen(settingsModal)
                 || IsOpen(pauseModal)
-                || IsOpen(slotsModal);
+                || IsOpen(slotsModal)
+                || IsExpeditionCinematicActive;
         }
 
         private bool IsInteractiveElement(VisualElement el)

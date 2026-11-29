@@ -31,6 +31,14 @@ namespace ShiftingWinds
         public static Sprite EatIcon => GetOrCreate("status_eat", new Color(0.72f, 0.44f, 0.18f, 1f), "bowl", 24, 24);
         public static Sprite ObjectiveIcon => GetOrCreate("objective_icon", new Color(0.25f, 0.70f, 0.85f, 1f), "target", 24, 24);
 
+        // Iconos dedicados para Expedición, Reporte y Modal de Saqueo
+        public static Sprite CheckIcon => GetOrCreate("ui_check_icon", new Color(0.22f, 0.58f, 0.32f, 1f), "check", 24, 24);
+        public static Sprite LockIcon => GetOrCreate("ui_lock_icon", new Color(0.55f, 0.22f, 0.18f, 1f), "lock", 24, 24);
+        public static Sprite FallenIcon => GetOrCreate("ui_fallen_icon", new Color(0.62f, 0.16f, 0.14f, 1f), "skull", 28, 28);
+        public static Sprite HeartIcon => GetOrCreate("ui_heart_icon", new Color(0.72f, 0.22f, 0.22f, 1f), "heart", 24, 24);
+        public static Sprite MoraleIcon => GetOrCreate("ui_morale_icon", new Color(0.26f, 0.58f, 0.44f, 1f), "star", 24, 24);
+        public static Sprite FoodBadgeIcon => GetOrCreate("ui_food_badge", new Color(0.68f, 0.46f, 0.18f, 1f), "bowl", 24, 24);
+
         public static Sprite GetJobIcon(CrewJobType job)
         {
             switch (job)
@@ -236,6 +244,20 @@ namespace ShiftingWinds
                         case "gear":
                             float gd = Mathf.Sqrt(dx * dx + dy * dy);
                             hit = (Mathf.Abs(gd - 4.5f) <= 1.1f) || (gd <= 2f) || (Mathf.Abs(dx) <= 1.2f && Mathf.Abs(dy) <= 7f) || (Mathf.Abs(dy) <= 1.2f && Mathf.Abs(dx) <= 7f);
+                            break;
+
+                        case "check":
+                            hit = (dx >= -5f && dx <= -1f && Mathf.Abs(dy - (-dx - 3f)) <= 1.25f)
+                                || (dx > -1f && dx <= 6f && Mathf.Abs(dy - (dx - 1f)) <= 1.25f);
+                            break;
+
+                        case "skull":
+                            float cranium = Mathf.Sqrt(dx * dx + (dy - 1.5f) * (dy - 1.5f));
+                            bool jaw = Mathf.Abs(dx) <= 3.2f && dy >= -6f && dy <= -1f;
+                            bool eyeLeft = Mathf.Sqrt((dx + 2.2f) * (dx + 2.2f) + (dy - 1.2f) * (dy - 1.2f)) <= 1.4f;
+                            bool eyeRight = Mathf.Sqrt((dx - 2.2f) * (dx - 2.2f) + (dy - 1.2f) * (dy - 1.2f)) <= 1.4f;
+                            bool toothGap = dy <= -3.5f && (Mathf.Abs(dx + 1.5f) < 0.6f || Mathf.Abs(dx - 1.5f) < 0.6f);
+                            hit = ((cranium <= 5.5f) || jaw) && !eyeLeft && !eyeRight && !toothGap;
                             break;
                     }
 

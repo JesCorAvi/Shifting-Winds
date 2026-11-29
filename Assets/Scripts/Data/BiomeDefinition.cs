@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ShiftingWinds
@@ -14,7 +15,8 @@ namespace ShiftingWinds
         Farm,
         ThemePark,
         AbandonedChurch,
-        CentralHub
+        CentralHub,
+        Bunker
     }
 
     /// <summary>
@@ -38,6 +40,8 @@ namespace ShiftingWinds
         public Sprite groundLandscape;
         [Tooltip("Icono o pin que representa este bioma en el mapa de navegación.")]
         public Sprite mapPinIcon;
+        [Tooltip("Splash arts cinematográficos de expedición para este bioma (Assets/Sprites/Eventos/).")]
+        public List<Sprite> expeditionSplashSprites = new List<Sprite>();
         [Tooltip("Color de tinte o atmósfera (placeholder mientras no haya arte final).")]
         public Color ambientColor = new Color(0.25f, 0.45f, 0.30f, 1f);
         [Tooltip("Color del suelo u horizonte en este bioma.")]

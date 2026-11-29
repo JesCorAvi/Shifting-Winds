@@ -189,10 +189,57 @@ namespace ShiftingWinds
             return new Vector2(u * shipSize.x, v * shipSize.y);
         }
 
+        private bool suppressTooltipsUntilPointerMove;
+        private int suppressTooltipsFrames;
+        private Vector2 suppressedPointerPos;
+        private bool hasSuppressedPointerPos;
+
+        public void SuppressTooltipsAfterModalReturn(int minFrames = 2)
+        {
+            HideTooltip();
+            suppressTooltipsUntilPointerMove = true;
+            suppressTooltipsFrames = Mathf.Max(suppressTooltipsFrames, minFrames);
+            hasSuppressedPointerPos = false;
+        }
+
+        private void TickTooltipSuppression()
+        {
+            if (suppressTooltipsFrames > 0)
+                suppressTooltipsFrames--;
+        }
+
+        private void NotifyTooltipPointerMoved(Vector2 position)
+        {
+            if (!suppressTooltipsUntilPointerMove)
+                return;
+
+            if (!hasSuppressedPointerPos)
+            {
+                suppressedPointerPos = position;
+                hasSuppressedPointerPos = true;
+                return;
+            }
+
+            if (suppressTooltipsFrames > 0)
+            {
+                suppressedPointerPos = position;
+                return;
+            }
+
+            if ((position - suppressedPointerPos).sqrMagnitude >= 9f)
+                suppressTooltipsUntilPointerMove = false;
+        }
+
         private void ShowRoomTooltip(PointerEnterEvent evt, RoomSlotUI roomSlot)
         {
             if (gameTooltip == null || controller == null || controller.State == null)
                 return;
+
+            if (suppressTooltipsUntilPointerMove || suppressTooltipsFrames > 0 || IsExpeditionCinematicActive || IsAnyModalOpen())
+            {
+                HideTooltip();
+                return;
+            }
 
             // Bloquear tooltips interiores en modo navegación exterior
             if (cameraElevation > 0.15f || targetElevation > 0.5f)
@@ -246,6 +293,12 @@ namespace ShiftingWinds
         {
             if (gameTooltip == null || controller == null || controller.State == null)
                 return;
+
+            if (suppressTooltipsUntilPointerMove || suppressTooltipsFrames > 0 || IsExpeditionCinematicActive || IsAnyModalOpen())
+            {
+                HideTooltip();
+                return;
+            }
 
             isInteriorTooltipActive = false;
             GameState state = controller.State;

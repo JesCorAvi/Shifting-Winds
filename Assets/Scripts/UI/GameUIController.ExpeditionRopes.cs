@@ -23,9 +23,9 @@ namespace ShiftingWinds
 
         private ExpeditionRopePhase ropePhase = ExpeditionRopePhase.None;
         private float ropePhaseProgress = 0f;
-        private const float RopeDescentDuration = 2.2f;
-        private const float RopeAscentDuration = 2.2f;
-        private const float RopeRetractDuration = 0.5f;
+        private const float RopeDescentDuration = 1.65f;
+        private const float RopeAscentDuration = 1.65f;
+        private const float RopeRetractDuration = 0.45f;
 
         private const float DeckRopeY = 577f;
         private const float OffScreenRopeY = 1120f;
@@ -92,6 +92,10 @@ namespace ShiftingWinds
             {
                 return activeExpeditionRopeCrew.Contains(crew);
             }
+            if (IsExpeditionCinematicActive && ropePhase == ExpeditionRopePhase.RopesHanging)
+            {
+                return activeExpeditionRopeCrew.Contains(crew);
+            }
             return false;
         }
 
@@ -101,6 +105,9 @@ namespace ShiftingWinds
         /// </summary>
         public bool IsRopeAscentActive()
         {
+            if (IsExpeditionCinematicActive)
+                return true;
+
             if (ropePhase == ExpeditionRopePhase.Ascending || ropePhase == ExpeditionRopePhase.Retracting)
                 return true;
 
@@ -275,7 +282,7 @@ namespace ShiftingWinds
             bool isTraveling = state.Map != null && state.Map.Travel != null;
             if (wasTravelingLastFrame && !isTraveling && state.Map != null && state.Map.IsLanded)
             {
-                if (MapSystem.CanLoot(state) && !IsOpen(lootModal) && !IsOpen(eventModal))
+                if (MapSystem.CanLoot(state) && !IsOpen(lootModal) && !IsOpen(eventModal) && !IsExpeditionCinematicActive)
                 {
                     OpenLoot();
                 }
@@ -284,7 +291,7 @@ namespace ShiftingWinds
 
             // 2. Detección del fin o inicio externo de una expedición activa
             bool isExpeditionActive = state.Map != null && state.Map.Expedition != null;
-            if (wasExpeditionActiveLastFrame && !isExpeditionActive)
+            if (wasExpeditionActiveLastFrame && !isExpeditionActive && !IsExpeditionCinematicActive)
             {
                 if (cachedExpeditionLooters.Count > 0 && ropePhase != ExpeditionRopePhase.Ascending && ropePhase != ExpeditionRopePhase.Retracting)
                 {
@@ -345,6 +352,14 @@ namespace ShiftingWinds
                     }
                 }
 
+                // Fundido anticipado durante el tramo final del descenso para evitar el parpadeo en el barco
+                if (expeditionFadeOverlay != null && t >= 0.65f)
+                {
+                    float fadeT = Mathf.Clamp01((t - 0.65f) / 0.35f);
+                    Show(expeditionFadeOverlay);
+                    expeditionFadeOverlay.style.opacity = Mathf.SmoothStep(0f, 0.90f, fadeT);
+                }
+
                 if (t >= 1f)
                 {
                     // Desaparecen bajo la pantalla; las cuerdas se quedan colgando
@@ -359,6 +374,7 @@ namespace ShiftingWinds
                     }
                     ropePhase = ExpeditionRopePhase.RopesHanging;
                     ropePhaseProgress = 0f;
+                    BeginExpeditionCinematicFromDescent();
                 }
             }
             else if (ropePhase == ExpeditionRopePhase.Ascending)
@@ -426,6 +442,7 @@ namespace ShiftingWinds
                 {
                     ClearRopes();
                     cachedExpeditionLooters.Clear();
+                    SuppressTooltipsAfterModalReturn();
                     Refresh();
                 }
             }

@@ -150,10 +150,33 @@ namespace ShiftingWinds
             EventCategory category,
             bool ignoreCooldown = false)
         {
+            return SelectEventInternal(state, events, category, ignoreCooldown, false);
+        }
+
+        /// <summary>
+        /// Selección para expediciones a pie en superficie: excluye eventos marcados
+        /// para el casco/barquilla del dirigible o exclusivos de vuelo.
+        /// </summary>
+        public static EventDefinition SelectGroundEvent(
+            GameState state,
+            IReadOnlyList<EventDefinition> events,
+            EventCategory category,
+            bool ignoreCooldown = false)
+        {
+            return SelectEventInternal(state, events, category, ignoreCooldown, true);
+        }
+
+        private static EventDefinition SelectEventInternal(
+            GameState state,
+            IReadOnlyList<EventDefinition> events,
+            EventCategory category,
+            bool ignoreCooldown,
+            bool groundExpeditionOnly)
+        {
             if (state == null || state.IsGameOver || events == null || events.Count == 0)
                 return null;
 
-            List<EventDefinition> candidates = BuildCandidates(state, events, category, ignoreCooldown);
+            List<EventDefinition> candidates = BuildCandidates(state, events, category, ignoreCooldown, groundExpeditionOnly);
             if (candidates.Count == 0)
                 return null;
 
@@ -301,13 +324,17 @@ namespace ShiftingWinds
             GameState state,
             IReadOnlyList<EventDefinition> events,
             EventCategory category,
-            bool ignoreCooldown)
+            bool ignoreCooldown,
+            bool groundExpeditionOnly = false)
         {
             List<EventDefinition> candidates = new List<EventDefinition>();
 
             foreach (EventDefinition evt in events)
             {
                 if (evt == null || evt.category != category)
+                    continue;
+
+                if (groundExpeditionOnly && !IsEligibleForGroundExpedition(evt))
                     continue;
 
                 if (!IsEligible(state, evt, ignoreCooldown))
@@ -317,6 +344,21 @@ namespace ShiftingWinds
             }
 
             return candidates;
+        }
+
+        public static bool IsEligibleForGroundExpedition(EventDefinition evt)
+        {
+            if (evt == null || evt.isShipHullEvent)
+                return false;
+
+            if (evt.navigationState == EventNavigationStateRequirement.OnlyWhileFlying)
+                return false;
+
+            string desc = ((evt.descriptionEnglish ?? string.Empty) + " " + (evt.descriptionSpanish ?? string.Empty)).ToLowerInvariant();
+            if (desc.Contains("beneath the gondola") || desc.Contains("lower rigging") || desc.Contains("hull ribs"))
+                return false;
+
+            return true;
         }
 
         private static EventDefinition PickWeighted(List<EventDefinition> candidates, GameState state = null)

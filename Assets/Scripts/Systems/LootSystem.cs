@@ -105,5 +105,33 @@ namespace ShiftingWinds
                 }
             }
         }
+
+        public struct ExpeditionResourceDelta
+        {
+            public int Gained;
+            public int Spent;
+            public int Net;
+            public bool WasCapped;
+        }
+
+        public static ExpeditionResourceDelta ReconcileExpeditionResourceDelta(
+            int startAmount,
+            int endAmount,
+            int grossGained,
+            int grossSpent)
+        {
+            int actualNet = endAmount - startAmount;
+            int safeGained = Mathf.Max(0, grossGained);
+            int safeSpent = Mathf.Max(0, grossSpent);
+            int nominalNet = safeGained - safeSpent;
+            bool wasCapped = actualNet < nominalNet && endAmount > startAmount;
+            return new ExpeditionResourceDelta
+            {
+                Gained = safeGained,
+                Spent = safeSpent,
+                Net = actualNet,
+                WasCapped = wasCapped
+            };
+        }
     }
 }

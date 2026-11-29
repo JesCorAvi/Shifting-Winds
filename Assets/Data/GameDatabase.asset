@@ -236,3 +236,43 @@ MonoBehaviour:
   rivalFightIconSprite: {fileID: 0}
   friendSynergyIconSprite: {fileID: 0}
   windPredictionArrowSprite: {fileID: 0}
+  expeditionSplashEntries:
+  - biome: 0
+    sprites:
+    - {fileID: 2331208214908867779, guid: 3a350283269946349be0387012ba1eb3, type: 3}
+    - {fileID: -7805057095181979647, guid: d64588cfcdeb1da42b9353f757cb1fcb, type: 3}
+  - biome: 1
+    sprites:
+    - {fileID: -552306867610614409, guid: 2207c682f06719448b8de064654363a9, type: 3}
+  - biome: 2
+    sprites:
+    - {fileID: -4324009827127102304, guid: ec0180306ef12eb4e8370523a38a1326, type: 3}
+  - biome: 3
+    sprites:
+    - {fileID: -5670208635959205460, guid: 11f4477568d36cd43920f395781e7b1a, type: 3}
+  - biome: 4
+    sprites:
+    - {fileID: 8489561940268228151, guid: 71d153cf1f0099849a6fcea07806508b, type: 3}
+  - biome: 5
+    sprites:
+    - {fileID: 3777547652090576854, guid: 2f149f2138949484abb95f7d9c48ac85, type: 3}
+  - biome: 6
+    sprites:
+    - {fileID: 919523031983413188, guid: 092abeee03e0e6549b9d60beca8ce7b9, type: 3}
+    - {fileID: 8436290385223518647, guid: d7f46141b754c9a4e99e315584251861, type: 3}
+  - biome: 7
+    sprites:
+    - {fileID: 382910437922509690, guid: cbeaf98b767a1f449b4a93e3e7cc17bf, type: 3}
+  - biome: 8
+    sprites:
+    - {fileID: -4061303624989780132, guid: a066ad9a6ddc88c4286637d9899a8ac0, type: 3}
+  - biome: 9
+    sprites:
+    - {fileID: 3649061565696326996, guid: 408d70219b230214eb04995893cecde7, type: 3}
+  - biome: 11
+    sprites:
+    - {fileID: -6812255469674709557, guid: 785ee43a4621d894987a8b43758b095e, type: 3}
+  - biome: 10
+    sprites:
+    - {fileID: -6812255469674709557, guid: 785ee43a4621d894987a8b43758b095e, type: 3}
+  bunkerSplashSprite: {fileID: -6812255469674709557, guid: 785ee43a4621d894987a8b43758b095e, type: 3}

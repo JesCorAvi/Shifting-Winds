@@ -269,6 +269,8 @@ namespace ShiftingWinds
             root.Q<Button>("debug-event").clicked += controller.TriggerEventDebug;
             if (debugLanguageButton != null)
                 debugLanguageButton.clicked += ToggleLanguage;
+            if (debugExpIntroButton != null)
+                debugExpIntroButton.clicked += ToggleExpeditionIntroMode;
 
             if (zoomInBtn != null) zoomInBtn.clicked += () => AdjustZoom(0.12f);
             if (zoomOutBtn != null) zoomOutBtn.clicked += () => AdjustZoom(-0.12f);

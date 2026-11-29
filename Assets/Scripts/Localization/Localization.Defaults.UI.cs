@@ -555,6 +555,65 @@ namespace ShiftingWinds
             list.Add(E("ui.map.status.traveling_time", "Under way to {0} · ETA {1} ({2} turns).", "En camino a {0} · Llegada en {1} ({2} turnos)."));
             list.Add(E("ui.map.tooltip.in_flight_time", "In flight to {0}\nETA: {1} ({2} turns)", "En vuelo hacia {0}\nLlegada estimada en {1} ({2} turnos)"));
             list.Add(E("ui.map.tooltip.route_time", "{0} {1} ({2} · ~{3})", "{0} {1} ({2} · ~{3})"));
+
+            // Cinemática de Expedición
+            list.Add(E("ui.exp_cinematic.badge_arrival", "LANDFALL · ARRIVAL", "TIERRA · LLEGADA"));
+            list.Add(E("ui.exp_cinematic.badge_encounter", "EXPEDITION ENCOUNTER", "ENCUENTRO EN TIERRA"));
+            list.Add(E("ui.exp_cinematic.badge_danger", "DANGER ON THE GROUND", "PELIGRO EN TIERRA"));
+            list.Add(E("ui.exp_cinematic.badge_outcome", "OUTCOME", "DESENLACE"));
+            list.Add(E("ui.exp_cinematic.continue", "CONTINUE", "CONTINUAR"));
+            list.Add(E("ui.exp_cinematic.click_hint", "Click panel or press Space to continue", "Pulsa en el panel o Espacio para continuar"));
+            list.Add(E("ui.exp_cinematic.choice_hint", "Choose how the expedition party acts", "Elige cómo actuará la partida de expedición"));
+            list.Add(E("ui.exp_cinematic.summary_title", "EXPEDITION REPORT", "INFORME DE EXPEDICIÓN"));
+            list.Add(E("ui.exp_cinematic.summary_loot_heading", "SUPPLIES RECOVERED", "BOTÍN OBTENIDO"));
+            list.Add(E("ui.exp_cinematic.summary_party_heading", "EXPEDITION PARTY", "ESTADO DEL GRUPO"));
+            list.Add(E("ui.exp_cinematic.return_btn", "RETURN TO THE ZEPHYR", "VOLVER AL CÉFIRO"));
+            list.Add(E("ui.exp_cinematic.lookout_bonus_note", "Crow's Nest lookout spotted extra caches (+25%)", "El vigía localizó suministros adicionales (+25%)"));
+            list.Add(E("ui.exp_cinematic.node_replenished", "Site resources spared (+1 loot charge)", "Recursos preservados (+1 carga de saqueo)"));
+            list.Add(E("ui.exp_cinematic.fallen_short", "FALLEN", "CAÍDO"));
+            list.Add(E("ui.exp_cinematic.fallen_long", "Lost during the expedition", "Caído durante la expedición"));
+            list.Add(E("ui.exp_cinematic.unscathed", "Unscathed", "Ileso"));
+            list.Add(E("ui.exp_cinematic.injured", "Injured ({0} HP)", "Herido ({0} Salud)"));
+            list.Add(E("ui.exp_cinematic.unknown_place", "Uncharted Site", "Lugar Inexplorado"));
+            list.Add(E("ui.exp_cinematic.skip_hint", "Click or press Space to skip", "Pulsa o presiona Espacio para completar"));
+            list.Add(E("ui.exp_cinematic.req_trait", "Requires trait: {0}", "Requiere rasgo: {0}"));
+            list.Add(E("ui.exp_cinematic.req_stat", "Requires: {0} {1}+", "Requiere: {0} {1}+"));
+            list.Add(E("ui.exp_cinematic.req_food", "Requires: {0} Food", "Requiere: {0} Comida"));
+            list.Add(E("ui.exp_cinematic.req_materials", "Requires: {0} Materials", "Requiere: {0} Materiales"));
+            list.Add(E("ui.exp_cinematic.trait_unlocked", "Trait ready: {0} ({1})", "Rasgo listo: {0} ({1})"));
+            list.Add(E("ui.exp_cinematic.net_breakdown", "Gained {0} / Spent {1} = Net {2}", "Obtenido {0} / Gastado {1} = Neto {2}"));
+            list.Add(E("ui.exp_cinematic.net_capped", "Storage cap reached ({0})", "Tope de almacén alcanzado ({0})"));
+            list.Add(E("ui.exp_cinematic.net_exact", "Net applied to ship: {0}", "Neto aplicado al barco: {0}"));
+            list.Add(E("ui.loot.info_rich", "Charges: {0}/{1} · Risk: {2}% · Base haul: Food +{3} · Mat +{4}", "Cargas: {0}/{1} · Riesgo: {2}% · Botín base: Comida +{3} · Mat +{4}"));
+            list.Add(E("ui.loot.summary_title", "TACTICAL PARTY SUMMARY", "RESUMEN TÁCTICO DE LA PARTIDA"));
+            list.Add(E("ui.loot.summary_empty", "Select 1-{0} crew members to preview party stats, traits, and estimated haul.", "Selecciona entre 1 y {0} tripulantes para ver sus stats, rasgos y botín estimado."));
+            list.Add(E("ui.loot.summary_stats", "Crew: {0}/{1} · Max STR {2} · Max INT {3} · Min HP {4}% · Haul +{5} Food / +{6} Mat", "Grupo: {0}/{1} · FUE máx {2} · INT máx {3} · Salud mín {4}% · Botín +{5} Comida / +{6} Mat"));
+            list.Add(E("ui.loot.summary_traits", "Active traits: {0}", "Rasgos activos: {0}"));
+            list.Add(E("ui.loot.summary_no_traits", "Active traits: None", "Rasgos activos: Ninguno"));
+            list.Add(E("ui.loot.no_traits_chip", "No Traits", "Sin rasgos"));
+            list.Add(E("ui.loot.hp_label", "HP {0}%", "Salud {0}%"));
+            list.Add(E("ui.loot.trauma_label", "Trauma {0}%", "Trauma {0}%"));
+            list.Add(E("ui.loot.faith_low_label", "Faith {0}%", "Fe {0}%"));
+            list.Add(E("ui.loot.stat_str", "STR {0}", "FUE {0}"));
+            list.Add(E("ui.loot.stat_int", "INT {0}", "INT {0}"));
+            list.Add(E("ui.exp_cinematic.badge_trauma_short", "TR {0}", "TR {0}"));
+            list.Add(E("ui.exp_cinematic.badge_faith_short", "FA {0}", "FE {0}"));
+            list.Add(E("ui.exp_cinematic.pill_loot_food", "Haul: +{0} Food", "Botín: +{0} Comida"));
+            list.Add(E("ui.exp_cinematic.pill_loot_mats", "Haul: +{0} Materials", "Botín: +{0} Materiales"));
+            list.Add(E("ui.debug.exp_intro_a", "INTRO: A (MARCH)", "INTRO: A (MARCHA)"));
+            list.Add(E("ui.debug.exp_intro_b", "INTRO: B (SCATTER)", "INTRO: B (BATIDA)"));
+            list.Add(E("ui.exp_cinematic.explore_a", "EXPLORE THE AREA", "EXPLORAR EL SECTOR"));
+            list.Add(E("ui.exp_cinematic.explore_b", "SCAVENGE THE AREA", "REGISTRAR LA ZONA"));
+            list.Add(E("ui.exp_cinematic.intro_toggle_a", "Mode A: March", "Modo A: Marcha"));
+            list.Add(E("ui.exp_cinematic.intro_toggle_b", "Mode B: Batida", "Modo B: Batida"));
+            list.Add(E("ui.exp_cinematic.exploring_a_badge", "EXPLORING · MARCH", "EXPLORANDO · MARCHA"));
+            list.Add(E("ui.exp_cinematic.exploring_b_badge", "EXPLORING · FORAGE", "EXPLORANDO · BATIDA"));
+            list.Add(E("ui.exp_cinematic.exploring_a_title", "Venturing into {0}", "Adentrándose en {0}"));
+            list.Add(E("ui.exp_cinematic.exploring_b_title", "Sweeping {0}", "Registrando {0}"));
+            list.Add(E("ui.exp_cinematic.exploring_a_body", "The landing party adjusts their packs and pushes deeper into the terrain...", "La partida ajusta las mochilas y avanza hacia el interior del terreno..."));
+            list.Add(E("ui.exp_cinematic.exploring_b_body", "The scouts fan out across the perimeter, combing for supplies before anything spots them...", "Los exploradores se dispersan por el perímetro buscando suministros antes de ser vistos..."));
+            list.Add(E("ui.exp_cinematic.scavenge_search", "SEARCHING", "BUSCANDO"));
+            list.Add(E("ui.exp_cinematic.scavenge_found", "DISCOVERY", "HALLAZGO"));
         }
     }
 }
