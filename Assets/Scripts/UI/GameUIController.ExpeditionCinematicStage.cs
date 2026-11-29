@@ -62,8 +62,7 @@ namespace ShiftingWinds
             DamageShake,
             DeathFall,
             Celebrate,
-            ExploreMarch,
-            ExploreScatter
+            ExploreMarch
         }
 
         private VisualElement expeditionFadeOverlay;
@@ -96,7 +95,6 @@ namespace ShiftingWinds
         private VisualElement expeditionOptionsContainer;
         private VisualElement expeditionOutcomeEffectsBox;
         private VisualElement expeditionOutcomePills;
-        private Button expeditionIntroModeBtn;
         private Button expeditionContinueBtn;
 
         private VisualElement expeditionSummaryBackdrop;
@@ -174,7 +172,6 @@ namespace ShiftingWinds
             expeditionOptionsContainer = expeditionCinematicOverlay.Q<VisualElement>("expedition-options-container");
             expeditionOutcomeEffectsBox = expeditionCinematicOverlay.Q<VisualElement>("expedition-outcome-effects-box");
             expeditionOutcomePills = expeditionCinematicOverlay.Q<VisualElement>("expedition-outcome-pills");
-            expeditionIntroModeBtn = expeditionCinematicOverlay.Q<Button>("expedition-intro-mode-btn");
             expeditionContinueBtn = expeditionCinematicOverlay.Q<Button>("expedition-continue-btn");
 
             expeditionSummaryBackdrop = expeditionCinematicOverlay.Q<VisualElement>("expedition-summary-backdrop");
@@ -212,8 +209,6 @@ namespace ShiftingWinds
 
             expeditionCinematicOverlay.RegisterCallback<PointerMoveEvent>(OnCinematicPointerMove);
             expeditionChroniclePanel?.RegisterCallback<ClickEvent>(OnChroniclePanelClicked);
-            if (expeditionIntroModeBtn != null)
-                expeditionIntroModeBtn.clicked += ToggleExpeditionIntroMode;
             if (expeditionContinueBtn != null)
                 expeditionContinueBtn.clicked += AdvanceExpeditionCinematicStep;
             if (expeditionReturnBtn != null)

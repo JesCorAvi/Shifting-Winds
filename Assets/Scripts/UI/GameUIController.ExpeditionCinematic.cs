@@ -314,13 +314,9 @@ namespace ShiftingWinds
             Hide(expeditionOptionsScroll);
             Hide(expeditionOutcomeEffectsBox);
             Hide(expeditionContinueBtn);
-            Hide(expeditionIntroModeBtn);
             pendingContinueReveal = true;
             if (expeditionContinueBtn != null)
-            {
-                bool isModeB = GetActiveExpeditionIntroMode() == ExpeditionBiomeIntroMode.OptionB_ScatterAndForage;
-                expeditionContinueBtn.text = Localization.T(isModeB ? "ui.exp_cinematic.explore_b" : "ui.exp_cinematic.explore_a");
-            }
+                expeditionContinueBtn.text = Localization.T("ui.exp_cinematic.explore_a");
             if (expeditionNarrativeHint != null)
             {
                 Show(expeditionNarrativeHint);
@@ -362,7 +358,6 @@ namespace ShiftingWinds
                 expeditionNarrativeTitle.text = evt.GetTitle(pairA, pairB);
 
             Hide(expeditionContinueBtn);
-            Hide(expeditionIntroModeBtn);
             Hide(expeditionOutcomeEffectsBox);
 
             BuildCinematicEventOptions(evt, controller.State);
@@ -691,15 +686,6 @@ namespace ShiftingWinds
             {
                 pendingContinueReveal = false;
                 Show(expeditionContinueBtn);
-                if (cinematicPhase == ExpeditionCinematicPhase.VignetteArrival)
-                {
-                    Show(expeditionIntroModeBtn);
-                    RefreshExpeditionIntroModeButtons();
-                }
-                else
-                {
-                    Hide(expeditionIntroModeBtn);
-                }
                 if (expeditionNarrativeHint != null)
                 {
                     Show(expeditionNarrativeHint);
@@ -772,7 +758,8 @@ namespace ShiftingWinds
                 return;
 
             UpdateCinematicTopHud(cinematicNode, showDeltas: false);
-            RefreshExpeditionIntroModeButtons();
+            if (cinematicPhase == ExpeditionCinematicPhase.VignetteArrival && expeditionContinueBtn != null)
+                expeditionContinueBtn.text = Localization.T("ui.exp_cinematic.explore_a");
             if (cinematicPhase == ExpeditionCinematicPhase.VignetteSummary)
                 ShowSummaryVignette();
         }

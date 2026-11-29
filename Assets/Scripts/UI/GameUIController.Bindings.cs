@@ -311,7 +311,6 @@ namespace ShiftingWinds
             debugNote = root.Q<Label>("debug-note");
             debugClose = root.Q<Button>("debug-close");
             debugLanguageButton = root.Q<Button>("debug-language");
-            debugExpIntroButton = root.Q<Button>("debug-exp-intro");
 
             eventModal = root.Q<VisualElement>("event-modal");
             eventTitle = root.Q<Label>("event-title");

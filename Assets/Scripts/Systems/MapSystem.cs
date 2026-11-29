@@ -305,24 +305,7 @@ namespace ShiftingWinds
 
         public static void ReplenishNodes(GameState state, List<string> log)
         {
-            for (int i = 0; i < state.Map.Nodes.Count && i < state.MapNodes.Count; i++)
-            {
-                MapNodeDefinition definition = state.MapNodes[i];
-                MapNodeState nodeState = state.Map.Nodes[i];
-                if (definition == null || nodeState == null)
-                    continue;
-
-                int maxCharges = Mathf.Max(0, definition.EffectiveLootCharges);
-                if (maxCharges <= 0 || nodeState.LootCharges >= maxCharges)
-                    continue;
-
-                int replenish = definition.EffectiveReplenishTurns;
-                if (replenish > 0 && state.Turn - nodeState.LastLootTurn < replenish)
-                    continue;
-
-                nodeState.LootCharges = maxCharges;
-                log?.Add(Localization.T("log.node_replenished", Localization.MapNodeName(definition)));
-            }
+            // Una zona solo se puede lootear una vez; no se reponen cargas automáticamente.
         }
 
         /// <summary>
@@ -400,8 +383,8 @@ namespace ShiftingWinds
                     node.biome = template.biome;
                     node.lootFood = template.lootFood;
                     node.lootMaterials = template.lootMaterials;
-                    node.maxLootCharges = template.maxLootCharges;
-                    node.replenishTurns = template.replenishTurns;
+                    node.maxLootCharges = template.EffectiveLootCharges;
+                    node.replenishTurns = 0;
                     node.customExpeditionTurns = template.customExpeditionTurns;
                     node.icon = template.icon;
                     node.uniqueArtworkOverride = template.uniqueArtworkOverride;
@@ -416,8 +399,8 @@ namespace ShiftingWinds
                     node.description = Localization.BiomeDescription(rolledBiome);
                     node.lootFood = 0;
                     node.lootMaterials = 0;
-                    node.maxLootCharges = rolledBiome.defaultLootCharges;
-                    node.replenishTurns = rolledBiome.replenishTurns;
+                    node.maxLootCharges = rolledBiome.defaultLootCharges > 0 ? 1 : 0;
+                    node.replenishTurns = 0;
                     node.customExpeditionTurns = rolledBiome.defaultExpeditionTurns;
                     node.placeholderColor = rolledBiome.ambientColor;
                     node.icon = rolledBiome.mapPinIcon;

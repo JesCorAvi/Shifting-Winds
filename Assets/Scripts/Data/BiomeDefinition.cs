@@ -50,8 +50,8 @@ namespace ShiftingWinds
         [Header("Botín Base (Diseñadores)")]
         [Min(0)] public int defaultFood = 6;
         [Min(0)] public int defaultMaterials = 6;
-        [Min(1)] public int defaultLootCharges = 2;
-        [Min(1)] public int replenishTurns = 6;
+        [Min(0)] public int defaultLootCharges = 1;
+        [Min(0)] public int replenishTurns = 0;
 
         [Header("Expediciones y Peligro")]
         [Tooltip("Turnos que tardan los tripulantes en volver de una expedición de saqueo.")]

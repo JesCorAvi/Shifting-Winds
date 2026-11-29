@@ -341,7 +341,7 @@ namespace ShiftingWinds
             bool visited = state.Map.IsNodeVisited(index);
             bool isRevealed = IsNodeRevealed(state, index);
             int charges = MapSystem.GetLootCharges(state, index);
-            bool depleted = isRevealed && definition.maxLootCharges > 0 && charges <= 0;
+            bool depleted = isRevealed && definition.EffectiveLootCharges > 0 && charges <= 0;
 
             VisualElement node = new VisualElement();
             node.AddToClassList("map-node");
@@ -595,11 +595,12 @@ namespace ShiftingWinds
             mapNodeDesc.text = isRevealed ? Localization.MapNodeDescription(definition) : Localization.T("ui.map.unexplored_desc");
 
             int charges = MapSystem.GetLootCharges(state, displayIndex);
+            int maxCharges = definition.EffectiveLootCharges;
             string info;
             if (isRevealed)
             {
-                info = definition.maxLootCharges > 0
-                    ? Localization.T("ui.map.node_info", charges, definition.maxLootCharges, definition.lootFood, definition.lootMaterials)
+                info = maxCharges > 0
+                    ? Localization.T("ui.map.node_info", charges, maxCharges, definition.EffectiveFood, definition.EffectiveMaterials)
                     : Localization.T("ui.map.no_salvage");
             }
             else

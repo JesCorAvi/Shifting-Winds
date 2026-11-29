@@ -1060,25 +1060,6 @@
     align-items: center;
 }
 
-.btn.secondary.expedition-intro-mode-btn {
-    height: 34px;
-    padding: 0 12px;
-    margin-right: 8px;
-    font-size: 12.5px;
-    background-image: none;
-    background-color: rgba(20, 14, 10, 0.72);
-    border-width: 1px;
-    border-color: rgba(224, 176, 89, 0.48);
-    border-radius: 4px;
-    color: #e6d5b8;
-}
-
-.btn.secondary.expedition-intro-mode-btn:hover {
-    background-image: none;
-    background-color: rgba(48, 34, 21, 0.85);
-    border-color: #f0c05a;
-}
-
 .expedition-narrative-hint {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
     font-size: 13.5px;

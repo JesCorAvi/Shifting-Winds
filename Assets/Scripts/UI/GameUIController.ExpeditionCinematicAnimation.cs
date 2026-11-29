@@ -6,60 +6,33 @@ namespace ShiftingWinds
 {
     public partial class GameUIController
     {
-        private ExpeditionBiomeIntroMode activeExploreMode;
         private float exploreAnimTimer;
-        private float exploreAnimDuration = 1.55f;
+        private const float ExploreAnimDuration = 1.55f;
         private bool exploreSwappedBackdrop;
-        private bool exploreTriggeredForageBeat;
-        private bool exploreTriggeredFoundBeat;
-        private int exploreEstimatedFood;
-        private int exploreEstimatedMats;
 
         private void BeginExploreBiomeTransition()
         {
-            Hide(expeditionIntroModeBtn);
             Hide(expeditionContinueBtn);
             Hide(expeditionOptionsScroll);
             Hide(expeditionOutcomeEffectsBox);
 
             cinematicPhase = ExpeditionCinematicPhase.VignetteExploreTransition;
-            activeExploreMode = GetActiveExpeditionIntroMode();
             exploreAnimTimer = 0f;
             exploreSwappedBackdrop = false;
-            exploreTriggeredForageBeat = false;
-            exploreTriggeredFoundBeat = false;
-
-            GameState state = controller != null ? controller.State : null;
-            if (state != null && cinematicNode != null)
-            {
-                LootSystem.EstimateBaseLoot(
-                    cinematicNode,
-                    Mathf.Max(1, cinematicParty.Count),
-                    state.Config,
-                    out exploreEstimatedFood,
-                    out exploreEstimatedMats);
-            }
-            else
-            {
-                exploreEstimatedFood = 0;
-                exploreEstimatedMats = 0;
-            }
 
             string placeName = cinematicNode != null ? Localization.MapNodeName(cinematicNode) : string.Empty;
-            bool isModeB = activeExploreMode == ExpeditionBiomeIntroMode.OptionB_ScatterAndForage;
-            exploreAnimDuration = isModeB ? 2.15f : 1.55f;
-            splashZoomTarget = isModeB ? 1.06f : 1.09f;
+            splashZoomTarget = 1.09f;
 
             if (expeditionPhaseBadge != null)
             {
                 expeditionPhaseBadge.RemoveFromClassList("is-outcome");
-                expeditionPhaseBadge.text = Localization.T(isModeB ? "ui.exp_cinematic.exploring_b_badge" : "ui.exp_cinematic.exploring_a_badge");
+                expeditionPhaseBadge.text = Localization.T("ui.exp_cinematic.exploring_a_badge");
             }
             expeditionChroniclePanel?.RemoveFromClassList("is-outcome");
             if (expeditionNarrativeTitle != null)
-                expeditionNarrativeTitle.text = Localization.T(isModeB ? "ui.exp_cinematic.exploring_b_title" : "ui.exp_cinematic.exploring_a_title", placeName);
+                expeditionNarrativeTitle.text = Localization.T("ui.exp_cinematic.exploring_a_title", placeName);
             if (expeditionNarrativeBody != null)
-                expeditionNarrativeBody.text = Localization.T(isModeB ? "ui.exp_cinematic.exploring_b_body" : "ui.exp_cinematic.exploring_a_body");
+                expeditionNarrativeBody.text = Localization.T("ui.exp_cinematic.exploring_a_body");
             typewriterFullText = expeditionNarrativeBody != null ? expeditionNarrativeBody.text : string.Empty;
             typewriterComplete = true;
 
@@ -69,80 +42,22 @@ namespace ShiftingWinds
                 expeditionNarrativeHint.text = Localization.T("ui.exp_cinematic.skip_hint");
             }
 
-            ActorReactionKind kind = isModeB ? ActorReactionKind.ExploreScatter : ActorReactionKind.ExploreMarch;
-            Color searchColor = new Color(0.95f, 0.84f, 0.48f, 1f);
             for (int i = 0; i < cinematicActors.Count; i++)
             {
                 CinematicActorVisual av = cinematicActors[i];
                 if (av == null || av.Crew == null || !av.Crew.IsAlive || av.IsDeadDismissed)
                     continue;
 
-                av.Reaction = kind;
-                av.ReactDuration = exploreAnimDuration;
-                av.ReactTimer = exploreAnimDuration;
-
-                if (isModeB && i == 0 && av.FloatLabel != null)
-                {
-                    av.FloatLabel.text = Localization.T("ui.exp_cinematic.scavenge_search");
-                    av.FloatLabel.style.color = searchColor;
-                    av.FloatLabel.style.opacity = 1f;
-                    av.FloatTimer = 1.0f;
-                }
+                av.Reaction = ActorReactionKind.ExploreMarch;
+                av.ReactDuration = ExploreAnimDuration;
+                av.ReactTimer = ExploreAnimDuration;
             }
         }
 
         private void UpdateExploreTransition(float dt)
         {
             exploreAnimTimer += dt;
-            float p = Mathf.Clamp01(exploreAnimTimer / Mathf.Max(0.2f, exploreAnimDuration));
-
-            // En Opción B (Batida): mostrar hallazgos de suministros mientras registran el perímetro y alerta antes del evento
-            if (activeExploreMode == ExpeditionBiomeIntroMode.OptionB_ScatterAndForage)
-            {
-                if (!exploreTriggeredForageBeat && p >= 0.34f)
-                {
-                    exploreTriggeredForageBeat = true;
-                    Color lootCol = new Color(0.54f, 0.92f, 0.56f, 1f);
-                    int shown = 0;
-                    for (int i = 0; i < cinematicActors.Count; i++)
-                    {
-                        CinematicActorVisual av = cinematicActors[i];
-                        if (av == null || av.Crew == null || !av.Crew.IsAlive)
-                            continue;
-
-                        string msg = shown == 0 && exploreEstimatedFood > 0
-                            ? $"+{exploreEstimatedFood} {Localization.T("ui.food")}"
-                            : (exploreEstimatedMats > 0 ? $"+{exploreEstimatedMats} {Localization.T("ui.material")}" : string.Empty);
-
-                        if (!string.IsNullOrEmpty(msg) && av.FloatLabel != null)
-                        {
-                            av.FloatLabel.text = msg;
-                            av.FloatLabel.style.color = lootCol;
-                            av.FloatLabel.style.opacity = 1f;
-                            av.FloatTimer = 1.05f;
-                        }
-                        shown++;
-                    }
-                }
-
-                if (!exploreTriggeredFoundBeat && p >= 0.68f)
-                {
-                    exploreTriggeredFoundBeat = true;
-                    Color alertCol = new Color(0.98f, 0.80f, 0.36f, 1f);
-                    for (int i = 0; i < cinematicActors.Count; i++)
-                    {
-                        CinematicActorVisual av = cinematicActors[i];
-                        if (av != null && av.Crew != null && av.Crew.IsAlive && av.FloatLabel != null)
-                        {
-                            av.FloatLabel.text = Localization.T("ui.exp_cinematic.scavenge_found");
-                            av.FloatLabel.style.color = alertCol;
-                            av.FloatLabel.style.opacity = 1f;
-                            av.FloatTimer = 0.85f;
-                            break;
-                        }
-                    }
-                }
-            }
+            float p = Mathf.Clamp01(exploreAnimTimer / ExploreAnimDuration);
 
             Sprite biomeSplash = database != null ? database.ResolveExpeditionSplash(null, cinematicNode) : null;
             Sprite eventSplash = database != null ? database.ResolveExpeditionSplash(controller.PendingEvent, cinematicNode) : null;
@@ -547,35 +462,6 @@ namespace ShiftingWinds
                                 actorScale = Mathf.Lerp(1f, 0.76f, walkT);
                                 bodyOpacity = progress < 0.45f ? 1f : Mathf.Lerp(1f, 0f, Mathf.Clamp01((progress - 0.45f) / 0.45f));
                                 shadowOpacity = bodyOpacity * 0.85f;
-                                break;
-                            case ActorReactionKind.ExploreScatter:
-                                float scatterDir = Mathf.Abs(slotCenterOffset) > 0.05f ? Mathf.Sign(slotCenterOffset) : 1f;
-                                float scatterAmp = (slotCenterOffset * 58f) + (scatterDir * 16f);
-                                if (progress < 0.46f)
-                                {
-                                    float outT = Mathf.SmoothStep(0f, 1f, progress / 0.46f);
-                                    offsetX = scatterAmp * outT;
-                                    offsetY = -Mathf.Abs(Mathf.Sin(outT * Mathf.PI * 4f)) * 9f;
-                                    rot = Mathf.Sin(outT * Mathf.PI * 4f) * 5f;
-                                    actorScale = Mathf.Lerp(1f, 0.88f, outT);
-                                }
-                                else if (progress < 0.72f)
-                                {
-                                    float searchT = (progress - 0.46f) / 0.26f;
-                                    offsetX = scatterAmp;
-                                    offsetY = Mathf.Abs(Mathf.Sin(searchT * Mathf.PI * 2f)) * 5f;
-                                    rot = scatterDir * 9f * Mathf.Sin(searchT * Mathf.PI * 2f);
-                                    actorScale = 0.88f;
-                                }
-                                else
-                                {
-                                    float backT = Mathf.SmoothStep(0f, 1f, (progress - 0.72f) / 0.28f);
-                                    offsetX = Mathf.Lerp(scatterAmp, 0f, backT);
-                                    offsetY = -Mathf.Abs(Mathf.Sin(backT * Mathf.PI * 3f)) * 8f;
-                                    rot = Mathf.Sin(backT * Mathf.PI * 3f) * 4f;
-                                    actorScale = Mathf.Lerp(0.88f, 1f, backT);
-                                }
-                                shadowOpacity = 0.88f;
                                 break;
                             case ActorReactionKind.DeathFall:
                                 float fallEase = Mathf.SmoothStep(0f, 1f, progress);

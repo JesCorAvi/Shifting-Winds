@@ -2,12 +2,6 @@ using UnityEngine;
 
 namespace ShiftingWinds
 {
-    public enum ExpeditionBiomeIntroMode
-    {
-        OptionA_MarchIntoBiome = 0,
-        OptionB_ScatterAndForage = 1
-    }
-
     /// <summary>
     /// Valores de arranque y constantes de balance del prototipo.
     /// Todos los números viven aquí para poder iterar sin tocar los sistemas.
@@ -196,7 +190,6 @@ namespace ShiftingWinds
         public float affinityPessimistPenalty = 1f;
 
         [Header("Vientos, viajes y saqueo (Fase 3)")]
-        public ExpeditionBiomeIntroMode expeditionIntroMode = ExpeditionBiomeIntroMode.OptionA_MarchIntoBiome;
         [Min(1)] public int windCycleTurns = 3;
         [Tooltip("Duración en segundos reales por cada turno de expedición en tierra a velocidad normal (1x).")]
         [Min(5f)] public float expeditionSecondsPerTurn = 25f;

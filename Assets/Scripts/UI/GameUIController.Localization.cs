@@ -172,7 +172,6 @@ namespace ShiftingWinds
             SetButtonText("debug-event", "ui.debug.event");
             if (debugLanguageButton != null)
                 debugLanguageButton.text = Localization.T("ui.debug.language", Localization.LanguageLabel(Localization.CurrentLanguage));
-            RefreshExpeditionIntroModeButtons();
             if (debugNote != null) debugNote.text = Localization.T("ui.debug.note");
 
             if (gameOverTitle != null) gameOverTitle.text = Localization.T("ui.gameover.title");

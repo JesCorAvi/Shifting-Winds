@@ -27,61 +27,61 @@ namespace ShiftingWinds
             list.Add(CreateBiome("forest", "Bosque", BiomeCategory.Forest,
                 "Árboles de madera resistente y fauna menor. Recursos básicos equilibrados.",
                 new Color(0.22f, 0.45f, 0.28f, 1f), new Color(0.12f, 0.28f, 0.16f, 1f),
-                food: 6, materials: 6, charges: 2, replenish: 5, expeditionTurns: 1, danger: 0.35f,
+                food: 6, materials: 6, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.35f,
                 trait: TraitId.Naturalista));
 
             list.Add(CreateBiome("dense_forest", "Bosque Denso", BiomeCategory.DenseForest,
                 "Vegetación salvaje y densa niebla. Abundante alimento silvestre pero riesgo elevado.",
                 new Color(0.14f, 0.35f, 0.20f, 1f), new Color(0.08f, 0.20f, 0.12f, 1f),
-                food: 11, materials: 4, charges: 2, replenish: 6, expeditionTurns: 2, danger: 0.55f,
+                food: 11, materials: 4, charges: 1, replenish: 0, expeditionTurns: 2, danger: 0.55f,
                 trait: TraitId.Naturalista));
 
             list.Add(CreateBiome("ruined_city", "Ciudad Abandonada", BiomeCategory.RuinedCity,
                 "Rascacielos derruidos y autopistas colapsadas. El mayor yacimiento de materiales y chatarra.",
                 new Color(0.40f, 0.38f, 0.42f, 1f), new Color(0.22f, 0.20f, 0.24f, 1f),
-                food: 2, materials: 14, charges: 3, replenish: 7, expeditionTurns: 2, danger: 0.70f,
+                food: 2, materials: 14, charges: 1, replenish: 0, expeditionTurns: 2, danger: 0.70f,
                 trait: TraitId.Manitas));
 
             list.Add(CreateBiome("small_town", "Pueblo Pequeño", BiomeCategory.SmallTown,
                 "Casas bajas enterradas en polvo. Puede haber provisiones y supervivientes.",
                 new Color(0.48f, 0.40f, 0.32f, 1f), new Color(0.28f, 0.22f, 0.18f, 1f),
-                food: 7, materials: 7, charges: 2, replenish: 5, expeditionTurns: 1, danger: 0.40f,
+                food: 7, materials: 7, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.40f,
                 trait: TraitId.Extrovertido));
 
             list.Add(CreateBiome("nomad_settlement", "Asentamiento Nómada", BiomeCategory.NomadSettlement,
                 "Tiendas y convoyes improvisados. Gran lugar para trueques y reclutamiento.",
                 new Color(0.52f, 0.44f, 0.28f, 1f), new Color(0.30f, 0.24f, 0.14f, 1f),
-                food: 8, materials: 5, charges: 2, replenish: 6, expeditionTurns: 1, danger: 0.30f,
+                food: 8, materials: 5, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.30f,
                 trait: TraitId.Optimista));
 
             list.Add(CreateBiome("desert", "Desierto", BiomeCategory.Desert,
                 "Dunas eternas azotadas por tormentas de arena. Sin comida, pero con restos de naves caídas.",
                 new Color(0.58f, 0.46f, 0.25f, 1f), new Color(0.36f, 0.28f, 0.12f, 1f),
-                food: 0, materials: 9, charges: 2, replenish: 6, expeditionTurns: 1, danger: 0.65f,
+                food: 0, materials: 9, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.65f,
                 trait: TraitId.Gymrat));
 
             list.Add(CreateBiome("ocean", "Océano", BiomeCategory.Ocean,
                 "Aguas profundas e inhóspitas. Corrientes de viento muy rápidas pero sin botín terrestre.",
                 new Color(0.20f, 0.36f, 0.55f, 1f), new Color(0.10f, 0.20f, 0.35f, 1f),
-                food: 1, materials: 1, charges: 1, replenish: 4, expeditionTurns: 1, danger: 0.45f,
+                food: 1, materials: 1, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.45f,
                 trait: TraitId.Manitas));
 
             list.Add(CreateBiome("farm", "Granja", BiomeCategory.Farm,
                 "Antiguos silos y campos secos que aún conservan semillas y grano conservado.",
                 new Color(0.50f, 0.48f, 0.22f, 1f), new Color(0.28f, 0.26f, 0.10f, 1f),
-                food: 14, materials: 2, charges: 3, replenish: 6, expeditionTurns: 1, danger: 0.25f,
+                food: 14, materials: 2, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.25f,
                 trait: TraitId.Naturalista));
 
             list.Add(CreateBiome("theme_park", "Parque de Atracciones", BiomeCategory.ThemePark,
                 "Atracciones oxidadas y norias colapsadas. Un lugar surrealista que eleva la moral o despierta nostalgia.",
                 new Color(0.48f, 0.25f, 0.42f, 1f), new Color(0.28f, 0.12f, 0.24f, 1f),
-                food: 4, materials: 8, charges: 2, replenish: 7, expeditionTurns: 2, danger: 0.50f,
+                food: 4, materials: 8, charges: 1, replenish: 0, expeditionTurns: 2, danger: 0.50f,
                 trait: TraitId.Optimista));
 
             list.Add(CreateBiome("church", "Iglesia Abandonada", BiomeCategory.AbandonedChurch,
                 "Templo en ruinas con vidrieras rotas. Atmósfera solemne que disipa el trauma.",
                 new Color(0.38f, 0.34f, 0.46f, 1f), new Color(0.20f, 0.18f, 0.28f, 1f),
-                food: 1, materials: 5, charges: 2, replenish: 7, expeditionTurns: 1, danger: 0.30f,
+                food: 1, materials: 5, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.30f,
                 trait: TraitId.Optimista));
 
             return list;

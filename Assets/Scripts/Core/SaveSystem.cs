@@ -639,9 +639,12 @@ namespace ShiftingWinds
                         for (int i = 0; i < data.map.nodeStates.Count; i++)
                         {
                             SavedNodeStateData sns = data.map.nodeStates[i];
+                            int maxNodeCharges = i < state.MapNodes.Count && state.MapNodes[i] != null
+                                ? state.MapNodes[i].EffectiveLootCharges
+                                : 1;
                             state.Map.Nodes.Add(new MapNodeState
                             {
-                                LootCharges = sns.lootCharges,
+                                LootCharges = Mathf.Clamp(sns.lootCharges, 0, maxNodeCharges),
                                 LastLootTurn = sns.lastLootTurn,
                                 IsDiscovered = sns.isDiscovered,
                                 IsVisited = sns.isVisited || (i == state.Map.CurrentNodeIndex)

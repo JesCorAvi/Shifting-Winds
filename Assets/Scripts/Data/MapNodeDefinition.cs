@@ -35,16 +35,23 @@ namespace ShiftingWinds
         [Tooltip("Si es > 0, anula el botín del bioma. Si es 0, usa el del bioma.")]
         [Min(0)] public int lootFood;
         [Min(0)] public int lootMaterials;
-        [Min(0)] public int maxLootCharges = 2;
-        [Tooltip("Turnos sin saquear antes de recuperar todas las cargas.")]
-        [Min(0)] public int replenishTurns = 6;
+        [Min(0)] public int maxLootCharges = 1;
+        [Tooltip("Turnos sin saquear antes de recuperar cargas (0 = sin reposición, saqueo único).")]
+        [Min(0)] public int replenishTurns = 0;
         [Tooltip("Turnos de expedición específicos. Si es 0, toma el del bioma.")]
         [Min(0)] public int customExpeditionTurns = 0;
 
         public int EffectiveFood => lootFood > 0 || biome == null ? lootFood : biome.defaultFood;
         public int EffectiveMaterials => lootMaterials > 0 || biome == null ? lootMaterials : biome.defaultMaterials;
-        public int EffectiveLootCharges => maxLootCharges > 0 || biome == null ? maxLootCharges : biome.defaultLootCharges;
-        public int EffectiveReplenishTurns => replenishTurns > 0 || biome == null ? replenishTurns : biome.replenishTurns;
+        public int EffectiveLootCharges
+        {
+            get
+            {
+                int raw = maxLootCharges > 0 || biome == null ? maxLootCharges : biome.defaultLootCharges;
+                return raw > 0 ? 1 : 0;
+            }
+        }
+        public int EffectiveReplenishTurns => 0;
         public int EffectiveExpeditionTurns => customExpeditionTurns > 0 ? customExpeditionTurns : (biome != null ? biome.defaultExpeditionTurns : 1);
         public Sprite EffectiveIcon => icon != null ? icon : (biome != null ? biome.mapPinIcon : null);
         public Color EffectiveColor => placeholderColor.a > 0.05f ? placeholderColor : (biome != null ? biome.ambientColor : Color.gray);

@@ -27,7 +27,7 @@ MonoBehaviour:
   defaultFood: 0
   defaultMaterials: 0
   defaultLootCharges: 0
-  replenishTurns: 1
+  replenishTurns: 0
   defaultExpeditionTurns: 1
   dangerChance: 0
   favoredTrait: 7

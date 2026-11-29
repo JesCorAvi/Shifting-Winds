@@ -457,7 +457,6 @@
                     <ui:Button name="debug-defeat" text="FORCE DEFEAT" class="btn secondary debug-button" />
                     <ui:Button name="debug-event" text="TRIGGER EVENT" class="btn secondary debug-button" />
                     <ui:Button name="debug-language" text="LANGUAGE: ENGLISH" class="btn secondary debug-button" />
-                    <ui:Button name="debug-exp-intro" text="INTRO: A (MARCH)" class="btn secondary debug-button" />
                 </ui:VisualElement>
                 <ui:Label name="debug-note" text="Test shortcuts. F1 or ESC to close." class="debug-note" />
             </ui:VisualElement>
@@ -1163,7 +1162,6 @@
                     <ui:VisualElement class="expedition-chronicle-footer">
                         <ui:Label name="expedition-narrative-hint" text="Pulsa en el panel o Espacio para continuar" class="expedition-narrative-hint" picking-mode="Ignore" />
                         <ui:VisualElement class="expedition-footer-actions">
-                            <ui:Button name="expedition-intro-mode-btn" text="MODE: A" class="btn secondary expedition-intro-mode-btn hidden" />
                             <ui:Button name="expedition-continue-btn" text="CONTINUAR" class="btn primary expedition-continue-btn" />
                         </ui:VisualElement>
                     </ui:VisualElement>

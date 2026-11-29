@@ -600,20 +600,10 @@ namespace ShiftingWinds
             list.Add(E("ui.exp_cinematic.badge_faith_short", "FA {0}", "FE {0}"));
             list.Add(E("ui.exp_cinematic.pill_loot_food", "Haul: +{0} Food", "Botín: +{0} Comida"));
             list.Add(E("ui.exp_cinematic.pill_loot_mats", "Haul: +{0} Materials", "Botín: +{0} Materiales"));
-            list.Add(E("ui.debug.exp_intro_a", "INTRO: A (MARCH)", "INTRO: A (MARCHA)"));
-            list.Add(E("ui.debug.exp_intro_b", "INTRO: B (SCATTER)", "INTRO: B (BATIDA)"));
             list.Add(E("ui.exp_cinematic.explore_a", "EXPLORE THE AREA", "EXPLORAR EL SECTOR"));
-            list.Add(E("ui.exp_cinematic.explore_b", "SCAVENGE THE AREA", "REGISTRAR LA ZONA"));
-            list.Add(E("ui.exp_cinematic.intro_toggle_a", "Mode A: March", "Modo A: Marcha"));
-            list.Add(E("ui.exp_cinematic.intro_toggle_b", "Mode B: Batida", "Modo B: Batida"));
             list.Add(E("ui.exp_cinematic.exploring_a_badge", "EXPLORING · MARCH", "EXPLORANDO · MARCHA"));
-            list.Add(E("ui.exp_cinematic.exploring_b_badge", "EXPLORING · FORAGE", "EXPLORANDO · BATIDA"));
             list.Add(E("ui.exp_cinematic.exploring_a_title", "Venturing into {0}", "Adentrándose en {0}"));
-            list.Add(E("ui.exp_cinematic.exploring_b_title", "Sweeping {0}", "Registrando {0}"));
             list.Add(E("ui.exp_cinematic.exploring_a_body", "The landing party adjusts their packs and pushes deeper into the terrain...", "La partida ajusta las mochilas y avanza hacia el interior del terreno..."));
-            list.Add(E("ui.exp_cinematic.exploring_b_body", "The scouts fan out across the perimeter, combing for supplies before anything spots them...", "Los exploradores se dispersan por el perímetro buscando suministros antes de ser vistos..."));
-            list.Add(E("ui.exp_cinematic.scavenge_search", "SEARCHING", "BUSCANDO"));
-            list.Add(E("ui.exp_cinematic.scavenge_found", "DISCOVERY", "HALLAZGO"));
         }
     }
 }
