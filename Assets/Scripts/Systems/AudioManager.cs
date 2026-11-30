@@ -30,6 +30,7 @@ namespace ShiftingWinds
         private MusicTrack currentMusicTrack = MusicTrack.None;
         private MusicTrack targetMusicTrack = MusicTrack.None;
         private float musicFade = 1f;
+        private float savedGameplayPlaybackTime = 0f;
 
         private float masterVolume = 0.8f;
         private float musicVolume = 0.7f;
@@ -139,12 +140,17 @@ namespace ShiftingWinds
                 musicFade = Mathf.MoveTowards(musicFade, 0f, Time.unscaledDeltaTime * 2.2f);
                 if (musicFade <= 0.001f)
                 {
+                    if (currentMusicTrack == MusicTrack.Gameplay && musicSource.clip != null && musicSource.isPlaying)
+                        savedGameplayPlaybackTime = musicSource.time;
+
                     currentMusicTrack = targetMusicTrack;
                     AudioClip nextClip = GetClipForTrack(currentMusicTrack);
                     if (nextClip != null)
                     {
                         musicSource.clip = nextClip;
                         musicSource.Play();
+                        if (currentMusicTrack == MusicTrack.Gameplay && savedGameplayPlaybackTime > 0f)
+                            musicSource.time = Mathf.Clamp(savedGameplayPlaybackTime, 0f, Mathf.Max(0f, nextClip.length - 0.05f));
                     }
                     else
                     {
