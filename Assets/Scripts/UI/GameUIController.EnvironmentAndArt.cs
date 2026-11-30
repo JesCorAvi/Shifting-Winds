@@ -259,10 +259,11 @@ namespace ShiftingWinds
             if (state.Map.WindShiftOccurredThisTurn)
             {
                 state.Map.WindShiftOccurredThisTurn = false;
+                WindPatternDefinition activePattern = WindSystem.GetActivePattern(state);
                 if (windShiftName != null)
-                    windShiftName.text = state.Map.LastShiftPatternName;
+                    windShiftName.text = activePattern != null ? Localization.WindPatternName(activePattern) : state.Map.LastShiftPatternName;
                 if (windShiftDesc != null)
-                    windShiftDesc.text = state.Map.LastShiftSubtitle;
+                    windShiftDesc.text = activePattern != null ? Localization.WindPatternSubtitle(activePattern) : state.Map.LastShiftSubtitle;
 
                 Show(windShiftModal);
             }

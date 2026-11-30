@@ -436,6 +436,111 @@ TextField {
     border-radius: 0;
 }
 
+.first-lang-backdrop {
+    background-color: rgb(6, 5, 4);
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.65s;
+    transition-timing-function: ease-out;
+}
+
+.first-lang-backdrop.fade-out {
+    opacity: 0;
+}
+
+.first-lang-panel {
+    width: 620px;
+    padding: 30px 34px;
+    align-items: center;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.first-lang-title {
+    font-size: 24px;
+    -unity-text-align: middle-center;
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+.first-lang-subtitle {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 15px;
+    color: var(--ink-soft);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-bottom: 20px;
+}
+
+.first-lang-cards {
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.first-lang-card {
+    width: 240px;
+    padding: 18px 16px;
+    margin-left: 10px;
+    margin-right: 10px;
+    align-items: center;
+    background-color: #e6d3ad;
+    border-width: 2px;
+    border-color: #4a3524;
+    border-radius: 6px;
+}
+
+.first-lang-card:hover {
+    background-color: #efe0bf;
+    border-color: #2f2014;
+}
+
+.first-lang-card.selected {
+    background-color: #f3e6c8;
+    border-width: 3px;
+    border-color: #8c5215;
+}
+
+.first-lang-flag {
+    width: 120px;
+    height: 80px;
+    margin-bottom: 12px;
+    border-width: 2px;
+    border-color: #2f2014;
+    border-radius: 3px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.first-lang-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 2px;
+}
+
+.first-lang-hint {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 13px;
+    color: var(--ink-muted);
+}
+
+.first-lang-selection-note {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 13px;
+    color: #7a4515;
+    margin-bottom: 14px;
+    -unity-text-align: middle-center;
+}
+
+.first-lang-confirm-btn {
+    width: 300px;
+    height: 42px;
+    font-size: 15px;
+}
+
 .settings-group {
     border-bottom-color: rgba(58, 40, 24, 0.25);
 }
@@ -669,6 +774,26 @@ TextField {
     color: var(--wax-red);
 }
 
+.chip-rate {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-left: 5px;
+    padding: 0;
+}
+
+.chip-rate.rate-pos {
+    color: var(--forest-green);
+}
+
+.chip-rate.rate-neg {
+    color: var(--wax-red);
+}
+
+.chip-rate.rate-warn {
+    color: var(--amber-warn);
+}
+
 .icon-pill-btn {
     -unity-slice-scale: 0.50px;
     border-width: 0;
@@ -882,49 +1007,66 @@ TextField {
 
 /* --- Tooltip Universal del Barco --- */
 .game-tooltip {
+    width: 340px;
+    max-width: 360px;
     background-color: transparent;
     background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
     border-width: 0;
     border-radius: 0;
-    padding: 14px 16px;
+    padding: 16px 18px;
 }
 
 .tooltip-title {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
     font-size: 16px;
     color: var(--ink);
+    white-space: normal;
+    flex-shrink: 1;
 }
 
 .tooltip-tag {
     background-color: #362216;
     color: #f7ebd2;
     border-radius: 2px;
+    flex-shrink: 0;
+    margin-left: 6px;
 }
 
 .tooltip-desc {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
     font-size: 13px;
     color: var(--ink-soft);
+    white-space: normal;
 }
 
 .tooltip-divider {
     background-color: rgba(58, 40, 24, 0.30);
 }
 
+.tooltip-row {
+    align-items: flex-start;
+}
+
 .tooltip-row-label {
     color: var(--ink-muted);
     font-size: 11px;
+    flex-shrink: 0;
+    margin-right: 10px;
 }
 
 .tooltip-row-value {
     color: var(--forest-green);
     font-size: 11px;
+    white-space: normal;
+    flex-shrink: 1;
+    -unity-text-align: upper-right;
 }
 
 .tooltip-hint {
     color: #7d4716;
     -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
     font-size: 11px;
+    white-space: normal;
 }
 
 /* --- Dock Inferior: Tripulación, Inspector, Zoom y Reloj --- */
@@ -1009,6 +1151,13 @@ TextField {
 
 .inspector-header {
     border-bottom-color: rgba(58, 40, 24, 0.28);
+}
+
+#inspector-portrait-box {
+    width: 76px;
+    height: 76px;
+    margin-right: 12px;
+    flex-shrink: 0;
 }
 
 .inspector-title {
@@ -1771,27 +1920,163 @@ TextField {
     color: var(--ink-soft);
 }
 
+.game-over-panel {
+    width: 720px;
+    height: auto;
+    padding: 28px 34px;
+    align-items: center;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.game-over-eyebrow {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+}
+
 .game-over-title {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
-    font-size: 38px;
+    font-size: 36px;
     color: var(--wax-red);
+    margin-top: 0;
+    margin-bottom: 4px;
+}
+
+.game-over-turns {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 15px;
+    color: var(--ink-muted);
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.game-over-reason-box {
+    width: 100%;
+    background-color: rgba(138, 38, 32, 0.08);
+    border-width: 1.5px;
+    border-color: rgba(138, 38, 32, 0.45);
+    border-radius: 4px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
 }
 
 .game-over-reason {
+    width: 100%;
     -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
-    font-size: 18px;
+    font-size: 16px;
     color: var(--ink);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-top: 0;
 }
 
-.game-over-turns,
-.game-over-stats,
-.game-over-record {
-    color: var(--ink-soft);
+.game-over-hero-row {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 16px;
 }
 
-.game-over-summary-title,
+.game-over-hero-card {
+    width: 48.5%;
+    background-color: #e6d3ad;
+    border-width: 1.5px;
+    border-color: #4a3524;
+    border-radius: 5px;
+    padding: 12px 14px;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-over-hero-label {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.game-over-hero-value {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 28px;
+    color: var(--ink);
+    margin-top: 0;
+}
+
 .game-over-score {
     color: #7a4515;
+    font-size: 28px;
+    margin-top: 0;
+}
+
+.game-over-record {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+}
+
+.game-over-record.is-new-best {
+    color: var(--forest-green);
+}
+
+.game-over-summary-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    color: #7a4515;
+    letter-spacing: 1.5px;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.game-over-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.game-over-stat-card {
+    width: 32%;
+    background-color: #ead9b7;
+    border-width: 1px;
+    border-color: rgba(74, 53, 36, 0.5);
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+
+.game-over-stat-lbl {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.game-over-stat-val {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 15px;
+    color: var(--ink);
+    margin-top: 2px;
+}
+
+.game-over-actions {
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+}
+
+.game-over-btn {
+    width: 210px;
+    height: 40px;
+    margin-left: 8px;
+    margin-right: 8px;
 }
 
 .wind-shift-overlay {
@@ -1877,6 +2162,44 @@ TextField {
 .embark-traits-hint,
 .color-picker-rgb-label {
     color: var(--ink-muted);
+}
+
+.embark-traits-grid {
+    min-height: 108px;
+    padding: 6px 4px;
+    margin-bottom: 14px;
+}
+
+.embark-trait-chip {
+    padding: 7px 14px;
+    margin: 4px;
+    font-size: 13px;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+.crew-traits-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+.crew-trait-chip {
+    background-color: #e6d3ad;
+    border-width: 1px;
+    border-color: #5c432d;
+    border-radius: 3px;
+    padding: 2px 8px;
+    margin-right: 5px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+.crew-trait-chip:hover {
+    background-color: #f3e6c8;
+    border-color: #2f2014;
 }
 
 .char-editor-section-header {

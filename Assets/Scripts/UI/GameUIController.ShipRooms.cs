@@ -250,6 +250,9 @@ namespace ShiftingWinds
             }
 
             isInteriorTooltipActive = true;
+            SetTooltipStatRowsVisible(true);
+            if (tooltipLblEffect != null) tooltipLblEffect.text = Localization.T("ui.tooltip.lbl_effect");
+            if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_crew");
             GameState state = controller.State;
             RoomState room = roomSlot.CurrentRoom;
 
@@ -301,6 +304,9 @@ namespace ShiftingWinds
             }
 
             isInteriorTooltipActive = false;
+            SetTooltipStatRowsVisible(true);
+            if (tooltipLblEffect != null) tooltipLblEffect.text = Localization.T("ui.tooltip.lbl_effect");
+            if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_crew");
             GameState state = controller.State;
             if (extIndex < 0 || extIndex >= state.ExteriorStations.Count)
                 return;
@@ -359,6 +365,31 @@ namespace ShiftingWinds
             PositionTooltip(evt.position);
         }
 
+        private void ShowTraitTooltip(PointerEnterEvent evt, TraitDefinition trait)
+        {
+            if (gameTooltip == null || trait == null)
+                return;
+
+            isInteriorTooltipActive = false;
+            SetTooltipStatRowsVisible(false);
+
+            if (tooltipIcon != null) tooltipIcon.text = string.Empty;
+            if (tooltipTitle != null) tooltipTitle.text = Localization.TraitName(trait).ToUpperInvariant();
+            if (tooltipTag != null) tooltipTag.text = Localization.T("ui.tooltip.tag.trait");
+            if (tooltipDesc != null) tooltipDesc.text = Localization.TraitDescription(trait);
+            if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.trait_hint");
+
+            gameTooltip.RemoveFromClassList("hidden");
+            PositionTooltip(evt.position);
+        }
+
+        private void SetTooltipStatRowsVisible(bool visible)
+        {
+            DisplayStyle ds = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            if (tooltipEffect?.parent != null) tooltipEffect.parent.style.display = ds;
+            if (tooltipCrew?.parent != null) tooltipCrew.parent.style.display = ds;
+        }
+
         private void MoveTooltip(PointerMoveEvent evt)
         {
             PositionTooltip(evt.position);
@@ -376,7 +407,7 @@ namespace ShiftingWinds
             if (gameTooltip == null || root == null)
                 return;
 
-            float tooltipWidth = gameTooltip.resolvedStyle.width > 0 ? gameTooltip.resolvedStyle.width : 290f;
+            float tooltipWidth = gameTooltip.resolvedStyle.width > 0 ? gameTooltip.resolvedStyle.width : 340f;
             float tooltipHeight = gameTooltip.resolvedStyle.height > 0 ? gameTooltip.resolvedStyle.height : 175f;
             float screenWidth = root.resolvedStyle.width > 0 ? root.resolvedStyle.width : 1920f;
             float screenHeight = root.resolvedStyle.height > 0 ? root.resolvedStyle.height : 1080f;

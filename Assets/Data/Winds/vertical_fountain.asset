@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: vertical_fountain
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.WindPatternDefinition
   patternId: vertical_fountain
-  patternName: "Patr\xF3n IV: Convecci\xF3n Sim\xE9trica"
+  patternName: "Convecci\xF3n Sim\xE9trica"
   dramaticSubtitle: "Frente t\xE9rmico que bifurca las corrientes entre el cenit
     y el nadir de la regi\xF3n."
   visualWindAngle: 90

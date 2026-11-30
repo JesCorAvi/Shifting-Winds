@@ -6,7 +6,7 @@ namespace ShiftingWinds
 {
     public partial class GameUIController
     {
-        private const float deckWalkBaselineOffsetY = 0f;
+        private const float deckWalkBaselineOffsetY = 14f;
 
         [Header("Crew Visual Integration")]
         [SerializeField] private float crewWalkBobAmplitude = 2.4f;

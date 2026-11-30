@@ -23,14 +23,30 @@ namespace ShiftingWinds
         private Button helpCloseBottom;
 
         private VisualElement gameOverModal;
+        private Label gameOverEyebrow;
         private Label gameOverTitle;
         private Label gameOverReason;
         private Label gameOverTurns;
+        private Label gameOverDaysLabel;
+        private Label gameOverDaysValue;
+        private Label gameOverScoreLabel;
         private Label gameOverSummaryTitle;
-        private Label gameOverStats;
         private Label gameOverScore;
         private Label gameOverRecord;
+        private Label gameOverStatNodesLbl;
+        private Label gameOverStatNodesVal;
+        private Label gameOverStatEventsLbl;
+        private Label gameOverStatEventsVal;
+        private Label gameOverStatLootLbl;
+        private Label gameOverStatLootVal;
+        private Label gameOverStatRecruitedLbl;
+        private Label gameOverStatRecruitedVal;
+        private Label gameOverStatLostLbl;
+        private Label gameOverStatLostVal;
+        private Label gameOverStatPressureLbl;
+        private Label gameOverStatPressureVal;
         private Button restartButton;
+        private Button gameOverMenuButton;
 
         // Log Toast & Drawer
         private VisualElement logToast;
@@ -87,7 +103,10 @@ namespace ShiftingWinds
                 Hide(eventModal);
                 Show(gameOverModal);
                 gameOverReason.text = state.GameOverReason;
-                gameOverTurns.text = Localization.T("ui.gameover.turns", Mathf.Max(0, state.Turn - 1));
+                if (gameOverTurns != null)
+                    gameOverTurns.text = Localization.T("ui.gameover.turns", state.ShipName, state.Turn, state.FormattedTime);
+                if (gameOverDaysValue != null)
+                    gameOverDaysValue.text = state.Turn.ToString();
 
                 RunStats stats = controller.Stats;
                 int nodes = stats != null ? stats.NodesVisited : 0;
@@ -97,16 +116,15 @@ namespace ShiftingWinds
                 int lost = stats != null ? stats.CrewLost : 0;
                 string threat = DifficultySystem.GetTierName(DifficultySystem.GetTier(state));
 
-                gameOverStats.text = Localization.T(
-                    "ui.gameover.stats",
-                    nodes,
-                    events,
-                    lootRuns,
-                    recruited,
-                    lost,
-                    threat);
+                if (gameOverStatNodesVal != null) gameOverStatNodesVal.text = nodes.ToString();
+                if (gameOverStatEventsVal != null) gameOverStatEventsVal.text = events.ToString();
+                if (gameOverStatLootVal != null) gameOverStatLootVal.text = lootRuns.ToString();
+                if (gameOverStatRecruitedVal != null) gameOverStatRecruitedVal.text = recruited.ToString();
+                if (gameOverStatLostVal != null) gameOverStatLostVal.text = lost.ToString();
+                if (gameOverStatPressureVal != null) gameOverStatPressureVal.text = threat;
 
-                gameOverScore.text = Localization.T("ui.gameover.score", controller.RunScore);
+                if (gameOverScore != null)
+                    gameOverScore.text = controller.RunScore.ToString();
 
                 if (controller.IsNewBest)
                 {
@@ -209,6 +227,7 @@ namespace ShiftingWinds
                 || IsOpen(customPromptModal)
                 || IsOpen(windShiftModal)
                 || IsOpen(settingsModal)
+                || IsOpen(firstLangModal)
                 || IsOpen(pauseModal)
                 || IsOpen(slotsModal)
                 || IsExpeditionCinematicActive;

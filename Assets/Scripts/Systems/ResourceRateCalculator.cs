@@ -1,0 +1,182 @@
+using System.Linq;
+using UnityEngine;
+
+namespace ShiftingWinds
+{
+    /// <summary>
+    /// Desglose calculado en tiempo real del superávit o déficit diario (por ciclo de 24h)
+    /// para los recursos principales de la barra superior.
+    /// </summary>
+    public struct DailyResourceRates
+    {
+        public float FoodConsumptionPerDay;
+        public int LivingCrewCount;
+        public int ActiveCooksCount;
+        public float FoodNetPerDay;
+
+        public int BrokenRoomsCount;
+        public int PendingRepairMaterialCost;
+        public float MaterialsNetPerDay;
+
+        public float MoraleBaseDecayPerDay;
+        public float MoraleLowNeedsPenaltyPerDay;
+        public int LowNeedsCrewCount;
+        public float MoraleRecreationGainPerDay;
+        public bool HasActiveRecreation;
+        public int RecreationWorkersCount;
+        public float MoraleTraitsNetPerDay;
+        public int OptimistCount;
+        public int PessimistCount;
+        public float MoraleFriendsBonusPerDay;
+        public float MoraleNetPerDay;
+
+        public float HullBaseAndPressureWearPerDay;
+        public bool IsTraveling;
+        public bool HasActivePilot;
+        public float HullBreakdownDrainPerDay;
+        public float HullWorkshopRepairPerDay;
+        public float HullNetPerDay;
+    }
+
+    public static class ResourceRateCalculator
+    {
+        public static DailyResourceRates Calculate(GameState state)
+        {
+            DailyResourceRates r = new DailyResourceRates();
+            if (state == null || state.Config == null)
+                return r;
+
+            GameConfig config = state.Config;
+            float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
+            float restorePerRation = Mathf.Max(1f, config.eatingHungerRestore);
+
+            // 1. Comida (consumo diario de raciones + cocineros activos cazando)
+            float totalHungerPerDay = 0f;
+            int livingCount = 0;
+            for (int i = 0; i < state.Crew.Count; i++)
+            {
+                CrewMember crew = state.Crew[i];
+                if (crew == null || !crew.IsAlive) continue;
+                livingCount++;
+
+                float decay = config.hungerDecayPerSecond * cycleSecs;
+                if (crew.HasTrait(TraitId.Gymrat))
+                    decay *= 1.15f;
+                totalHungerPerDay += decay;
+            }
+
+            r.LivingCrewCount = livingCount;
+            r.FoodConsumptionPerDay = totalHungerPerDay / restorePerRation;
+            foreach (RoomState kitchen in state.BuiltRooms(RoomType.Kitchen))
+            {
+                if (kitchen == null || kitchen.IsBroken) continue;
+                r.ActiveCooksCount += kitchen.Workers.Count(w => w != null && w.IsAlive && !w.IsFighting);
+            }
+            r.FoodNetPerDay = -r.FoodConsumptionPerDay;
+
+            // 2. Materiales (sin drenaje pasivo; coste pendiente si hay salas averiadas)
+            for (int i = 0; i < state.Rooms.Count; i++)
+            {
+                RoomState room = state.Rooms[i];
+                if (room != null && room.IsBuilt && room.IsBroken)
+                    r.BrokenRoomsCount++;
+            }
+            r.PendingRepairMaterialCost = r.BrokenRoomsCount * config.roomBreakdownMaterialCost;
+            r.MaterialsNetPerDay = 0f;
+
+            // 3. Moral media diaria
+            bool hasActiveRecreation = state.BuiltRooms(RoomType.Recreation)
+                .Any(rm => rm != null && !rm.IsBroken && rm.Workers.Any(w => w != null && w.IsAlive && w.ActivityState == CrewActivityState.Working));
+            r.HasActiveRecreation = hasActiveRecreation;
+
+            if (livingCount > 0)
+            {
+                float sumBase = 0f;
+                float sumLowNeeds = 0f;
+                float sumRec = 0f;
+                float sumTraits = 0f;
+                float sumPassiveRec = 0f;
+
+                for (int i = 0; i < state.Crew.Count; i++)
+                {
+                    CrewMember crew = state.Crew[i];
+                    if (crew == null || !crew.IsAlive) continue;
+
+                    if (crew.AssignedRoom != null && crew.AssignedRoom.Type == RoomType.Recreation && !crew.AssignedRoom.IsBroken)
+                    {
+                        r.RecreationWorkersCount++;
+                        sumRec += config.recreationMoraleGain * crew.Efficiency(config);
+                    }
+                    else
+                    {
+                        sumBase += config.moraleBaseDecay;
+                        if (crew.Hunger < config.criticalHungerThreshold || crew.Energy < config.criticalEnergyThreshold)
+                        {
+                            r.LowNeedsCrewCount++;
+                            sumLowNeeds += config.moraleLowNeedPenalty;
+                        }
+
+                        if (hasActiveRecreation)
+                            sumPassiveRec += 1.5f;
+
+                        if (crew.HasTrait(TraitId.Optimista))
+                        {
+                            r.OptimistCount++;
+                            sumTraits += config.optimistMoraleBonus;
+                        }
+                        else if (crew.HasTrait(TraitId.Pesimista))
+                        {
+                            r.PessimistCount++;
+                            sumTraits -= config.pessimistMoralePenalty;
+                        }
+                    }
+                }
+
+                r.MoraleBaseDecayPerDay = sumBase / livingCount;
+                r.MoraleLowNeedsPenaltyPerDay = sumLowNeeds / livingCount;
+                r.MoraleRecreationGainPerDay = (sumRec + sumPassiveRec) / livingCount;
+                r.MoraleTraitsNetPerDay = sumTraits / livingCount;
+                r.MoraleFriendsBonusPerDay = 0f;
+                r.MoraleNetPerDay = r.MoraleRecreationGainPerDay + r.MoraleFriendsBonusPerDay + r.MoraleTraitsNetPerDay
+                                  - r.MoraleBaseDecayPerDay - r.MoraleLowNeedsPenaltyPerDay;
+            }
+
+            // 4. Integridad del casco (%/día)
+            r.IsTraveling = state.Map != null && state.Map.IsTraveling;
+            r.HasActivePilot = state.ExteriorHelm != null
+                && state.ExteriorHelm.Workers.Any(c => c != null && c.IsAlive && c.ActivityState == CrewActivityState.Working);
+
+            float wearPerDay = config.integrityWearPerTurn + DifficultySystem.GetExtraHullWear(state);
+            if (r.IsTraveling)
+                wearPerDay *= 1.35f;
+            if (r.HasActivePilot)
+                wearPerDay *= config.pilotWearMultiplier;
+            r.HullBaseAndPressureWearPerDay = wearPerDay;
+
+            int allBrokenCount = state.AllStations.Count(rm => rm != null && rm.IsBuilt && rm.IsBroken);
+            r.HullBreakdownDrainPerDay = allBrokenCount * config.roomBreakdownIntegrityDrainPerSecond * cycleSecs;
+
+            float repairPerDay = 0f;
+            foreach (RoomState workshop in state.BuiltRooms(RoomType.Workshop))
+            {
+                if (workshop == null || workshop.IsBroken) continue;
+                for (int i = 0; i < workshop.Workers.Count; i++)
+                {
+                    CrewMember worker = workshop.Workers[i];
+                    if (worker == null || !worker.IsAlive || worker.ActivityState != CrewActivityState.Working || worker.IsFighting)
+                        continue;
+
+                    float baseRepair = config.repairBasePerWorker + worker.Strength * config.repairPerStrength;
+                    float workerRate = baseRepair * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker);
+                    if (worker.HasTrait(TraitId.Manitas))
+                        workerRate *= config.manitasRepairMultiplier;
+                    repairPerDay += workerRate;
+                }
+            }
+            r.HullWorkshopRepairPerDay = repairPerDay;
+            r.HullNetPerDay = r.HullWorkshopRepairPerDay - r.HullBaseAndPressureWearPerDay - r.HullBreakdownDrainPerDay;
+
+            return r;
+        }
+    }
+}

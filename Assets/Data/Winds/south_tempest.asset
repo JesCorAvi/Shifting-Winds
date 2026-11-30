@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: south_tempest
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.WindPatternDefinition
   patternId: south_tempest
-  patternName: "Patr\xF3n III: Temporal del Sur"
+  patternName: "Temporal del Sur"
   dramaticSubtitle: "R\xE1fagas intensas hacia el mar abierto y las dunas meridionales."
   visualWindAngle: 225
   windStreakOverlay: {fileID: 0}

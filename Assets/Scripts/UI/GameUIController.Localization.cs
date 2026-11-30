@@ -11,11 +11,11 @@ namespace ShiftingWinds
             if (peopleLabel != null) peopleLabel.text = string.Empty;
             if (moraleLabel != null) moraleLabel.text = string.Empty;
             if (integrityLabel != null) integrityLabel.text = string.Empty;
-            if (foodChip != null) foodChip.tooltip = Localization.T("ui.food");
-            if (materialChip != null) materialChip.tooltip = Localization.T("ui.material");
-            if (peopleLabel != null && peopleLabel.parent != null) peopleLabel.parent.tooltip = Localization.T("ui.people");
-            if (moraleLabel != null && moraleLabel.parent != null) moraleLabel.parent.tooltip = Localization.T("ui.morale");
-            if (integrityLabel != null && integrityLabel.parent != null) integrityLabel.parent.tooltip = Localization.T("ui.integrity");
+            if (foodChip != null) foodChip.tooltip = string.Empty;
+            if (materialChip != null) materialChip.tooltip = string.Empty;
+            if (peopleLabel != null && peopleLabel.parent != null) peopleLabel.parent.tooltip = string.Empty;
+            if (moraleLabel != null && moraleLabel.parent != null) moraleLabel.parent.tooltip = string.Empty;
+            if (integrityLabel != null && integrityLabel.parent != null) integrityLabel.parent.tooltip = string.Empty;
             if (phaseLabel != null) phaseLabel.text = Localization.T("ui.phase");
             if (logTitle != null) logTitle.text = Localization.T("ui.log.history_title");
             if (helpText != null) helpText.text = Localization.T("ui.help");
@@ -174,12 +174,22 @@ namespace ShiftingWinds
                 debugLanguageButton.text = Localization.T("ui.debug.language", Localization.LanguageLabel(Localization.CurrentLanguage));
             if (debugNote != null) debugNote.text = Localization.T("ui.debug.note");
 
+            if (gameOverEyebrow != null) gameOverEyebrow.text = Localization.T("ui.gameover.eyebrow");
             if (gameOverTitle != null) gameOverTitle.text = Localization.T("ui.gameover.title");
+            if (gameOverDaysLabel != null) gameOverDaysLabel.text = Localization.T("ui.gameover.days_label");
+            if (gameOverScoreLabel != null) gameOverScoreLabel.text = Localization.T("ui.gameover.score_label");
             if (gameOverSummaryTitle != null) gameOverSummaryTitle.text = Localization.T("ui.gameover.summary");
+            if (gameOverStatNodesLbl != null) gameOverStatNodesLbl.text = Localization.T("ui.gameover.stat_nodes");
+            if (gameOverStatEventsLbl != null) gameOverStatEventsLbl.text = Localization.T("ui.gameover.stat_events");
+            if (gameOverStatLootLbl != null) gameOverStatLootLbl.text = Localization.T("ui.gameover.stat_loot");
+            if (gameOverStatRecruitedLbl != null) gameOverStatRecruitedLbl.text = Localization.T("ui.gameover.stat_recruited");
+            if (gameOverStatLostLbl != null) gameOverStatLostLbl.text = Localization.T("ui.gameover.stat_lost");
+            if (gameOverStatPressureLbl != null) gameOverStatPressureLbl.text = Localization.T("ui.gameover.stat_pressure");
             if (windShiftEyebrow != null) windShiftEyebrow.text = Localization.T("ui.wind_shift.eyebrow");
             if (windShiftTitle != null) windShiftTitle.text = Localization.T("ui.wind_shift.title");
             if (windShiftClose != null) windShiftClose.text = Localization.T("ui.wind_shift.close");
             if (restartButton != null) restartButton.text = Localization.T("ui.gameover.restart");
+            if (gameOverMenuButton != null) gameOverMenuButton.text = Localization.T("ui.gameover.main_menu");
 
             if (stationHelmTitle != null) stationHelmTitle.text = Localization.T("station.helm");
             if (stationMastTitle != null) stationMastTitle.text = Localization.T("station.mast");
@@ -263,6 +273,7 @@ namespace ShiftingWinds
         private void SetLanguage(GameLanguage lang)
         {
             Localization.SetLanguage(lang);
+            SaveLanguagePreference(lang);
             ApplyLocalization();
         }
     }

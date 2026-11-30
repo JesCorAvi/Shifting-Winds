@@ -233,7 +233,7 @@ namespace ShiftingWinds
                 {
                     WindPatternDefinition pattern = WindSystem.GetActivePattern(state);
                     if (pattern != null)
-                        controller.AddLog(Localization.T("log.wind_shift", pattern.patternName));
+                        controller.AddLog(Localization.T("log.wind_shift", Localization.WindPatternName(pattern)));
                 }
             }
         }

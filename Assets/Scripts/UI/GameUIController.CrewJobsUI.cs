@@ -445,8 +445,8 @@ namespace ShiftingWinds
                     })
                     {
                         text = isAddJobPickerExpanded
-                            ? Localization.T("ui.jobs.hide_add", "▲ Ocultar Tareas Disponibles")
-                            : Localization.T("ui.jobs.add_job", "+ Añadir Tarea a la Cola...")
+                            ? Localization.T("ui.jobs.hide_add")
+                            : Localization.T("ui.jobs.add_job")
                     };
                     toggleBtn.AddToClassList("job-add-toggle-btn");
                     toggleBtn.pickingMode = PickingMode.Position;

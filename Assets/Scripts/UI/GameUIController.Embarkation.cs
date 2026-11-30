@@ -245,7 +245,10 @@ namespace ShiftingWinds
                 Button chip = new Button();
                 chip.AddToClassList("embark-trait-chip");
                 chip.text = Localization.TraitName(trait);
-                chip.tooltip = Localization.TraitDescription(trait);
+                chip.tooltip = string.Empty;
+                chip.RegisterCallback<PointerEnterEvent>(evt => ShowTraitTooltip(evt, trait));
+                chip.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                chip.RegisterCallback<PointerLeaveEvent>(_ => HideTooltip());
 
                 if (currentTraits.Contains(trait))
                     chip.AddToClassList("selected");

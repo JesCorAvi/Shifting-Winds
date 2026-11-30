@@ -11,7 +11,6 @@ namespace ShiftingWinds
         // Pantalla de Inicio (Main Menu Start Screen)
         private bool isMainMenuActive = true;
         private VisualElement mainMenuOverlay;
-        private Label menuBrandIcon;
         private Label menuTitle;
         private Label menuSubtitle;
         private Label menuTagline;
@@ -51,6 +50,18 @@ namespace ShiftingWinds
         private Toggle settingsToggleFullscreen;
         private Button settingsBtnResetTutorials;
         private Label settingsResetFeedback;
+
+        // Modal de Selección de Idioma (Primer Arranque)
+        private const string LanguagePrefKey = "ShiftingWinds.Language";
+        private const string LanguageSelectedPrefKey = "ShiftingWinds.LanguageSelected";
+        private VisualElement firstLangModal;
+        private Button firstLangEnBtn;
+        private Button firstLangEsBtn;
+        private Image firstLangEnFlag;
+        private Image firstLangEsFlag;
+        private Label firstLangSelectionNote;
+        private Button firstLangConfirmBtn;
+        private GameLanguage pendingFirstLaunchLanguage = GameLanguage.English;
 
         // Modal de Pausa en Partida (In-Game Pause Modal)
         private VisualElement pauseModal;
@@ -95,6 +106,86 @@ namespace ShiftingWinds
         #endregion
 
         #region Main Menu, Settings, Pause & Slots Logic
+
+        private static void SaveLanguagePreference(GameLanguage lang)
+        {
+            PlayerPrefs.SetInt(LanguagePrefKey, (int)lang);
+            PlayerPrefs.SetInt(LanguageSelectedPrefKey, 1);
+            PlayerPrefs.Save();
+        }
+
+        private void ApplySavedLanguagePreference()
+        {
+            if (PlayerPrefs.HasKey(LanguagePrefKey))
+            {
+                int saved = PlayerPrefs.GetInt(LanguagePrefKey, (int)GameLanguage.English);
+                GameLanguage lang = saved == (int)GameLanguage.Spanish ? GameLanguage.Spanish : GameLanguage.English;
+                Localization.SetLanguage(lang);
+            }
+        }
+
+        private void CheckFirstLaunchLanguageModal()
+        {
+            if (firstLangModal == null)
+                return;
+
+            if (PlayerPrefs.GetInt(LanguageSelectedPrefKey, 0) == 1)
+                return;
+
+            if (firstLangEnFlag != null)
+                firstLangEnFlag.sprite = GameIconGenerator.GetFlagSprite(GameLanguage.English);
+            if (firstLangEsFlag != null)
+                firstLangEsFlag.sprite = GameIconGenerator.GetFlagSprite(GameLanguage.Spanish);
+
+            mainMenuOverlay?.AddToClassList("hidden");
+            firstLangModal.RemoveFromClassList("fade-out");
+            firstLangModal.pickingMode = PickingMode.Position;
+
+            SelectFirstLaunchLanguage(Localization.CurrentLanguage);
+            Show(firstLangModal);
+        }
+
+        private void SelectFirstLaunchLanguage(GameLanguage lang)
+        {
+            pendingFirstLaunchLanguage = lang;
+            Localization.SetLanguage(lang);
+            ApplyLocalization();
+            RefreshMainMenu();
+
+            firstLangEnBtn?.EnableInClassList("selected", lang == GameLanguage.English);
+            firstLangEsBtn?.EnableInClassList("selected", lang == GameLanguage.Spanish);
+
+            if (firstLangSelectionNote != null)
+            {
+                firstLangSelectionNote.text = lang == GameLanguage.Spanish
+                    ? "Idioma seleccionado: Español"
+                    : "Selected language: English";
+            }
+
+            if (firstLangConfirmBtn != null)
+            {
+                firstLangConfirmBtn.text = lang == GameLanguage.Spanish
+                    ? "CONTINUAR EN ESPAÑOL"
+                    : "CONTINUE IN ENGLISH";
+            }
+        }
+
+        private void ConfirmFirstLaunchLanguage()
+        {
+            SaveLanguagePreference(pendingFirstLaunchLanguage);
+            mainMenuOverlay?.RemoveFromClassList("hidden");
+            if (firstLangModal != null)
+            {
+                firstLangModal.pickingMode = PickingMode.Ignore;
+                firstLangModal.AddToClassList("fade-out");
+                firstLangModal.schedule.Execute(() =>
+                {
+                    Hide(firstLangModal);
+                    firstLangModal.RemoveFromClassList("fade-out");
+                    firstLangModal.pickingMode = PickingMode.Position;
+                }).StartingIn(680);
+            }
+        }
 
         private void RefreshMainMenu()
         {

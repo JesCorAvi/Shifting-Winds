@@ -17,11 +17,18 @@ namespace ShiftingWinds
         private Label logTitle;
         private VisualElement foodChip;
         private VisualElement materialChip;
+        private VisualElement peopleChip;
+        private VisualElement moraleChip;
+        private VisualElement integrityChip;
         private Label foodValue;
         private Label materialValue;
         private Label peopleValue;
         private Label moraleValue;
         private Label integrityValue;
+        private Label foodRateLabel;
+        private Label materialRateLabel;
+        private Label moraleRateLabel;
+        private Label integrityRateLabel;
         private Label logText;
         private Label helpText;
 
@@ -85,6 +92,8 @@ namespace ShiftingWinds
 
             SetValueState(moraleValue, state.AverageMorale, 60f, 30f);
             SetValueState(integrityValue, state.Integrity, 60f, 30f);
+
+            UpdateDailyRateBadges(state);
 
             UpdateLocationChip(state);
             UpdateMapButton(state);
@@ -354,6 +363,201 @@ namespace ShiftingWinds
         {
             if (btn == null) return;
             btn.EnableInClassList("speed-btn-active", active);
+        }
+
+        private void UpdateDailyRateBadges(GameState state)
+        {
+            DailyResourceRates rates = ResourceRateCalculator.Calculate(state);
+            SetRateBadge(foodRateLabel, rates.FoodNetPerDay, "0.0");
+            if (materialRateLabel != null)
+            {
+                if (rates.PendingRepairMaterialCost > 0)
+                {
+                    materialRateLabel.text = $"-{rates.PendingRepairMaterialCost}";
+                    materialRateLabel.RemoveFromClassList("rate-pos");
+                    materialRateLabel.RemoveFromClassList("rate-neg");
+                    materialRateLabel.AddToClassList("rate-warn");
+                }
+                else
+                {
+                    SetRateBadge(materialRateLabel, 0f, "0");
+                }
+            }
+            SetRateBadge(moraleRateLabel, rates.MoraleNetPerDay, "0.0");
+            SetRateBadge(integrityRateLabel, rates.HullNetPerDay, "0.0", "%");
+        }
+
+        private static void SetRateBadge(Label label, float netPerDay, string format, string unit = "")
+        {
+            if (label == null) return;
+            label.RemoveFromClassList("rate-pos");
+            label.RemoveFromClassList("rate-neg");
+            label.RemoveFromClassList("rate-warn");
+
+            if (netPerDay > 0.05f)
+            {
+                label.text = $"+{netPerDay.ToString(format)}{unit}/d";
+                label.AddToClassList("rate-pos");
+            }
+            else if (netPerDay < -0.05f)
+            {
+                label.text = $"{netPerDay.ToString(format)}{unit}/d";
+                label.AddToClassList("rate-neg");
+            }
+            else
+            {
+                label.text = $"0{unit}/d";
+            }
+        }
+
+        private enum TopBarResourceKind
+        {
+            Food,
+            Materials,
+            People,
+            Morale,
+            Integrity
+        }
+
+        private void BindTopBarTooltips()
+        {
+            RegisterTopBarChipTooltip(foodChip, TopBarResourceKind.Food);
+            RegisterTopBarChipTooltip(materialChip, TopBarResourceKind.Materials);
+            RegisterTopBarChipTooltip(peopleChip, TopBarResourceKind.People);
+            RegisterTopBarChipTooltip(moraleChip, TopBarResourceKind.Morale);
+            RegisterTopBarChipTooltip(integrityChip, TopBarResourceKind.Integrity);
+        }
+
+        private void RegisterTopBarChipTooltip(VisualElement chip, TopBarResourceKind kind)
+        {
+            if (chip == null) return;
+            chip.RegisterCallback<PointerEnterEvent>(evt => ShowTopBarTooltip(evt, kind));
+            chip.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+            chip.RegisterCallback<PointerLeaveEvent>(evt => HideTooltip());
+        }
+
+        private void ShowTopBarTooltip(PointerEnterEvent evt, TopBarResourceKind kind)
+        {
+            if (gameTooltip == null || controller == null || controller.State == null)
+                return;
+
+            if (suppressTooltipsUntilPointerMove || suppressTooltipsFrames > 0 || IsExpeditionCinematicActive || IsAnyModalOpen())
+            {
+                HideTooltip();
+                return;
+            }
+
+            isInteriorTooltipActive = false;
+            SetTooltipStatRowsVisible(true);
+            GameState state = controller.State;
+            DailyResourceRates rates = ResourceRateCalculator.Calculate(state);
+
+            if (tooltipIcon != null) tooltipIcon.text = string.Empty;
+            if (tooltipLblEffect != null) tooltipLblEffect.text = Localization.T("ui.tooltip.lbl_current");
+            if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_daily_balance");
+
+            string title = string.Empty;
+            string tag = Localization.T("ui.tooltip.tag.resource");
+            string desc = string.Empty;
+            string currentText = string.Empty;
+            string statusText = Localization.T("ui.tooltip.status_normal");
+            string hint = string.Empty;
+
+            switch (kind)
+            {
+                case TopBarResourceKind.Food:
+                    title = Localization.T("ui.food").ToUpperInvariant();
+                    desc = $"{Localization.T("ui.tooltip.food_desc")}\n{Localization.T("ui.tooltip.food_breakdown", rates.FoodConsumptionPerDay.ToString("0.0"), rates.ActiveCooksCount, rates.LivingCrewCount)}";
+                    currentText = $"{state.Food} / {state.MaxFood} ({GetResourceStatusText(state.Food, state.MaxFood, 3)})";
+                    statusText = FormatSignedRate(rates.FoodNetPerDay, "0.0", "/d");
+                    hint = Localization.T("ui.tooltip.food_hint");
+                    break;
+
+                case TopBarResourceKind.Materials:
+                    title = Localization.T("ui.material").ToUpperInvariant();
+                    string matBreakdown = rates.BrokenRoomsCount > 0
+                        ? Localization.T("ui.tooltip.materials_breakdown_broken", rates.BrokenRoomsCount, rates.PendingRepairMaterialCost)
+                        : Localization.T("ui.tooltip.materials_breakdown_ok");
+                    desc = $"{Localization.T("ui.tooltip.materials_desc")}\n{matBreakdown}";
+                    currentText = $"{state.Materials} / {state.MaxMaterials} ({GetResourceStatusText(state.Materials, state.MaxMaterials, 10)})";
+                    statusText = rates.PendingRepairMaterialCost > 0 ? $"-{rates.PendingRepairMaterialCost} (rep.)" : "0/d";
+                    hint = Localization.T("ui.tooltip.materials_hint");
+                    break;
+
+                case TopBarResourceKind.People:
+                    if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_status");
+                    title = Localization.T("ui.people").ToUpperInvariant();
+                    tag = Localization.T("ui.tooltip.tag.ship_stat");
+                    desc = Localization.T("ui.tooltip.people_desc");
+                    currentText = $"{state.LivingCrewCount} / {state.CrewCapacity}";
+                    statusText = state.LivingCrewCount >= state.CrewCapacity
+                        ? Localization.T("ui.tooltip.status_full_cap")
+                        : Localization.T("ui.tooltip.status_normal");
+                    hint = Localization.T("ui.tooltip.people_hint");
+                    break;
+
+                case TopBarResourceKind.Morale:
+                    title = Localization.T("ui.morale").ToUpperInvariant();
+                    tag = Localization.T("ui.tooltip.tag.ship_stat");
+                    var moraleLines = new System.Text.StringBuilder();
+                    moraleLines.AppendLine(Localization.T("ui.tooltip.morale_desc"));
+                    moraleLines.AppendLine(Localization.T("ui.tooltip.morale_base_line", rates.MoraleBaseDecayPerDay.ToString("0.0")));
+                    if (rates.LowNeedsCrewCount > 0)
+                        moraleLines.AppendLine(Localization.T("ui.tooltip.morale_needs_line", rates.LowNeedsCrewCount, rates.MoraleLowNeedsPenaltyPerDay.ToString("0.0")));
+                    moraleLines.AppendLine(rates.HasActiveRecreation || rates.RecreationWorkersCount > 0
+                        ? Localization.T("ui.tooltip.morale_rec_line", rates.RecreationWorkersCount, rates.MoraleRecreationGainPerDay.ToString("0.0"))
+                        : Localization.T("ui.tooltip.morale_rec_off_line"));
+                    if (rates.OptimistCount > 0)
+                        moraleLines.AppendLine(Localization.T("ui.tooltip.morale_opt_line", rates.OptimistCount, (rates.OptimistCount * state.Config.optimistMoraleBonus / Mathf.Max(1, rates.LivingCrewCount)).ToString("0.0")));
+                    if (rates.PessimistCount > 0)
+                        moraleLines.AppendLine(Localization.T("ui.tooltip.morale_pes_line", rates.PessimistCount, (rates.PessimistCount * state.Config.pessimistMoralePenalty / Mathf.Max(1, rates.LivingCrewCount)).ToString("0.0")));
+                    desc = moraleLines.ToString().TrimEnd();
+                    currentText = $"{state.AverageMorale:0}%";
+                    statusText = FormatSignedRate(rates.MoraleNetPerDay, "0.0", "/d");
+                    hint = Localization.T("ui.tooltip.morale_hint");
+                    break;
+
+                case TopBarResourceKind.Integrity:
+                    title = Localization.T("ui.integrity").ToUpperInvariant();
+                    tag = Localization.T("ui.tooltip.tag.ship_stat");
+                    string pilotNote = rates.HasActivePilot ? Localization.T("ui.tooltip.pilot_on") : Localization.T("ui.tooltip.pilot_off");
+                    desc = $"{Localization.T("ui.tooltip.integrity_desc")}\n{Localization.T("ui.tooltip.integrity_breakdown", rates.HullBaseAndPressureWearPerDay.ToString("0.0"), pilotNote, rates.HullBreakdownDrainPerDay.ToString("0.0"), rates.HullWorkshopRepairPerDay.ToString("0.0"))}";
+                    currentText = $"{state.Integrity:0}%";
+                    statusText = FormatSignedRate(rates.HullNetPerDay, "0.0", "%/d");
+                    hint = Localization.T("ui.tooltip.integrity_hint");
+                    break;
+            }
+
+            if (tooltipTitle != null) tooltipTitle.text = title;
+            if (tooltipTag != null) tooltipTag.text = tag;
+            if (tooltipDesc != null) tooltipDesc.text = desc;
+            if (tooltipEffect != null) tooltipEffect.text = currentText;
+            if (tooltipCrew != null) tooltipCrew.text = statusText;
+            if (tooltipHint != null) tooltipHint.text = hint;
+
+            gameTooltip.RemoveFromClassList("hidden");
+            PositionTooltip(evt.position);
+        }
+
+        private static string FormatSignedRate(float val, string format, string suffix)
+        {
+            if (val > 0.05f) return $"+{val.ToString(format)}{suffix}";
+            if (val < -0.05f) return $"{val.ToString(format)}{suffix}";
+            return $"0{suffix}";
+        }
+
+        private static string GetResourceStatusText(int current, int max, int warnBelow)
+        {
+            ResourceCapState capState = GetCapState(current, max);
+            if (capState == ResourceCapState.Full)
+                return Localization.T("ui.tooltip.status_full_cap");
+            if (capState == ResourceCapState.NearCap)
+                return Localization.T("ui.tooltip.status_near_cap");
+            if (current <= 0)
+                return Localization.T("ui.tooltip.status_danger");
+            if (current < warnBelow)
+                return Localization.T("ui.tooltip.status_warn");
+            return Localization.T("ui.tooltip.status_normal");
         }
 
         #endregion

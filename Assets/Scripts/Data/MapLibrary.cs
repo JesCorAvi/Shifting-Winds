@@ -214,7 +214,7 @@ namespace ShiftingWinds
             WindPatternDefinition p1 = ScriptableObject.CreateInstance<WindPatternDefinition>();
             p1.name = "north_gale";
             p1.patternId = "north_gale";
-            p1.patternName = "Patrón I: Galerna del Norte";
+            p1.patternName = "Galerna del Norte";
             p1.dramaticSubtitle = "Vientos ascendentes que impulsan la nave hacia las alturas y ruinas norteñas.";
             p1.visualWindAngle = 75f;
             p1.connections = new List<WindConnection>
@@ -271,7 +271,7 @@ namespace ShiftingWinds
             WindPatternDefinition p2 = ScriptableObject.CreateInstance<WindPatternDefinition>();
             p2.name = "orbital_drift";
             p2.patternId = "orbital_drift";
-            p2.patternName = "Patrón II: Torbellino Orbital";
+            p2.patternName = "Torbellino Orbital";
             p2.dramaticSubtitle = "Un gran vórtice circundante que arrastra la nave a través de los puestos laterales.";
             p2.visualWindAngle = 0f;
             p2.connections = new List<WindConnection>
@@ -321,7 +321,7 @@ namespace ShiftingWinds
             WindPatternDefinition p3 = ScriptableObject.CreateInstance<WindPatternDefinition>();
             p3.name = "south_tempest";
             p3.patternId = "south_tempest";
-            p3.patternName = "Patrón III: Temporal del Sur";
+            p3.patternName = "Temporal del Sur";
             p3.dramaticSubtitle = "Ráfagas intensas hacia el mar abierto y las dunas meridionales.";
             p3.visualWindAngle = 225f;
             p3.connections = new List<WindConnection>
@@ -362,7 +362,7 @@ namespace ShiftingWinds
             WindPatternDefinition p4 = ScriptableObject.CreateInstance<WindPatternDefinition>();
             p4.name = "vertical_fountain";
             p4.patternId = "vertical_fountain";
-            p4.patternName = "Patrón IV: Convección Simétrica";
+            p4.patternName = "Convección Simétrica";
             p4.dramaticSubtitle = "Frente térmico que bifurca las corrientes entre el cenit y el nadir de la región.";
             p4.visualWindAngle = 90f;
             p4.connections = new List<WindConnection>

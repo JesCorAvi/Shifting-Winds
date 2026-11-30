@@ -27,6 +27,8 @@ namespace ShiftingWinds
         private Label carnetStatF;
         private Label carnetStatT;
         private Label carnetTraits;
+        private VisualElement carnetTraitsRow;
+        private VisualElement inspectorTraitsRow;
         private Label carnetRelations;
         private Label carnetHungerLabel;
         private Label carnetEnergyLabel;
@@ -109,6 +111,7 @@ namespace ShiftingWinds
             if (inspectorStatI != null) inspectorStatI.text = Mathf.RoundToInt(crew.Intelligence).ToString();
             if (inspectorStatF != null) inspectorStatF.text = Mathf.RoundToInt(crew.Faith).ToString();
             if (inspectorStatT != null) inspectorStatT.text = Mathf.RoundToInt(crew.Trauma).ToString();
+            PopulateCrewTraitChips(inspectorTraitsRow, crew);
 
             SetBar(inspectorHungerFill, inspectorHungerVal, crew.Hunger);
             SetBar(inspectorEnergyFill, inspectorEnergyVal, crew.Energy);
@@ -116,6 +119,34 @@ namespace ShiftingWinds
             SetBar(inspectorHealthFill, inspectorHealthVal, crew.Health);
             UpdateCrewJobsUI(crew);
             UpdateBrigButtonAndStatus(crewInspectorDrawer, crew);
+        }
+
+        private void PopulateCrewTraitChips(VisualElement container, CrewMember crew)
+        {
+            if (container == null)
+                return;
+
+            container.Clear();
+            if (crew == null || crew.Traits == null || crew.Traits.Count == 0)
+            {
+                container.style.display = DisplayStyle.None;
+                return;
+            }
+
+            container.style.display = DisplayStyle.Flex;
+            for (int i = 0; i < crew.Traits.Count; i++)
+            {
+                TraitDefinition trait = crew.Traits[i];
+                if (trait == null) continue;
+
+                Label chip = new Label(Localization.TraitName(trait));
+                chip.AddToClassList("crew-trait-chip");
+                chip.pickingMode = PickingMode.Position;
+                chip.RegisterCallback<PointerEnterEvent>(evt => ShowTraitTooltip(evt, trait));
+                chip.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                chip.RegisterCallback<PointerLeaveEvent>(_ => HideTooltip());
+                container.Add(chip);
+            }
         }
 
         public void OpenCarnet(CrewMember crew)
@@ -175,9 +206,19 @@ namespace ShiftingWinds
             carnetStatT.text = Mathf.RoundToInt(crew.Trauma).ToString();
 
             string traits = BuildTraits(crew);
-            carnetTraits.text = string.IsNullOrEmpty(traits)
-                ? Localization.T("ui.carnet.no_traits")
-                : Localization.T("ui.carnet.traits", traits);
+            if (carnetTraitsRow != null)
+            {
+                bool hasTraits = crew.Traits != null && crew.Traits.Count > 0;
+                carnetTraits.style.display = hasTraits ? DisplayStyle.None : DisplayStyle.Flex;
+                carnetTraits.text = hasTraits ? string.Empty : Localization.T("ui.carnet.no_traits");
+                PopulateCrewTraitChips(carnetTraitsRow, crew);
+            }
+            else
+            {
+                carnetTraits.text = string.IsNullOrEmpty(traits)
+                    ? Localization.T("ui.carnet.no_traits")
+                    : Localization.T("ui.carnet.traits", traits);
+            }
 
             if (carnetRelations != null)
                 carnetRelations.text = Localization.T("ui.carnet.relations", BuildBondSummary(crew));

@@ -110,6 +110,7 @@ namespace ShiftingWinds
             }
 
             Localization.Initialize(database.localization);
+            ApplySavedLanguagePreference();
             CacheStaticElements();
             BuildDynamicElements();
             RegisterStaticCallbacks();
@@ -141,6 +142,7 @@ namespace ShiftingWinds
             Refresh();
             InitializeExpeditionRopes();
             RefreshMainMenu();
+            CheckFirstLaunchLanguageModal();
 
             EnsureCrewRecruitedSubscription();
         }
@@ -349,6 +351,13 @@ namespace ShiftingWinds
                     targetPanOffset.y = Mathf.Clamp(targetPanOffset.y, -MaxPanY, MaxPanY);
                 }
             }
+
+#if UNITY_EDITOR
+            if (!isMainMenuActive && Keyboard.current.f9Key.wasPressedThisFrame)
+            {
+                controller?.ForceDefeatDebug();
+            }
+#endif
 
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {

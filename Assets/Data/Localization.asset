@@ -1698,28 +1698,28 @@ MonoBehaviour:
     english: Jagged cliffs beaten by relentless sea spray and updrafts.
     spanish: Acantilados afilados batidos por la bruma marina.
   - key: wind.pattern.north_gale.name
-    english: 'Pattern I: North Gale'
-    spanish: "Patr\xF3n I: Galerna del Norte"
+    english: 'North Gale'
+    spanish: "Galerna del Norte"
   - key: wind.pattern.north_gale.subtitle
     english: Ascending winds driving the ship toward northern heights and ruins.
     spanish: "Vientos ascendentes que impulsan la nave hacia las alturas y ruinas
       norte\xF1as."
   - key: wind.pattern.orbital_drift.name
-    english: 'Pattern II: Orbital Vortex'
-    spanish: "Patr\xF3n II: Torbellino Orbital"
+    english: 'Orbital Vortex'
+    spanish: "Torbellino Orbital"
   - key: wind.pattern.orbital_drift.subtitle
     english: A massive vortex sweeping the ship across lateral outposts.
     spanish: "Un gran v\xF3rtice circundante que arrastra la nave a trav\xE9s de
       los puestos laterales."
   - key: wind.pattern.south_tempest.name
-    english: 'Pattern III: South Tempest'
-    spanish: "Patr\xF3n III: Temporal del Sur"
+    english: 'South Tempest'
+    spanish: "Temporal del Sur"
   - key: wind.pattern.south_tempest.subtitle
     english: Fierce gusts toward the open sea and southern dunes.
     spanish: "R\xE1fagas intensas hacia el mar abierto y las dunas meridionales."
   - key: wind.pattern.vertical_fountain.name
-    english: 'Pattern IV: Symmetric Convection'
-    spanish: "Patr\xF3n IV: Convecci\xF3n Sim\xE9trica"
+    english: 'Symmetric Convection'
+    spanish: "Convecci\xF3n Sim\xE9trica"
   - key: wind.pattern.vertical_fountain.subtitle
     english: Thermal front splitting currents between zenith and nadir.
     spanish: "Frente t\xE9rmico que bifurca las corrientes entre el cenit y el nadir

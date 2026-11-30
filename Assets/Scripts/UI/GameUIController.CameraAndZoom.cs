@@ -190,9 +190,9 @@ namespace ShiftingWinds
                 {
                     viewToggleBtn.style.display = DisplayStyle.Flex;
                     viewToggleBtn.text = (targetElevation > 0.5f) ? "▼ INT" : "▲ EXT";
-                    viewToggleBtn.tooltip = (targetElevation > 0.5f) 
-                        ? Localization.T("view.toggle_to_interior", "Bajar cámara al interior [X]") 
-                        : Localization.T("view.toggle_to_exterior", "Elevar cámara a la cubierta superior [X]");
+                    viewToggleBtn.tooltip = (targetElevation > 0.5f)
+                        ? Localization.T("view.toggle_to_interior")
+                        : Localization.T("view.toggle_to_exterior");
                 }
             }
         }

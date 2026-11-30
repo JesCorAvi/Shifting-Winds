@@ -99,10 +99,12 @@
                     <ui:VisualElement name="food-chip" class="chip-compact food">
                         <ui:Label name="food-label" text="" class="chip-badge" />
                         <ui:Label name="food-value" text="10" class="chip-value" />
+                        <ui:Label name="food-rate" text="" class="chip-rate" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:VisualElement name="material-chip" class="chip-compact material">
                         <ui:Label name="material-label" text="" class="chip-badge" />
                         <ui:Label name="material-value" text="30" class="chip-value" />
+                        <ui:Label name="material-rate" text="" class="chip-rate" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:VisualElement name="people-chip" class="chip-compact people">
                         <ui:Label name="people-label" text="" class="chip-badge" />
@@ -111,10 +113,12 @@
                     <ui:VisualElement name="morale-chip" class="chip-compact morale">
                         <ui:Label name="morale-label" text="" class="chip-badge" />
                         <ui:Label name="morale-value" text="70" class="chip-value" />
+                        <ui:Label name="morale-rate" text="" class="chip-rate" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:VisualElement name="integrity-chip" class="chip-compact integrity">
                         <ui:Label name="integrity-label" text="" class="chip-badge" />
                         <ui:Label name="integrity-value" text="100%" class="chip-value" />
+                        <ui:Label name="integrity-rate" text="" class="chip-rate" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -195,6 +199,7 @@
                         <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="F" class="shift-tag" /><ui:Label name="inspector-stat-f" text="0" class="shift-val" /></ui:VisualElement>
                         <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="T" class="shift-tag" /><ui:Label name="inspector-stat-t" text="0" class="shift-val" /></ui:VisualElement>
                     </ui:VisualElement>
+                    <ui:VisualElement name="inspector-traits-row" class="crew-traits-row" picking-mode="Ignore" />
 
                     <!-- Barras detalladas -->
                     <ui:VisualElement class="inspector-bars" picking-mode="Ignore">
@@ -403,6 +408,7 @@
                             </ui:VisualElement>
                         </ui:VisualElement>
                         <ui:Label name="carnet-traits" text="" class="carnet-traits" />
+                        <ui:VisualElement name="carnet-traits-row" class="crew-traits-row" picking-mode="Ignore" />
                         <ui:Label name="carnet-relations" text="" class="carnet-relations" />
                     </ui:VisualElement>
                 </ui:VisualElement>
@@ -576,7 +582,9 @@
                     <ui:Button name="help-close" text="X" class="icon-button" />
                 </ui:VisualElement>
                 <ui:Label name="help-subtitle" text="Keep the airship in the air for as long as you can." class="help-subtitle" />
-                <ui:Label name="help-body" text="" class="help-body" />
+                <ui:ScrollView class="help-body-scroll">
+                    <ui:Label name="help-body" text="" class="help-body" />
+                </ui:ScrollView>
                 <ui:Button name="help-close-bottom" text="GOT IT" class="btn primary help-close-button" />
             </ui:VisualElement>
         </ui:VisualElement>
@@ -861,14 +869,58 @@
 
         <ui:VisualElement name="game-over" class="modal-overlay hidden">
             <ui:VisualElement class="modal-panel game-over-panel">
-                <ui:Label name="game-over-title" text="RUN OVER" class="game-over-title" />
-                <ui:Label name="game-over-reason" text="" class="game-over-reason" />
-                <ui:Label name="game-over-turns" text="" class="game-over-turns" />
-                <ui:Label name="game-over-summary-title" text="RUN SUMMARY" class="game-over-summary-title" />
-                <ui:Label name="game-over-stats" text="" class="game-over-stats" />
-                <ui:Label name="game-over-score" text="" class="game-over-score" />
-                <ui:Label name="game-over-record" text="" class="game-over-record" />
-                <ui:Button name="restart-button" text="RESTART" class="btn primary restart-button" />
+                <ui:Label name="game-over-eyebrow" text="FLIGHT LOG · FINAL ENTRY" class="game-over-eyebrow" />
+                <ui:Label name="game-over-title" text="VOYAGE ENDED" class="game-over-title" />
+                <ui:Label name="game-over-turns" text="Céfiro Errante · Day 1" class="game-over-turns" />
+
+                <ui:VisualElement class="game-over-reason-box">
+                    <ui:Label name="game-over-reason" text="" class="game-over-reason" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="game-over-hero-row">
+                    <ui:VisualElement class="game-over-hero-card">
+                        <ui:Label name="game-over-days-lbl" text="DAYS SURVIVED" class="game-over-hero-label" />
+                        <ui:Label name="game-over-days-val" text="1" class="game-over-hero-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="game-over-hero-card">
+                        <ui:Label name="game-over-score-lbl" text="FINAL SCORE" class="game-over-hero-label" />
+                        <ui:Label name="game-over-score" text="0" class="game-over-hero-value game-over-score" />
+                        <ui:Label name="game-over-record" text="Best: 0" class="game-over-record" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:Label name="game-over-summary-title" text="EXPEDITION LEDGER" class="game-over-summary-title" />
+                <ui:VisualElement class="game-over-grid">
+                    <ui:VisualElement class="game-over-stat-card">
+                        <ui:Label name="game-over-stat-nodes-lbl" text="Nodes Visited" class="game-over-stat-lbl" />
+                        <ui:Label name="game-over-stat-nodes-val" text="0" class="game-over-stat-val" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="game-over-stat-card">
+                        <ui:Label name="game-over-stat-events-lbl" text="Events Resolved" class="game-over-stat-lbl" />
+                        <ui:Label name="game-over-stat-events-val" text="0" class="game-over-stat-val" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="game-over-stat-card">
+                        <ui:Label name="game-over-stat-loot-lbl" text="Expeditions" class="game-over-stat-lbl" />
+                        <ui:Label name="game-over-stat-loot-val" text="0" class="game-over-stat-val" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="game-over-stat-card">
+                        <ui:Label name="game-over-stat-recruited-lbl" text="Crew Recruited" class="game-over-stat-lbl" />
+                        <ui:Label name="game-over-stat-recruited-val" text="0" class="game-over-stat-val" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="game-over-stat-card">
+                        <ui:Label name="game-over-stat-lost-lbl" text="Crew Lost" class="game-over-stat-lbl" />
+                        <ui:Label name="game-over-stat-lost-val" text="0" class="game-over-stat-val" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="game-over-stat-card">
+                        <ui:Label name="game-over-stat-pressure-lbl" text="Final Pressure" class="game-over-stat-lbl" />
+                        <ui:Label name="game-over-stat-pressure-val" text="CALM" class="game-over-stat-val" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="game-over-actions">
+                    <ui:Button name="restart-button" text="NEW VOYAGE" class="btn primary game-over-btn" />
+                    <ui:Button name="gameover-menu-button" text="MAIN MENU" class="btn secondary game-over-btn" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
 
@@ -876,11 +928,8 @@
         <ui:VisualElement name="main-menu-overlay" class="main-menu-overlay">
             <ui:VisualElement class="main-menu-backdrop-vignette" picking-mode="Ignore" />
             <ui:VisualElement class="main-menu-card">
-                <!-- Emblema y Título -->
+                <!-- Título -->
                 <ui:VisualElement class="main-menu-brand">
-                    <ui:VisualElement class="main-menu-icon-box">
-                        <ui:Label name="menu-brand-icon" text="" class="main-menu-icon" />
-                    </ui:VisualElement>
                     <ui:Label name="menu-title" text="SHIFTING WINDS" class="main-menu-title" />
                     <ui:Label name="menu-subtitle" text="EXPEDICIÓN EN LOS CIELOS" class="main-menu-subtitle" />
                     <ui:VisualElement class="main-menu-divider">
@@ -949,6 +998,29 @@
                     <ui:Button name="pause-btn-main-menu" text="MENÚ PRINCIPAL" class="btn secondary pause-btn" />
                     <ui:Button name="pause-btn-quit" text="SALIR AL ESCRITORIO" class="btn danger pause-btn" />
                 </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Modal de Selección de Idioma (Primer Arranque) -->
+        <ui:VisualElement name="first-lang-modal" class="modal-overlay first-lang-backdrop hidden">
+            <ui:VisualElement class="modal-panel first-lang-panel">
+                <ui:Label name="first-lang-eyebrow" text="WELCOME · BIENVENIDO" class="wind-shift-eyebrow" />
+                <ui:Label name="first-lang-title" text="SELECT LANGUAGE · SELECCIONA IDIOMA" class="modal-title first-lang-title" />
+                <ui:Label name="first-lang-subtitle" text="Choose your preferred language to set sail.&#10;Elige tu idioma preferido para zarpar." class="first-lang-subtitle" />
+                <ui:VisualElement class="first-lang-cards">
+                    <ui:Button name="first-lang-en-btn" class="first-lang-card">
+                        <ui:Image name="first-lang-en-flag" class="first-lang-flag" picking-mode="Ignore" />
+                        <ui:Label text="ENGLISH" class="first-lang-name" picking-mode="Ignore" />
+                        <ui:Label text="Play in English" class="first-lang-hint" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="first-lang-es-btn" class="first-lang-card">
+                        <ui:Image name="first-lang-es-flag" class="first-lang-flag" picking-mode="Ignore" />
+                        <ui:Label text="ESPAÑOL" class="first-lang-name" picking-mode="Ignore" />
+                        <ui:Label text="Jugar en Español" class="first-lang-hint" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:Label name="first-lang-selection-note" text="Selected: English" class="first-lang-selection-note" />
+                <ui:Button name="first-lang-confirm-btn" text="CONTINUE IN ENGLISH" class="btn primary first-lang-confirm-btn" />
             </ui:VisualElement>
         </ui:VisualElement>
 

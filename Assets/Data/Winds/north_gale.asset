@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: north_gale
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.WindPatternDefinition
   patternId: north_gale
-  patternName: "Patr\xF3n I: Galerna del Norte"
+  patternName: "Galerna del Norte"
   dramaticSubtitle: "Vientos ascendentes que impulsan la nave hacia las alturas y
     ruinas norte\xF1as."
   visualWindAngle: 75

@@ -258,6 +258,15 @@ namespace ShiftingWinds
                 bootstrap.RestartGame();
             };
 
+            if (gameOverMenuButton != null)
+            {
+                gameOverMenuButton.clicked += () =>
+                {
+                    Hide(gameOverModal);
+                    ReturnToMainMenu();
+                };
+            }
+
             root.Q<Button>("debug-food").clicked += () => controller.AddFoodDebug(10);
             root.Q<Button>("debug-material").clicked += () => controller.AddMaterialsDebug(20);
             root.Q<Button>("debug-recruit").clicked += controller.RecruitDebug;
@@ -286,6 +295,10 @@ namespace ShiftingWinds
             if (settingsCloseBottom != null) settingsCloseBottom.clicked += HideSettingsModal;
             if (settingsLangEs != null) settingsLangEs.clicked += () => SetLanguage(GameLanguage.Spanish);
             if (settingsLangEn != null) settingsLangEn.clicked += () => SetLanguage(GameLanguage.English);
+
+            if (firstLangEnBtn != null) firstLangEnBtn.clicked += () => SelectFirstLaunchLanguage(GameLanguage.English);
+            if (firstLangEsBtn != null) firstLangEsBtn.clicked += () => SelectFirstLaunchLanguage(GameLanguage.Spanish);
+            if (firstLangConfirmBtn != null) firstLangConfirmBtn.clicked += ConfirmFirstLaunchLanguage;
 
             if (settingsSliderMaster != null)
             {

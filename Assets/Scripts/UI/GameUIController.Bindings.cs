@@ -17,11 +17,19 @@ namespace ShiftingWinds
             logTitle = root.Q<Label>("log-title");
             foodChip = root.Q<VisualElement>("food-chip");
             materialChip = root.Q<VisualElement>("material-chip");
+            peopleChip = root.Q<VisualElement>("people-chip");
+            moraleChip = root.Q<VisualElement>("morale-chip");
+            integrityChip = root.Q<VisualElement>("integrity-chip");
+            BindTopBarTooltips();
             foodValue = root.Q<Label>("food-value");
             materialValue = root.Q<Label>("material-value");
             peopleValue = root.Q<Label>("people-value");
             moraleValue = root.Q<Label>("morale-value");
             integrityValue = root.Q<Label>("integrity-value");
+            foodRateLabel = root.Q<Label>("food-rate");
+            materialRateLabel = root.Q<Label>("material-rate");
+            moraleRateLabel = root.Q<Label>("morale-rate");
+            integrityRateLabel = root.Q<Label>("integrity-rate");
             locationLabel = root.Q<Label>("location-label");
             locationValue = root.Q<Label>("location-value");
             threatLabel = root.Q<Label>("threat-label");
@@ -292,6 +300,8 @@ namespace ShiftingWinds
             carnetStatF = root.Q<Label>("carnet-stat-f");
             carnetStatT = root.Q<Label>("carnet-stat-t");
             carnetTraits = root.Q<Label>("carnet-traits");
+            carnetTraitsRow = root.Q<VisualElement>("carnet-traits-row");
+            inspectorTraitsRow = root.Q<VisualElement>("inspector-traits-row");
             carnetRelations = root.Q<Label>("carnet-relations");
             carnetHungerLabel = root.Q<Label>("carnet-hunger-label");
             carnetEnergyLabel = root.Q<Label>("carnet-energy-label");
@@ -386,14 +396,30 @@ namespace ShiftingWinds
             helpCloseBottom = root.Q<Button>("help-close-bottom");
 
             gameOverModal = root.Q<VisualElement>("game-over");
+            gameOverEyebrow = root.Q<Label>("game-over-eyebrow");
             gameOverTitle = root.Q<Label>("game-over-title");
             gameOverReason = root.Q<Label>("game-over-reason");
             gameOverTurns = root.Q<Label>("game-over-turns");
+            gameOverDaysLabel = root.Q<Label>("game-over-days-lbl");
+            gameOverDaysValue = root.Q<Label>("game-over-days-val");
+            gameOverScoreLabel = root.Q<Label>("game-over-score-lbl");
             gameOverSummaryTitle = root.Q<Label>("game-over-summary-title");
-            gameOverStats = root.Q<Label>("game-over-stats");
             gameOverScore = root.Q<Label>("game-over-score");
             gameOverRecord = root.Q<Label>("game-over-record");
+            gameOverStatNodesLbl = root.Q<Label>("game-over-stat-nodes-lbl");
+            gameOverStatNodesVal = root.Q<Label>("game-over-stat-nodes-val");
+            gameOverStatEventsLbl = root.Q<Label>("game-over-stat-events-lbl");
+            gameOverStatEventsVal = root.Q<Label>("game-over-stat-events-val");
+            gameOverStatLootLbl = root.Q<Label>("game-over-stat-loot-lbl");
+            gameOverStatLootVal = root.Q<Label>("game-over-stat-loot-val");
+            gameOverStatRecruitedLbl = root.Q<Label>("game-over-stat-recruited-lbl");
+            gameOverStatRecruitedVal = root.Q<Label>("game-over-stat-recruited-val");
+            gameOverStatLostLbl = root.Q<Label>("game-over-stat-lost-lbl");
+            gameOverStatLostVal = root.Q<Label>("game-over-stat-lost-val");
+            gameOverStatPressureLbl = root.Q<Label>("game-over-stat-pressure-lbl");
+            gameOverStatPressureVal = root.Q<Label>("game-over-stat-pressure-val");
             restartButton = root.Q<Button>("restart-button");
+            gameOverMenuButton = root.Q<Button>("gameover-menu-button");
 
             skyElement = root.Q<VisualElement>("sky");
             skyBgTrack = root.Q<VisualElement>("sky-bg-track");
@@ -569,7 +595,6 @@ namespace ShiftingWinds
 
             // Main Menu
             mainMenuOverlay = root.Q<VisualElement>("main-menu-overlay");
-            menuBrandIcon = root.Q<Label>("menu-brand-icon");
             menuTitle = root.Q<Label>("menu-title");
             menuSubtitle = root.Q<Label>("menu-subtitle");
             menuTagline = root.Q<Label>("menu-tagline");
@@ -609,6 +634,14 @@ namespace ShiftingWinds
             settingsToggleFullscreen = root.Q<Toggle>("settings-toggle-fullscreen");
             settingsBtnResetTutorials = root.Q<Button>("settings-btn-reset-tutorials");
             settingsResetFeedback = root.Q<Label>("settings-reset-feedback");
+
+            firstLangModal = root.Q<VisualElement>("first-lang-modal");
+            firstLangEnBtn = root.Q<Button>("first-lang-en-btn");
+            firstLangEsBtn = root.Q<Button>("first-lang-es-btn");
+            firstLangEnFlag = root.Q<Image>("first-lang-en-flag");
+            firstLangEsFlag = root.Q<Image>("first-lang-es-flag");
+            firstLangSelectionNote = root.Q<Label>("first-lang-selection-note");
+            firstLangConfirmBtn = root.Q<Button>("first-lang-confirm-btn");
 
             // Pause Modal & HUD
             pauseModal = root.Q<VisualElement>("pause-modal");

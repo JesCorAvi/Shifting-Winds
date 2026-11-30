@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: orbital_drift
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.WindPatternDefinition
   patternId: orbital_drift
-  patternName: "Patr\xF3n II: Torbellino Orbital"
+  patternName: "Torbellino Orbital"
   dramaticSubtitle: "Un gran v\xF3rtice circundante que arrastra la nave a trav\xE9s
     de los puestos laterales."
   visualWindAngle: 0

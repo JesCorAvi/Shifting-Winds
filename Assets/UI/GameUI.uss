@@ -2426,6 +2426,11 @@
     margin-bottom: 12px;
 }
 
+.help-body-scroll {
+    max-height: 480px;
+    margin-bottom: 12px;
+}
+
 .help-body {
     font-size: 14px;
     color: var(--muted);
@@ -2726,16 +2731,16 @@
     border-radius: 8px;
     border-width: 1px;
     border-color: var(--border);
-    padding: 8px 16px;
-    margin-bottom: 12px;
+    padding: 6px 14px;
+    margin-bottom: 10px;
     width: 100%;
     justify-content: center;
 }
 
 .char-editor-token {
-    width: 48px;
-    height: 84px;
-    margin-right: 14px;
+    width: 96px;
+    height: 146px;
+    margin-right: 12px;
     -unity-background-scale-mode: scale-to-fit;
 }
 

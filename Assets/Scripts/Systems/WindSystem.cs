@@ -77,9 +77,10 @@ namespace ShiftingWinds
             WindPatternDefinition newPattern = GetActivePattern(state);
             if (newPattern != null)
             {
-                state.Map.LastShiftPatternName = newPattern.patternName;
-                state.Map.LastShiftSubtitle = newPattern.dramaticSubtitle;
-                log?.Add(Localization.T("log.wind_shift", newPattern.patternName));
+                string localizedName = Localization.WindPatternName(newPattern);
+                state.Map.LastShiftPatternName = localizedName;
+                state.Map.LastShiftSubtitle = Localization.WindPatternSubtitle(newPattern);
+                log?.Add(Localization.T("log.wind_shift", localizedName));
             }
 
             // Al cambiar los vientos, se desbloquean los nuevos nodos alcanzables directamente desde la posición actual

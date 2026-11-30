@@ -207,7 +207,7 @@ namespace ShiftingWinds
 
                         session.phase = HarpoonHuntPhase.Aiming;
                         session.phaseTimer = 0f;
-                        controller?.AddLog(Localization.T("hunt.sighting", $"¡{cook.FirstName}: Hormiga gigante avistada!"));
+                        controller?.AddLog(Localization.T("hunt.sighting"));
                     }
                     break;
                 }
@@ -370,7 +370,7 @@ namespace ShiftingWinds
                         Vector2 hitPullDir = session.cookHandPos - exactHitPos;
                         UpdateHuntPreyVisuals(h, session, exactHitPos, session.antWidth, session.antHeight, 0f, LeafcutterAntAnimState.HookedImpact, Vector2.zero, hitPullDir, simDt);
 
-                        controller?.AddLog(Localization.T("hunt.hit", $"¡Blanco directo! {cook.FirstName} arponó una presa"));
+                        controller?.AddLog(Localization.T("hunt.hit"));
                     }
                     // Fallo del disparo (FALLO)
                     else if (session.model.IsMissed)
@@ -397,7 +397,7 @@ namespace ShiftingWinds
 
                             SpawnImpactSparks(session.stuckPosition);
                             TriggerScreenShake(1.2f);
-                            controller?.AddLog(Localization.T("hunt.miss_deck", $"¡Tiro fallido de {cook.FirstName}! El arpón se clavó en la cubierta"));
+                            controller?.AddLog(Localization.T("hunt.miss_deck", cook.FirstName));
                         }
                         else
                         {
@@ -408,7 +408,7 @@ namespace ShiftingWinds
 
                             SpawnSplashEffect(session.fallPosition);
                             TriggerScreenShake(1.5f);
-                            controller?.AddLog(Localization.T("hunt.miss_void", $"¡Tiro fallido de {cook.FirstName}! El arpón cayó al vacío"));
+                            controller?.AddLog(Localization.T("hunt.miss_void", cook.FirstName));
                         }
                     }
                     break;
@@ -599,11 +599,11 @@ namespace ShiftingWinds
                             session.targetAnt = null;
                             int nextAtt = session.model.CurrentAttempt + 1;
                             int maxAtt = session.model.MaxAttempts;
-                            controller?.AddLog(Localization.T("hunt.retry", $"{cook.FirstName}: Esperando otra presa ({nextAtt}/{maxAtt})..."));
+                            controller?.AddLog(Localization.T("hunt.retry", nextAtt, maxAtt));
                         }
                         else
                         {
-                            controller?.AddLog(Localization.T("hunt.exhausted", $"{cook.FirstName}: La presa escapó entre las corrientes"));
+                            controller?.AddLog(Localization.T("hunt.exhausted"));
                             AbortHarpoonHuntSession(cook);
                         }
                     }

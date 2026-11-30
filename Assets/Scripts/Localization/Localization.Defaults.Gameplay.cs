@@ -11,20 +11,20 @@ namespace ShiftingWinds
             list.Add(E("room.slot", "Slot {0}", "Hueco {0}"));
             list.Add(E("room.helm.name", "Helm", "Timón"));
             list.Add(E("room.helm.desc", "Navigation. A pilot reduces hull wear.", "Navegación. Un piloto reduce el desgaste del casco."));
-            list.Add(E("room.beds.name", "Bunks", "Camarotes"));
-            list.Add(E("room.beds.desc", "Beds and rest. Sets crew capacity.", "Camas y descanso. Marca el tope de tripulación."));
+            list.Add(E("room.beds.name", "Bunks", "Camas"));
+            list.Add(E("room.beds.desc", "Crew bunks for rest and sleep. Increases maximum crew capacity.", "Literas para dormir y descansar. Amplía la capacidad máxima de tripulación."));
             list.Add(E("room.kitchen.name", "Kitchen", "Cocina"));
-            list.Add(E("room.kitchen.desc", "Produces Food based on crew Strength and efficiency.", "Produce Comida según la Fuerza y la eficiencia de los asignados."));
+            list.Add(E("room.kitchen.desc", "Produces Food, supports harpoon fishing, and feeds hungry crew automatically.", "Produce Comida, permite pescar con arpón y alimenta a la tripulación."));
             list.Add(E("room.workshop.name", "Workshop", "Taller"));
-            list.Add(E("room.workshop.desc", "Repairs the hull. A Handy crew member is more effective.", "Repara el casco. Manitas mejora la reparación."));
+            list.Add(E("room.workshop.desc", "Repairs hull damage and fixes broken rooms in person. Handy boosts speed.", "Repara el casco y arregla salas averiadas en persona. Manitas acelera el trabajo."));
             list.Add(E("room.recreation.name", "Rec Room", "Recreación"));
-            list.Add(E("room.recreation.desc", "Restores Morale for assigned crew and a little for everyone.", "Recupera Ánimo de los asignados y un poco del grupo."));
+            list.Add(E("room.recreation.desc", "Restores Morale for assigned crew and lifts spirits across the ship.", "Recupera la Moral de los asignados y mejora el ánimo de la tripulación."));
             list.Add(E("room.exterior_helm.name", "Helm (Deck)", "Timón (Cubierta)"));
             list.Add(E("room.exterior_helm.desc", "Deck helm. A helmsman reduces hull wear and navigates shifting winds.", "Timón en cubierta. Un piloto reduce el desgaste del casco y sortea las corrientes."));
             list.Add(E("room.mast.name", "Mast", "Mástil"));
-            list.Add(E("room.mast.desc", "Mast and rigging. Up to 2 sailors handle sails and speed up travel.", "Mástil y aparejos. Hasta 2 marineros operan el velamen y aceleran la navegación."));
+            list.Add(E("room.mast.desc", "Mast and rigging. Up to 2 sailors trim the sails to speed up air travel.", "Mástil y aparejos. Hasta 2 marineros optimizan las velas para acelerar los viajes."));
             list.Add(E("room.crow_nest.name", "Crow's Nest", "Vigía"));
-            list.Add(E("room.crow_nest.desc", "Lookout aloft. Scans the skies, warns of hazards, and spots valuable loot.", "Puesto de vigía en lo alto. Otea el horizonte, anticipa peligros y descubre mejor botín."));
+            list.Add(E("room.crow_nest.desc", "Lookout aloft. Scans the skies and grants +25% salvage loot at nodes.", "Vigía en lo alto. Otea el horizonte y otorga +25% de botín al saquear."));
             list.Add(E("room.storage.name", "Storage Bay", "Almacenamiento"));
             list.Add(E("room.storage.desc", "Expands maximum storage capacity for Food and Materials.", "Amplía la capacidad máxima de almacén para Comida y Materiales."));
             list.Add(E("room.library.name", "Library", "Biblioteca"));
@@ -96,9 +96,9 @@ namespace ShiftingWinds
             list.Add(E("trait.Gymrat.name", "Gym Rat", "Gymrat"));
             list.Add(E("trait.Gymrat.desc", "Works 20% faster in the Kitchen and Workshop.", "Trabaja un 20% más rápido en Cocina y Taller."));
             list.Add(E("trait.Optimista.name", "Optimist", "Optimista"));
-            list.Add(E("trait.Optimista.desc", "+3 morale each turn.", "+3 de ánimo cada turno."));
+            list.Add(E("trait.Optimista.desc", "+3 morale per day.", "+3 de moral al día."));
             list.Add(E("trait.Pesimista.name", "Pessimist", "Pesimista"));
-            list.Add(E("trait.Pesimista.desc", "-3 morale each turn.", "-3 de ánimo cada turno."));
+            list.Add(E("trait.Pesimista.desc", "-3 morale per day.", "-3 de moral al día."));
             list.Add(E("trait.Impulsivo.name", "Impulsive", "Impulsivo"));
             list.Add(E("trait.Impulsivo.desc", "Acts before thinking in events. Often finds more loot — and more trouble.", "Actúa antes de pensar en los eventos. A menudo encuentra más botín... y más problemas."));
             list.Add(E("trait.Naturalista.name", "Naturalist", "Naturalista"));
@@ -363,13 +363,13 @@ namespace ShiftingWinds
             list.Add(E("map.node.oceano_este.desc", "Cliffs lined with the wreckage of lost airships.", "Acantilados con restos de barcos náufragos."));
 
             // --- PATRONES DE VIENTO ---
-            list.Add(E("wind.pattern.north_gale.name", "Pattern I: North Gale", "Patrón I: Galerna del Norte"));
+            list.Add(E("wind.pattern.north_gale.name", "North Gale", "Galerna del Norte"));
             list.Add(E("wind.pattern.north_gale.subtitle", "Ascending winds driving the ship toward northern heights and ruins.", "Vientos ascendentes que impulsan la nave hacia las alturas y ruinas norteñas."));
-            list.Add(E("wind.pattern.orbital_drift.name", "Pattern II: Orbital Vortex", "Patrón II: Torbellino Orbital"));
+            list.Add(E("wind.pattern.orbital_drift.name", "Orbital Vortex", "Torbellino Orbital"));
             list.Add(E("wind.pattern.orbital_drift.subtitle", "A massive vortex sweeping the ship across lateral outposts.", "Un gran vórtice circundante que arrastra la nave a través de los puestos laterales."));
-            list.Add(E("wind.pattern.south_tempest.name", "Pattern III: South Tempest", "Patrón III: Temporal del Sur"));
+            list.Add(E("wind.pattern.south_tempest.name", "South Tempest", "Temporal del Sur"));
             list.Add(E("wind.pattern.south_tempest.subtitle", "Fierce gusts toward the open sea and southern dunes.", "Ráfagas intensas hacia el mar abierto y las dunas meridionales."));
-            list.Add(E("wind.pattern.vertical_fountain.name", "Pattern IV: Symmetric Convection", "Patrón IV: Convección Simétrica"));
+            list.Add(E("wind.pattern.vertical_fountain.name", "Symmetric Convection", "Convección Simétrica"));
             list.Add(E("wind.pattern.vertical_fountain.subtitle", "Thermal front splitting currents between zenith and nadir.", "Frente térmico que bifurca las corrientes entre el cenit y el nadir de la región."));
         }
     }
