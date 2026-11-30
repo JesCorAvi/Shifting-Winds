@@ -4,6 +4,7 @@
 
 | Sonido | Qué es | Tipo |
 | :--- | :--- | :--- |
+| `sfx_crew_select` | Seleccionado un tripulante  (~0.25 s). | One-shot |
 | `sfx_crew_assign` | Confirmación al asignar un tripulante a una sala o tarea: golpe cálido de ficha de madera sobre plano (~0.25 s). | One-shot |
 | `sfx_room_build` | Construcción de una nueva sala: 2 o 3 martillazos rápidos sobre madera y encaje firme (~0.8 s). | One-shot |
 | `sfx_repair_hit` | Reparación del casco o de una avería: remache metálico y golpe de llave/martillo (~0.55 s). | One-shot |
@@ -16,11 +17,12 @@
 | Sonido | Qué es | Tipo |
 | :--- | :--- | :--- |
 | `sfx_harpoon_launch` | Disparo de arpón hacia una hormiga gigante voladora: estampido mecánico de ballesta con silbido de soga saliendo (~0.5 s). | One-shot |
+| `sfx_bug_fly` | Aleteo del insecto cazable (~1 s). | bucle |
 | `sfx_harpoon_hit` | Impacto certero del arpón en el aire: golpe seco quitinoso más clavo de acero con pegada contundente (~0.45 s). | One-shot |
 | `sfx_harpoon_miss` | Tiro de arpón fallido: golpe seco de punta clavándose en madera de cubierta o silbido corto descendente (~0.5 s). | One-shot |
 | `sfx_room_breakdown_alert` | Avería en una sala: chispazo o escape de vapor roto, crujido metálico y aviso mecánico urgente (~0.9 s). | One-shot |
-| `sfx_crew_fight_start` | Estallido de pelea entre tripulantes rivales: choque de forcejeo, mueble golpeado y gruñido breve (~0.65 s). | One-shot |
 | `sfx_crew_death` | Muerte de un tripulante: campanada grave única de duelo con acorde apagado (~1.8 s). | One-shot |
+
 
 ## Interfaz (UI)
 
@@ -47,3 +49,4 @@
 | `bgm_gameplay_loop` | Tema sereno e introspectivo para gestión y vuelo tranquilo (~90–120 s). | Loop |
 | `bgm_gameplay_tension` | Variante tensa con pulso marcado para momentos críticos o de alta presión (~60–90 s). | Loop |
 | `stinger_gameover_defeat` | Cadencia final corta y trágica de derrota con cuerda descendente y viento apagándose (~4 s). | One-shot |
+
