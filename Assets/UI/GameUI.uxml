@@ -976,6 +976,13 @@
                         </ui:VisualElement>
                     </ui:Button>
 
+                    <ui:Button name="menu-btn-credits" class="menu-action-btn secondary">
+                        <ui:VisualElement class="menu-btn-content">
+                            <ui:Label name="menu-btn-credits-text" text="CRÉDITOS" class="menu-btn-title" />
+                            <ui:Label name="menu-btn-credits-sub" text="Equipo de desarrollo y audio" class="menu-btn-sub" />
+                        </ui:VisualElement>
+                    </ui:Button>
+
                     <ui:Button name="menu-btn-quit" class="menu-action-btn danger">
                         <ui:Label name="menu-btn-quit-icon" text="" class="menu-btn-icon hidden" />
                         <ui:VisualElement class="menu-btn-content">
@@ -988,6 +995,23 @@
                 <!-- Pie de Menú: Idioma Rápido -->
                 <ui:VisualElement class="main-menu-footer">
                     <ui:Button name="menu-btn-quick-lang" text="ES / EN" class="btn secondary menu-quick-lang-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Modal de Créditos Cinematográficos (con Barco de Fondo) -->
+        <ui:VisualElement name="credits-overlay" class="credits-overlay hidden">
+            <ui:VisualElement class="credits-stage">
+                <ui:Label name="credits-eyebrow" text="SHIFTING WINDS" class="credits-eyebrow" />
+                <ui:Label name="credits-title" text="CRÉDITOS" class="credits-main-title" />
+                <ui:VisualElement class="credits-divider" />
+                <ui:VisualElement name="credits-viewport" class="credits-viewport">
+                    <ui:VisualElement name="credits-scroll-track" class="credits-scroll-track" />
+                </ui:VisualElement>
+                <ui:VisualElement class="credits-footer">
+                    <ui:Button name="credits-pause-btn" text="PAUSAR" class="btn secondary credits-pause-btn" />
+                    <ui:Button name="credits-speed-btn" text="1x" class="btn secondary credits-speed-btn" />
+                    <ui:Button name="credits-back-btn" text="VOLVER AL MENÚ" class="btn primary credits-back-btn" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

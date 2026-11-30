@@ -14,6 +14,10 @@ namespace ShiftingWinds
             list.Add(E("menu.continue", "LOAD EXPEDITION", "CARGAR PARTIDA"));
             list.Add(E("menu.settings", "SETTINGS", "AJUSTES"));
             list.Add(E("menu.settings_sub", "Language, audio and preferences", "Idioma, sonido y preferencias"));
+            list.Add(E("menu.credits", "CREDITS", "CRÉDITOS"));
+            list.Add(E("menu.credits_sub", "Development team & audio attributions", "Equipo de desarrollo y créditos de audio"));
+            list.Add(E("credits.title", "CREDITS", "CRÉDITOS"));
+            list.Add(E("credits.back", "BACK TO MENU", "VOLVER AL MENÚ"));
             list.Add(E("menu.quit", "QUIT GAME", "SALIR"));
             list.Add(E("menu.quit_sub", "Close the game", "Cerrar el juego"));
             list.Add(E("menu.no_save", "NO SAVED GAME", "SIN PARTIDA GUARDADA"));

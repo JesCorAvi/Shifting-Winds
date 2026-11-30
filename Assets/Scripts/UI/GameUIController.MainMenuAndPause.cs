@@ -197,6 +197,8 @@ namespace ShiftingWinds
             if (menuBtnContinueText != null) menuBtnContinueText.text = Localization.T("menu.continue");
             if (menuBtnSettingsText != null) menuBtnSettingsText.text = Localization.T("menu.settings");
             if (menuBtnSettingsSub != null) menuBtnSettingsSub.text = Localization.T("menu.settings_sub");
+            if (menuBtnCreditsText != null) menuBtnCreditsText.text = Localization.T("menu.credits");
+            if (menuBtnCreditsSub != null) menuBtnCreditsSub.text = Localization.T("menu.credits_sub");
             if (menuBtnQuitText != null) menuBtnQuitText.text = Localization.T("menu.quit");
             if (menuBtnQuitSub != null) menuBtnQuitSub.text = Localization.T("menu.quit_sub");
 

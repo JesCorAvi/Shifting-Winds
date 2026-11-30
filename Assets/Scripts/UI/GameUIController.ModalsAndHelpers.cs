@@ -228,6 +228,7 @@ namespace ShiftingWinds
                 || IsOpen(customPromptModal)
                 || IsOpen(windShiftModal)
                 || IsOpen(settingsModal)
+                || IsOpen(creditsOverlay)
                 || IsOpen(firstLangModal)
                 || IsOpen(pauseModal)
                 || IsOpen(slotsModal)

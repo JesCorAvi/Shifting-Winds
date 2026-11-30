@@ -615,6 +615,17 @@ namespace ShiftingWinds
             menuBtnSettings = root.Q<Button>("menu-btn-settings");
             menuBtnSettingsText = root.Q<Label>("menu-btn-settings-text");
             menuBtnSettingsSub = root.Q<Label>("menu-btn-settings-sub");
+            menuBtnCredits = root.Q<Button>("menu-btn-credits");
+            menuBtnCreditsText = root.Q<Label>("menu-btn-credits-text");
+            menuBtnCreditsSub = root.Q<Label>("menu-btn-credits-sub");
+            creditsOverlay = root.Q<VisualElement>("credits-overlay");
+            creditsEyebrow = root.Q<Label>("credits-eyebrow");
+            creditsTitle = root.Q<Label>("credits-title");
+            creditsViewport = root.Q<VisualElement>("credits-viewport");
+            creditsScrollTrack = root.Q<VisualElement>("credits-scroll-track");
+            creditsPauseBtn = root.Q<Button>("credits-pause-btn");
+            creditsSpeedBtn = root.Q<Button>("credits-speed-btn");
+            creditsBackBtn = root.Q<Button>("credits-back-btn");
             menuBtnQuit = root.Q<Button>("menu-btn-quit");
             menuBtnQuitText = root.Q<Label>("menu-btn-quit-text");
             menuBtnQuitSub = root.Q<Label>("menu-btn-quit-sub");

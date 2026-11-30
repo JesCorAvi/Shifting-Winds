@@ -214,6 +214,7 @@ namespace ShiftingWinds
             UpdateExpeditionCinematic(dt);
             UpdateTutorialHighlighterPulse(dt);
             UpdateAmbientFauna(simDt, dt);
+            UpdateCreditsRoll(Time.unscaledDeltaTime);
 
             if (!isMainMenuActive && controller != null && controller.State != null)
             {
@@ -363,7 +364,9 @@ namespace ShiftingWinds
 
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                if (IsOpen(settingsModal))
+                if (IsOpen(creditsOverlay))
+                    CloseCreditsOverlay();
+                else if (IsOpen(settingsModal))
                     HideSettingsModal();
                 else if (IsOpen(pauseModal))
                     HidePauseMenu();

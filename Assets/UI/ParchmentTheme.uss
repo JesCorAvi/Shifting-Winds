@@ -302,8 +302,8 @@ TextField {
 .menu-action-btn {
     border-width: 0;
     border-radius: 0;
-    padding: 13px 20px;
-    margin-bottom: 11px;
+    padding: 10px 18px;
+    margin-bottom: 8px;
     background-color: transparent;
     background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
 }
@@ -2161,6 +2161,206 @@ TextField {
 .mastery-close-button {
     width: 180px;
     align-self: center;
+}
+
+/* --- Pantalla Cinematográfica de Créditos (Pergamino Izquierdo + Barco Exterior) --- */
+.credits-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: transparent;
+}
+
+.credits-overlay.hidden {
+    display: none;
+}
+
+.credits-stage {
+    position: absolute;
+    left: 56px;
+    top: 44px;
+    bottom: 44px;
+    width: 560px;
+    align-items: center;
+    padding: 28px 32px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.credits-eyebrow {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 11px;
+    color: #824b1b;
+    letter-spacing: 2.5px;
+    margin-bottom: 2px;
+}
+
+.credits-main-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.credits-divider {
+    width: 82%;
+    height: 2px;
+    background-color: rgba(45, 30, 19, 0.35);
+    margin-bottom: 12px;
+}
+
+.credits-viewport {
+    flex-grow: 1;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.credits-scroll-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    align-items: center;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.credits-section-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: 1.2px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+    border-bottom-width: 1.5px;
+    border-bottom-color: rgba(58, 40, 24, 0.35);
+    width: 90%;
+    -unity-text-align: middle-center;
+}
+
+.credits-team-card {
+    width: 92%;
+    background-color: #e6d3ad;
+    border-width: 1px;
+    border-color: rgba(74, 53, 36, 0.55);
+    border-radius: 4px;
+    padding: 8px 14px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+
+.credits-role-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 11px;
+    color: #7a4515;
+    letter-spacing: 1.5px;
+    margin-bottom: 3px;
+    -unity-text-align: middle-center;
+}
+
+.credits-person-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Bold FontAsset.asset');
+    font-size: 17px;
+    color: var(--ink);
+    -unity-text-align: middle-center;
+}
+
+.credits-person-handle {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+    -unity-text-align: middle-center;
+}
+
+.credits-audio-source-note {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+    -unity-text-align: middle-center;
+}
+
+.credits-audio-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 96%;
+}
+
+.credits-audio-card {
+    width: 48.5%;
+    background-color: #ead9b7;
+    border-width: 1px;
+    border-color: rgba(74, 53, 36, 0.42);
+    border-radius: 3px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+}
+
+.credits-audio-author {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    color: #7a4515;
+    margin-bottom: 2px;
+}
+
+.credits-audio-line {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    white-space: normal;
+}
+
+.credits-audio-url {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 9.5px;
+    color: #5c3a1a;
+    white-space: normal;
+    margin-bottom: 3px;
+}
+
+.credits-audio-url:hover {
+    color: var(--ink);
+}
+
+.credits-footer-thanks {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 20px;
+    color: var(--ink);
+    margin-top: 26px;
+    margin-bottom: 18px;
+    -unity-text-align: middle-center;
+}
+
+.credits-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.credits-pause-btn {
+    width: 108px;
+    height: 36px;
+    margin-right: 8px;
+}
+
+.credits-speed-btn {
+    width: 64px;
+    height: 36px;
+    margin-right: 10px;
+}
+
+.credits-back-btn {
+    width: 220px;
+    height: 38px;
 }
 
 .wind-shift-overlay {

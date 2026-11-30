@@ -290,6 +290,10 @@ namespace ShiftingWinds
             if (menuBtnNewGame != null) menuBtnNewGame.clicked += () => OpenSlotsModal(SlotModalMode.ChooseNew);
             if (menuBtnContinue != null) menuBtnContinue.clicked += () => OpenSlotsModal(SlotModalMode.Load);
             if (menuBtnSettings != null) menuBtnSettings.clicked += OpenSettingsModal;
+            if (menuBtnCredits != null) menuBtnCredits.clicked += OpenCreditsOverlay;
+            if (creditsBackBtn != null) creditsBackBtn.clicked += CloseCreditsOverlay;
+            if (creditsPauseBtn != null) creditsPauseBtn.clicked += ToggleCreditsPause;
+            if (creditsSpeedBtn != null) creditsSpeedBtn.clicked += ToggleCreditsSpeed;
             if (menuBtnQuit != null) menuBtnQuit.clicked += OnQuitClicked;
             if (menuBtnQuickLang != null) menuBtnQuickLang.clicked += ToggleQuickLanguage;
 
