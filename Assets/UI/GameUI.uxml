@@ -19,6 +19,7 @@
             <ui:VisualElement name="sky-deep-track" class="sky-deep-track" picking-mode="Ignore">
                 <ui:VisualElement name="sky-deep-tile-0" class="sky-tile sky-deep-tile" picking-mode="Ignore">
                     <ui:VisualElement name="ocean-tile-0" class="ocean-layer" picking-mode="Ignore" />
+                    <ui:VisualElement name="mid-prairie-tile-0" class="mid-prairie-layer" picking-mode="Ignore" />
                     <ui:VisualElement name="mountain3-tile-0" class="mountain-layer mountain-3" picking-mode="Ignore" />
                     <ui:VisualElement name="mountain2-tile-0" class="mountain-layer mountain-2" picking-mode="Ignore" />
                     <ui:VisualElement name="mountain1-tile-0" class="mountain-layer mountain-1" picking-mode="Ignore" />
@@ -26,6 +27,7 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="sky-deep-tile-1" class="sky-tile sky-deep-tile" picking-mode="Ignore">
                     <ui:VisualElement name="ocean-tile-1" class="ocean-layer" picking-mode="Ignore" />
+                    <ui:VisualElement name="mid-prairie-tile-1" class="mid-prairie-layer" picking-mode="Ignore" />
                     <ui:VisualElement name="mountain3-tile-1" class="mountain-layer mountain-3" picking-mode="Ignore" />
                     <ui:VisualElement name="mountain2-tile-1" class="mountain-layer mountain-2" picking-mode="Ignore" />
                     <ui:VisualElement name="mountain1-tile-1" class="mountain-layer mountain-1" picking-mode="Ignore" />

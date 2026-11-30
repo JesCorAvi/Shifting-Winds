@@ -182,6 +182,8 @@ namespace ShiftingWinds
             cloudShadowsContainer = root.Q<VisualElement>("cloud-shadows-container");
             oceanTile0 = root.Q<VisualElement>("ocean-tile-0");
             oceanTile1 = root.Q<VisualElement>("ocean-tile-1");
+            midPrairieTile0 = root.Q<VisualElement>("mid-prairie-tile-0");
+            midPrairieTile1 = root.Q<VisualElement>("mid-prairie-tile-1");
             mountain3Tile0 = root.Q<VisualElement>("mountain3-tile-0");
             mountain3Tile1 = root.Q<VisualElement>("mountain3-tile-1");
             mountain2Tile0 = root.Q<VisualElement>("mountain2-tile-0");

@@ -140,6 +140,7 @@ MonoBehaviour:
   mountain3Sprite: {fileID: 7532502526293069902, guid: 7188866cbe5c58a4c959904eb80e10cf, type: 3}
   mistSprite: {fileID: 981433090685387232, guid: c08d3baae0b610f4697e4e27e154c1d6, type: 3}
   groundPrairieSprite: {fileID: 1818623686361246168, guid: f6b2fd24975d6a74bac962c8654870f5, type: 3}
+  groundMidPrairieSprite: {fileID: -6908442143158612375, guid: 89679f426567e11428fb67acb79bcc0e, type: 3}
   cloudGroundShadowSprite: {fileID: 21300000, guid: bb9af615f8c887e4fac74c5d4bd1a844, type: 3}
   defaultFlyingBeastSprite: {fileID: 21300000, guid: a6ed066c4b44ecf459a7cc1725c075d7, type: 3}
   flyingBeastSprites:

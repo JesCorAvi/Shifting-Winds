@@ -74,8 +74,17 @@
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 2083px;
-    height: 117px;
+    width: 2085px;
+    height: 132px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.mid-prairie-layer {
+    position: absolute;
+    left: 0;
+    bottom: 14px;
+    width: 2085px;
+    height: 94px;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
@@ -86,21 +95,21 @@
 
 .mountain-3 {
     left: 66px;
-    bottom: 39px;
+    bottom: 10px;
     width: 741px;
     height: 148px;
 }
 
 .mountain-2 {
     left: 813px;
-    bottom: 52px;
+    bottom: 20px;
     width: 424px;
     height: 94px;
 }
 
 .mountain-1 {
     left: 1219px;
-    bottom: 19px;
+    bottom: -10px;
     width: 813px;
     height: 202px;
 }
@@ -109,8 +118,9 @@
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 2083px;
-    height: 184px;
+    width: 2085px;
+    height: 160px;
+    opacity: 0.42;
     -unity-background-scale-mode: stretch-to-fill;
 }
 

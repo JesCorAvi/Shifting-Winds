@@ -725,6 +725,8 @@ namespace ShiftingWinds
             if (skyForeTrack != null) skyForeTrack.style.unityBackgroundImageTintColor = baseTint;
             if (oceanTile0 != null) oceanTile0.style.unityBackgroundImageTintColor = baseTint;
             if (oceanTile1 != null) oceanTile1.style.unityBackgroundImageTintColor = baseTint;
+            if (midPrairieTile0 != null) midPrairieTile0.style.unityBackgroundImageTintColor = baseTint;
+            if (midPrairieTile1 != null) midPrairieTile1.style.unityBackgroundImageTintColor = baseTint;
             if (mountain3Tile0 != null) mountain3Tile0.style.unityBackgroundImageTintColor = highlightTint;
             if (mountain3Tile1 != null) mountain3Tile1.style.unityBackgroundImageTintColor = highlightTint;
             if (mountain2Tile0 != null) mountain2Tile0.style.unityBackgroundImageTintColor = highlightTint;

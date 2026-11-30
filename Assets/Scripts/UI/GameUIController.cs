@@ -62,6 +62,8 @@ namespace ShiftingWinds
         private VisualElement cloudShadowsContainer;
         private VisualElement oceanTile0;
         private VisualElement oceanTile1;
+        private VisualElement midPrairieTile0;
+        private VisualElement midPrairieTile1;
         private VisualElement mountain3Tile0;
         private VisualElement mountain3Tile1;
         private VisualElement mountain2Tile0;

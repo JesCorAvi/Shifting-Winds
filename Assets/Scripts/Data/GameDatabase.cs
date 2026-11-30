@@ -101,6 +101,8 @@ namespace ShiftingWinds
         public Sprite mistSprite;
         [Tooltip("Capa frontal de tierra con hierba y arbustos (fondo_tierra_lateral_hierba_v02).")]
         public Sprite groundPrairieSprite;
+        [Tooltip("Capa intermedia de hierba detrás de las montañas (fondo_tierra_lateral_hierba_v03).")]
+        public Sprite groundMidPrairieSprite;
         [Tooltip("Sprite para la sombra proyectada de las nubes en el suelo.")]
         public Sprite cloudGroundShadowSprite;
 
@@ -130,6 +132,7 @@ namespace ShiftingWinds
         public Sprite Mist => mistSprite;
         public Sprite FishingBait => fishingBaitSprite;
         public Sprite GroundPrairie => (groundPrairieSprite != null) ? groundPrairieSprite : terrainForeSprite;
+        public Sprite GroundMidPrairie => groundMidPrairieSprite;
         public Sprite CloudGroundShadow => (cloudGroundShadowSprite != null) ? cloudGroundShadowSprite : shipGroundShadowSprite;
         public Sprite TerrainDeep => (terrainDeepSprite != null) ? terrainDeepSprite : skySprite;
         public Sprite TerrainFore => (groundPrairieSprite != null) ? groundPrairieSprite : ((terrainForeSprite != null) ? terrainForeSprite : skyForeSprite);

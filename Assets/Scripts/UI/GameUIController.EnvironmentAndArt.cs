@@ -111,6 +111,10 @@ namespace ShiftingWinds
             SetBackgroundIfChanged(oceanTile0, ocean);
             SetBackgroundIfChanged(oceanTile1, ocean);
 
+            Sprite midPrairie = database.GroundMidPrairie;
+            SetBackgroundIfChanged(midPrairieTile0, midPrairie);
+            SetBackgroundIfChanged(midPrairieTile1, midPrairie);
+
             Sprite m3 = database.Mountain3;
             SetBackgroundIfChanged(mountain3Tile0, m3);
             SetBackgroundIfChanged(mountain3Tile1, m3);
