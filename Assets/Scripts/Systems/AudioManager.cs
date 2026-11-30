@@ -2,6 +2,14 @@ using UnityEngine;
 
 namespace ShiftingWinds
 {
+    public enum MusicTrack
+    {
+        None,
+        MainMenu,
+        Gameplay,
+        Expedition
+    }
+
     /// <summary>
     /// Gestor central de audio: música/ambiente, SFX one-shot, loops de fauna y volúmenes persistentes.
     /// </summary>
@@ -14,9 +22,14 @@ namespace ShiftingWinds
         public const string SfxPrefKey = "Settings.Volume.SFX";
 
         private SoundBank bank;
+        private AudioSource musicSource;
         private AudioSource ambienceSource;
         private AudioSource sfxSource;
         private AudioSource bugLoopSource;
+
+        private MusicTrack currentMusicTrack = MusicTrack.None;
+        private MusicTrack targetMusicTrack = MusicTrack.None;
+        private float musicFade = 1f;
 
         private float masterVolume = 0.8f;
         private float musicVolume = 0.7f;
@@ -53,6 +66,10 @@ namespace ShiftingWinds
             DontDestroyOnLoad(gameObject);
 
             bank = Resources.Load<SoundBank>("SoundBank");
+
+            musicSource = gameObject.AddComponent<AudioSource>();
+            musicSource.loop = true;
+            musicSource.playOnAwake = false;
 
             ambienceSource = gameObject.AddComponent<AudioSource>();
             ambienceSource.loop = true;
@@ -102,12 +119,78 @@ namespace ShiftingWinds
         private void ApplyVolumes()
         {
             AudioListener.volume = masterVolume;
+            if (musicSource != null)
+                musicSource.volume = musicVolume * musicFade;
             if (ambienceSource != null)
-                ambienceSource.volume = musicVolume * 0.45f;
+                ambienceSource.volume = sfxVolume * 0.28f;
             if (sfxSource != null)
                 sfxSource.volume = sfxVolume;
             if (bugLoopSource != null)
                 bugLoopSource.volume = sfxVolume * 0.55f;
+        }
+
+        private void Update()
+        {
+            if (musicSource == null || bank == null)
+                return;
+
+            if (targetMusicTrack != currentMusicTrack)
+            {
+                musicFade = Mathf.MoveTowards(musicFade, 0f, Time.unscaledDeltaTime * 2.2f);
+                if (musicFade <= 0.001f)
+                {
+                    currentMusicTrack = targetMusicTrack;
+                    AudioClip nextClip = GetClipForTrack(currentMusicTrack);
+                    if (nextClip != null)
+                    {
+                        musicSource.clip = nextClip;
+                        musicSource.Play();
+                    }
+                    else
+                    {
+                        musicSource.Stop();
+                    }
+                }
+                musicSource.volume = musicVolume * musicFade;
+            }
+            else if (musicFade < 1f)
+            {
+                musicFade = Mathf.MoveTowards(musicFade, 1f, Time.unscaledDeltaTime * 1.8f);
+                musicSource.volume = musicVolume * musicFade;
+            }
+        }
+
+        public static void SetMusicTrack(MusicTrack track)
+        {
+            AudioManager mgr = EnsureInstance();
+            if (mgr == null || mgr.targetMusicTrack == track)
+                return;
+
+            mgr.targetMusicTrack = track;
+            if (mgr.currentMusicTrack == MusicTrack.None && mgr.musicSource != null && !mgr.musicSource.isPlaying)
+            {
+                mgr.currentMusicTrack = track;
+                mgr.musicFade = 0f;
+                AudioClip clip = mgr.GetClipForTrack(track);
+                if (clip != null)
+                {
+                    mgr.musicSource.clip = clip;
+                    mgr.musicSource.volume = 0f;
+                    mgr.musicSource.Play();
+                }
+            }
+        }
+
+        private AudioClip GetClipForTrack(MusicTrack track)
+        {
+            if (bank == null) return null;
+            switch (track)
+            {
+                case MusicTrack.MainMenu: return bank.bgmMainMenu;
+                case MusicTrack.Gameplay: return bank.bgmGameplayLoop;
+                case MusicTrack.Expedition: return bank.bgmGameplayTension;
+                default: return null;
+            }
         }
 
         private void StartAmbienceIfReady()

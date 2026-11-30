@@ -9,6 +9,11 @@ namespace ShiftingWinds
     [CreateAssetMenu(fileName = "SoundBank", menuName = "Shifting Winds/Sound Bank")]
     public class SoundBank : ScriptableObject
     {
+        [Header("Music")]
+        public AudioClip bgmMainMenu;
+        public AudioClip bgmGameplayLoop;
+        public AudioClip bgmGameplayTension;
+
         [Header("UI")]
         public AudioClip uiBtnClick;
         public AudioClip uiErrorBlocked;

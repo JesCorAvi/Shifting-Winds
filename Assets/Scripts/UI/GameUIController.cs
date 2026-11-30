@@ -218,6 +218,11 @@ namespace ShiftingWinds
             UpdateAmbientFauna(simDt, dt);
             UpdateCreditsRoll(Time.unscaledDeltaTime);
 
+            MusicTrack desiredTrack = isMainMenuActive
+                ? MusicTrack.MainMenu
+                : (IsExpeditionCinematicActive ? MusicTrack.Expedition : MusicTrack.Gameplay);
+            AudioManager.SetMusicTrack(desiredTrack);
+
             if (!isMainMenuActive && controller != null && controller.State != null)
             {
                 UpdateTopBarHUD(controller.State);

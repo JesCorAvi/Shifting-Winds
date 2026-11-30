@@ -24,6 +24,10 @@ namespace ShiftingWinds.Editor
                 AssetDatabase.CreateAsset(bank, SoundBankPath);
             }
 
+            bank.bgmMainMenu = LoadClip("Assets/Sonidos/Music/bgm_main_menu.ogg");
+            bank.bgmGameplayLoop = LoadClip("Assets/Sonidos/Music/bgm_gameplay_loop.ogg");
+            bank.bgmGameplayTension = LoadClip("Assets/Sonidos/Music/bgm_gameplay_tension.ogg");
+
             bank.uiBtnClick = LoadClip("Assets/Sonidos/UI/ui_btn_click.wav");
             bank.uiErrorBlocked = LoadClip("Assets/Sonidos/UI/ui_error_blocked.wav");
             bank.uiEventOpen = LoadClip("Assets/Sonidos/UI/ui_event_open.wav");

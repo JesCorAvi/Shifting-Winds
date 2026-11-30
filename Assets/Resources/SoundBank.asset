@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a11e7643cf330e846a90212ce8c3c127, type: 3}
   m_Name: SoundBank
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.SoundBank
+  bgmMainMenu: {fileID: 8300000, guid: 7d26aa165daa62647a34c92e4b8b639d, type: 3}
+  bgmGameplayLoop: {fileID: 8300000, guid: 5e84e82bfc9200d40a76ee26f48107a0, type: 3}
+  bgmGameplayTension: {fileID: 8300000, guid: 427b0c16e01916347b23f23ace4ec164, type: 3}
   uiBtnClick: {fileID: 8300000, guid: 1b12ce56fc1b65149b8a8c04c9e0a726, type: 3}
   uiErrorBlocked: {fileID: 8300000, guid: 05fb38441520ddb4889b781f44909adf, type: 3}
   uiEventOpen: {fileID: 8300000, guid: b22430b06bc13384c96e7b2e2cc31d93, type: 3}
