@@ -80,6 +80,7 @@ namespace ShiftingWinds
 
 
         private bool initialized;
+        private int lastObservedLivingCrew = -1;
         private GameState subscribedCrewState;
 
         private const int RoomCount = 8;
@@ -111,6 +112,7 @@ namespace ShiftingWinds
 
             Localization.Initialize(database.localization);
             ApplySavedLanguagePreference();
+            AudioManager.EnsureInstance();
             CacheStaticElements();
             BuildDynamicElements();
             RegisterStaticCallbacks();
@@ -373,6 +375,8 @@ namespace ShiftingWinds
                     HideMap();
                 else if (IsOpen(relationsModal))
                     HideRelations();
+                else if (IsOpen(masteryModal))
+                    HideMastery();
                 else if (IsOpen(carnetModal))
                     HideCarnet();
                 else if (IsOpen(buildModal))
@@ -397,6 +401,10 @@ namespace ShiftingWinds
 
             EnsureCrewRecruitedSubscription();
             GameState state = controller.State;
+
+            if (lastObservedLivingCrew >= 0 && state.LivingCrewCount < lastObservedLivingCrew)
+                AudioManager.PlayCrewDeath();
+            lastObservedLivingCrew = state.LivingCrewCount;
 
             UpdateTopBarHUD(state);
 
@@ -461,6 +469,9 @@ namespace ShiftingWinds
 
             if (IsOpen(relationsModal))
                 RefreshRelations();
+
+            if (IsOpen(masteryModal))
+                RefreshMastery();
 
             if (IsOpen(mapModal))
                 RefreshMap();

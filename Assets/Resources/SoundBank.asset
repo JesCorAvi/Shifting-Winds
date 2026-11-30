@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a11e7643cf330e846a90212ce8c3c127, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.SoundBank
+  uiBtnClick: {fileID: 8300000, guid: 1b12ce56fc1b65149b8a8c04c9e0a726, type: 3}
+  uiErrorBlocked: {fileID: 8300000, guid: 05fb38441520ddb4889b781f44909adf, type: 3}
+  uiEventOpen: {fileID: 8300000, guid: b22430b06bc13384c96e7b2e2cc31d93, type: 3}
+  uiEventResolve: {fileID: 8300000, guid: 2e948792753236b4397d6eff94b045c5, type: 3}
+  uiWindShiftBanner: {fileID: 8300000, guid: b2db74c648e711645b1591365fb45a65, type: 3}
+  ambSkyWindLoop: {fileID: 8300000, guid: 6c7d4fbdc42750b47b814082f5d9fb6d, type: 3}
+  sfxRoomBuild: {fileID: 8300000, guid: 49be6ca661533b44e851af2fe9a67919, type: 3}
+  sfxRepairHit: {fileID: 8300000, guid: 97bb3d275aaa9774cbbed2e7460abded, type: 3}
+  sfxRoomBreakdownAlert: {fileID: 8300000, guid: 49a6ba7d490b8f0478a8af2e2ad02e0c, type: 3}
+  sfxShipSetSail: {fileID: 8300000, guid: 5715844cbbf4cba40ade99b634a17cda, type: 3}
+  sfxShipArriveLand: {fileID: 8300000, guid: f067b1d9c2dc2bc458d63445d9015238, type: 3}
+  sfxSailsOpen: {fileID: 8300000, guid: 737bb7bf3c34f004fb2daaa298826eb4, type: 3}
+  sfxSailsClose: {fileID: 8300000, guid: ced874e1b0457bc4bbdf186d2910c1cf, type: 3}
+  sfxCrewSelect:
+  - {fileID: 8300000, guid: a92cfbbb5ee32254a819f4b654a2ec67, type: 3}
+  - {fileID: 8300000, guid: 433b5939933f135408f5c2739387104d, type: 3}
+  sfxCrewAssign:
+  - {fileID: 8300000, guid: 2cf8ef2c4bb553f4e8752d06692b2927, type: 3}
+  - {fileID: 8300000, guid: 2ed6bb2469af6e74fbc969503aa59f67, type: 3}
+  sfxCrewDeath:
+  - {fileID: 8300000, guid: 1e3d1c925c9a4524181871d202771cb8, type: 3}
+  - {fileID: 8300000, guid: 46b044835438b464d9d22e0a7d6d32d3, type: 3}
+  - {fileID: 8300000, guid: 9c6324a0274a3b2419cbb4626b1405b4, type: 3}
+  - {fileID: 8300000, guid: 2d1d2a982012f26429a4501609a19f91, type: 3}
+  sfxCrewFightStart: {fileID: 8300000, guid: 21720ff35a8486047908e2ecbe6b8ded, type: 3}
+  sfxBugFlyLoop: {fileID: 8300000, guid: e2a7202f5599516459ee67d93c887892, type: 3}
+  sfxHarpoonLaunch: {fileID: 8300000, guid: bb1c7bc2f3b6fb44f8e810db10e0a570, type: 3}
+  sfxHarpoonHit:
+  - {fileID: 8300000, guid: 301c20da1c123864db99e42952b4ad6f, type: 3}
+  - {fileID: 8300000, guid: d5c0c4a7169aaa74cba352e976eba18c, type: 3}
+  sfxHarpoonMiss: {fileID: 8300000, guid: 215171b2c5a16894bb1d4e3f27b557de, type: 3}
+  sfxLootReceived: {fileID: 8300000, guid: ca0bbb7ed975d7943ad0a108f6f99799, type: 3}

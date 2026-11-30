@@ -32,6 +32,8 @@ namespace ShiftingWinds
             }
 
             CheckExpeditionReturn();
+            if (HasLootResult && !LootWasLost && (LootFoodGained > 0 || LootMaterialsGained > 0))
+                AudioManager.PlayLootReceived();
             return PendingEvent != null || HasLootResult;
         }
     }

@@ -83,6 +83,8 @@ namespace ShiftingWinds
                 crew = null;
 
             SelectedCrew = crew;
+            if (crew != null)
+                AudioManager.PlayCrewSelect();
             NotifyStateChanged();
         }
 
@@ -91,14 +93,21 @@ namespace ShiftingWinds
             if (SelectedCrew == null)
             {
                 AddLog(Localization.T("log.select_first"));
+                AudioManager.PlayErrorBlocked();
                 NotifyStateChanged();
                 return false;
             }
 
             if (State.TryAssign(SelectedCrew, room, out string message))
+            {
                 AddLog(message);
+                AudioManager.PlayCrewAssign();
+            }
             else
+            {
                 AddLog(message);
+                AudioManager.PlayErrorBlocked();
+            }
 
             NotifyStateChanged();
             return true;
@@ -148,6 +157,8 @@ namespace ShiftingWinds
         {
             bool success = State.TryBuildRoom(slotIndex, definition, out string message);
             AddLog(message);
+            if (success) AudioManager.PlayRoomBuild();
+            else AudioManager.PlayErrorBlocked();
             NotifyStateChanged();
             return success;
         }
@@ -156,6 +167,8 @@ namespace ShiftingWinds
         {
             bool success = State.TryRepairHull(State.Config.repairMaterialCost, State.Config.repairAmount, out string message);
             AddLog(message);
+            if (success) AudioManager.PlayRepairHit();
+            else AudioManager.PlayErrorBlocked();
             NotifyStateChanged();
             return success;
         }
@@ -204,6 +217,8 @@ namespace ShiftingWinds
         {
             if (PendingEvent == null || LastEventResolution != null)
                 return false;
+
+            AudioManager.PlayEventResolve();
 
             if (PendingEvent.options == null
                 || optionIndex < 0
@@ -436,6 +451,8 @@ namespace ShiftingWinds
 
             bool success = MapSystem.TryStartTravel(State, destinationIndex, out string message);
             AddLog(message);
+            if (success) AudioManager.PlayShipSetSail();
+            else AudioManager.PlayErrorBlocked();
             NotifyStateChanged();
             return success;
         }
@@ -447,6 +464,8 @@ namespace ShiftingWinds
 
             bool success = MapSystem.TryTakeOff(State, out string message);
             AddLog(message);
+            if (success) AudioManager.PlayShipSetSail();
+            else AudioManager.PlayErrorBlocked();
             NotifyStateChanged();
             return success;
         }

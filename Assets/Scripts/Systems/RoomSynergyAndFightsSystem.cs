@@ -177,6 +177,7 @@ namespace ShiftingWinds
 
             string msg = Localization.T("fight.started", a.FullName, b.FullName, room.DisplayName);
             controller?.AddLog(msg);
+            AudioManager.PlayCrewFightStart();
         }
 
         private static void UpdateActiveFights(GameState state, GameConfig config, float dt, GameController controller)

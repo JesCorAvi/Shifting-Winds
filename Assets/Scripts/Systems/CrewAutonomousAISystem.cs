@@ -91,6 +91,15 @@ namespace ShiftingWinds
                     break;
             }
 
+            // Progresión de maestría en el oficio activo (máximo +25%)
+            if (crew.ActivityState == CrewActivityState.Working && !crew.IsFighting)
+            {
+                if (crew.CurrentJob.HasValue)
+                    crew.AddJobMastery(crew.CurrentJob.Value, CrewMember.JobMasteryGainPerSecond * dt);
+                else if (crew.AssignedRoom != null && CrewMember.TryGetJobForRoom(crew.AssignedRoom.Type, out CrewJobType roomJob))
+                    crew.AddJobMastery(roomJob, CrewMember.JobMasteryGainPerSecond * dt);
+            }
+
             // Decaimiento y recuperación continua de moral / Recreación en tiempo real
             float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
             bool workingInRecreation = crew.ActivityState == CrewActivityState.Working &&
@@ -99,7 +108,7 @@ namespace ShiftingWinds
 
             if (workingInRecreation)
             {
-                float recGain = (config.recreationMoraleGain / cycleSecs) * crew.Efficiency(config) * dt;
+                float recGain = (config.recreationMoraleGain / cycleSecs) * crew.Efficiency(config) * crew.GetJobEffectivenessMultiplier(CrewJobType.Recreation) * dt;
                 float recTraumaHeal = (config.traumaRecoveryRecreation / cycleSecs) * dt;
                 crew.Morale = Mathf.Clamp(crew.Morale + recGain, 0f, 100f);
                 crew.Trauma = Mathf.Clamp(crew.Trauma - recTraumaHeal, 0f, 100f);
@@ -589,11 +598,26 @@ namespace ShiftingWinds
         {
             float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
 
-            // 1. Producción de Comida en Cocinas
-            // En Shifting Winds la comida se obtiene mediante la caza aérea de presas con arpón.
-            // No se generan raciones pasivas continuas; el sustento se consigue cuando los cocineros
-            // abaten con éxito presas con el arpón, compensando el esfuerzo con un botín cuantioso.
+            // 1. Producción mínima garantizada de Comida en Cocinas (escalada por Fuerza) + bonificación por caza con arpón
             float totalFoodPerSecond = 0f;
+            foreach (RoomState kitchen in state.BuiltRooms(RoomType.Kitchen))
+            {
+                if (kitchen == null || kitchen.IsBroken) continue;
+                for (int i = 0; i < kitchen.Workers.Count; i++)
+                {
+                    CrewMember worker = kitchen.Workers[i];
+                    if (worker == null || !worker.IsAlive || worker.IsFighting)
+                        continue;
+
+                    if (worker.ActivityState == CrewActivityState.Working)
+                    {
+                        float minPerDay = (0.8f + worker.Strength * 0.12f) * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker) * worker.GetJobEffectivenessMultiplier(CrewJobType.Cook);
+                        if (worker.HasTrait(TraitId.Gymrat))
+                            minPerDay *= 1.2f;
+                        totalFoodPerSecond += minPerDay / cycleSecs;
+                    }
+                }
+            }
 
             continuousFoodAccumulator += totalFoodPerSecond * dt;
             if (continuousFoodAccumulator >= 1f)
@@ -617,7 +641,7 @@ namespace ShiftingWinds
                             continue;
 
                         float baseRepair = config.repairBasePerWorker + worker.Strength * config.repairPerStrength;
-                        float workerRate = (baseRepair * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker)) / cycleSecs;
+                        float workerRate = (baseRepair * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker) * worker.GetJobEffectivenessMultiplier(CrewJobType.Repair)) / cycleSecs;
 
                         if (worker.HasTrait(TraitId.Manitas))
                             workerRate *= config.manitasRepairMultiplier;

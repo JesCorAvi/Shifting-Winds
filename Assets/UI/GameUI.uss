@@ -1315,7 +1315,6 @@
 }
 
 #map-button,
-#relations-button,
 #help-button {
     width: 180px;
 }

@@ -186,6 +186,7 @@ namespace ShiftingWinds
             SolarLayerTints tints = AtmosphericLightingSystem.EvaluateSolarTints(hour, cfg);
 
             // Actualizar movimiento de insectos activos
+            bool anyAntFlying = false;
             for (int i = 0; i < ambientAntPool.Count; i++)
             {
                 AmbientAntItem item = ambientAntPool[i];
@@ -232,7 +233,12 @@ namespace ShiftingWinds
                 {
                     DespawnAmbientAnt(item);
                 }
+
+                if (item.IsActive)
+                    anyAntFlying = true;
             }
+
+            AudioManager.SetBugFlyLoopActive(anyAntFlying && simDt > 0.0001f);
         }
 
         private void SpawnAmbientAnt()

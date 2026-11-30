@@ -266,6 +266,7 @@ namespace ShiftingWinds
                     windShiftDesc.text = activePattern != null ? Localization.WindPatternSubtitle(activePattern) : state.Map.LastShiftSubtitle;
 
                 Show(windShiftModal);
+                AudioManager.PlayWindShiftBanner();
             }
         }
     }

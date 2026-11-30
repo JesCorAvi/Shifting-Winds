@@ -311,6 +311,7 @@ namespace ShiftingWinds
                         float aimNoise = HarpoonHuntModel.CalculateAimNoise(baseNoise, skillRed, hunterStrength);
 
                         session.model.Launch(session.cookHandPos, session.launchTargetPos, aimNoise, activeWindStrength);
+                        AudioManager.PlayHarpoonLaunch();
                         session.phase = HarpoonHuntPhase.Flight;
                         session.phaseTimer = 0f;
 
@@ -350,6 +351,7 @@ namespace ShiftingWinds
                     // Impacto con la hormiga (ACIERTO)
                     if (session.model.IsHit)
                     {
+                        AudioManager.PlayHarpoonHit();
                         // Punto exacto donde está la hormiga en el cielo en el instante del impacto
                         Vector2 hitCenterSky = new Vector2(session.targetAnt.CurrentX + session.antWidth * 0.5f, session.targetAnt.CurrentY + session.antHeight * 0.5f);
                         Vector2 exactHitPos = SkyToHuntLayer(hitCenterSky);
@@ -375,6 +377,7 @@ namespace ShiftingWinds
                     // Fallo del disparo (FALLO)
                     else if (session.model.IsMissed)
                     {
+                        AudioManager.PlayHarpoonMiss();
                         // La hormiga se asusta y huye acelerando
                         if (session.targetAnt != null && session.targetAnt.IsActive)
                         {

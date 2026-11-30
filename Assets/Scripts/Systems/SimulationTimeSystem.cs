@@ -305,6 +305,7 @@ namespace ShiftingWinds
                 }
 
                 controller?.AddLog(Localization.T("log.arrived", destination));
+                AudioManager.PlayShipArriveLand();
                 controller?.NotifyStateChanged();
             }
         }

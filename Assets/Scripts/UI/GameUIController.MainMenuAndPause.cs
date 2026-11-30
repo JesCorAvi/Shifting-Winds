@@ -26,7 +26,6 @@ namespace ShiftingWinds
         private Button menuBtnQuit;
         private Label menuBtnQuitText;
         private Label menuBtnQuitSub;
-        private Label menuVersion;
         private Button menuBtnQuickLang;
 
         // Modal de Ajustes (Settings)
@@ -201,7 +200,6 @@ namespace ShiftingWinds
             if (menuBtnQuitText != null) menuBtnQuitText.text = Localization.T("menu.quit");
             if (menuBtnQuitSub != null) menuBtnQuitSub.text = Localization.T("menu.quit_sub");
 
-            if (menuVersion != null) menuVersion.text = Localization.T("menu.version");
             if (menuBtnQuickLang != null)
                 menuBtnQuickLang.text = Localization.CurrentLanguage == GameLanguage.Spanish ? "ES" : "EN";
 

@@ -1213,8 +1213,11 @@ TextField {
 .inspector-actions .action-inspector-btn {
     width: 48.5%;
     min-width: 0;
+    height: 28px;
+    font-size: 10.5px;
     margin-left: 0;
     margin-right: 0;
+    margin-bottom: 4px;
 }
 
 #carnet-button.inspector-carnet-btn {
@@ -1223,10 +1226,6 @@ TextField {
     font-size: 12.5px;
     letter-spacing: 0.4px;
     margin-bottom: 6px;
-}
-
-#relations-button.action-inspector-btn {
-    width: 100%;
 }
 
 /* --- Cola de Trabajos y Prioridades --- */
@@ -2079,6 +2078,91 @@ TextField {
     margin-right: 8px;
 }
 
+/* --- Modal de Maestría en Oficios --- */
+.mastery-panel {
+    width: 560px;
+    max-height: 82%;
+    padding: 26px 30px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.mastery-subtitle {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+}
+
+.mastery-rows {
+    max-height: 390px;
+    margin-bottom: 14px;
+}
+
+.mastery-row {
+    flex-direction: row;
+    align-items: center;
+    background-color: #e6d3ad;
+    border-width: 1px;
+    border-color: rgba(74, 53, 36, 0.55);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 7px;
+}
+
+.mastery-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 10px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mastery-info {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+.mastery-job-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 3px;
+}
+
+.mastery-bar-track {
+    height: 7px;
+    background-color: rgba(54, 36, 23, 0.22);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.mastery-bar-fill {
+    height: 100%;
+    background-color: var(--forest-green);
+    border-radius: 3px;
+}
+
+.mastery-bonus-val {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 13px;
+    color: #7a4515;
+    min-width: 82px;
+    -unity-text-align: middle-right;
+    flex-shrink: 0;
+}
+
+.mastery-bonus-val.is-maxed {
+    color: var(--forest-green);
+}
+
+.mastery-close-button {
+    width: 180px;
+    align-self: center;
+}
+
 .wind-shift-overlay {
     background-color: rgba(18, 12, 8, 0.72);
 }
@@ -2162,19 +2246,6 @@ TextField {
 .embark-traits-hint,
 .color-picker-rgb-label {
     color: var(--ink-muted);
-}
-
-.embark-traits-grid {
-    min-height: 108px;
-    padding: 6px 4px;
-    margin-bottom: 14px;
-}
-
-.embark-trait-chip {
-    padding: 7px 14px;
-    margin: 4px;
-    font-size: 13px;
-    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
 }
 
 .crew-traits-row {

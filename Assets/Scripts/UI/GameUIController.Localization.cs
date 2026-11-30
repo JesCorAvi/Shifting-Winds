@@ -31,6 +31,9 @@ namespace ShiftingWinds
             if (debugButton != null) debugButton.text = Localization.T("ui.debug");
             if (carnetButton != null) carnetButton.text = Localization.T("ui.carnet");
             if (relationsButton != null) relationsButton.text = Localization.T("ui.relations");
+            if (masteryButton != null) masteryButton.text = Localization.T("ui.mastery");
+            if (masteryTitle != null) masteryTitle.text = Localization.T("ui.mastery.title");
+            if (masteryCloseBottom != null) masteryCloseBottom.text = Localization.T("ui.mastery.close");
             if (mapButton != null) mapButton.text = Localization.T("ui.map");
             if (helpButton != null) helpButton.text = Localization.T("ui.help.button");
             if (locationLabel != null)

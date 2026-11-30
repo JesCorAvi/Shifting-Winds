@@ -44,6 +44,7 @@ namespace ShiftingWinds
             debugButton = root.Q<Button>("debug-button");
             carnetButton = root.Q<Button>("carnet-button");
             relationsButton = root.Q<Button>("relations-button");
+            masteryButton = root.Q<Button>("mastery-button");
             mapButton = root.Q<Button>("map-button");
             helpButton = root.Q<Button>("help-button");
 
@@ -342,6 +343,13 @@ namespace ShiftingWinds
             relationsClose = root.Q<Button>("relations-close");
             relationsCloseBottom = root.Q<Button>("relations-close-bottom");
 
+            masteryModal = root.Q<VisualElement>("mastery-modal");
+            masteryTitle = root.Q<Label>("mastery-title");
+            masterySubtitle = root.Q<Label>("mastery-subtitle");
+            masteryRows = root.Q<ScrollView>("mastery-rows");
+            masteryClose = root.Q<Button>("mastery-close");
+            masteryCloseBottom = root.Q<Button>("mastery-close-bottom");
+
             mapModal = root.Q<VisualElement>("map-modal");
             mapTitle = root.Q<Label>("map-title");
             mapSubtitle = root.Q<Label>("map-subtitle");
@@ -610,7 +618,6 @@ namespace ShiftingWinds
             menuBtnQuit = root.Q<Button>("menu-btn-quit");
             menuBtnQuitText = root.Q<Label>("menu-btn-quit-text");
             menuBtnQuitSub = root.Q<Label>("menu-btn-quit-sub");
-            menuVersion = root.Q<Label>("menu-version");
             menuBtnQuickLang = root.Q<Button>("menu-btn-quick-lang");
 
             // Settings Modal

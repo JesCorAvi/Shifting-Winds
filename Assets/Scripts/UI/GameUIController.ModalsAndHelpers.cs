@@ -220,6 +220,7 @@ namespace ShiftingWinds
                 || IsOpen(mapModal)
                 || IsOpen(lootModal)
                 || IsOpen(relationsModal)
+                || IsOpen(masteryModal)
                 || IsOpen(buildModal)
                 || IsOpen(debugModal)
                 || IsOpen(eventModal)

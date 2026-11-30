@@ -75,6 +75,7 @@ namespace ShiftingWinds
 
             string roomName = room.DisplayName;
             controller?.AddLog(Localization.T("breakdown.triggered", roomName));
+            AudioManager.PlayRoomBreakdownAlert();
         }
 
         private static void UpdateBreakdownRepairs(GameState state, GameConfig config, float dt, GameController controller)
@@ -128,7 +129,7 @@ namespace ShiftingWinds
                             continue;
                         }
 
-                        broken.RepairProgress += dt;
+                        broken.RepairProgress += dt * worker.GetJobEffectivenessMultiplier(CrewJobType.Repair);
                         if (broken.RepairProgress >= config.roomBreakdownRepairDuration)
                         {
                             // Reparación completada
@@ -137,6 +138,7 @@ namespace ShiftingWinds
 
                             string roomName = broken.DisplayName;
                             controller?.AddLog(Localization.T("breakdown.repaired", roomName));
+                            AudioManager.PlayRepairHit();
 
                             // Devolver al operario al Taller
                             worker.ActivityState = CrewActivityState.WalkingToStation;

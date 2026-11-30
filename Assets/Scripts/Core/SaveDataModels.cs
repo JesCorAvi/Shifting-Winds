@@ -95,7 +95,15 @@ namespace ShiftingWinds
         public List<string> customTraitIds = new List<string>();
         public string definitionId;
         public List<string> jobPriorities = new List<string>();
+        public List<SavedJobMasteryData> jobMastery = new List<SavedJobMasteryData>();
         public string activityState = "Idle";
+    }
+
+    [Serializable]
+    public class SavedJobMasteryData
+    {
+        public string jobType;
+        public float bonus;
     }
 
     [Serializable]

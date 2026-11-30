@@ -35,7 +35,10 @@ namespace ShiftingWinds
             HideMap();
             HideLoot();
             HideHelp();
+            bool wasOpen = IsOpen(eventModal);
             Show(eventModal);
+            if (!wasOpen)
+                AudioManager.PlayEventOpen();
 
             EventDefinition evt = controller.PendingEvent;
             string pairA = controller.ActiveEventPairA != null ? controller.ActiveEventPairA.FirstName : "";

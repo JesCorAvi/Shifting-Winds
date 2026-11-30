@@ -64,7 +64,6 @@
             <ui:VisualElement name="exterior-stations-layer" class="layer" picking-mode="Ignore">
                 <ui:VisualElement name="prop-mast" class="ship-prop-mast" picking-mode="Ignore" />
                 <ui:VisualElement name="station-helm" class="exterior-station station-helm">
-                    <ui:VisualElement name="prop-wheel" class="ship-prop-wheel" picking-mode="Ignore" />
                     <ui:VisualElement class="station-badge" picking-mode="Ignore">
                         <ui:Label name="station-helm-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
                         <ui:Label name="station-helm-title" class="station-badge-title" text="TIMÓN" picking-mode="Ignore" />
@@ -234,6 +233,7 @@
                         <ui:Button name="rest-button" text="DESCANSAR" class="btn secondary action-inspector-btn" />
                         <ui:Button name="unassign-button" text="QUITAR SALA" class="btn secondary action-inspector-btn" />
                         <ui:Button name="relations-button" text="RELACIONES" class="btn secondary action-inspector-btn" />
+                        <ui:Button name="mastery-button" text="MAESTRÍA" class="btn secondary action-inspector-btn" />
                     </ui:VisualElement>
                 </ui:VisualElement>
 
@@ -495,6 +495,18 @@
                 <ui:Label name="relations-subtitle" text="" class="relations-subtitle" />
                 <ui:ScrollView name="relations-rows" class="relations-rows" />
                 <ui:Button name="relations-close-bottom" text="CLOSE" class="btn primary relations-close-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="mastery-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel mastery-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="mastery-title" text="CRAFT MASTERY" class="modal-title" />
+                    <ui:Button name="mastery-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:Label name="mastery-subtitle" text="" class="mastery-subtitle" />
+                <ui:ScrollView name="mastery-rows" class="mastery-rows" />
+                <ui:Button name="mastery-close-bottom" text="CLOSE" class="btn primary mastery-close-button" />
             </ui:VisualElement>
         </ui:VisualElement>
 
@@ -973,9 +985,8 @@
                     </ui:Button>
                 </ui:VisualElement>
 
-                <!-- Pie de Menú: Versión e Idioma Rápido -->
+                <!-- Pie de Menú: Idioma Rápido -->
                 <ui:VisualElement class="main-menu-footer">
-                    <ui:Label name="menu-version" text="v0.9.4 Prototipo" class="main-menu-version" />
                     <ui:Button name="menu-btn-quick-lang" text="ES / EN" class="btn secondary menu-quick-lang-btn" />
                 </ui:VisualElement>
             </ui:VisualElement>

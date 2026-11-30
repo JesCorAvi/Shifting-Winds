@@ -31,6 +31,9 @@ namespace ShiftingWinds
 
         // Máquina de estados autónomos y cola de prioridades
         public List<CrewJobType> JobPriorities = new List<CrewJobType>();
+        public readonly Dictionary<CrewJobType, float> JobMastery = new Dictionary<CrewJobType, float>();
+        public const float MaxJobMasteryBonus = 0.25f;
+        public const float JobMasteryGainPerSecond = 0.0018f;
         public CrewActivityState ActivityState = CrewActivityState.Idle;
         public CrewJobType? CurrentJob;
         public RoomState TargetRoom;
@@ -253,6 +256,43 @@ namespace ShiftingWinds
             CrewJobType temp = JobPriorities[index];
             JobPriorities[index] = JobPriorities[index + 1];
             JobPriorities[index + 1] = temp;
+        }
+
+        public float GetJobMasteryBonus(CrewJobType job)
+        {
+            return JobMastery.TryGetValue(job, out float val) ? Mathf.Clamp(val, 0f, MaxJobMasteryBonus) : 0f;
+        }
+
+        public float GetJobEffectivenessMultiplier(CrewJobType job)
+        {
+            return 1f + GetJobMasteryBonus(job);
+        }
+
+        public void AddJobMastery(CrewJobType job, float amount)
+        {
+            if (amount <= 0f) return;
+            float current = GetJobMasteryBonus(job);
+            if (current >= MaxJobMasteryBonus) return;
+            JobMastery[job] = Mathf.Clamp(current + amount, 0f, MaxJobMasteryBonus);
+        }
+
+        public static bool TryGetJobForRoom(RoomType roomType, out CrewJobType job)
+        {
+            switch (roomType)
+            {
+                case RoomType.ExteriorHelm: job = CrewJobType.Helm; return true;
+                case RoomType.Workshop: job = CrewJobType.Repair; return true;
+                case RoomType.Kitchen: job = CrewJobType.Cook; return true;
+                case RoomType.Mast: job = CrewJobType.Sail; return true;
+                case RoomType.CrowNest: job = CrewJobType.Scout; return true;
+                case RoomType.Recreation: job = CrewJobType.Recreation; return true;
+                case RoomType.Storage: job = CrewJobType.Storage; return true;
+                case RoomType.Library: job = CrewJobType.Study; return true;
+                case RoomType.Gym: job = CrewJobType.Train; return true;
+                case RoomType.Counselor: job = CrewJobType.Counsel; return true;
+                case RoomType.Cartographer: job = CrewJobType.Cartography; return true;
+                default: job = default; return false;
+            }
         }
 
         public IReadOnlyList<TraitDefinition> Traits =>

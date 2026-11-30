@@ -18,7 +18,7 @@ namespace ShiftingWinds
             list.Add(E("menu.quit_sub", "Close the game", "Cerrar el juego"));
             list.Add(E("menu.no_save", "NO SAVED GAME", "SIN PARTIDA GUARDADA"));
             list.Add(E("menu.save_info", "{0} • Turn {1} • {2} crew", "{0} • Turno {1} • {2} tripulantes"));
-            list.Add(E("menu.version", "v0.9.4 Prototype • Antigravity Engine", "v0.9.4 Prototipo • Antigravity Engine"));
+            list.Add(E("menu.version", "v1.0 • Shifting Winds", "v1.0 • Shifting Winds"));
             list.Add(E("menu.tagline", "Sail the skies, guide your crew, and endure the shifting currents.", "Surca los cielos, guía a tu tripulación y sobrevive a las corrientes cambiantes."));
             list.Add(E("menu.quick_lang", "ES / EN", "ES / EN"));
 
@@ -207,7 +207,7 @@ namespace ShiftingWinds
             list.Add(E("ui.tooltip.integrity_desc", "Structural condition of the airship hull. If it reaches 0%, the ship is lost.", "Estado estructural del casco del dirigible. Si llega al 0%, la nave se perderá."));
             list.Add(E("ui.tooltip.integrity_hint", "Assign crew to the Workshop or Helm to reduce wear and repair.", "Asigna tripulantes al Taller o al Timón para reparar y reducir desgaste."));
             list.Add(E("ui.tooltip.lbl_daily_balance", "Daily Balance:", "Balance/día:"));
-            list.Add(E("ui.tooltip.food_breakdown", "• Crew hunger ({2}): -{0}/day.\n• Kitchen cooks ({1}): hunt sky prey with harpoons (food arrives on each catch, not passively).", "• Consumo ({2} tripulantes): -{0}/día.\n• Cocineros ({1}): cazan presas con arpón (la comida suma al acertar cada presa, no pasivamente)."));
+            list.Add(E("ui.tooltip.food_breakdown", "• Crew hunger ({3}): -{0}/day.\n• Kitchen cooks ({1}): +{2}/day guaranteed min, up to +{4}/day with harpoon hunts (scales with Strength).", "• Consumo ({3} tripulantes): -{0}/día.\n• Cocineros ({1}): +{2}/día mínimo garantizado, hasta +{4}/día con caza de arpón (escala con Fuerza)."));
             list.Add(E("ui.tooltip.materials_breakdown_ok", "No passive daily drain. Gained from expeditions and events.", "Sin gasto pasivo diario. Se obtienen en expediciones y eventos."));
             list.Add(E("ui.tooltip.materials_breakdown_broken", "{0} broken room(s) need {1} Materials for Workshop repair.", "{0} sala(s) averiada(s) requieren {1} Materiales para reparar."));
             list.Add(E("ui.tooltip.morale_base_line", "• Base decay: -{0}/d", "• Decaimiento base: -{0}/d"));
@@ -347,6 +347,14 @@ namespace ShiftingWinds
             list.Add(E("ui.relations.love", "LOVE", "AMOR"));
             list.Add(E("ui.relations.sharing", " · sharing a room", " · comparten sala"));
             list.Add(E("ui.relations.close", "CLOSE", "CERRAR"));
+
+            // Maestría en Oficios
+            list.Add(E("ui.mastery", "MASTERY", "MAESTRÍA"));
+            list.Add(E("ui.mastery.title", "CRAFT MASTERY", "MAESTRÍA EN OFICIOS"));
+            list.Add(E("ui.mastery.subtitle", "{0} · Up to +25% effectiveness through hands-on work", "{0} · Hasta +25% de efectividad mediante experiencia práctica"));
+            list.Add(E("ui.mastery.bonus_fmt", "+{0}% eff.", "+{0}% efic."));
+            list.Add(E("ui.mastery.maxed", "MAX (+25%)", "MÁX (+25%)"));
+            list.Add(E("ui.mastery.close", "CLOSE", "CERRAR"));
 
             // Game Over
             list.Add(E("ui.gameover.eyebrow", "FLIGHT LOG · FINAL ENTRY", "BITÁCORA DE VUELO · ÚLTIMA ENTRADA"));

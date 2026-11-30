@@ -508,6 +508,7 @@ namespace ShiftingWinds
 
         private void ReevaluateAndRefresh(CrewMember crew)
         {
+            AudioManager.PlayCrewAssign();
             if (controller != null && controller.State != null)
             {
                 CrewAutonomousAISystem.EvaluateJobPriorities(crew, controller.State, controller.State.Config);

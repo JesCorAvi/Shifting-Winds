@@ -279,6 +279,11 @@ namespace ShiftingWinds
                             foreach (CrewJobType j in c.JobPriorities)
                                 sc.jobPriorities.Add(j.ToString());
                         }
+                        foreach (var kv in c.JobMastery)
+                        {
+                            if (kv.Value > 0f)
+                                sc.jobMastery.Add(new SavedJobMasteryData { jobType = kv.Key.ToString(), bonus = kv.Value });
+                        }
                         sc.activityState = c.ActivityState.ToString();
 
                         data.crew.Add(sc);
@@ -542,6 +547,15 @@ namespace ShiftingWinds
                         {
                             if (System.Enum.TryParse<CrewJobType>(jStr, out CrewJobType parsedJob))
                                 c.JobPriorities.Add(parsedJob);
+                        }
+                    }
+                    c.JobMastery.Clear();
+                    if (sc.jobMastery != null)
+                    {
+                        foreach (SavedJobMasteryData jm in sc.jobMastery)
+                        {
+                            if (jm != null && !string.IsNullOrEmpty(jm.jobType) && System.Enum.TryParse<CrewJobType>(jm.jobType, out CrewJobType parsedMasteryJob))
+                                c.JobMastery[parsedMasteryJob] = Mathf.Clamp(jm.bonus, 0f, CrewMember.MaxJobMasteryBonus);
                         }
                     }
                     if (!string.IsNullOrEmpty(sc.activityState) && System.Enum.TryParse<CrewActivityState>(sc.activityState, out CrewActivityState parsedAct))

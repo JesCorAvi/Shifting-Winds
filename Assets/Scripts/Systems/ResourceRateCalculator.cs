@@ -10,9 +10,12 @@ namespace ShiftingWinds
     public struct DailyResourceRates
     {
         public float FoodConsumptionPerDay;
+        public float FoodMinProdPerDay;
+        public float FoodMaxProdPerDay;
         public int LivingCrewCount;
         public int ActiveCooksCount;
-        public float FoodNetPerDay;
+        public float FoodNetMinPerDay;
+        public float FoodNetMaxPerDay;
 
         public int BrokenRoomsCount;
         public int PendingRepairMaterialCost;
@@ -67,12 +70,32 @@ namespace ShiftingWinds
 
             r.LivingCrewCount = livingCount;
             r.FoodConsumptionPerDay = totalHungerPerDay / restorePerRation;
+            float minCookProd = 0f;
+            float maxCookHarpoonBonus = 0f;
             foreach (RoomState kitchen in state.BuiltRooms(RoomType.Kitchen))
             {
                 if (kitchen == null || kitchen.IsBroken) continue;
-                r.ActiveCooksCount += kitchen.Workers.Count(w => w != null && w.IsAlive && !w.IsFighting);
+                for (int i = 0; i < kitchen.Workers.Count; i++)
+                {
+                    CrewMember worker = kitchen.Workers[i];
+                    if (worker == null || !worker.IsAlive || worker.IsFighting)
+                        continue;
+
+                    r.ActiveCooksCount++;
+                    float minPerDay = (0.8f + worker.Strength * 0.12f) * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker) * worker.GetJobEffectivenessMultiplier(CrewJobType.Cook);
+                    if (worker.HasTrait(TraitId.Gymrat))
+                        minPerDay *= 1.2f;
+                    minCookProd += minPerDay;
+
+                    float hitChance = Mathf.Clamp(0.35f + worker.Strength * 0.08f, 0.35f, 0.90f);
+                    float expectedHuntPerDay = config.harpoonFoodReward * 1.5f * hitChance;
+                    maxCookHarpoonBonus += expectedHuntPerDay;
+                }
             }
-            r.FoodNetPerDay = -r.FoodConsumptionPerDay;
+            r.FoodMinProdPerDay = minCookProd;
+            r.FoodMaxProdPerDay = minCookProd + maxCookHarpoonBonus;
+            r.FoodNetMinPerDay = r.FoodMinProdPerDay - r.FoodConsumptionPerDay;
+            r.FoodNetMaxPerDay = r.FoodMaxProdPerDay - r.FoodConsumptionPerDay;
 
             // 2. Materiales (sin drenaje pasivo; coste pendiente si hay salas averiadas)
             for (int i = 0; i < state.Rooms.Count; i++)
@@ -105,7 +128,7 @@ namespace ShiftingWinds
                     if (crew.AssignedRoom != null && crew.AssignedRoom.Type == RoomType.Recreation && !crew.AssignedRoom.IsBroken)
                     {
                         r.RecreationWorkersCount++;
-                        sumRec += config.recreationMoraleGain * crew.Efficiency(config);
+                        sumRec += config.recreationMoraleGain * crew.Efficiency(config) * crew.GetJobEffectivenessMultiplier(CrewJobType.Recreation);
                     }
                     else
                     {
@@ -167,7 +190,7 @@ namespace ShiftingWinds
                         continue;
 
                     float baseRepair = config.repairBasePerWorker + worker.Strength * config.repairPerStrength;
-                    float workerRate = baseRepair * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker);
+                    float workerRate = baseRepair * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker) * worker.GetJobEffectivenessMultiplier(CrewJobType.Repair);
                     if (worker.HasTrait(TraitId.Manitas))
                         workerRate *= config.manitasRepairMultiplier;
                     repairPerDay += workerRate;

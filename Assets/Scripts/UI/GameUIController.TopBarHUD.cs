@@ -368,7 +368,7 @@ namespace ShiftingWinds
         private void UpdateDailyRateBadges(GameState state)
         {
             DailyResourceRates rates = ResourceRateCalculator.Calculate(state);
-            SetRateBadge(foodRateLabel, rates.FoodNetPerDay, "0.0");
+            UpdateFoodRateBadge(rates);
             if (materialRateLabel != null)
             {
                 if (rates.PendingRepairMaterialCost > 0)
@@ -385,6 +385,33 @@ namespace ShiftingWinds
             }
             SetRateBadge(moraleRateLabel, rates.MoraleNetPerDay, "0.0");
             SetRateBadge(integrityRateLabel, rates.HullNetPerDay, "0.0", "%");
+        }
+
+        private void UpdateFoodRateBadge(DailyResourceRates rates)
+        {
+            if (foodRateLabel == null)
+                return;
+
+            if (rates.ActiveCooksCount <= 0)
+            {
+                SetRateBadge(foodRateLabel, rates.FoodNetMinPerDay, "0.0");
+                return;
+            }
+
+            foodRateLabel.RemoveFromClassList("rate-pos");
+            foodRateLabel.RemoveFromClassList("rate-neg");
+            foodRateLabel.RemoveFromClassList("rate-warn");
+
+            string minStr = FormatSignedRate(rates.FoodNetMinPerDay, "0.0", string.Empty);
+            string maxStr = FormatSignedRate(rates.FoodNetMaxPerDay, "0.0", string.Empty);
+            foodRateLabel.text = $"{minStr}..{maxStr}/d";
+
+            if (rates.FoodNetMinPerDay >= -0.05f)
+                foodRateLabel.AddToClassList("rate-pos");
+            else if (rates.FoodNetMaxPerDay > 0.05f)
+                foodRateLabel.AddToClassList("rate-warn");
+            else
+                foodRateLabel.AddToClassList("rate-neg");
         }
 
         private static void SetRateBadge(Label label, float netPerDay, string format, string unit = "")
@@ -467,9 +494,11 @@ namespace ShiftingWinds
             {
                 case TopBarResourceKind.Food:
                     title = Localization.T("ui.food").ToUpperInvariant();
-                    desc = $"{Localization.T("ui.tooltip.food_desc")}\n{Localization.T("ui.tooltip.food_breakdown", rates.FoodConsumptionPerDay.ToString("0.0"), rates.ActiveCooksCount, rates.LivingCrewCount)}";
+                    desc = $"{Localization.T("ui.tooltip.food_desc")}\n{Localization.T("ui.tooltip.food_breakdown", rates.FoodConsumptionPerDay.ToString("0.0"), rates.ActiveCooksCount, rates.FoodMinProdPerDay.ToString("0.0"), rates.LivingCrewCount, rates.FoodMaxProdPerDay.ToString("0.0"))}";
                     currentText = $"{state.Food} / {state.MaxFood} ({GetResourceStatusText(state.Food, state.MaxFood, 3)})";
-                    statusText = FormatSignedRate(rates.FoodNetPerDay, "0.0", "/d");
+                    statusText = rates.ActiveCooksCount > 0
+                        ? $"{FormatSignedRate(rates.FoodNetMinPerDay, "0.0", string.Empty)} .. {FormatSignedRate(rates.FoodNetMaxPerDay, "0.0", "/d")}"
+                        : FormatSignedRate(rates.FoodNetMinPerDay, "0.0", "/d");
                     hint = Localization.T("ui.tooltip.food_hint");
                     break;
 

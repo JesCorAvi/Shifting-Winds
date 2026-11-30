@@ -230,6 +230,9 @@ namespace ShiftingWinds
             eventContinue.clicked += controller.DismissEvent;
             relationsClose.clicked += HideRelations;
             relationsCloseBottom.clicked += HideRelations;
+            if (masteryButton != null) masteryButton.clicked += OpenMasteryForSelectedCrew;
+            if (masteryClose != null) masteryClose.clicked += HideMastery;
+            if (masteryCloseBottom != null) masteryCloseBottom.clicked += HideMastery;
 
             mapClose.clicked += HideMap;
             mapCloseBottom.clicked += HideMap;
@@ -300,40 +303,53 @@ namespace ShiftingWinds
             if (firstLangEsBtn != null) firstLangEsBtn.clicked += () => SelectFirstLaunchLanguage(GameLanguage.Spanish);
             if (firstLangConfirmBtn != null) firstLangConfirmBtn.clicked += ConfirmFirstLaunchLanguage;
 
+            AudioManager audioMgr = AudioManager.EnsureInstance();
+            root.RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (evt.button != 0)
+                    return;
+
+                VisualElement target = evt.target as VisualElement;
+                Button btn = target as Button ?? target?.GetFirstAncestorOfType<Button>();
+                if (btn != null && btn.enabledInHierarchy)
+                    AudioManager.PlayUiClick();
+            }, TrickleDown.TrickleDown);
+
             if (settingsSliderMaster != null)
             {
-                float masterVal = PlayerPrefs.GetFloat("Settings.Volume.Master", 0.8f);
+                float masterVal = PlayerPrefs.GetFloat(AudioManager.MasterPrefKey, 0.8f);
                 settingsSliderMaster.value = masterVal;
                 if (settingsValMaster != null) settingsValMaster.text = $"{Mathf.RoundToInt(masterVal * 100f)}%";
-                AudioListener.volume = masterVal;
+                audioMgr.SetMasterVolume(masterVal);
                 settingsSliderMaster.RegisterValueChangedCallback(evt =>
                 {
-                    AudioListener.volume = evt.newValue;
-                    PlayerPrefs.SetFloat("Settings.Volume.Master", evt.newValue);
+                    AudioManager.EnsureInstance().SetMasterVolume(evt.newValue);
                     if (settingsValMaster != null) settingsValMaster.text = $"{Mathf.RoundToInt(evt.newValue * 100f)}%";
                 });
             }
 
             if (settingsSliderMusic != null)
             {
-                float musicVal = PlayerPrefs.GetFloat("Settings.Volume.Music", 0.7f);
+                float musicVal = PlayerPrefs.GetFloat(AudioManager.MusicPrefKey, 0.7f);
                 settingsSliderMusic.value = musicVal;
                 if (settingsValMusic != null) settingsValMusic.text = $"{Mathf.RoundToInt(musicVal * 100f)}%";
+                audioMgr.SetMusicVolume(musicVal);
                 settingsSliderMusic.RegisterValueChangedCallback(evt =>
                 {
-                    PlayerPrefs.SetFloat("Settings.Volume.Music", evt.newValue);
+                    AudioManager.EnsureInstance().SetMusicVolume(evt.newValue);
                     if (settingsValMusic != null) settingsValMusic.text = $"{Mathf.RoundToInt(evt.newValue * 100f)}%";
                 });
             }
 
             if (settingsSliderSfx != null)
             {
-                float sfxVal = PlayerPrefs.GetFloat("Settings.Volume.SFX", 0.9f);
+                float sfxVal = PlayerPrefs.GetFloat(AudioManager.SfxPrefKey, 0.9f);
                 settingsSliderSfx.value = sfxVal;
                 if (settingsValSfx != null) settingsValSfx.text = $"{Mathf.RoundToInt(sfxVal * 100f)}%";
+                audioMgr.SetSfxVolume(sfxVal);
                 settingsSliderSfx.RegisterValueChangedCallback(evt =>
                 {
-                    PlayerPrefs.SetFloat("Settings.Volume.SFX", evt.newValue);
+                    AudioManager.EnsureInstance().SetSfxVolume(evt.newValue);
                     if (settingsValSfx != null) settingsValSfx.text = $"{Mathf.RoundToInt(evt.newValue * 100f)}%";
                 });
             }
