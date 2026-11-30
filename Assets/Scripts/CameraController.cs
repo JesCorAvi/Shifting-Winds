@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 #endif
 
 /// <summary>
-/// Controlador de cámara 2D estilo Fallout Shelter.
+/// Controlador de cámara 2D estilo gestión y supervivencia.
 /// Proporciona movimiento por arrastre (panning), zoom con rueda del ratón,
 /// clamping dinámico según el aspecto de pantalla y autolimitación del zoom
 /// para nunca revelar áreas fuera del SpriteRenderer de fondo.
@@ -31,9 +31,35 @@ public class CameraController : MonoBehaviour
     [Tooltip("Velocidad de suavizado del zoom (Lerp). Un valor más alto hace la transición más rápida.")]
     public float zoomSmoothSpeed = 10f;
 
+    [Header("Transición de Vista Exterior (Elevación de Cámara)")]
+    [Tooltip("Umbral de zoom ortográfico a partir del cual se inicia la transición al modo exterior cerrado.")]
+    public float exteriorZoomThreshold = 5.4f;
+
+    [Tooltip("Factor de transición normalizado (0 = interior jugable con salas, 1 = exterior cerrado con cubierta ovalada).")]
+    [Range(0f, 1f)]
+    public float exteriorTransition = 0f;
+
+    [Tooltip("Desplazamiento vertical hacia arriba (+Y) de la cámara al elevarse. Hace que la nave descienda suavemente en el encuadre sin alejarla.")]
+    public float cameraElevationYOffset = 2.0f;
+
+    [Tooltip("SpriteRenderer opcional de la nave interior en corte.")]
+    public SpriteRenderer interiorShipRenderer;
+
+    [Tooltip("SpriteRenderer opcional del casco exterior cerrado en perspectiva.")]
+    public SpriteRenderer exteriorHullRenderer;
+
+    [Tooltip("SpriteRenderer opcional de los mástiles y soportes en perspectiva.")]
+    public SpriteRenderer exteriorMastsRenderer;
+
+    public System.Action<float> OnExteriorTransition;
+
     [Header("Opciones de Control")]
-    [Tooltip("Si está activo, previene el arrastre de la cámara si el cursor está sobre la interfaz de usuario (UI).")]
+    [Tooltip("Si está activo, previene el arrastre de la cámara si el cursor está sobre la interfaz de usuario (UI). Solo se aplica cuando se arrastra con el botón izquierdo.")]
     public bool ignoreUI = true;
+
+    [Tooltip("Botón de ratón para arrastrar la cámara: 0 = izquierdo, 1 = derecho, 2 = central. El izquierdo se reserva para interactuar con la UI del juego.")]
+    [Range(0, 2)]
+    public int panButton = 1;
 
     // Referencias internas y estado
     private Camera cam;
@@ -90,6 +116,46 @@ public class CameraController : MonoBehaviour
         {
             dragOriginWorld = GetMouseWorldPosition();
         }
+
+        // 5. Actualizar la transición exterior por umbral de zoom
+        UpdateExteriorTransition();
+    }
+
+    /// <summary>
+    /// Calcula el progreso de transición suave entre vista interior y vista exterior
+    /// al alcanzar el zoom máximo (alejamiento extremo) y cross-fadea los renderers asignados.
+    /// </summary>
+    private void UpdateExteriorTransition()
+    {
+        float effectiveMax = GetMaxAllowedZoom();
+        float threshold = Mathf.Min(exteriorZoomThreshold, effectiveMax - 0.2f);
+        
+        float rawT = Mathf.InverseLerp(threshold, effectiveMax, cam.orthographicSize);
+        // Suavizado cúbico
+        exteriorTransition = rawT * rawT * (3f - 2f * rawT);
+
+        if (interiorShipRenderer != null)
+        {
+            Color c = interiorShipRenderer.color;
+            c.a = 1f - exteriorTransition;
+            interiorShipRenderer.color = c;
+        }
+
+        if (exteriorHullRenderer != null)
+        {
+            Color c = exteriorHullRenderer.color;
+            c.a = exteriorTransition;
+            exteriorHullRenderer.color = c;
+        }
+
+        if (exteriorMastsRenderer != null)
+        {
+            Color c = exteriorMastsRenderer.color;
+            c.a = exteriorTransition;
+            exteriorMastsRenderer.color = c;
+        }
+
+        OnExteriorTransition?.Invoke(exteriorTransition);
     }
 
     /// <summary>
@@ -130,11 +196,11 @@ public class CameraController : MonoBehaviour
     /// </summary>
     private void HandlePanning()
     {
-        // Al pulsar el botón izquierdo del ratón
-        if (WasDragButtonPressedThisFrame())
+        // Al pulsar el botón de arrastre configurado
+        if (WasPanButtonPressedThisFrame())
         {
-            // Ignorar clic si está sobre un botón u objeto de UI
-            if (ignoreUI && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            // El botón izquierdo respeta la UI; los botones derecho/central pueden arrastrar sobre ella.
+            if (ignoreUI && panButton == 0 && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             {
                 return;
             }
@@ -143,7 +209,7 @@ public class CameraController : MonoBehaviour
             isDragging = true;
         }
         // Mientras se mantenga pulsado y se arrastre
-        else if (IsDragButtonPressed() && isDragging)
+        else if (IsPanButtonPressed() && isDragging)
         {
             Vector3 currentMouseWorld = GetMouseWorldPosition();
             Vector3 difference = dragOriginWorld - currentMouseWorld;
@@ -152,7 +218,7 @@ public class CameraController : MonoBehaviour
             transform.position += difference;
         }
         // Al soltar el botón
-        else if (isDragging && !IsDragButtonPressed())
+        else if (isDragging && !IsPanButtonPressed())
         {
             isDragging = false;
         }
@@ -180,9 +246,13 @@ public class CameraController : MonoBehaviour
 
         Vector3 pos = transform.position;
 
+        // Elevación vertical de la cámara para la vista exterior elevada (hace descender la nave en el encuadre)
+        float elevationOffset = exteriorTransition * cameraElevationYOffset;
+
         // Si la cámara ocupa el ancho/alto completo o superior, centramos en dicho eje
         pos.x = (minX >= maxX) ? bounds.center.x : Mathf.Clamp(pos.x, minX, maxX);
         pos.y = (minY >= maxY) ? bounds.center.y : Mathf.Clamp(pos.y, minY, maxY);
+        pos.y += elevationOffset;
 
         // Conservamos la coordenada Z original de la cámara (habitualmente -10 en 2D)
         transform.position = pos;
@@ -241,23 +311,37 @@ public class CameraController : MonoBehaviour
 #endif
     }
 
-    private bool WasDragButtonPressedThisFrame()
+    private bool WasPanButtonPressedThisFrame()
     {
 #if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        if (Mouse.current == null) return false;
+        switch (panButton)
+        {
+            case 0: return Mouse.current.leftButton.wasPressedThisFrame;
+            case 1: return Mouse.current.rightButton.wasPressedThisFrame;
+            case 2: return Mouse.current.middleButton.wasPressedThisFrame;
+            default: return false;
+        }
 #elif ENABLE_LEGACY_INPUT_MANAGER
-        return Input.GetMouseButtonDown(0);
+        return Input.GetMouseButtonDown(Mathf.Clamp(panButton, 0, 2));
 #else
         return false;
 #endif
     }
 
-    private bool IsDragButtonPressed()
+    private bool IsPanButtonPressed()
     {
 #if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null && Mouse.current.leftButton.isPressed;
+        if (Mouse.current == null) return false;
+        switch (panButton)
+        {
+            case 0: return Mouse.current.leftButton.isPressed;
+            case 1: return Mouse.current.rightButton.isPressed;
+            case 2: return Mouse.current.middleButton.isPressed;
+            default: return false;
+        }
 #elif ENABLE_LEGACY_INPUT_MANAGER
-        return Input.GetMouseButton(0);
+        return Input.GetMouseButton(Mathf.Clamp(panButton, 0, 2));
 #else
         return false;
 #endif

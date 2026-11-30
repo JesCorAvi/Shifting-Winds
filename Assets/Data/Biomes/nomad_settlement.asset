@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b553e2b1dc1f854a975e1ea551a8ad1, type: 3}
+  m_Name: nomad_settlement
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.BiomeDefinition
+  biomeId: nomad_settlement
+  displayName: "Asentamiento N\xF3mada"
+  category: 4
+  description: Tiendas y convoyes improvisados. Gran lugar para trueques y reclutamiento.
+  backgroundSky: {fileID: 0}
+  groundLandscape: {fileID: 0}
+  mapPinIcon: {fileID: 21300000, guid: 4029c8bfd1d2333489598b8953ef5acb, type: 3}
+  expeditionSplashSprites:
+  - {fileID: 8489561940268228151, guid: 71d153cf1f0099849a6fcea07806508b, type: 3}
+  ambientColor: {r: 0.52, g: 0.44, b: 0.28, a: 1}
+  groundColor: {r: 0.3, g: 0.24, b: 0.14, a: 1}
+  defaultFood: 8
+  defaultMaterials: 5
+  defaultLootCharges: 1
+  replenishTurns: 0
+  defaultExpeditionTurns: 1
+  dangerChance: 0.3
+  favoredTrait: 2

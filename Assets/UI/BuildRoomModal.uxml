@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="GameUI.uss" />
+    <Style src="BuildRoomModal.uss" />
+    <ui:VisualElement name="build-modal" class="modal-overlay build-overlay">
+        <ui:VisualElement name="build-panel" class="modal-panel build-panel">
+            <!-- Header -->
+            <ui:VisualElement class="build-header">
+                <ui:VisualElement class="build-header-left">
+                    <ui:Label name="build-title" text="CONSTRUIR SALA" class="build-header-title" />
+                    <ui:Label name="build-bay-subtitle" text="Bahía 1" class="build-header-subtitle" />
+                </ui:VisualElement>
+                <ui:VisualElement class="build-header-right">
+                    <ui:VisualElement name="build-materials-pill" class="build-materials-pill">
+                        <ui:VisualElement name="build-materials-icon" class="build-materials-icon" />
+                        <ui:Label name="build-materials-balance" text="35 / 60" class="build-materials-text" />
+                    </ui:VisualElement>
+                    <ui:Button name="build-close" text="✕" class="icon-button build-close-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Categorías -->
+            <ui:VisualElement name="build-categories-bar" class="build-categories-bar" />
+
+            <!-- Cuerpo Maestro-Detalle -->
+            <ui:VisualElement class="build-body">
+                <ui:VisualElement class="build-left-col">
+                    <ui:ScrollView name="build-cards-scroll" class="build-cards-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="build-right-col" class="build-right-col">
+                    <ui:VisualElement class="build-preview-container">
+                        <ui:VisualElement name="build-preview-frame" class="build-preview-frame">
+                            <ui:Image name="build-preview-image" class="build-preview-image" />
+                            <ui:Label name="build-preview-badge" class="build-preview-category-badge" text="PRODUCCIÓN" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="build-detail-header">
+                        <ui:Label name="build-detail-name" text="COCINA" class="build-detail-name" />
+                        <ui:Label name="build-detail-desc" text="" class="build-detail-desc" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="build-detail-body">
+                        <ui:VisualElement class="build-detail-section">
+                            <ui:Label name="build-lbl-provides" text="QUÉ APORTA" class="build-section-title" />
+                            <ui:VisualElement name="build-stats-list" class="build-stats-list" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="build-section-best-with" class="build-detail-section">
+                            <ui:Label name="build-lbl-best-with" text="MEJOR CON" class="build-section-title" />
+                            <ui:VisualElement name="build-best-with-list" class="build-best-with-list" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="build-detail-spacer" />
+
+                    <ui:VisualElement class="build-detail-section build-cost-section">
+                        <ui:Label name="build-lbl-cost" text="COSTE DE CONSTRUCCIÓN" class="build-section-title" />
+                        <ui:VisualElement class="build-cost-rows">
+                            <ui:VisualElement class="build-cost-row">
+                                <ui:Label name="build-cost-mat-lbl" text="Materiales requeridos:" class="build-cost-row-label" />
+                                <ui:VisualElement class="build-cost-row-val-container">
+                                    <ui:VisualElement name="build-mat-mini-icon" class="build-mat-mini-icon" />
+                                    <ui:Label name="build-cost-mat-val" text="20" class="build-cost-row-val" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="build-cost-row">
+                                <ui:Label name="build-cost-rem-lbl" text="Te quedarán:" class="build-cost-row-label" />
+                                <ui:Label name="build-cost-rem-val" text="15" class="build-cost-row-val success" />
+                            </ui:VisualElement>
+                            <ui:Label name="build-block-reason" text="" class="build-block-reason hidden" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="build-detail-footer">
+                        <ui:Button name="build-confirm-button" text="CONSTRUIR SALA" class="btn primary build-confirm-btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

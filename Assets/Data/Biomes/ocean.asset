@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b553e2b1dc1f854a975e1ea551a8ad1, type: 3}
+  m_Name: ocean
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.BiomeDefinition
+  biomeId: ocean
+  displayName: "Oc\xE9ano"
+  category: 6
+  description: "Aguas profundas e inh\xF3spitas. Corrientes de viento muy r\xE1pidas
+    pero sin bot\xEDn terrestre."
+  backgroundSky: {fileID: 0}
+  groundLandscape: {fileID: 0}
+  mapPinIcon: {fileID: 21300000, guid: 3de63504ca6b2814fa0eed7bad00f385, type: 3}
+  expeditionSplashSprites:
+  - {fileID: 919523031983413188, guid: 092abeee03e0e6549b9d60beca8ce7b9, type: 3}
+  - {fileID: 8436290385223518647, guid: d7f46141b754c9a4e99e315584251861, type: 3}
+  ambientColor: {r: 0.2, g: 0.36, b: 0.55, a: 1}
+  groundColor: {r: 0.1, g: 0.2, b: 0.35, a: 1}
+  defaultFood: 1
+  defaultMaterials: 1
+  defaultLootCharges: 1
+  replenishTurns: 0
+  defaultExpeditionTurns: 1
+  dangerChance: 0.45
+  favoredTrait: 0

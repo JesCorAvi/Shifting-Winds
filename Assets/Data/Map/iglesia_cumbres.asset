@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 995bf46364a6b3043bdeac359b6e9cfc, type: 3}
+  m_Name: iglesia_cumbres
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.MapNodeDefinition
+  nodeId: iglesia_cumbres
+  displayName: Capilla de las Alturas
+  description: Monasterio solitario entre las rocas.
+  biome: {fileID: 11400000, guid: 1fd97fc73ab26b74e85a929b02383e20, type: 2}
+  mapPosition: {x: 120, y: 210}
+  icon: {fileID: 0}
+  uniqueArtworkOverride: {fileID: 0}
+  placeholderColor: {r: 0.38, g: 0.34, b: 0.46, a: 1}
+  lootFood: 0
+  lootMaterials: 0
+  maxLootCharges: 0
+  replenishTurns: 0
+  customExpeditionTurns: 0

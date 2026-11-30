@@ -1,0 +1,687 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdfd83b7d0cbfdf45974d3700053d8ec, type: 3}
+  m_Name: desert_mirage_oasis
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.EventDefinition
+  eventId: desert_mirage_oasis
+  category: 1
+  titleKey: 
+  descriptionKey: 
+  titleEnglish: Mirage in the Desert
+  titleSpanish: Desierto
+  descriptionEnglish: An endless desert burns beneath the sun. Windblown sand stings
+    your eyes as an oasis shimmers on the horizon.
+  descriptionSpanish: Un vasto desierto se alza ante tu mirada; la arena se mete
+    en los ojos mientras divisas lo que parece un oasis en la distancia.
+  minTurn: 1
+  maxTurn: 0
+  cooldownTurns: 2
+  weight: 1
+  isOneShot: 0
+  minLivingCrew: 1
+  maxLivingCrew: 0
+  requireInjuredCrew: 0
+  requireHighTraumaCrew: 0
+  requireTraitInCrew: 0
+  requiredCrewTrait: 8
+  requireLowFood: 0
+  maxFoodThreshold: 4
+  requireHighFood: 0
+  minFoodThreshold: 15
+  requireLowMaterials: 0
+  maxMaterialsThreshold: 3
+  requireLowIntegrity: 0
+  maxIntegrityThreshold: 40
+  navigationState: 2
+  requireSpecificBiome: 1
+  requiredBiome: 5
+  minThreatTier: 0
+  maxThreatTier: 0
+  requiresBuiltRoom: 0
+  requiredRoom: 0
+  options:
+  - labelKey: 
+    labelEnglish: Reflect on the ship as your oasis
+    labelSpanish: Reflexionar sobre vuestro oasis celeste
+    requiredTrait: 17
+    requiresTraitPresent: 1
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: '{0} realizes your airship is already a living oasis above the
+        ashes, lifting everyone''s hope for paradise.'
+      textSpanish: "{0} comprende que el barco es vuestro peque\xF1o oasis sobre
+        las cenizas del mundo y reaviva la esperanza."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 4
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 12
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: '{0} realizes your airship is already a living oasis above the
+        ashes, lifting everyone''s hope for paradise.'
+      textSpanish: "{0} comprende que el barco es vuestro peque\xF1o oasis sobre
+        las cenizas del mundo y reaviva la esperanza."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 4
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 12
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+  - labelKey: 
+    labelEnglish: Dismiss the optical illusion
+    labelSpanish: Descartarlo como otro espejismo
+    requiredTrait: 19
+    requiresTraitPresent: 1
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: '{0} shrugs it off like that saucer in the clouds yesterday and
+        heads straight back without touching anything.'
+      textSpanish: "{0} decide que es solo una ilusi\xF3n, como el platillo que jur\xF3
+        ver el otro d\xEDa, y regresa sin que pase nada."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: '{0} shrugs it off like that saucer in the clouds yesterday and
+        heads straight back without touching anything.'
+      textSpanish: "{0} decide que es solo una ilusi\xF3n, como el platillo que jur\xF3
+        ver el otro d\xEDa, y regresa sin que pase nada."
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+  - labelKey: 
+    labelEnglish: Turn back after ten paces
+    labelSpanish: Darse la vuelta a los diez pasos
+    requiredTrait: 8
+    requiresTraitPresent: 0
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: "Too far to walk \u2014 you turn back and your boot strikes a
+        half-buried case holding canned rations and a medkit!"
+      textSpanish: "Tras diez tristes pasos sabes que est\xE1 demasiado lejos; al
+        volverte pisas un malet\xEDn con latas y un botiqu\xEDn."
+      food: 3
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 12
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+  - labelKey: 
+    labelEnglish: March toward the oasis
+    labelSpanish: Caminar hacia el oasis
+    requiredTrait: 8
+    requiresTraitPresent: 0
+    requiresFreeBed: 0
+    requiredFood: 0
+    requiredMaterials: 0
+    requiredStat: 0
+    minStatValue: 4
+    hasSuccessChance: 0
+    successChancePercent: 75
+    failureOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    traitOutcome:
+      textKey: 
+      textEnglish: 
+      textSpanish: 
+      food: 0
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: 0
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0
+    defaultOutcome:
+      textKey: 
+      textEnglish: Unprepared for the blistering heat, you suffer sunburns reaching
+        the palms, though you gather fresh dates.
+      textSpanish: El sol abrasador te provoca quemaduras al cruzar la arena, aunque
+        logras traer algo de comida de las palmeras.
+      food: 5
+      materials: 0
+      integrity: 0
+      groupMorale: 0
+      groupHealth: 0
+      groupEnergy: 0
+      groupTrauma: 0
+      partyMorale: 0
+      partyHealth: -18
+      partyEnergy: 0
+      partyTrauma: 0
+      involvedMorale: 0
+      involvedHealth: 0
+      involvedEnergy: 0
+      involvedTrauma: 0
+      lowestPairAffinity: 0
+      recruit: 0
+      applyDrasticRelationshipChange: 0
+      relationshipAffinityDelta: 0
+      forceRelationshipTier: 0
+      targetRelationshipTier: 2
+      forcedExactAffinity: 0
+      groupHunger: 0
+      involvedHunger: 0
+      travelTurnsDelta: 0
+      forceWindShift: 0
+      damageRandomRoom: 0
+      targetRoomDamage: 0
+      roomToDamage: 3
+      killInvolved: 0
+      killRandomCrew: 0
+      grantTraitToInvolved: 0
+      traitToGrant: 8
+      removeTraitFromInvolved: 0
+      traitToRemove: 8
+      pairMorale: 0
+      pairHealth: 0
+      pairEnergy: 0
+      groupFaith: 0
+      partyFaith: 0
+      involvedFaith: 0
+      involvedStrength: 0
+      partyStrength: 0
+      replenishCurrentNodeLoot: 0

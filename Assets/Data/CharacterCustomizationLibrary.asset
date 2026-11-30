@@ -1,0 +1,463 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d15ba359f4e35b42b82184b40185548, type: 3}
+  m_Name: CharacterCustomizationLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.CharacterCustomizationLibrary
+  bodyTypes:
+  - id: standard
+    displayNameKey: custom.body.standard
+    portraitSprite: {fileID: 21300000, guid: 9ed883d99feebc243aba2075eda0ce92, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 9ed883d99feebc243aba2075eda0ce92, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+    tintWithColor: 1
+  eyes:
+  - id: ojos_01
+    displayNameKey: custom.eyes.01
+    portraitSprite: {fileID: 21300000, guid: 5fa2e2b09ba31e9459193a3e10cfc506, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 5fa2e2b09ba31e9459193a3e10cfc506, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+    tintWithColor: 0
+  - id: ojos_02
+    displayNameKey: custom.eyes.02
+    portraitSprite: {fileID: 21300000, guid: 71865cb27839a4d468aca27eaa1f4d48, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 71865cb27839a4d468aca27eaa1f4d48, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+    tintWithColor: 0
+  - id: ojos_03
+    displayNameKey: custom.eyes.03
+    portraitSprite: {fileID: 21300000, guid: ea3db907801ca6544958114f61212125, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: ea3db907801ca6544958114f61212125, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+    tintWithColor: 0
+  - id: ojos_04
+    displayNameKey: custom.eyes.04
+    portraitSprite: {fileID: 21300000, guid: 86f08989a5130f24c9f1fb9d79590658, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 86f08989a5130f24c9f1fb9d79590658, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+    tintWithColor: 0
+  - id: ojos_05
+    displayNameKey: custom.eyes.05
+    portraitSprite: {fileID: 21300000, guid: 42a6628788b1b0342b8721e016d21d48, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 42a6628788b1b0342b8721e016d21d48, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+    tintWithColor: 0
+  - id: ojos_06
+    displayNameKey: custom.eyes.06
+    portraitSprite: {fileID: 21300000, guid: a4b82f9464bb93f4fb784be737691259, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: a4b82f9464bb93f4fb784be737691259, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+    tintWithColor: 0
+  - id: ojos_07
+    displayNameKey: custom.eyes.07
+    portraitSprite: {fileID: 21300000, guid: 78b56b976739c1e46ac64ac466c44290, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 78b56b976739c1e46ac64ac466c44290, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 6
+    tintWithColor: 0
+  eyebrows:
+  - id: cejas_01
+    displayNameKey: custom.eyebrows.01
+    portraitSprite: {fileID: 21300000, guid: 10e83da717c0edc4cbd8c95daccb3c12, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 10e83da717c0edc4cbd8c95daccb3c12, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+    tintWithColor: 0
+  - id: cejas_02
+    displayNameKey: custom.eyebrows.02
+    portraitSprite: {fileID: 21300000, guid: 5f92e23a0987ccb45932105252cd789b, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 5f92e23a0987ccb45932105252cd789b, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+    tintWithColor: 0
+  - id: cejas_03
+    displayNameKey: custom.eyebrows.03
+    portraitSprite: {fileID: 21300000, guid: 0550d246fd44cb747b7fd1e07351c557, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 0550d246fd44cb747b7fd1e07351c557, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+    tintWithColor: 0
+  - id: cejas_04
+    displayNameKey: custom.eyebrows.04
+    portraitSprite: {fileID: 21300000, guid: b3ac8cf30bdb6ce4a901bef7c634df3d, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: b3ac8cf30bdb6ce4a901bef7c634df3d, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+    tintWithColor: 0
+  - id: cejas_05
+    displayNameKey: custom.eyebrows.05
+    portraitSprite: {fileID: 21300000, guid: 2de39fc59e0b82c4fae29aa7b9754d43, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 2de39fc59e0b82c4fae29aa7b9754d43, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+    tintWithColor: 0
+  - id: cejas_06
+    displayNameKey: custom.eyebrows.06
+    portraitSprite: {fileID: 21300000, guid: 37dac221555723f43abb79d05a4d90cd, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 37dac221555723f43abb79d05a4d90cd, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+    tintWithColor: 0
+  - id: cejas_07
+    displayNameKey: custom.eyebrows.07
+    portraitSprite: {fileID: 21300000, guid: 265e7baffac232d438c63d9fd99f6465, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 265e7baffac232d438c63d9fd99f6465, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 6
+    tintWithColor: 0
+  hairStyles:
+  - id: bald
+    displayNameKey: custom.hair.bald
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+    tintWithColor: 1
+  - id: pelo_01
+    displayNameKey: custom.hair.01
+    portraitSprite: {fileID: 21300000, guid: cfc179a00d778a34fa73330b5f414c32, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: cfc179a00d778a34fa73330b5f414c32, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+    tintWithColor: 1
+  - id: pelo_02
+    displayNameKey: custom.hair.02
+    portraitSprite: {fileID: 21300000, guid: 592be34f8469a9547879391d7142d724, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 592be34f8469a9547879391d7142d724, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+    tintWithColor: 1
+  - id: pelo_03
+    displayNameKey: custom.hair.03
+    portraitSprite: {fileID: 21300000, guid: 4364352d40a04a443babb7e2af499b06, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 4364352d40a04a443babb7e2af499b06, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+    tintWithColor: 1
+  - id: pelo_04
+    displayNameKey: custom.hair.04
+    portraitSprite: {fileID: 21300000, guid: ecd66ffeb01bfa146930e937ba64a32f, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: ecd66ffeb01bfa146930e937ba64a32f, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+    tintWithColor: 1
+  - id: pelo_05
+    displayNameKey: custom.hair.05
+    portraitSprite: {fileID: 21300000, guid: 397f9712b3a52054fa7eea8ce62dab3a, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 397f9712b3a52054fa7eea8ce62dab3a, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+    tintWithColor: 1
+  - id: pelo_06
+    displayNameKey: custom.hair.06
+    portraitSprite: {fileID: 21300000, guid: cf5770296fd3bf2429a79d2042105827, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: cf5770296fd3bf2429a79d2042105827, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 6
+    tintWithColor: 1
+  - id: pelo_07
+    displayNameKey: custom.hair.07
+    portraitSprite: {fileID: 21300000, guid: d3b9bb6e1120ba94086b7aa48a9df1de, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: d3b9bb6e1120ba94086b7aa48a9df1de, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 7
+    tintWithColor: 1
+  - id: pelo_08
+    displayNameKey: custom.hair.08
+    portraitSprite: {fileID: 21300000, guid: a2e2bb492d32bc045ba085d306b80576, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: a2e2bb492d32bc045ba085d306b80576, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 8
+    tintWithColor: 1
+  - id: pelo_09
+    displayNameKey: custom.hair.09
+    portraitSprite: {fileID: 21300000, guid: c54d022d258dd384ba11bca4350ee84c, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: c54d022d258dd384ba11bca4350ee84c, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 9
+    tintWithColor: 1
+  topOutfits:
+  - id: ropaarriba_01
+    displayNameKey: custom.top.01
+    portraitSprite: {fileID: 21300000, guid: c645de29efa4a04458bbb507af558b59, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: c645de29efa4a04458bbb507af558b59, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+    tintWithColor: 1
+  - id: ropaarriba_02
+    displayNameKey: custom.top.02
+    portraitSprite: {fileID: 21300000, guid: ff3cfebd849ed8549ad67599500828c0, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: ff3cfebd849ed8549ad67599500828c0, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+    tintWithColor: 1
+  - id: ropaarriba_03
+    displayNameKey: custom.top.03
+    portraitSprite: {fileID: 21300000, guid: 189cc509f70409f4abe64a84efc38b61, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 189cc509f70409f4abe64a84efc38b61, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+    tintWithColor: 1
+  - id: ropaarriba_04
+    displayNameKey: custom.top.04
+    portraitSprite: {fileID: 21300000, guid: f04e7c69d5bcd3e41841bc77f177cf05, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: f04e7c69d5bcd3e41841bc77f177cf05, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+    tintWithColor: 1
+  bottomOutfits:
+  - id: ropaabajo_01
+    displayNameKey: custom.bottom.01
+    portraitSprite: {fileID: 21300000, guid: b791b01c6af11d14cb5770e22e704315, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: b791b01c6af11d14cb5770e22e704315, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+    tintWithColor: 1
+  - id: ropaabajo_02
+    displayNameKey: custom.bottom.02
+    portraitSprite: {fileID: 21300000, guid: 88e197ac14e663c4095d2d866babd100, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 88e197ac14e663c4095d2d866babd100, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+    tintWithColor: 1
+  - id: ropaabajo_03
+    displayNameKey: custom.bottom.03
+    portraitSprite: {fileID: 21300000, guid: 14669c145e690ab41946f3b0ee3ddb4d, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 14669c145e690ab41946f3b0ee3ddb4d, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+    tintWithColor: 1
+  - id: ropaabajo_04
+    displayNameKey: custom.bottom.04
+    portraitSprite: {fileID: 21300000, guid: 7a5a80f2c5546d140b00a910c0114e21, type: 3}
+    fullBodySprite: {fileID: 21300000, guid: 7a5a80f2c5546d140b00a910c0114e21, type: 3}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+    tintWithColor: 1
+  facialHairs:
+  - id: none
+    displayNameKey: custom.facial.none
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+    tintWithColor: 0
+  - id: stubble
+    displayNameKey: custom.facial.stubble
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+    tintWithColor: 0
+  - id: full_beard
+    displayNameKey: custom.facial.full_beard
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+    tintWithColor: 0
+  - id: goatee
+    displayNameKey: custom.facial.goatee
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+    tintWithColor: 0
+  - id: mustache
+    displayNameKey: custom.facial.mustache
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+    tintWithColor: 0
+  - id: braided_beard
+    displayNameKey: custom.facial.braided
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+    tintWithColor: 0
+  faceDetails:
+  - id: none
+    displayNameKey: custom.detail.none
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+    tintWithColor: 0
+  - id: eyepatch
+    displayNameKey: custom.detail.eyepatch
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+    tintWithColor: 0
+  - id: eye_scar
+    displayNameKey: custom.detail.eye_scar
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+    tintWithColor: 0
+  - id: cross_scar
+    displayNameKey: custom.detail.cross_scar
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+    tintWithColor: 0
+  - id: pilot_goggles
+    displayNameKey: custom.detail.goggles
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+    tintWithColor: 0
+  - id: war_paint
+    displayNameKey: custom.detail.war_paint
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+    tintWithColor: 0
+  - id: dust_mask
+    displayNameKey: custom.detail.dust_mask
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 6
+    tintWithColor: 0
+  outfits:
+  - id: pilot_tunic
+    displayNameKey: custom.outfit.pilot
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 0
+    tintWithColor: 0
+  - id: mechanic_overalls
+    displayNameKey: custom.outfit.mechanic
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 1
+    tintWithColor: 0
+  - id: nomad_robes
+    displayNameKey: custom.outfit.nomad
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 2
+    tintWithColor: 0
+  - id: sailor_coat
+    displayNameKey: custom.outfit.sailor
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 3
+    tintWithColor: 0
+  - id: scrap_armor
+    displayNameKey: custom.outfit.scrap
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 4
+    tintWithColor: 0
+  - id: wanderer_vest
+    displayNameKey: custom.outfit.wanderer
+    portraitSprite: {fileID: 0}
+    fullBodySprite: {fileID: 0}
+    icon: {fileID: 0}
+    proceduralVariant: 5
+    tintWithColor: 0
+  skinTones:
+  - {r: 0.94, g: 0.82, b: 0.72, a: 1}
+  - {r: 0.88, g: 0.74, b: 0.62, a: 1}
+  - {r: 0.82, g: 0.65, b: 0.52, a: 1}
+  - {r: 0.68, g: 0.5, b: 0.38, a: 1}
+  - {r: 0.52, g: 0.36, b: 0.25, a: 1}
+  - {r: 0.38, g: 0.25, b: 0.18, a: 1}
+  - {r: 0.78, g: 0.72, b: 0.68, a: 1}
+  hairColors:
+  - {r: 0.12, g: 0.1, b: 0.08, a: 1}
+  - {r: 0.28, g: 0.18, b: 0.12, a: 1}
+  - {r: 0.48, g: 0.32, b: 0.2, a: 1}
+  - {r: 0.74, g: 0.58, b: 0.36, a: 1}
+  - {r: 0.66, g: 0.3, b: 0.16, a: 1}
+  - {r: 0.65, g: 0.65, b: 0.68, a: 1}
+  - {r: 0.88, g: 0.88, b: 0.9, a: 1}
+  - {r: 0.35, g: 0.5, b: 0.55, a: 1}
+  clothingColors:
+  - {r: 0.24, g: 0.38, b: 0.48, a: 1}
+  - {r: 0.55, g: 0.28, b: 0.22, a: 1}
+  - {r: 0.35, g: 0.45, b: 0.3, a: 1}
+  - {r: 0.7, g: 0.55, b: 0.35, a: 1}
+  - {r: 0.3, g: 0.3, b: 0.32, a: 1}
+  - {r: 0.58, g: 0.48, b: 0.62, a: 1}
+  - {r: 0.78, g: 0.68, b: 0.52, a: 1}
+  - {r: 0.2, g: 0.2, b: 0.22, a: 1}
+  randomFirstNames:
+  - Elena
+  - Marco
+  - Sara
+  - Mateo
+  - Iris
+  - Nico
+  - Valeria
+  - Gael
+  - Clara
+  - Hugo
+  - Alba
+  - "Dar\xEDo"
+  - Maya
+  - Lucas
+  - Cora
+  - Bruno
+  - Juno
+  - Silas
+  - Rowan
+  - Kael
+  - Vesper
+  - Orion
+  - Tessa
+  - Fenn
+  randomSurnames:
+  - Navarro
+  - Vega
+  - "R\xEDos"
+  - Soto
+  - Ferrer
+  - Mendoza
+  - "Sol\xEDs"
+  - Garrido
+  - Viento
+  - Cumbres
+  - "Halc\xF3n"
+  - Niebla
+  - Marea
+  - Herrero
+  - Velas
+  - "Br\xFAjula"
+  - Gale
+  - Storm
+  - Drift
+  - Rust
+  - Keel
+  - Skye
+  - Frost
+  - Ash

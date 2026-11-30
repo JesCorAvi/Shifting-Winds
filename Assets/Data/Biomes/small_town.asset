@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b553e2b1dc1f854a975e1ea551a8ad1, type: 3}
+  m_Name: small_town
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.BiomeDefinition
+  biomeId: small_town
+  displayName: "Pueblo Peque\xF1o"
+  category: 3
+  description: Casas bajas enterradas en polvo. Puede haber provisiones y supervivientes.
+  backgroundSky: {fileID: 0}
+  groundLandscape: {fileID: 0}
+  mapPinIcon: {fileID: 21300000, guid: daac1c596c6b3c146801b220c006fa40, type: 3}
+  expeditionSplashSprites:
+  - {fileID: -5670208635959205460, guid: 11f4477568d36cd43920f395781e7b1a, type: 3}
+  ambientColor: {r: 0.48, g: 0.4, b: 0.32, a: 1}
+  groundColor: {r: 0.28, g: 0.22, b: 0.18, a: 1}
+  defaultFood: 7
+  defaultMaterials: 7
+  defaultLootCharges: 1
+  replenishTurns: 0
+  defaultExpeditionTurns: 1
+  dangerChance: 0.4
+  favoredTrait: 7

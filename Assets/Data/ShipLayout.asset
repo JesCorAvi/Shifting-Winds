@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 198b32820fd931b468669e23d2f534a6, type: 3}
+  m_Name: ShipLayout
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.ShipLayout
+  canvasSize: {x: 1920, y: 1080}
+  canvasScale: 0.01
+  hullWorldSize: {x: 41.93, y: 31.16}
+  shipUiSize: {x: 1200, y: 892}
+  roomUiSize: {x: 149, y: 77}
+  crewTokenUiSize: {x: 27, y: 46}
+  panelScale: 1
+  slotPositions:
+  - {x: -999.5, y: -787.2}
+  - {x: -450.5, y: -774.2}
+  - {x: 320.5, y: -754.2}
+  - {x: 869.5, y: -738.2}
+  - {x: -996.5, y: -1093.1}
+  - {x: -446.5, y: -1079.1}
+  - {x: 322.5, y: -1061.1}
+  - {x: -1559.5, y: -533.2}
+  crewDeckPositions:
+  - {x: -556, y: -582}
+  - {x: -276, y: -582}
+  - {x: 3, y: -582}
+  - {x: 283, y: -582}
+  - {x: 562, y: -582}
+  crewTokenScale: 1

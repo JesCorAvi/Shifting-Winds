@@ -1,0 +1,1378 @@
+/* =========================================================================
+   Shifting Winds — Cinemática de Expedición y Modal Partida de Saqueo
+   ========================================================================= */
+
+/* --- Modal Partida de Saqueo (LOOTING PARTY) --- */
+.loot-panel {
+    width: 920px;
+    height: auto;
+    max-height: 860px;
+    padding: 24px 28px;
+}
+
+.loot-site-banner {
+    background-color: rgba(58, 40, 24, 0.08);
+    border-width: 1px;
+    border-color: rgba(88, 60, 32, 0.30);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.loot-site-header-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.loot-node {
+    font-size: 24px;
+    color: #24180e;
+}
+
+.loot-selected {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 14px;
+    color: #7a3e0b;
+    background-color: rgba(212, 148, 40, 0.22);
+    border-width: 1px;
+    border-color: #c28024;
+    border-radius: 4px;
+    padding: 2px 10px;
+    margin-top: 0;
+}
+
+.loot-info {
+    font-size: 16px;
+    color: #2b1d12;
+    -unity-font-style: bold;
+    margin-top: 2px;
+}
+
+.loot-hint {
+    font-size: 14px;
+    color: #543e2b;
+    margin-top: 3px;
+}
+
+.loot-rows {
+    flex-grow: 0;
+    flex-shrink: 1;
+    max-height: 500px;
+    margin-top: 4px;
+    margin-bottom: 10px;
+}
+
+.loot-row {
+    position: relative;
+    height: auto;
+    min-height: 82px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 8px;
+    padding: 9px 14px;
+    border-width: 2px;
+    border-color: rgba(94, 65, 36, 0.42);
+    border-radius: 7px;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+    flex-direction: row;
+    align-items: center;
+    -unity-text-align: middle-left;
+    transition-property: border-color;
+    transition-duration: 0.1s;
+}
+
+.loot-row:hover {
+    border-color: #9e6520;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+}
+
+.loot-row.is-selected {
+    border-width: 3px;
+    border-color: #d49428;
+    background-color: rgba(255, 224, 145, 0.28);
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+}
+
+.loot-row-portrait-wrap {
+    width: 58px;
+    height: 58px;
+    margin-right: 12px;
+    border-width: 2px;
+    border-color: #4f3621;
+    border-radius: 5px;
+    background-color: #d8c092;
+    overflow: hidden;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.loot-row.is-selected .loot-row-portrait-wrap {
+    border-color: #c8851f;
+}
+
+.loot-row-portrait {
+    width: 100%;
+    height: 100%;
+}
+
+.loot-row-body {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.loot-row-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.loot-row-name {
+    flex-grow: 0;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 18px;
+    color: #1b120b;
+}
+
+.loot-row-role {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 13px;
+    color: #523922;
+    background-color: rgba(88, 60, 32, 0.14);
+    border-radius: 3px;
+    padding: 1px 8px;
+    margin-left: 8px;
+}
+
+.loot-row-metrics {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
+
+.loot-hp-wrap {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.loot-hp-icon {
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+}
+
+.loot-hp-track {
+    width: 78px;
+    height: 8px;
+    background-color: rgba(28, 19, 12, 0.25);
+    border-width: 1px;
+    border-color: rgba(64, 42, 24, 0.55);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-right: 6px;
+}
+
+.loot-hp-fill {
+    height: 100%;
+}
+
+.loot-hp-text {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 13px;
+    color: #261b12;
+}
+
+.loot-stat-chip {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    color: #f6ebd4;
+    background-color: #3b2a1c;
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-right: 6px;
+}
+
+.loot-alert-chip {
+    flex-direction: row;
+    align-items: center;
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-right: 6px;
+    border-width: 1px;
+}
+
+.loot-alert-chip.is-trauma {
+    background-color: rgba(154, 44, 34, 0.16);
+    border-color: #9e3127;
+}
+
+.loot-alert-chip.is-faith {
+    background-color: rgba(168, 108, 22, 0.18);
+    border-color: #a86a16;
+}
+
+.loot-alert-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+}
+
+.loot-alert-text {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    color: #3d1d17;
+}
+
+.loot-traits-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.loot-trait-chip {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    color: #402a14;
+    background-color: rgba(208, 165, 86, 0.28);
+    border-width: 1px;
+    border-color: rgba(145, 98, 32, 0.48);
+    border-radius: 4px;
+    padding: 1px 8px;
+    margin-right: 6px;
+    margin-top: 2px;
+}
+
+.loot-trait-chip.is-empty {
+    color: #6c5944;
+    background-color: rgba(90, 72, 52, 0.10);
+    border-color: rgba(90, 72, 52, 0.24);
+}
+
+.loot-row-check {
+    width: 28px;
+    height: 28px;
+    margin-left: 12px;
+    border-width: 2px;
+    border-color: rgba(88, 60, 32, 0.55);
+    border-radius: 5px;
+    background-color: rgba(250, 240, 218, 0.65);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.loot-row-check.is-selected {
+    border-color: #b87314;
+    background-color: #d49428;
+}
+
+.loot-row-check-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.loot-party-summary {
+    background-color: rgba(88, 60, 32, 0.11);
+    border-width: 1.5px;
+    border-color: rgba(58, 40, 24, 0.36);
+    border-radius: 5px;
+    padding: 9px 14px;
+    margin-bottom: 10px;
+}
+
+.loot-summary-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    letter-spacing: 0.9px;
+    color: #7c4412;
+    margin-bottom: 2px;
+}
+
+.loot-summary-stats {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 14px;
+    color: #1e150e;
+    white-space: normal;
+}
+
+.loot-summary-traits {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 14px;
+    color: #4a3523;
+    white-space: normal;
+    margin-top: 2px;
+}
+
+/* --- Fundido y Overlay Principal de Expedición --- */
+.expedition-fade-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #090604;
+    opacity: 0;
+}
+
+.expedition-cinematic-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #0e0a07;
+    overflow: hidden;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.expedition-backdrop-image {
+    position: absolute;
+    left: -3.5%;
+    top: -3.5%;
+    width: 107%;
+    height: 107%;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.expedition-vignette-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.expedition-danger-tint {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(142, 34, 24, 0.24);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.45s;
+}
+
+.expedition-particles-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.expedition-damage-flash {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(182, 28, 22, 0.42);
+    opacity: 0;
+}
+
+.expedition-top-scrim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 96px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.expedition-bottom-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 430px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* --- HUD Superior Flotante Minimalista --- */
+.expedition-hud-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px 0 28px;
+}
+
+.expedition-loc-pill {
+    flex-direction: row;
+    align-items: center;
+    background-color: transparent;
+    border-width: 0;
+    padding: 2px 4px;
+}
+
+.expedition-loc-icon {
+    width: 19px;
+    height: 19px;
+    margin-right: 8px;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_location.png');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.expedition-loc-badge {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 18px;
+    letter-spacing: 0.6px;
+    color: #f4ead2;
+}
+
+.expedition-hud-resources {
+    flex-direction: row;
+    align-items: center;
+    background-color: transparent;
+    border-width: 0;
+    padding: 2px 4px;
+}
+
+.expedition-hud-pill {
+    flex-direction: row;
+    align-items: center;
+    background-color: transparent;
+    border-width: 0;
+    padding: 1px 10px;
+    margin: 0;
+}
+
+.expedition-hud-divider {
+    width: 1px;
+    height: 15px;
+    background-color: rgba(244, 234, 210, 0.24);
+    margin: 0 2px;
+}
+
+.expedition-hud-icon {
+    width: 19px;
+    height: 19px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: #ffffff;
+}
+
+.expedition-hud-icon.icon-food,
+.expedition-summary-loot-icon.icon-food {
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_food.png');
+}
+
+.expedition-hud-icon.icon-materials,
+.expedition-summary-loot-icon.icon-materials {
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_materials.png');
+}
+
+.expedition-hud-icon.icon-integrity {
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_integrity.png');
+}
+
+.expedition-hud-val {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 16px;
+    color: #f4ead2;
+}
+
+.expedition-hud-delta {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 13px;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 3px;
+}
+
+.expedition-hud-delta.is-positive {
+    color: #b6f5c1;
+    background-color: rgba(34, 96, 48, 0.86);
+}
+
+.expedition-hud-delta.is-negative {
+    color: #ffb8b0;
+    background-color: rgba(138, 28, 24, 0.88);
+}
+
+/* --- Escenario Grounded a la Izquierda-Centro (Al lado del mensaje, nunca encima) --- */
+.expedition-stage-area {
+    position: absolute;
+    left: 300px;
+    width: 690px;
+    bottom: 26px;
+    height: 340px;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 0;
+}
+
+.expedition-stage-actors {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.expedition-actor-slot {
+    position: relative;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.expedition-actor-shadow {
+    position: absolute;
+    bottom: -10px;
+    width: 96%;
+    height: 30px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.expedition-actor-image {
+    width: 100%;
+    height: 100%;
+}
+
+.expedition-actor-flash {
+    position: absolute;
+    left: 12%;
+    top: 8%;
+    right: 12%;
+    bottom: 6%;
+    background-color: rgba(210, 42, 32, 0.72);
+    border-radius: 14px;
+}
+
+.expedition-actor-float {
+    position: absolute;
+    top: -22px;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 17px;
+    color: #f5cc58;
+    -unity-text-align: middle-center;
+    background-color: rgba(16, 11, 7, 0.86);
+    border-width: 1px;
+    border-color: rgba(224, 176, 89, 0.65);
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+
+/* --- Roster Minimalista Inferior Izquierdo (Sin marcos pesados) --- */
+.expedition-portraits-column {
+    position: absolute;
+    left: 26px;
+    bottom: 20px;
+    flex-direction: row;
+    align-items: flex-end;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+}
+
+.expedition-portrait-card {
+    width: 84px;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 8px 0 0;
+    padding: 2px;
+    background-color: transparent;
+    background-image: none;
+    border-width: 0;
+    border-radius: 0;
+    transition-property: scale, opacity, translate;
+    transition-duration: 0.2s;
+}
+
+.expedition-portrait-card.is-speaker,
+.expedition-portrait-card.is-highlighted {
+    background-image: none;
+    scale: 1.07;
+    translate: 0 -4px;
+}
+
+.expedition-portrait-card.is-dimmed {
+    opacity: 0.50;
+}
+
+.expedition-portrait-card.is-fallen {
+    opacity: 1;
+}
+
+.expedition-portrait-frame {
+    position: relative;
+    background-color: rgba(16, 11, 8, 0.52);
+    border-width: 1.5px;
+    border-color: rgba(224, 176, 89, 0.45);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 4px;
+    transition-property: border-color;
+    transition-duration: 0.12s;
+}
+
+.expedition-portrait-frame.is-damaged {
+    border-color: #d94338;
+    border-width: 2.5px;
+}
+
+.expedition-portrait-frame.is-fallen {
+    background-color: rgba(36, 14, 14, 0.65);
+    border-color: #c23c32;
+    border-width: 2px;
+}
+
+.expedition-portrait-img {
+    width: 100%;
+    height: 100%;
+}
+
+.expedition-portrait-img.is-fallen {
+    opacity: 0.52;
+    -unity-background-image-tint-color: rgba(130, 130, 130, 0.85);
+}
+
+.expedition-portrait-glow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-width: 2.5px;
+    border-color: #ffd56b;
+    background-color: rgba(255, 213, 107, 0.16);
+}
+
+.expedition-portrait-fallen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(68, 12, 12, 0.42);
+    align-items: center;
+    justify-content: center;
+}
+
+.expedition-portrait-fallen-icon {
+    width: 26px;
+    height: 26px;
+}
+
+.expedition-portrait-delta {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 11px;
+    background-color: rgba(14, 9, 5, 0.92);
+    border-width: 0;
+    border-radius: 3px;
+    padding: 1px 3px;
+}
+
+.expedition-portrait-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 13.5px;
+    color: #f4ead2;
+    margin: 0;
+    padding: 0;
+}
+
+.expedition-portrait-name.is-fallen {
+    color: #f09e95;
+}
+
+.expedition-portrait-stats {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 10.5px;
+    color: #e0b059;
+    margin: 0 0 2px 0;
+    padding: 0;
+}
+
+.expedition-portrait-stats.is-fallen {
+    color: #ff8e84;
+}
+
+.expedition-portrait-hp-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 1px;
+}
+
+.expedition-portrait-mini-icon {
+    width: 11px;
+    height: 11px;
+    margin-right: 4px;
+}
+
+.expedition-portrait-hp-track {
+    width: 60px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border-width: 0;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.expedition-portrait-hp-fill {
+    height: 100%;
+    background-color: #54b86c;
+}
+
+.expedition-portrait-hp-fill.low {
+    background-color: #d9483b;
+}
+
+.expedition-portrait-subrow {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 2px;
+}
+
+.expedition-portrait-hp-val {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 10.5px;
+    color: #d7c7a7;
+    margin: 0;
+    padding: 0;
+}
+
+.expedition-portrait-mental-pill {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 4px;
+    padding: 0 4px;
+    border-radius: 3px;
+    background-color: rgba(162, 56, 32, 0.52);
+    border-width: 1px;
+    border-color: rgba(217, 108, 72, 0.72);
+}
+
+.expedition-portrait-mental-val {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 10px;
+    color: #ffd3b5;
+}
+
+/* --- Crónica Editorial Abierta (Abajo-Derecha, Translúcida y con Filete Bookmark) --- */
+.expedition-chronicle-panel {
+    position: absolute;
+    right: 36px;
+    bottom: 22px;
+    width: 840px;
+    max-width: 840px;
+    min-height: 0;
+    max-height: 410px;
+    margin: 0;
+    padding: 6px 6px 4px 16px;
+    flex-direction: column;
+    background-color: transparent;
+    background-image: none;
+    border-width: 0;
+    border-left-width: 2.5px;
+    border-left-color: rgba(224, 176, 89, 0.62);
+    border-radius: 0;
+    transition-property: border-left-color, opacity;
+    transition-duration: 0.25s;
+}
+
+.expedition-chronicle-panel.is-danger {
+    border-left-color: rgba(214, 68, 56, 0.85);
+}
+
+.expedition-chronicle-panel.is-outcome {
+    border-left-color: rgba(84, 184, 108, 0.80);
+}
+
+/* --- Columna de Texto y Opciones --- */
+.expedition-narrative-column {
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.expedition-narrative-header {
+    flex-direction: row;
+    align-items: center;
+    border-bottom-width: 0;
+    padding-bottom: 2px;
+    margin-bottom: 6px;
+}
+
+.expedition-phase-badge {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 11px;
+    letter-spacing: 0.9px;
+    color: #1c130c;
+    background-color: #d8a54a;
+    border-radius: 3px;
+    padding: 2px 8px;
+    margin-right: 10px;
+}
+
+.expedition-chronicle-panel.is-danger .expedition-phase-badge {
+    background-color: #b53a2d;
+    color: #faeed7;
+}
+
+.expedition-phase-badge.is-outcome {
+    background-color: #2f7d43;
+    color: #f7ebd2;
+}
+
+.expedition-narrative-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 24px;
+    color: #f7eedc;
+    letter-spacing: 0.4px;
+    margin: 0;
+    padding: 0;
+}
+
+.expedition-narrative-body {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 19px;
+    letter-spacing: 0.2px;
+    color: #efe3cb;
+    white-space: normal;
+    margin: 0 0 10px 0;
+    padding: 0;
+}
+
+.expedition-outcome-effects-box {
+    background-color: transparent;
+    border-left-width: 0;
+    padding: 0;
+    margin-bottom: 8px;
+    border-radius: 0;
+}
+
+.expedition-outcome-pills {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.expedition-outcome-pill {
+    flex-direction: row;
+    align-items: center;
+    border-radius: 4px;
+    border-width: 1px;
+    padding: 3px 10px;
+    margin-right: 7px;
+    margin-bottom: 4px;
+}
+
+.expedition-outcome-pill.is-positive {
+    background-color: rgba(32, 92, 46, 0.72);
+    border-color: rgba(91, 194, 112, 0.78);
+}
+
+.expedition-outcome-pill.is-negative {
+    background-color: rgba(138, 30, 24, 0.76);
+    border-color: rgba(227, 97, 86, 0.78);
+}
+
+.expedition-outcome-pill.is-warning {
+    background-color: rgba(146, 92, 18, 0.72);
+    border-color: rgba(232, 167, 64, 0.78);
+}
+
+.expedition-outcome-pill-icon {
+    width: 15px;
+    height: 15px;
+    margin-right: 6px;
+}
+
+.expedition-outcome-pill-text {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 13.5px;
+    color: #faf2df;
+}
+
+.expedition-outcome-pill.is-positive .expedition-outcome-pill-text,
+.expedition-outcome-pill.is-negative .expedition-outcome-pill-text,
+.expedition-outcome-pill.is-warning .expedition-outcome-pill-text {
+    color: #faf2df;
+}
+
+.expedition-options-scroll {
+    max-height: 240px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+}
+
+.expedition-options-container {
+    flex-direction: column;
+    width: 100%;
+}
+
+.expedition-options-container.is-grid-2col {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.expedition-option {
+    position: relative;
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 7px;
+    padding: 8px 13px;
+    background-image: none;
+    background-color: rgba(16, 12, 9, 0.68);
+    border-width: 1px;
+    border-color: rgba(224, 176, 89, 0.36);
+    border-radius: 5px;
+    flex-direction: column;
+    justify-content: center;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.expedition-option.is-grid-item {
+    width: 49%;
+}
+
+.expedition-option:hover {
+    background-image: none;
+    background-color: rgba(54, 38, 22, 0.84);
+    border-color: #f0c05a;
+    scale: 1;
+}
+
+.expedition-option.is-disabled {
+    opacity: 0.88;
+    background-image: none;
+    background-color: rgba(18, 12, 10, 0.46);
+    border-width: 1px;
+    border-color: rgba(186, 84, 72, 0.38);
+}
+
+.expedition-option.is-disabled:hover {
+    background-image: none;
+    background-color: rgba(18, 12, 10, 0.46);
+    border-color: rgba(186, 84, 72, 0.38);
+    scale: 1;
+}
+
+.expedition-option-label {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 16.5px;
+    color: #f7ebd2;
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+}
+
+.expedition-option.is-disabled .expedition-option-label {
+    color: #9f8f7b;
+}
+
+.expedition-option-meta-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 3px;
+}
+
+.expedition-option-hint {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 13px;
+    color: #bdae91;
+    margin: 0 8px 0 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.expedition-option.is-disabled .expedition-option-hint {
+    color: #8f7e69;
+}
+
+.expedition-option-badge {
+    flex-direction: row;
+    align-items: center;
+    align-self: flex-start;
+    border-radius: 3px;
+    padding: 1px 7px;
+    margin-top: 0;
+    border-width: 1px;
+}
+
+.expedition-option-badge.is-locked {
+    background-color: rgba(146, 36, 28, 0.56);
+    border-color: rgba(223, 100, 88, 0.78);
+}
+
+.expedition-option-badge.is-trait-ready {
+    background-color: rgba(38, 110, 56, 0.48);
+    border-color: rgba(100, 204, 122, 0.76);
+}
+
+.expedition-option-badge-icon {
+    width: 13px;
+    height: 13px;
+    margin-right: 5px;
+}
+
+.expedition-option-badge-text {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+}
+
+.expedition-option-badge.is-locked .expedition-option-badge-text {
+    color: #ffc8c0;
+}
+
+.expedition-option-badge.is-trait-ready .expedition-option-badge-text {
+    color: #ccf7d4;
+}
+
+.expedition-option-hit {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: transparent;
+    border-width: 0;
+    opacity: 0;
+}
+
+.expedition-chronicle-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.expedition-footer-actions {
+    flex-direction: row;
+    align-items: center;
+}
+
+.expedition-narrative-hint {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 13.5px;
+    color: #b5a388;
+    margin: 0;
+    padding: 0;
+}
+
+.btn.primary.expedition-continue-btn {
+    min-width: 185px;
+    height: 38px;
+    font-size: 14px;
+    background-image: none;
+    background-color: rgba(34, 23, 14, 0.86);
+    border-width: 1.5px;
+    border-color: #d49e42;
+    border-radius: 4px;
+    color: #f7ebd2;
+}
+
+.btn.primary.expedition-continue-btn:hover {
+    background-image: none;
+    background-color: rgba(62, 42, 23, 0.94);
+    border-color: #ffd070;
+    scale: 1.02;
+}
+
+/* --- Resumen Final de Botín --- */
+.expedition-summary-backdrop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(14, 10, 7, 0.78);
+    align-items: center;
+    justify-content: center;
+}
+
+.expedition-summary-card {
+    width: 780px;
+    padding: 30px 36px;
+    align-items: center;
+}
+
+.expedition-summary-title {
+    -unity-text-align: middle-center;
+    margin-bottom: 2px;
+}
+
+.expedition-summary-subtitle {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 18px;
+    color: #5c4836;
+    margin-bottom: 12px;
+}
+
+.expedition-summary-divider {
+    width: 85%;
+    height: 2px;
+    background-color: rgba(58, 40, 24, 0.35);
+    margin-bottom: 14px;
+}
+
+.expedition-summary-section-heading {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #7c4412;
+    margin-bottom: 8px;
+}
+
+.expedition-summary-loot-row {
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.expedition-summary-loot-box {
+    width: 245px;
+    padding: 14px 18px;
+    margin: 0 12px;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+    align-items: center;
+}
+
+.expedition-summary-loot-icon {
+    width: 44px;
+    height: 44px;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.expedition-summary-loot-num {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 32px;
+    color: #255d34;
+}
+
+.expedition-summary-loot-num.is-negative {
+    color: #9e241b;
+}
+
+.expedition-summary-loot-num.is-zero {
+    color: #544130;
+}
+
+.expedition-summary-loot-lbl {
+    font-size: 14px;
+    color: #362619;
+}
+
+.expedition-summary-loot-breakdown {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    color: #4a3624;
+    margin-top: 4px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.expedition-summary-extras {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 15px;
+    color: #4f3c2a;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-bottom: 14px;
+}
+
+.expedition-summary-party-row {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.expedition-summary-crew-card {
+    flex-direction: row;
+    align-items: center;
+    -unity-slice-scale: 0.55px;
+    width: 224px;
+    padding: 9px 11px;
+    margin: 4px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+}
+
+.expedition-summary-crew-card.is-fallen {
+    opacity: 1;
+    border-width: 2px;
+    border-color: #8e2d24;
+    border-radius: 3px;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+    -unity-background-image-tint-color: #e6c4bd;
+    background-color: transparent;
+}
+
+.expedition-summary-crew-portrait-wrap {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.expedition-summary-crew-portrait {
+    width: 100%;
+    height: 100%;
+    border-width: 1.5px;
+    border-color: #2c1e14;
+    border-radius: 3px;
+    background-color: #d8c092;
+}
+
+.expedition-summary-crew-card.is-fallen .expedition-summary-crew-portrait {
+    opacity: 0.56;
+    border-color: #8e2d24;
+    background-color: #bfa19a;
+}
+
+.expedition-summary-crew-fallen-icon {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 22px;
+    height: 22px;
+}
+
+.expedition-summary-crew-info {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.expedition-summary-crew-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 15px;
+    color: #1e150e;
+}
+
+.expedition-summary-crew-card.is-fallen .expedition-summary-crew-name {
+    color: #5c130e;
+}
+
+.expedition-summary-crew-delta {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    color: #255d34;
+    white-space: normal;
+}
+
+.expedition-summary-crew-delta.is-negative {
+    color: #9e2d24;
+}
+
+.expedition-summary-crew-delta.is-warning {
+    color: #8f5612;
+}
+
+.expedition-summary-crew-card.is-fallen .expedition-summary-crew-delta {
+    color: #781c15;
+}
+
+.expedition-return-btn {
+    width: 290px;
+    height: 50px;
+    font-size: 16px;
+}
+
+/* --- Ranuras de Guardado y Eliminación de Scrollbars Horizontales --- */
+.slots-panel {
+    width: 740px;
+    max-height: 92%;
+    padding: 20px 26px;
+}
+
+.slots-active-bar {
+    margin-bottom: 10px;
+}
+
+.slots-scroll {
+    max-height: 620px;
+    margin-bottom: 10px;
+}
+
+.slot-card {
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    transition-property: border-color;
+}
+
+.slot-card:hover {
+    scale: 1;
+}
+
+.slot-card-body {
+    margin-bottom: 6px;
+}
+
+.loot-rows .unity-scroll-view__content-container,
+.slots-scroll .unity-scroll-view__content-container,
+.expedition-options-scroll .unity-scroll-view__content-container {
+    width: 100%;
+    padding-right: 4px;
+    overflow: hidden;
+}
+
+.loot-rows .unity-scroll-view__horizontal-scroller,
+.loot-rows .unity-scroller--horizontal,
+.slots-scroll .unity-scroll-view__horizontal-scroller,
+.slots-scroll .unity-scroller--horizontal,
+.expedition-options-scroll .unity-scroll-view__horizontal-scroller,
+.expedition-options-scroll .unity-scroller--horizontal {
+    display: none;
+    height: 0;
+}
+
+.loot-rows .unity-scroll-view__vertical-scroller,
+.loot-rows .unity-scroller--vertical,
+.slots-scroll .unity-scroll-view__vertical-scroller,
+.slots-scroll .unity-scroller--vertical,
+.expedition-options-scroll .unity-scroll-view__vertical-scroller,
+.expedition-options-scroll .unity-scroller--vertical {
+    width: 6px;
+    background-color: transparent;
+    border-width: 0;
+}
+
+.loot-rows .unity-base-slider__dragger,
+.slots-scroll .unity-base-slider__dragger,
+.expedition-options-scroll .unity-base-slider__dragger {
+    width: 6px;
+    border-radius: 3px;
+    background-color: rgba(154, 110, 44, 0.55);
+    border-width: 0;
+}
+
+.loot-rows .unity-base-slider__tracker,
+.slots-scroll .unity-base-slider__tracker,
+.expedition-options-scroll .unity-base-slider__tracker {
+    background-color: rgba(40, 26, 14, 0.10);
+    border-width: 0;
+}
+
+.loot-rows .unity-scroller__low-button,
+.loot-rows .unity-scroller__high-button,
+.slots-scroll .unity-scroller__low-button,
+.slots-scroll .unity-scroller__high-button,
+.expedition-options-scroll .unity-scroller__low-button,
+.expedition-options-scroll .unity-scroller__high-button {
+    display: none;
+    width: 0;
+    height: 0;
+}

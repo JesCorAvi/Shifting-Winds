@@ -1,0 +1,1220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="GameUI.uss" />
+    <Style src="BuildRoomModal.uss" />
+    <Style src="ParchmentTheme.uss" />
+    <Style src="ExpeditionCinematic.uss" />
+    <ui:VisualElement name="app" class="app">
+        <ui:VisualElement name="sky" class="sky" picking-mode="Ignore">
+            <ui:VisualElement name="sky-bg-track" class="sky-bg-track" picking-mode="Ignore">
+                <ui:VisualElement name="sky-bg-tile-0" class="sky-tile sky-bg-tile" picking-mode="Ignore" />
+                <ui:VisualElement name="sky-bg-tile-1" class="sky-tile sky-bg-tile" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="starfield" class="starfield" picking-mode="Ignore" />
+            <ui:VisualElement name="celestial-container" class="celestial-container" picking-mode="Ignore">
+                <ui:VisualElement name="god-rays" class="god-rays" picking-mode="Ignore" />
+                <ui:VisualElement name="sun" class="sun" picking-mode="Ignore" />
+                <ui:VisualElement name="moon" class="moon" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="sky-deep-track" class="sky-deep-track" picking-mode="Ignore">
+                <ui:VisualElement name="sky-deep-tile-0" class="sky-tile sky-deep-tile" picking-mode="Ignore">
+                    <ui:VisualElement name="ocean-tile-0" class="ocean-layer" picking-mode="Ignore" />
+                    <ui:VisualElement name="mountain3-tile-0" class="mountain-layer mountain-3" picking-mode="Ignore" />
+                    <ui:VisualElement name="mountain2-tile-0" class="mountain-layer mountain-2" picking-mode="Ignore" />
+                    <ui:VisualElement name="mountain1-tile-0" class="mountain-layer mountain-1" picking-mode="Ignore" />
+                    <ui:VisualElement name="mist-tile-0" class="mist-layer" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="sky-deep-tile-1" class="sky-tile sky-deep-tile" picking-mode="Ignore">
+                    <ui:VisualElement name="ocean-tile-1" class="ocean-layer" picking-mode="Ignore" />
+                    <ui:VisualElement name="mountain3-tile-1" class="mountain-layer mountain-3" picking-mode="Ignore" />
+                    <ui:VisualElement name="mountain2-tile-1" class="mountain-layer mountain-2" picking-mode="Ignore" />
+                    <ui:VisualElement name="mountain1-tile-1" class="mountain-layer mountain-1" picking-mode="Ignore" />
+                    <ui:VisualElement name="mist-tile-1" class="mist-layer" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="sky-fore-track" class="sky-fore-track" picking-mode="Ignore">
+                <ui:VisualElement name="sky-fore-tile-0" class="sky-tile sky-fore-tile" picking-mode="Ignore" />
+                <ui:VisualElement name="sky-fore-tile-1" class="sky-tile sky-fore-tile" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="ambient-fauna-container" class="ambient-fauna-container" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="cloud-shadows-container" class="cloud-shadows-container" picking-mode="Ignore">
+            <ui:VisualElement name="ship-ground-shadow" class="ship-ground-shadow" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="low-clouds-container" class="low-clouds-container" picking-mode="Ignore" />
+        <ui:VisualElement name="ground" class="ground" />
+        <ui:VisualElement name="clouds-container" class="clouds-container" picking-mode="Ignore" />
+
+        <ui:VisualElement name="ship" class="ship">
+            <ui:VisualElement name="ship-propeller" class="ship-propeller" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-balloon" class="ship-balloon" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-interior-hull" class="ship-interior-hull" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-art-container" class="ship-art-container" picking-mode="Ignore">
+                <ui:VisualElement name="ship-hull-layer" class="ship-hull-layer" picking-mode="Ignore" />
+                <ui:VisualElement name="crew-behind-sails" class="layer" picking-mode="Ignore" />
+                <ui:VisualElement name="ship-sails-layer" class="ship-sails-layer" picking-mode="Ignore">
+                    <ui:VisualElement name="ship-sail-3" class="ship-sail ship-sail-3" picking-mode="Ignore" />
+                    <ui:VisualElement name="ship-sail-2" class="ship-sail ship-sail-2" picking-mode="Ignore" />
+                    <ui:VisualElement name="ship-sail-1" class="ship-sail ship-sail-1" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="room-layer" class="layer" />
+            <ui:VisualElement name="ship-exterior-cover" class="ship-exterior-cover" picking-mode="Ignore" />
+            <ui:VisualElement name="ship-perspective-masts" class="ship-perspective-masts" picking-mode="Ignore" />
+            <ui:VisualElement name="exterior-stations-layer" class="layer" picking-mode="Ignore">
+                <ui:VisualElement name="prop-mast" class="ship-prop-mast" picking-mode="Ignore" />
+                <ui:VisualElement name="station-helm" class="exterior-station station-helm">
+                    <ui:VisualElement name="prop-wheel" class="ship-prop-wheel" picking-mode="Ignore" />
+                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
+                        <ui:Label name="station-helm-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
+                        <ui:Label name="station-helm-title" class="station-badge-title" text="TIMÓN" picking-mode="Ignore" />
+                        <ui:Label name="station-helm-cap" class="station-badge-cap" text="0/1" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="station-mast" class="exterior-station station-mast">
+                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
+                        <ui:Label name="station-mast-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
+                        <ui:Label name="station-mast-title" class="station-badge-title" text="MÁSTIL" picking-mode="Ignore" />
+                        <ui:Label name="station-mast-cap" class="station-badge-cap" text="0/2" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="station-vigia" class="exterior-station station-vigia">
+                    <ui:VisualElement class="station-badge" picking-mode="Ignore">
+                        <ui:Label name="station-vigia-icon" class="station-badge-icon hidden" text="" picking-mode="Ignore" />
+                        <ui:Label name="station-vigia-title" class="station-badge-title" text="VIGÍA" picking-mode="Ignore" />
+                        <ui:Label name="station-vigia-cap" class="station-badge-cap" text="0/1" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="crew-deck" class="layer" />
+            <ui:VisualElement name="cook-fishing-layer" class="layer" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="fore-wind-container" class="fore-wind-container" picking-mode="Ignore" />
+
+        <!-- ==================== CAPA DE INTERFAZ HUD (Siempre sobre el dirigible) ==================== -->
+        <ui:VisualElement name="top-bar" class="top-bar-floating" picking-mode="Ignore">
+            <!-- Píldora Superior Izquierda: Recursos Compactos (Badge + Número) -->
+            <ui:VisualElement name="top-left-pill" class="hud-pill top-left-pill" picking-mode="Position">
+                <ui:VisualElement name="resource-row" class="resource-row-compact" picking-mode="Ignore">
+                    <ui:VisualElement name="food-chip" class="chip-compact food">
+                        <ui:Label name="food-label" text="" class="chip-badge" />
+                        <ui:Label name="food-value" text="10" class="chip-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="material-chip" class="chip-compact material">
+                        <ui:Label name="material-label" text="" class="chip-badge" />
+                        <ui:Label name="material-value" text="30" class="chip-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="people-chip" class="chip-compact people">
+                        <ui:Label name="people-label" text="" class="chip-badge" />
+                        <ui:Label name="people-value" text="3/3" class="chip-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="morale-chip" class="chip-compact morale">
+                        <ui:Label name="morale-label" text="" class="chip-badge" />
+                        <ui:Label name="morale-value" text="70" class="chip-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="integrity-chip" class="chip-compact integrity">
+                        <ui:Label name="integrity-label" text="" class="chip-badge" />
+                        <ui:Label name="integrity-value" text="100%" class="chip-value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Píldora Superior Derecha: Estado, Navegación y Sistema -->
+            <ui:VisualElement name="top-right-pill" class="hud-pill top-right-pill" picking-mode="Position">
+                <ui:Label name="turn-label" text="Turn 1" class="turn-compact" />
+                <ui:VisualElement class="pill-divider" />
+                <ui:VisualElement name="location-chip" class="chip-compact location">
+                    <ui:Label name="location-label" text="" class="chip-badge" />
+                    <ui:Label name="location-value" text="The Nest" class="chip-value-alt" />
+                </ui:VisualElement>
+                <ui:VisualElement class="pill-divider" />
+                <ui:VisualElement name="threat-chip" class="chip-compact threat">
+                    <ui:Label name="threat-label" text="" class="chip-badge" />
+                    <ui:Label name="threat-value" text="CALM" class="chip-value-alt" />
+                </ui:VisualElement>
+                <ui:VisualElement class="pill-divider" />
+                <ui:Button name="log-history-btn" text="LOG" class="btn icon-pill-btn" />
+                <ui:Button name="help-button" text="?" class="btn icon-pill-btn" />
+                <ui:Button name="menu-hud-btn" text="ESC" class="btn icon-pill-btn" />
+                <ui:Button name="debug-button" text="DEBUG (F1)" class="btn secondary action-small hidden" style="display: none;" />
+                <ui:Label name="ship-name-label" text="Céfiro Errante" class="hidden" style="display: none;" />
+                <ui:Label name="phase-label" text="ENDLESS FLIGHT" class="hidden" style="display: none;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Notificación Toast de Log (1 línea efímera) -->
+        <ui:VisualElement name="log-toast" class="log-toast hidden" picking-mode="Position">
+            <ui:Label name="log-toast-badge" text="LOG" class="toast-badge" />
+            <ui:Label name="log-toast-text" text="" class="toast-text" />
+        </ui:VisualElement>
+
+        <!-- Panel Lateral Desplegable de Historial Completo de Log -->
+        <ui:VisualElement name="log-history-drawer" class="log-history-drawer hidden" picking-mode="Position">
+            <ui:VisualElement class="log-history-header">
+                <ui:Label name="log-title" text="REGISTRO DE VUELO" class="log-history-title" />
+                <ui:Button name="log-history-close" text="X" class="icon-button" />
+            </ui:VisualElement>
+            <ui:ScrollView class="log-history-scroll">
+                <ui:Label name="log-text" text="" class="log-text" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="autosave-toast" class="autosave-toast hidden" picking-mode="Ignore">
+            <ui:Label name="autosave-text" text="Auto-guardado • Ranura 1" class="autosave-text" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="view-mode-pill" class="view-mode-pill hidden" picking-mode="Ignore">
+            <ui:Label name="view-mode-label" text="MODO NAVEGACIÓN EXTERIOR" class="view-mode-label" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="bottom-bar" class="bottom-bar-floating" picking-mode="Ignore">
+            <!-- Esquina Inferior Izquierda: Tripulación + Inspector Contextual -->
+            <ui:VisualElement name="crew-dock" class="crew-dock" picking-mode="Ignore">
+                <!-- Inspector de Tripulante (Desplegable flotante sobre las fichas de retrato) -->
+                <ui:VisualElement name="crew-inspector-drawer" class="crew-inspector-drawer hidden" picking-mode="Position">
+                    <ui:VisualElement class="inspector-header" picking-mode="Ignore">
+                        <ui:VisualElement class="inspector-identity" picking-mode="Ignore">
+                            <ui:VisualElement name="inspector-portrait-box" class="portrait-box mini" picking-mode="Ignore">
+                                <ui:Image name="inspector-portrait" class="card-portrait" picking-mode="Ignore" />
+                                <ui:Label name="inspector-initials" text="??" class="card-initials" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="inspector-name-col" picking-mode="Ignore">
+                                <ui:Label name="inspector-name" text="Nombre" class="inspector-title" picking-mode="Ignore" />
+                                <ui:Label name="inspector-assignment" text="En cubierta" class="inspector-subtitle" picking-mode="Ignore" />
+                                <ui:Label name="inspector-activity-badge" text="Inactivo" class="inspector-activity-badge" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Button name="inspector-close" text="X" class="icon-button inspector-close-btn" />
+                    </ui:VisualElement>
+
+                    <!-- Atributos S H I F T -->
+                    <ui:VisualElement class="inspector-shift-row" picking-mode="Ignore">
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="S" class="shift-tag" /><ui:Label name="inspector-stat-s" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="H" class="shift-tag" /><ui:Label name="inspector-stat-h" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="I" class="shift-tag" /><ui:Label name="inspector-stat-i" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="F" class="shift-tag" /><ui:Label name="inspector-stat-f" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="T" class="shift-tag" /><ui:Label name="inspector-stat-t" text="0" class="shift-val" /></ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Barras detalladas -->
+                    <ui:VisualElement class="inspector-bars" picking-mode="Ignore">
+                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                            <ui:Label text="HAMBRE" name="inspector-hunger-label" class="mini-bar-label" />
+                            <ui:VisualElement class="bar"><ui:VisualElement name="inspector-hunger-fill" class="bar-fill hunger" /></ui:VisualElement>
+                            <ui:Label name="inspector-hunger-val" text="0" class="mini-bar-value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                            <ui:Label text="ENERGÍA" name="inspector-energy-label" class="mini-bar-label" />
+                            <ui:VisualElement class="bar"><ui:VisualElement name="inspector-energy-fill" class="bar-fill energy" /></ui:VisualElement>
+                            <ui:Label name="inspector-energy-val" text="0" class="mini-bar-value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                            <ui:Label text="MORAL" name="inspector-morale-label" class="mini-bar-label" />
+                            <ui:VisualElement class="bar"><ui:VisualElement name="inspector-morale-fill" class="bar-fill morale" /></ui:VisualElement>
+                            <ui:Label name="inspector-morale-val" text="0" class="mini-bar-value" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                            <ui:Label text="SALUD" name="inspector-health-label" class="mini-bar-label" />
+                            <ui:VisualElement class="bar"><ui:VisualElement name="inspector-health-fill" class="bar-fill health" /></ui:VisualElement>
+                            <ui:Label name="inspector-health-val" text="0" class="mini-bar-value" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Panel de Trabajos y Prioridades Autónomas -->
+                    <ui:VisualElement name="inspector-jobs-container" class="inspector-jobs-container" picking-mode="Position" />
+
+                    <!-- Acciones contextuales del tripulante -->
+                    <ui:VisualElement class="inspector-actions" picking-mode="Position">
+                        <ui:Button name="carnet-button" text="ABRIR FICHA COMPLETA" class="btn primary action-inspector-btn inspector-carnet-btn" />
+                        <ui:Button name="rest-button" text="DESCANSAR" class="btn secondary action-inspector-btn" />
+                        <ui:Button name="unassign-button" text="QUITAR SALA" class="btn secondary action-inspector-btn" />
+                        <ui:Button name="relations-button" text="RELACIONES" class="btn secondary action-inspector-btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Fichas de retrato de la tripulación (Horizontales compactas) -->
+                <ui:VisualElement name="crew-cards" class="crew-cards-pill hud-pill" picking-mode="Position" />
+            </ui:VisualElement>
+
+            <!-- Esquina Inferior Derecha: Navegación y Zoom -->
+            <ui:VisualElement name="nav-dock" class="nav-dock" picking-mode="Ignore">
+                <ui:VisualElement name="zoom-controls" class="zoom-controls-pod hud-pill" picking-mode="Position">
+                    <ui:Button name="zoom-in-btn" text="+" class="zoom-btn" />
+                    <ui:Button name="zoom-reset-btn" text="100%" class="zoom-btn zoom-reset-btn" />
+                    <ui:Button name="zoom-out-btn" text="−" class="zoom-btn" />
+                    <ui:VisualElement class="pill-divider" />
+                    <ui:Button name="view-toggle-btn" text="VISTA" class="zoom-btn view-toggle-btn" />
+                </ui:VisualElement>
+                <ui:VisualElement class="nav-actions-pod hud-pill" picking-mode="Position">
+                    <ui:VisualElement name="speed-controls-group" class="speed-controls-group">
+                        <ui:Button name="speed-pause-btn" text="" class="speed-pill-btn speed-pause-btn">
+                            <ui:VisualElement class="speed-pause-glyph" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Button name="speed-1x-btn" text="1x" class="speed-pill-btn speed-btn-active" />
+                        <ui:Button name="speed-2x-btn" text="2x" class="speed-pill-btn" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="cycle-progress-container" class="cycle-progress-container">
+                        <ui:VisualElement class="cycle-progress-bar">
+                            <ui:VisualElement name="cycle-progress-fill" class="cycle-progress-fill" />
+                        </ui:VisualElement>
+                        <ui:Label name="cycle-time-label" text="60s" class="cycle-time-label" />
+                    </ui:VisualElement>
+                    <ui:Button name="map-button" text="MAPA Y VIENTOS" class="btn secondary map-button-sub" />
+                    <ui:Button name="advance-button" text=">" class="btn primary advance-button-compact hidden" style="display: none;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Elemento de compatibilidad oculto -->
+            <ui:Label name="help-text" class="hidden" style="display: none;" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="build-modal" class="modal-overlay build-overlay hidden">
+            <ui:VisualElement name="build-panel" class="modal-panel build-panel">
+                <!-- Header -->
+                <ui:VisualElement class="build-header">
+                    <ui:VisualElement class="build-header-left">
+                        <ui:Label name="build-title" text="CONSTRUIR SALA" class="build-header-title" />
+                        <ui:Label name="build-bay-subtitle" text="Bahía 1" class="build-header-subtitle" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="build-header-right">
+                        <ui:VisualElement name="build-materials-pill" class="build-materials-pill">
+                            <ui:VisualElement name="build-materials-icon" class="build-materials-icon" />
+                            <ui:Label name="build-materials-balance" text="35 / 60" class="build-materials-text" />
+                        </ui:VisualElement>
+                        <ui:Button name="build-close" text="X" class="icon-button build-close-btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Categorías -->
+                <ui:VisualElement name="build-categories-bar" class="build-categories-bar" />
+
+                <!-- Cuerpo Maestro-Detalle -->
+                <ui:VisualElement class="build-body">
+                    <!-- Columna Izquierda: Grid de Tarjetas -->
+                    <ui:VisualElement class="build-left-col">
+                        <ui:ScrollView name="build-cards-scroll" class="build-cards-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+                    </ui:VisualElement>
+
+                    <!-- Columna Derecha: Detalle de Sala -->
+                    <ui:VisualElement name="build-right-col" class="build-right-col">
+                        <!-- Preview con Marco de Latón -->
+                        <ui:VisualElement class="build-preview-container">
+                            <ui:VisualElement name="build-preview-frame" class="build-preview-frame">
+                                <ui:Image name="build-preview-image" class="build-preview-image" />
+                                <ui:Label name="build-preview-badge" class="build-preview-category-badge" text="PRODUCCIÓN" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Título y Descripción -->
+                        <ui:VisualElement class="build-detail-header">
+                            <ui:Label name="build-detail-name" text="COCINA" class="build-detail-name" />
+                            <ui:Label name="build-detail-desc" text="" class="build-detail-desc" />
+                        </ui:VisualElement>
+
+                        <!-- Contenido de Secciones (Qué Aporta y Mejor Con) -->
+                        <ui:VisualElement class="build-detail-body">
+                            <!-- Qué Aporta -->
+                            <ui:VisualElement class="build-detail-section">
+                                <ui:Label name="build-lbl-provides" text="QUÉ APORTA" class="build-section-title" />
+                                <ui:VisualElement name="build-stats-list" class="build-stats-list" />
+                            </ui:VisualElement>
+
+                            <!-- Mejor Con -->
+                            <ui:VisualElement name="build-section-best-with" class="build-detail-section">
+                                <ui:Label name="build-lbl-best-with" text="MEJOR CON" class="build-section-title" />
+                                <ui:VisualElement name="build-best-with-list" class="build-best-with-list" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="build-detail-spacer" />
+
+                        <!-- Coste (Fijo en la parte inferior) -->
+                        <ui:VisualElement class="build-detail-section build-cost-section">
+                            <ui:Label name="build-lbl-cost" text="COSTE DE CONSTRUCCIÓN" class="build-section-title" />
+                            <ui:VisualElement class="build-cost-rows">
+                                <ui:VisualElement class="build-cost-row">
+                                    <ui:Label name="build-cost-mat-lbl" text="Materiales requeridos:" class="build-cost-row-label" />
+                                    <ui:VisualElement class="build-cost-row-val-container">
+                                        <ui:VisualElement name="build-mat-mini-icon" class="build-mat-mini-icon" />
+                                        <ui:Label name="build-cost-mat-val" text="20" class="build-cost-row-val" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:VisualElement class="build-cost-row">
+                                    <ui:Label name="build-cost-rem-lbl" text="Te quedarán:" class="build-cost-row-label" />
+                                    <ui:Label name="build-cost-rem-val" text="15" class="build-cost-row-val success" />
+                                </ui:VisualElement>
+                                <ui:Label name="build-block-reason" text="" class="build-block-reason hidden" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Pie: Botón Grande -->
+                        <ui:VisualElement class="build-detail-footer">
+                            <ui:Button name="build-confirm-button" text="CONSTRUIR SALA" class="btn primary build-confirm-btn" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Elementos de compatibilidad ocultos para scripts legados -->
+                <ui:Label name="build-subtitle" class="hidden" style="display: none;" />
+                <ui:ScrollView name="build-rows" class="hidden" style="display: none;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="carnet-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel carnet-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="carnet-title" text="CREW ID CARD" class="modal-title" />
+                    <ui:Button name="carnet-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="carnet-top">
+                    <ui:VisualElement name="carnet-portrait-box" class="carnet-portrait-box">
+                        <ui:Image name="carnet-portrait" class="carnet-portrait" />
+                        <ui:Label name="carnet-initials" text="??" class="carnet-initials" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="carnet-info">
+                        <ui:Label name="carnet-name" text="Name" class="carnet-name" />
+                        <ui:Label name="carnet-assignment" text="Assignment" class="carnet-assignment" />
+                        <ui:Label name="carnet-activity-badge" text="Inactivo" class="inspector-activity-badge" />
+                        <ui:VisualElement name="carnet-shift" class="carnet-shift">
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="S" class="carnet-shift-letter" />
+                                <ui:Label text="STRENGTH" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-s" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="H" class="carnet-shift-letter" />
+                                <ui:Label text="HEALTH" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-h" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="I" class="carnet-shift-letter" />
+                                <ui:Label text="INTELLIGENCE" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-i" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="F" class="carnet-shift-letter" />
+                                <ui:Label text="FAITH" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-f" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="carnet-shift-row">
+                                <ui:Label text="T" class="carnet-shift-letter" />
+                                <ui:Label text="TRAUMA" class="carnet-shift-name" />
+                                <ui:Label name="carnet-stat-t" text="0" class="carnet-shift-value" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Label name="carnet-traits" text="" class="carnet-traits" />
+                        <ui:Label name="carnet-relations" text="" class="carnet-relations" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="carnet-bars">
+                    <ui:VisualElement class="bar-row">
+                        <ui:Label name="carnet-hunger-label" text="HUNGER" class="bar-label" />
+                        <ui:VisualElement class="bar"><ui:VisualElement name="carnet-hunger-fill" class="bar-fill hunger" /></ui:VisualElement>
+                        <ui:Label name="carnet-hunger-value" text="0" class="bar-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bar-row">
+                        <ui:Label name="carnet-energy-label" text="ENERGY" class="bar-label" />
+                        <ui:VisualElement class="bar"><ui:VisualElement name="carnet-energy-fill" class="bar-fill energy" /></ui:VisualElement>
+                        <ui:Label name="carnet-energy-value" text="0" class="bar-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bar-row">
+                        <ui:Label name="carnet-morale-label" text="MORALE" class="bar-label" />
+                        <ui:VisualElement class="bar"><ui:VisualElement name="carnet-morale-fill" class="bar-fill morale" /></ui:VisualElement>
+                        <ui:Label name="carnet-morale-value" text="0" class="bar-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bar-row">
+                        <ui:Label name="carnet-health-label" text="HEALTH" class="bar-label" />
+                        <ui:VisualElement class="bar"><ui:VisualElement name="carnet-health-fill" class="bar-fill health" /></ui:VisualElement>
+                        <ui:Label name="carnet-health-value" text="0" class="bar-value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <!-- Panel de Trabajos y Prioridades Autónomas en Carnet -->
+                <ui:VisualElement name="carnet-jobs-container" class="carnet-jobs-container" picking-mode="Position" />
+                <ui:VisualElement class="carnet-actions">
+                    <ui:Button name="carnet-rest" text="REST" class="btn secondary carnet-btn-first" />
+                    <ui:Button name="carnet-customize" text="CUSTOMIZE" class="btn secondary" />
+                    <ui:Button name="carnet-unassign" text="UNASSIGN" class="btn secondary" />
+                    <ui:Button name="carnet-close-bottom" text="CLOSE" class="btn primary carnet-btn-last" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="debug-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel debug-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="debug-title" text="DEBUG · TOOLS" class="modal-title" />
+                    <ui:Button name="debug-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="debug-grid">
+                    <ui:Button name="debug-food" text="+10 FOOD" class="btn secondary debug-button" />
+                    <ui:Button name="debug-material" text="+20 MATERIAL" class="btn secondary debug-button" />
+                    <ui:Button name="debug-recruit" text="RECRUIT" class="btn secondary debug-button" />
+                    <ui:Button name="debug-heal" text="HEAL ALL" class="btn secondary debug-button" />
+                    <ui:Button name="debug-damage" text="DAMAGE HULL -20" class="btn secondary debug-button" />
+                    <ui:Button name="debug-repair" text="REPAIR HULL +20" class="btn secondary debug-button" />
+                    <ui:Button name="debug-kill" text="KILL SELECTED" class="btn secondary debug-button" />
+                    <ui:Button name="debug-defeat" text="FORCE DEFEAT" class="btn secondary debug-button" />
+                    <ui:Button name="debug-event" text="TRIGGER EVENT" class="btn secondary debug-button" />
+                    <ui:Button name="debug-language" text="LANGUAGE: ENGLISH" class="btn secondary debug-button" />
+                </ui:VisualElement>
+                <ui:Label name="debug-note" text="Test shortcuts. F1 or ESC to close." class="debug-note" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="event-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel event-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="event-title" text="Event" class="modal-title" />
+                </ui:VisualElement>
+                <ui:Label name="event-category" text="SHIP EVENT" class="event-category" />
+                <ui:Label name="event-description" text="" class="event-description" />
+                <ui:Label name="event-hint" text="Choose how the crew responds. A matching trait changes the outcome." class="event-hint" />
+                <ui:VisualElement name="event-options" class="event-options" />
+                <ui:VisualElement name="event-outcome" class="event-outcome hidden">
+                    <ui:Label name="event-outcome-heading" text="OUTCOME" class="event-section-title" />
+                    <ui:Label name="event-outcome-text" text="" class="event-outcome-text" />
+                    <ui:Label name="event-effects-heading" text="EFFECTS" class="event-section-title" />
+                    <ui:Label name="event-outcome-effects" text="" class="event-outcome-effects" />
+                    <ui:Button name="event-continue" text="CONTINUE" class="btn primary event-continue" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="relations-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel relations-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="relations-title" text="CREW RELATIONS" class="modal-title" />
+                    <ui:Button name="relations-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:Label name="relations-subtitle" text="" class="relations-subtitle" />
+                <ui:ScrollView name="relations-rows" class="relations-rows" />
+                <ui:Button name="relations-close-bottom" text="CLOSE" class="btn primary relations-close-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="map-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel map-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="map-title" text="WINDS &amp; ROUTES" class="modal-title" />
+                    <ui:Button name="map-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:Label name="map-subtitle" text="Currents shift every 3 turns. A route is committed once you set sail." class="map-subtitle" />
+                <ui:Label name="map-status" text="" class="map-status" />
+                <ui:VisualElement class="map-body">
+                    <ui:VisualElement name="map-canvas" class="map-canvas">
+                        <ui:VisualElement name="map-tooltip" class="map-tooltip hidden">
+                            <ui:VisualElement class="map-tooltip-top">
+                                <ui:Image name="map-tooltip-sprite" class="map-tooltip-sprite" picking-mode="Ignore" />
+                                <ui:VisualElement class="map-tooltip-header-text">
+                                    <ui:Label name="map-tooltip-name" text="Nombre del Nodo" class="map-tooltip-name" />
+                                    <ui:Label name="map-tooltip-biome" text="Bioma" class="map-tooltip-biome" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Label name="map-tooltip-desc" text="Descripción" class="map-tooltip-desc" />
+                            <ui:VisualElement class="map-tooltip-sep" />
+                            <ui:Label name="map-tooltip-loot" text="Botín: 2/2 cargas" class="map-tooltip-meta" />
+                            <ui:Label name="map-tooltip-travel" text="Vuelo: 1 turno" class="map-tooltip-travel" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="map-side">
+                        <ui:Label name="map-node-name" text="The Nest" class="map-node-title" />
+                        <ui:Label name="map-node-desc" text="" class="map-node-desc" />
+                        <ui:Label name="map-node-info" text="" class="map-node-info" />
+                        <ui:Label name="map-routes-title" text="ACTIVE CURRENTS" class="map-section-title" />
+                        <ui:VisualElement name="map-routes" class="map-routes" />
+                        <ui:Button name="map-sail" text="SET SAIL" class="btn primary map-action" />
+                        <ui:Button name="map-loot" text="LOOT" class="btn primary map-action" />
+                        <ui:Button name="map-takeoff" text="TAKE OFF" class="btn secondary map-action" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="map-close-bottom" text="CLOSE" class="btn secondary map-close-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="loot-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel loot-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="loot-title" text="LOOTING PARTY" class="modal-title" />
+                    <ui:Button name="loot-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="loot-site-banner">
+                    <ui:VisualElement class="loot-site-header-row">
+                        <ui:Label name="loot-node" text="" class="loot-node" />
+                        <ui:Label name="loot-selected" text="" class="loot-selected" />
+                    </ui:VisualElement>
+                    <ui:Label name="loot-info" text="" class="loot-info" />
+                    <ui:Label name="loot-hint" text="" class="loot-hint" />
+                </ui:VisualElement>
+                <ui:ScrollView name="loot-rows" class="loot-rows" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+                <ui:VisualElement name="loot-party-summary" class="loot-party-summary">
+                    <ui:Label name="loot-summary-title" text="TACTICAL PARTY SUMMARY" class="loot-summary-title" />
+                    <ui:Label name="loot-summary-stats" text="" class="loot-summary-stats" />
+                    <ui:Label name="loot-summary-traits" text="" class="loot-summary-traits" />
+                </ui:VisualElement>
+                <ui:VisualElement class="loot-actions">
+                    <ui:Button name="loot-cancel" text="CANCEL" class="btn secondary loot-action" />
+                    <ui:Button name="loot-confirm" text="SEND THE PARTY" class="btn primary loot-action" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="wind-shift-modal" class="modal-overlay wind-shift-overlay hidden">
+            <ui:VisualElement class="wind-shift-banner">
+                <ui:Label name="wind-shift-eyebrow" text="ATMOSPHERIC SHIFT" class="wind-shift-eyebrow" />
+                <ui:Label name="wind-shift-title" text="WIND SHIFT" class="wind-shift-title" />
+                <ui:VisualElement class="wind-shift-separator" />
+                <ui:Label name="wind-shift-name" text="PATRÓN I: GALERNA DEL NORTE" class="wind-shift-name" />
+                <ui:Label name="wind-shift-desc" text="Las corrientes han virado. Nuevos frentes favorables se han abierto en el mapa." class="wind-shift-desc" />
+                <ui:Button name="wind-shift-close" text="CONTINUAR VIAJE" class="btn primary wind-shift-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="help-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel help-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="help-title" text="HOW TO FLY" class="modal-title" />
+                    <ui:Button name="help-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:Label name="help-subtitle" text="Keep the airship in the air for as long as you can." class="help-subtitle" />
+                <ui:Label name="help-body" text="" class="help-body" />
+                <ui:Button name="help-close-bottom" text="GOT IT" class="btn primary help-close-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+                <!-- Modal de Pregunta de Personalización (Estilo  al unirse un tripulante) -->
+        <ui:VisualElement name="custom-prompt-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel custom-prompt-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="custom-prompt-title" text="NUEVO TRIPULANTE" class="modal-title" />
+                </ui:VisualElement>
+                <ui:VisualElement class="custom-prompt-body">
+                    <ui:VisualElement name="custom-prompt-avatar-box" class="custom-prompt-avatar-box">
+                        <ui:Image name="custom-prompt-avatar" class="custom-prompt-avatar" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="custom-prompt-info">
+                        <ui:Label name="custom-prompt-name" text="Nombre Apellido" class="custom-prompt-name" />
+                        <ui:Label name="custom-prompt-subtitle" text="Se ha unido a la nave. ¿Deseas personalizar su nombre y su nombre y apariencia?" class="custom-prompt-subtitle" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="custom-prompt-actions">
+                    <ui:Button name="custom-prompt-skip" text="MANTENER ASPECTO" class="btn secondary custom-prompt-btn" />
+                    <ui:Button name="custom-prompt-edit" text="PERSONALIZAR" class="btn primary custom-prompt-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Editor Completo de Personaje  -->
+        <ui:VisualElement name="character-editor-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel character-editor-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="char-editor-title" text="PERSONALIZAR TRIPULANTE" class="modal-title" />
+                    <ui:Button name="char-editor-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="char-editor-content">
+                    <!-- Columna Izquierda: Previsualización en Tiempo Real -->
+                    <ui:VisualElement class="char-editor-preview-col">
+                        <ui:VisualElement class="char-editor-preview-card">
+                            <ui:VisualElement name="char-editor-portrait-box" class="char-editor-portrait-box">
+                                <ui:Image name="char-editor-portrait" class="char-editor-portrait" />
+                            </ui:VisualElement>
+                            <ui:Label name="char-editor-preview-name" text="Nombre Apellido" class="char-editor-preview-name" />
+                            <ui:Label name="char-editor-preview-role" text="Tripulante del Viento" class="char-editor-preview-role" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-token-box">
+                            <ui:Image name="char-editor-token" class="char-editor-token" />
+                            <ui:Label name="char-editor-token-hint" text="Aspecto en Nave" class="char-editor-token-hint" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-preview-buttons">
+                            <ui:Button name="char-editor-random-all" text="ALEATORIO COMPLETO" class="btn secondary char-editor-quick-btn" />
+                            <ui:Button name="char-editor-random-name" text="GENERAR NOMBRE" class="btn secondary char-editor-quick-btn" />
+                            <ui:Button name="char-editor-reset" text="RESTABLECER" class="btn secondary char-editor-quick-btn" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Columna Derecha: Controles de Personalización -->
+                    <ui:ScrollView class="char-editor-controls-col">
+                        <!-- Identidad -->
+                        <ui:Label name="char-editor-sec-identity" text="IDENTIDAD" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-field-row">
+                            <ui:Label name="char-editor-lbl-firstname" text="Nombre:" class="char-editor-field-label" />
+                            <ui:TextField name="char-editor-firstname" class="char-editor-text-input" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-field-row">
+                            <ui:Label name="char-editor-lbl-surname" text="Apellido:" class="char-editor-field-label" />
+                            <ui:TextField name="char-editor-surname" class="char-editor-text-input" />
+                        </ui:VisualElement>
+
+                        <!-- Piel y Base -->
+                        <ui:Label name="char-editor-sec-body" text="PIEL Y ASPECTO BASE" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-palette-box">
+                            <ui:Label name="char-editor-lbl-skintone" text="Color de Piel:" class="char-editor-field-label" />
+                            <ui:VisualElement name="char-editor-skintones" class="char-editor-palette-row" />
+                        </ui:VisualElement>
+
+                        <!-- Rostro (Ojos y Cejas) -->
+                        <ui:Label name="char-editor-sec-face" text="ROSTRO" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="char-editor-lbl-eyes" text="Ojos:" class="char-editor-field-label" />
+                            <ui:Button name="char-editor-eyes-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="char-editor-eyes-label" text="Ojos 1" class="char-editor-stepper-label" />
+                            <ui:Button name="char-editor-eyes-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="char-editor-lbl-eyebrows" text="Cejas:" class="char-editor-field-label" />
+                            <ui:Button name="char-editor-eyebrows-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="char-editor-eyebrows-label" text="Cejas 1" class="char-editor-stepper-label" />
+                            <ui:Button name="char-editor-eyebrows-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+
+                        <!-- Cabello -->
+                        <ui:Label name="char-editor-sec-hair" text="CABELLO" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="char-editor-lbl-hairstyle" text="Estilo de Pelo:" class="char-editor-field-label" />
+                            <ui:Button name="char-editor-hair-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="char-editor-hair-label" text="Pelo 1" class="char-editor-stepper-label" />
+                            <ui:Button name="char-editor-hair-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-palette-box">
+                            <ui:Label name="char-editor-lbl-haircolor" text="Color de Pelo:" class="char-editor-field-label" />
+                            <ui:VisualElement name="char-editor-haircolors" class="char-editor-palette-row" />
+                        </ui:VisualElement>
+
+                        <!-- Vestimenta (Ropa Arriba y Ropa Abajo) -->
+                        <ui:Label name="char-editor-sec-outfit" text="VESTIMENTA" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="char-editor-lbl-top" text="Ropa Arriba:" class="char-editor-field-label" />
+                            <ui:Button name="char-editor-top-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="char-editor-top-label" text="Prenda Superior 1" class="char-editor-stepper-label" />
+                            <ui:Button name="char-editor-top-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-palette-box">
+                            <ui:Label name="char-editor-lbl-cloth1" text="Color Arriba:" class="char-editor-field-label" />
+                            <ui:VisualElement name="char-editor-cloth1" class="char-editor-palette-row" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="char-editor-lbl-bottom" text="Ropa Abajo:" class="char-editor-field-label" />
+                            <ui:Button name="char-editor-bottom-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="char-editor-bottom-label" text="Prenda Inferior 1" class="char-editor-stepper-label" />
+                            <ui:Button name="char-editor-bottom-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-palette-box">
+                            <ui:Label name="char-editor-lbl-cloth2" text="Color Abajo:" class="char-editor-field-label" />
+                            <ui:VisualElement name="char-editor-cloth2" class="char-editor-palette-row" />
+                        </ui:VisualElement>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+
+                <!-- Pie de Acciones -->
+                <ui:VisualElement class="char-editor-footer">
+                    <ui:Button name="char-editor-cancel" text="CANCELAR" class="btn secondary char-editor-footer-btn" />
+                    <ui:Button name="char-editor-save" text="GUARDAR TRIPULANTE" class="btn primary char-editor-footer-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Modal Especial de Preparación de Expedición (Creador Inicial de Partida) -->
+        <ui:VisualElement name="embark-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel embark-panel">
+                <!-- Cabecera -->
+                <ui:VisualElement class="modal-header embark-header">
+                    <ui:VisualElement class="embark-header-text">
+                        <ui:Label name="embark-title" text="NUEVA EXPEDICIÓN: PREPARAR NAVE" class="modal-title" />
+                        <ui:Label name="embark-subtitle" text="Personaliza tu navío volador y selecciona la tripulación inicial antes de zarpar." class="embark-subtitle" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Barra de Configuración de la Nave -->
+                <ui:VisualElement class="embark-ship-bar">
+                    <ui:Label name="embark-ship-label" text="Nombre de la Nave:" class="embark-ship-label" />
+                    <ui:TextField name="embark-ship-name" class="char-editor-text-input embark-ship-input" />
+                    <ui:Button name="embark-ship-random" text="AZAR" class="btn secondary embark-dice-btn" />
+                </ui:VisualElement>
+
+                <!-- Selector de Pestañas de los 3 Tripulantes -->
+                <ui:VisualElement class="embark-crew-selector">
+                    <ui:Button name="embark-tab-0" class="embark-crew-tab selected">
+                        <ui:Image name="embark-tab-img-0" class="embark-tab-img" />
+                        <ui:VisualElement class="embark-tab-info">
+                            <ui:Label name="embark-tab-name-0" text="Tripulante 1" class="embark-tab-name" />
+                            <ui:Label name="embark-tab-traits-0" text="Sin rasgos" class="embark-tab-traits" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="embark-tab-1" class="embark-crew-tab">
+                        <ui:Image name="embark-tab-img-1" class="embark-tab-img" />
+                        <ui:VisualElement class="embark-tab-info">
+                            <ui:Label name="embark-tab-name-1" text="Tripulante 2" class="embark-tab-name" />
+                            <ui:Label name="embark-tab-traits-1" text="Sin rasgos" class="embark-tab-traits" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="embark-tab-2" class="embark-crew-tab">
+                        <ui:Image name="embark-tab-img-2" class="embark-tab-img" />
+                        <ui:VisualElement class="embark-tab-info">
+                            <ui:Label name="embark-tab-name-2" text="Tripulante 3" class="embark-tab-name" />
+                            <ui:Label name="embark-tab-traits-2" text="Sin rasgos" class="embark-tab-traits" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <!-- Contenido del Tripulante Seleccionado -->
+                <ui:VisualElement class="char-editor-content embark-content">
+                    <!-- Columna Izquierda: Previsualización en Vivo -->
+                    <ui:VisualElement class="char-editor-preview-col">
+                        <ui:VisualElement class="char-editor-preview-card">
+                            <ui:VisualElement class="char-editor-portrait-box">
+                                <ui:Image name="embark-preview-portrait" class="char-editor-portrait" />
+                            </ui:VisualElement>
+                            <ui:Label name="embark-preview-name" text="Nombre Apellido" class="char-editor-preview-name" />
+                            <ui:Label name="embark-preview-traits" text="Rasgos seleccionados" class="embark-preview-traits" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-token-box">
+                            <ui:Image name="embark-preview-token" class="char-editor-token" />
+                            <ui:Label name="embark-token-hint" text="Aspecto en Nave" class="char-editor-token-hint" />
+                        </ui:VisualElement>
+                        <ui:Button name="embark-random-all" text="Aleatorizar Todo" class="btn secondary char-editor-quick-btn" />
+                        <ui:Button name="embark-random-name" text="Nombre Aleatorio" class="btn secondary char-editor-quick-btn" />
+                    </ui:VisualElement>
+
+                    <!-- Columna Derecha: Controles y Selección de Rasgos -->
+                    <ui:ScrollView class="char-editor-controls-col">
+                        <!-- Identidad -->
+                        <ui:Label name="embark-sec-identity" text="IDENTIDAD" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-field-row">
+                            <ui:Label name="embark-lbl-firstname" text="Nombre:" class="char-editor-field-label" />
+                            <ui:TextField name="embark-firstname" class="char-editor-text-input" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-field-row">
+                            <ui:Label name="embark-lbl-surname" text="Apellido:" class="char-editor-field-label" />
+                            <ui:TextField name="embark-surname" class="char-editor-text-input" />
+                        </ui:VisualElement>
+
+                        <!-- Rasgos de Personalidad (Exclusivo Inicial: hasta 2 rasgos) -->
+                        <ui:Label name="embark-sec-traits" text="RASGOS DE PERSONALIDAD (ELIGE HASTA 2)" class="char-editor-section-header" />
+                        <ui:Label name="embark-traits-desc" text="Selecciona los rasgos iniciales para este tripulante." class="embark-traits-hint" />
+                        <ui:VisualElement name="embark-traits-container" class="embark-traits-grid" />
+
+                        <!-- Piel y Base -->
+                        <ui:Label name="embark-sec-body" text="PIEL Y ASPECTO BASE" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-palette-box">
+                            <ui:Label name="embark-lbl-skintone" text="Color de Piel:" class="char-editor-field-label" />
+                            <ui:VisualElement name="embark-skintones" class="char-editor-palette-row" />
+                        </ui:VisualElement>
+
+                        <!-- Rostro (Ojos y Cejas) -->
+                        <ui:Label name="embark-sec-face" text="ROSTRO" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="embark-lbl-eyes" text="Ojos:" class="char-editor-field-label" />
+                            <ui:Button name="embark-eyes-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="embark-eyes-label" text="Ojos 1" class="char-editor-stepper-label" />
+                            <ui:Button name="embark-eyes-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="embark-lbl-eyebrows" text="Cejas:" class="char-editor-field-label" />
+                            <ui:Button name="embark-eyebrows-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="embark-eyebrows-label" text="Cejas 1" class="char-editor-stepper-label" />
+                            <ui:Button name="embark-eyebrows-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+
+                        <!-- Cabello -->
+                        <ui:Label name="embark-sec-hair" text="CABELLO" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="embark-lbl-hairstyle" text="Estilo de Pelo:" class="char-editor-field-label" />
+                            <ui:Button name="embark-hair-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="embark-hair-label" text="Pelo 1" class="char-editor-stepper-label" />
+                            <ui:Button name="embark-hair-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-palette-box">
+                            <ui:Label name="embark-lbl-haircolor" text="Color de Pelo:" class="char-editor-field-label" />
+                            <ui:VisualElement name="embark-haircolors" class="char-editor-palette-row" />
+                        </ui:VisualElement>
+
+                        <!-- Vestimenta (Ropa Arriba y Ropa Abajo) -->
+                        <ui:Label name="embark-sec-outfit" text="VESTIMENTA" class="char-editor-section-header" />
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="embark-lbl-top" text="Ropa Arriba:" class="char-editor-field-label" />
+                            <ui:Button name="embark-top-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="embark-top-label" text="Prenda Superior 1" class="char-editor-stepper-label" />
+                            <ui:Button name="embark-top-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-palette-box">
+                            <ui:Label name="embark-lbl-cloth1" text="Color Arriba:" class="char-editor-field-label" />
+                            <ui:VisualElement name="embark-cloth1" class="char-editor-palette-row" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-stepper-row">
+                            <ui:Label name="embark-lbl-bottom" text="Ropa Abajo:" class="char-editor-field-label" />
+                            <ui:Button name="embark-bottom-prev" text="◀" class="char-editor-stepper-btn" />
+                            <ui:Label name="embark-bottom-label" text="Prenda Inferior 1" class="char-editor-stepper-label" />
+                            <ui:Button name="embark-bottom-next" text="▶" class="char-editor-stepper-btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="char-editor-palette-box">
+                            <ui:Label name="embark-lbl-cloth2" text="Color Abajo:" class="char-editor-field-label" />
+                            <ui:VisualElement name="embark-cloth2" class="char-editor-palette-row" />
+                        </ui:VisualElement>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+
+                <!-- Barra Inferior de Acción: ZARPAR -->
+                <ui:VisualElement class="modal-actions embark-actions">
+                    <ui:Button name="embark-launch-btn" text="ZARPAR: INICIAR EXPEDICIÓN" class="btn primary embark-launch-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="game-over" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel game-over-panel">
+                <ui:Label name="game-over-title" text="RUN OVER" class="game-over-title" />
+                <ui:Label name="game-over-reason" text="" class="game-over-reason" />
+                <ui:Label name="game-over-turns" text="" class="game-over-turns" />
+                <ui:Label name="game-over-summary-title" text="RUN SUMMARY" class="game-over-summary-title" />
+                <ui:Label name="game-over-stats" text="" class="game-over-stats" />
+                <ui:Label name="game-over-score" text="" class="game-over-score" />
+                <ui:Label name="game-over-record" text="" class="game-over-record" />
+                <ui:Button name="restart-button" text="RESTART" class="btn primary restart-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Pantalla de Inicio (Main Menu Overlay) -->
+        <ui:VisualElement name="main-menu-overlay" class="main-menu-overlay">
+            <ui:VisualElement class="main-menu-backdrop-vignette" picking-mode="Ignore" />
+            <ui:VisualElement class="main-menu-card">
+                <!-- Emblema y Título -->
+                <ui:VisualElement class="main-menu-brand">
+                    <ui:VisualElement class="main-menu-icon-box">
+                        <ui:Label name="menu-brand-icon" text="" class="main-menu-icon" />
+                    </ui:VisualElement>
+                    <ui:Label name="menu-title" text="SHIFTING WINDS" class="main-menu-title" />
+                    <ui:Label name="menu-subtitle" text="EXPEDICIÓN EN LOS CIELOS" class="main-menu-subtitle" />
+                    <ui:VisualElement class="main-menu-divider">
+                        <ui:VisualElement class="main-menu-divider-diamond" />
+                    </ui:VisualElement>
+                    <ui:Label name="menu-tagline" text="Surca los cielos, guía a tu tripulación y sobrevive a las corrientes cambiantes." class="main-menu-tagline" />
+                </ui:VisualElement>
+
+                <!-- Botones Principales -->
+                <ui:VisualElement class="main-menu-actions">
+                    <ui:Button name="menu-btn-new-game" class="menu-action-btn primary">
+                        <ui:Label name="menu-btn-new-icon" text="" class="menu-btn-icon hidden" />
+                        <ui:VisualElement class="menu-btn-content">
+                            <ui:Label name="menu-btn-new-text" text="INICIAR PARTIDA" class="menu-btn-title" />
+                            <ui:Label name="menu-btn-new-sub" text="Comienza una nueva travesía celeste" class="menu-btn-sub" />
+                        </ui:VisualElement>
+                    </ui:Button>
+
+                    <ui:Button name="menu-btn-continue" class="menu-action-btn secondary">
+                        <ui:Label name="menu-btn-continue-icon" text="" class="menu-btn-icon hidden" />
+                        <ui:VisualElement class="menu-btn-content">
+                            <ui:Label name="menu-btn-continue-text" text="CARGAR PARTIDA" class="menu-btn-title" />
+                            <ui:Label name="menu-btn-save-meta" text="Sin partida guardada" class="menu-btn-sub" />
+                        </ui:VisualElement>
+                    </ui:Button>
+
+                    <ui:Button name="menu-btn-settings" class="menu-action-btn secondary">
+                        <ui:Label name="menu-btn-settings-icon" text="" class="menu-btn-icon hidden" />
+                        <ui:VisualElement class="menu-btn-content">
+                            <ui:Label name="menu-btn-settings-text" text="AJUSTES" class="menu-btn-title" />
+                            <ui:Label name="menu-btn-settings-sub" text="Idioma, sonido y preferencias" class="menu-btn-sub" />
+                        </ui:VisualElement>
+                    </ui:Button>
+
+                    <ui:Button name="menu-btn-quit" class="menu-action-btn danger">
+                        <ui:Label name="menu-btn-quit-icon" text="" class="menu-btn-icon hidden" />
+                        <ui:VisualElement class="menu-btn-content">
+                            <ui:Label name="menu-btn-quit-text" text="SALIR" class="menu-btn-title" />
+                            <ui:Label name="menu-btn-quit-sub" text="Cerrar el juego" class="menu-btn-sub" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <!-- Pie de Menú: Versión e Idioma Rápido -->
+                <ui:VisualElement class="main-menu-footer">
+                    <ui:Label name="menu-version" text="v0.9.4 Prototipo" class="main-menu-version" />
+                    <ui:Button name="menu-btn-quick-lang" text="ES / EN" class="btn secondary menu-quick-lang-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Modal de Pausa en Partida (ESC) -->
+        <ui:VisualElement name="pause-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel pause-panel">
+                <ui:VisualElement class="pause-header">
+                    <ui:Label name="pause-title" text="EXPEDICIÓN EN PAUSA" class="pause-title" />
+                    <ui:Label name="pause-subtitle" text="Céfiro Errante • Turno 1" class="pause-subtitle" />
+                    <ui:Label name="pause-toast" text="" class="pause-toast hidden" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="pause-actions">
+                    <ui:Button name="pause-btn-resume" text="CONTINUAR EXPEDICIÓN" class="btn primary pause-btn" />
+                    <ui:Button name="pause-btn-save" text="GUARDAR PARTIDA" class="btn secondary pause-btn" />
+                    <ui:Button name="pause-btn-load" text="CARGAR PARTIDA" class="btn secondary pause-btn" />
+                    <ui:Button name="pause-btn-settings" text="AJUSTES" class="btn secondary pause-btn" />
+                    <ui:Button name="pause-btn-main-menu" text="MENÚ PRINCIPAL" class="btn secondary pause-btn" />
+                    <ui:Button name="pause-btn-quit" text="SALIR AL ESCRITORIO" class="btn danger pause-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Modal de Ajustes (Configuración) -->
+        <ui:VisualElement name="settings-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel settings-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="settings-title" text="AJUSTES" class="modal-title" />
+                    <ui:Button name="settings-close" text="X" class="icon-button" />
+                </ui:VisualElement>
+
+                <ui:ScrollView class="settings-body">
+                    <!-- Idioma -->
+                    <ui:VisualElement class="settings-group">
+                        <ui:Label name="settings-lbl-language" text="Idioma / Language:" class="settings-group-label" />
+                        <ui:VisualElement class="settings-btn-group">
+                            <ui:Button name="settings-lang-es" text="Español (ES)" class="btn secondary settings-lang-btn active" />
+                            <ui:Button name="settings-lang-en" text="English (EN)" class="btn secondary settings-lang-btn" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Sonido -->
+                    <ui:VisualElement class="settings-group">
+                        <ui:Label name="settings-lbl-master" text="Volumen Maestro:" class="settings-group-label" />
+                        <ui:VisualElement class="settings-slider-row">
+                            <ui:Slider name="settings-slider-master" low-value="0" high-value="1" value="0.8" class="settings-slider" />
+                            <ui:Label name="settings-val-master" text="80%" class="settings-slider-val" />
+                        </ui:VisualElement>
+
+                        <ui:Label name="settings-lbl-music" text="Volumen de Música:" class="settings-group-label" />
+                        <ui:VisualElement class="settings-slider-row">
+                            <ui:Slider name="settings-slider-music" low-value="0" high-value="1" value="0.7" class="settings-slider" />
+                            <ui:Label name="settings-val-music" text="70%" class="settings-slider-val" />
+                        </ui:VisualElement>
+
+                        <ui:Label name="settings-lbl-sfx" text="Efectos de Sonido:" class="settings-group-label" />
+                        <ui:VisualElement class="settings-slider-row">
+                            <ui:Slider name="settings-slider-sfx" low-value="0" high-value="1" value="0.9" class="settings-slider" />
+                            <ui:Label name="settings-val-sfx" text="90%" class="settings-slider-val" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Pantalla y Preferencias -->
+                    <ui:VisualElement class="settings-group">
+                        <ui:VisualElement class="settings-toggle-row">
+                            <ui:Label name="settings-lbl-fullscreen" text="Pantalla Completa:" class="settings-group-label" />
+                            <ui:Toggle name="settings-toggle-fullscreen" class="settings-toggle" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="settings-action-row">
+                            <ui:Button name="settings-btn-reset-tutorials" text="Reiniciar Consejos y Tutorial" class="btn secondary settings-reset-btn" />
+                            <ui:Label name="settings-reset-feedback" text="" class="settings-feedback-label hidden" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+
+                <ui:VisualElement class="modal-actions">
+                    <ui:Button name="settings-close-bottom" text="VOLVER" class="btn primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Modal de Gestión de Ranuras de Guardado (4 Slots) -->
+        <ui:VisualElement name="slots-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel slots-panel">
+                <ui:VisualElement class="modal-header slots-header">
+                    <ui:VisualElement class="slots-header-text">
+                        <ui:Label name="slots-title" text="RANURAS DE GUARDADO" class="modal-title" />
+                        <ui:Label name="slots-subtitle" text="Selecciona una de las 4 ranuras de guardado." class="slots-subtitle" />
+                    </ui:VisualElement>
+                    <ui:Button name="slots-btn-close-x" text="X" class="icon-button" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="slots-active-bar" class="slots-active-bar">
+                    <ui:Label name="slots-active-label" text="Ranura Activa: Ranura 1" class="slots-active-label" />
+                    <ui:Label name="slots-feedback-toast" text="" class="slots-feedback-toast hidden" />
+                </ui:VisualElement>
+
+                <ui:ScrollView class="slots-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                    <!-- Slot 0 (Ranura 1) -->
+                    <ui:VisualElement name="slot-card-0" class="slot-card">
+                        <ui:VisualElement class="slot-card-header">
+                            <ui:Label name="slot-title-0" text="RANURA 1" class="slot-card-title" />
+                            <ui:Label name="slot-badge-0" text="ACTIVA" class="slot-badge active" />
+                            <ui:Label name="slot-date-0" text="" class="slot-card-date" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="slot-card-body">
+                            <ui:Label name="slot-ship-0" text="Céfiro Errante" class="slot-ship-name" />
+                            <ui:Label name="slot-meta-0" text="Turno 1 • 3 Tripulantes" class="slot-meta-text" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="slot-card-actions">
+                            <ui:Button name="slot-btn-primary-0" text="CARGAR" class="btn primary slot-btn-main" />
+                            <ui:Button name="slot-btn-delete-0" text="BORRAR" class="btn danger slot-btn-delete" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Slot 1 (Ranura 2) -->
+                    <ui:VisualElement name="slot-card-1" class="slot-card">
+                        <ui:VisualElement class="slot-card-header">
+                            <ui:Label name="slot-title-1" text="RANURA 2" class="slot-card-title" />
+                            <ui:Label name="slot-badge-1" text="ACTIVA" class="slot-badge" />
+                            <ui:Label name="slot-date-1" text="" class="slot-card-date" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="slot-card-body">
+                            <ui:Label name="slot-ship-1" text="Ranura Vacía" class="slot-ship-name empty" />
+                            <ui:Label name="slot-meta-1" text="Sin expedición guardada." class="slot-meta-text empty" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="slot-card-actions">
+                            <ui:Button name="slot-btn-primary-1" text="CARGAR" class="btn primary slot-btn-main" />
+                            <ui:Button name="slot-btn-delete-1" text="BORRAR" class="btn danger slot-btn-delete" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Slot 2 (Ranura 3) -->
+                    <ui:VisualElement name="slot-card-2" class="slot-card">
+                        <ui:VisualElement class="slot-card-header">
+                            <ui:Label name="slot-title-2" text="RANURA 3" class="slot-card-title" />
+                            <ui:Label name="slot-badge-2" text="ACTIVA" class="slot-badge" />
+                            <ui:Label name="slot-date-2" text="" class="slot-card-date" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="slot-card-body">
+                            <ui:Label name="slot-ship-2" text="Ranura Vacía" class="slot-ship-name empty" />
+                            <ui:Label name="slot-meta-2" text="Sin expedición guardada." class="slot-meta-text empty" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="slot-card-actions">
+                            <ui:Button name="slot-btn-primary-2" text="CARGAR" class="btn primary slot-btn-main" />
+                            <ui:Button name="slot-btn-delete-2" text="BORRAR" class="btn danger slot-btn-delete" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Slot 3 (Ranura 4) -->
+                    <ui:VisualElement name="slot-card-3" class="slot-card">
+                        <ui:VisualElement class="slot-card-header">
+                            <ui:Label name="slot-title-3" text="RANURA 4" class="slot-card-title" />
+                            <ui:Label name="slot-badge-3" text="ACTIVA" class="slot-badge" />
+                            <ui:Label name="slot-date-3" text="" class="slot-card-date" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="slot-card-body">
+                            <ui:Label name="slot-ship-3" text="Ranura Vacía" class="slot-ship-name empty" />
+                            <ui:Label name="slot-meta-3" text="Sin expedición guardada." class="slot-meta-text empty" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="slot-card-actions">
+                            <ui:Button name="slot-btn-primary-3" text="CARGAR" class="btn primary slot-btn-main" />
+                            <ui:Button name="slot-btn-delete-3" text="BORRAR" class="btn danger slot-btn-delete" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+
+                <ui:VisualElement class="modal-actions slots-actions">
+                    <ui:Button name="slots-btn-close-bottom" text="VOLVER" class="btn secondary slots-close-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ==================== CINEMATICA DE EXPEDICION (Splash + Storytelling) ==================== -->
+        <ui:VisualElement name="expedition-cinematic-overlay" class="expedition-cinematic-overlay hidden">
+            <ui:VisualElement name="expedition-backdrop-image" class="expedition-backdrop-image" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-vignette-layer" class="expedition-vignette-layer" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-danger-tint" class="expedition-danger-tint" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-particles-layer" class="expedition-particles-layer" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-damage-flash" class="expedition-damage-flash" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-top-scrim" class="expedition-top-scrim" picking-mode="Ignore" />
+            <ui:VisualElement name="expedition-bottom-scrim" class="expedition-bottom-scrim" picking-mode="Ignore" />
+
+            <ui:VisualElement name="expedition-hud-top" class="expedition-hud-top" picking-mode="Ignore">
+                <ui:VisualElement class="expedition-loc-pill" picking-mode="Ignore">
+                    <ui:VisualElement class="expedition-loc-icon" picking-mode="Ignore" />
+                    <ui:Label name="expedition-loc-badge" text="BOSQUE" class="expedition-loc-badge" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="expedition-hud-resources" picking-mode="Ignore">
+                    <ui:VisualElement class="expedition-hud-pill" picking-mode="Ignore">
+                        <ui:VisualElement class="expedition-hud-icon icon-food" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-food-val" text="10/50" class="expedition-hud-val" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-food-delta" text="" class="expedition-hud-delta hidden" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="expedition-hud-divider" picking-mode="Ignore" />
+                    <ui:VisualElement class="expedition-hud-pill" picking-mode="Ignore">
+                        <ui:VisualElement class="expedition-hud-icon icon-materials" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-mats-val" text="20/50" class="expedition-hud-val" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-mats-delta" text="" class="expedition-hud-delta hidden" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="expedition-hud-divider" picking-mode="Ignore" />
+                    <ui:VisualElement class="expedition-hud-pill" picking-mode="Ignore">
+                        <ui:VisualElement class="expedition-hud-icon icon-integrity" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-integrity-val" text="100%" class="expedition-hud-val" picking-mode="Ignore" />
+                        <ui:Label name="expedition-hud-integrity-delta" text="" class="expedition-hud-delta hidden" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="expedition-stage-area" picking-mode="Ignore">
+                <ui:VisualElement name="expedition-stage-actors" class="expedition-stage-actors" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="expedition-portraits-column" class="expedition-portraits-column" picking-mode="Ignore" />
+
+            <ui:VisualElement name="expedition-chronicle-panel" class="expedition-chronicle-panel">
+                <ui:VisualElement class="expedition-narrative-column">
+                    <ui:VisualElement class="expedition-narrative-header" picking-mode="Ignore">
+                        <ui:Label name="expedition-phase-badge" text="TIERRA · LLEGADA" class="expedition-phase-badge" picking-mode="Ignore" />
+                        <ui:Label name="expedition-narrative-title" text="Bosque de Pinos" class="expedition-narrative-title" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="expedition-narrative-body" text="" class="expedition-narrative-body" picking-mode="Ignore" />
+                    <ui:VisualElement name="expedition-outcome-effects-box" class="expedition-outcome-effects-box hidden" picking-mode="Ignore">
+                        <ui:VisualElement name="expedition-outcome-pills" class="expedition-outcome-pills" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:ScrollView name="expedition-options-scroll" class="expedition-options-scroll hidden" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                        <ui:VisualElement name="expedition-options-container" class="expedition-options-container" />
+                    </ui:ScrollView>
+                    <ui:VisualElement class="expedition-chronicle-footer">
+                        <ui:Label name="expedition-narrative-hint" text="Pulsa en el panel o Espacio para continuar" class="expedition-narrative-hint" picking-mode="Ignore" />
+                        <ui:VisualElement class="expedition-footer-actions">
+                            <ui:Button name="expedition-continue-btn" text="CONTINUAR" class="btn primary expedition-continue-btn" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="expedition-summary-backdrop" class="expedition-summary-backdrop hidden">
+                <ui:VisualElement name="expedition-summary-card" class="modal-panel expedition-summary-card">
+                    <ui:Label name="expedition-summary-title" text="INFORME DE EXPEDICION" class="modal-title expedition-summary-title" />
+                    <ui:Label name="expedition-summary-subtitle" text="Lugar" class="expedition-summary-subtitle" />
+                    <ui:VisualElement class="expedition-summary-divider" />
+                    <ui:Label name="expedition-summary-loot-heading" text="BOTIN OBTENIDO" class="expedition-summary-section-heading" />
+                    <ui:VisualElement class="expedition-summary-loot-row">
+                        <ui:VisualElement class="expedition-summary-loot-box">
+                            <ui:VisualElement class="expedition-summary-loot-icon icon-food" />
+                            <ui:Label name="expedition-summary-food-num" text="+0" class="expedition-summary-loot-num" />
+                            <ui:Label name="expedition-summary-food-lbl" text="Comida" class="expedition-summary-loot-lbl" />
+                            <ui:Label name="expedition-summary-food-breakdown" text="" class="expedition-summary-loot-breakdown hidden" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="expedition-summary-loot-box">
+                            <ui:VisualElement class="expedition-summary-loot-icon icon-materials" />
+                            <ui:Label name="expedition-summary-mats-num" text="+0" class="expedition-summary-loot-num" />
+                            <ui:Label name="expedition-summary-mats-lbl" text="Materiales" class="expedition-summary-loot-lbl" />
+                            <ui:Label name="expedition-summary-mats-breakdown" text="" class="expedition-summary-loot-breakdown hidden" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="expedition-summary-extras" text="" class="expedition-summary-extras" />
+                    <ui:Label name="expedition-summary-party-heading" text="ESTADO DEL GRUPO" class="expedition-summary-section-heading" />
+                    <ui:VisualElement name="expedition-summary-party-row" class="expedition-summary-party-row" />
+                    <ui:Button name="expedition-return-btn" text="VOLVER AL CEFIRO" class="btn primary expedition-return-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="expedition-fade-overlay" class="expedition-fade-overlay hidden" picking-mode="Ignore" />
+
+        <!-- Tooltip Universal para Salas Interiores y Estaciones de Cubierta -->
+        <ui:VisualElement name="game-tooltip" class="game-tooltip hidden" picking-mode="Ignore">
+            <ui:VisualElement class="tooltip-header">
+                <ui:Label name="tooltip-icon" class="tooltip-icon hidden" text="" />
+                <ui:Label name="tooltip-title" class="tooltip-title" text="SALA" />
+                <ui:Label name="tooltip-tag" class="tooltip-tag" text="INTERIOR" />
+            </ui:VisualElement>
+            <ui:Label name="tooltip-desc" class="tooltip-desc" text="Descripción de lo que hace la sala." />
+            <ui:VisualElement class="tooltip-divider" />
+            <ui:VisualElement class="tooltip-row">
+                <ui:Label name="tooltip-lbl-effect" class="tooltip-row-label" text="Efecto:" />
+                <ui:Label name="tooltip-effect" class="tooltip-row-value" text="+4 Comida / turno" />
+            </ui:VisualElement>
+            <ui:VisualElement class="tooltip-row">
+                <ui:Label name="tooltip-lbl-crew" class="tooltip-row-label" text="Dotación:" />
+                <ui:Label name="tooltip-crew" class="tooltip-row-value" text="1/2 (Tripulante)" />
+            </ui:VisualElement>
+            <ui:Label name="tooltip-hint" class="tooltip-hint" text="Arrastra un tripulante o pulsa para asignar" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

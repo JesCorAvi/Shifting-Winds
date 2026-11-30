@@ -1,0 +1,7 @@
+Orden del fondo del PRIMER PLANO al último.
+
+1.	Tierra con arbustos.
+2.	Neblina.
+3.	Montañas.
+4.	Océano.
+5.	Cielo.

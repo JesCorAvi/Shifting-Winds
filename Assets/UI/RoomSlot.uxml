@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="room-slot" class="room-slot">
+        <ui:Button name="room-hit" text="" class="hit-area" />
+        <ui:VisualElement name="room-badge" class="room-badge" picking-mode="Ignore">
+            <ui:Label name="room-badge-icon" class="room-badge-icon hidden" text="" picking-mode="Ignore" />
+            <ui:Label name="room-badge-name" class="room-badge-name" text="ROOM" picking-mode="Ignore" />
+            <ui:Label name="room-badge-count" class="room-badge-count" text="0/2" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Button name="room-action" text="+ BUILD" class="btn small room-action" />
+    </ui:VisualElement>
+</ui:UXML>

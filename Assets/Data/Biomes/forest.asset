@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b553e2b1dc1f854a975e1ea551a8ad1, type: 3}
+  m_Name: forest
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.BiomeDefinition
+  biomeId: forest
+  displayName: Bosque
+  category: 0
+  description: "\xC1rboles de madera resistente y fauna menor. Recursos b\xE1sicos
+    equilibrados."
+  backgroundSky: {fileID: 0}
+  groundLandscape: {fileID: 0}
+  mapPinIcon: {fileID: 21300000, guid: 974b96715b17af64389e6a55f86aaae3, type: 3}
+  expeditionSplashSprites:
+  - {fileID: 2331208214908867779, guid: 3a350283269946349be0387012ba1eb3, type: 3}
+  - {fileID: -7805057095181979647, guid: d64588cfcdeb1da42b9353f757cb1fcb, type: 3}
+  ambientColor: {r: 0.22, g: 0.45, b: 0.28, a: 1}
+  groundColor: {r: 0.12, g: 0.28, b: 0.16, a: 1}
+  defaultFood: 6
+  defaultMaterials: 6
+  defaultLootCharges: 1
+  replenishTurns: 0
+  defaultExpeditionTurns: 1
+  dangerChance: 0.35
+  favoredTrait: 5

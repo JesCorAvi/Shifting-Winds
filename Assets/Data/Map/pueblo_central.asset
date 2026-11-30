@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 995bf46364a6b3043bdeac359b6e9cfc, type: 3}
+  m_Name: pueblo_central
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.MapNodeDefinition
+  nodeId: pueblo_central
+  displayName: Pueblo Central
+  description: "Punto de partida de la nave. Sin bot\xEDn."
+  biome: {fileID: 11400000, guid: b2ccad2a52091d04a9a655ca64726a42, type: 2}
+  mapPosition: {x: -1.333313, y: 1.333313}
+  icon: {fileID: 0}
+  uniqueArtworkOverride: {fileID: 0}
+  placeholderColor: {r: 0.28, g: 0.42, b: 0.45, a: 1}
+  lootFood: 0
+  lootMaterials: 0
+  maxLootCharges: 0
+  replenishTurns: 1
+  customExpeditionTurns: 0

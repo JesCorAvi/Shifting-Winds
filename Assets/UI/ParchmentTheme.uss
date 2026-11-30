@@ -1,0 +1,2020 @@
+/* =========================================================================
+   Shifting Winds — Identidad Visual Pergamino y Tinta (Cuaderno Ilustrado)
+   Paso 2: Menú Principal, Pausa, Ajustes y Ranuras de Guardado
+   Paso 3: HUD Superior con Iconos a Tinta, Dock Inferior, Inspector y Barco
+   Paso 4: Modales Principales (Construcción, Eventos, Carnet, Relaciones, Mapa, etc.)
+   ========================================================================= */
+
+:root {
+    --ink: #1e150e;
+    --ink-soft: #433123;
+    --ink-muted: #68523f;
+    --parchment-light: #f4ead2;
+    --parchment-mid: #ebd9b6;
+    --parchment-dark: #dcc397;
+    --brass: #b78436;
+    --brass-bright: #e0b059;
+    --wax-red: #8e2d24;
+    --forest-green: #255d34;
+    --amber-warn: #9a5111;
+
+    --bg: #1c140e;
+    --panel: #f2e4c7;
+    --panel-alt: #e6d3ad;
+    --panel-2: #d8c092;
+    --text: #1e150e;
+    --muted: #5c4836;
+    --accent: #7a4515;
+    --accent-dark: #f7ecd5;
+    --danger: #8e2d24;
+    --success: #255d34;
+    --border: #2c1e14;
+    --empty: #d6c29b;
+}
+
+/* --- Tipografía Global --- */
+.app,
+Label,
+Button,
+TextField {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Medium FontAsset.asset');
+    color: var(--ink);
+}
+
+/* --- Botones Base --- */
+.btn {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    -unity-font-style: normal;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    color: var(--ink);
+    padding-left: 14px;
+    padding-right: 14px;
+    transition-property: scale, opacity;
+    transition-duration: 0.1s;
+}
+
+.btn:hover {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    scale: 1.02;
+}
+
+.btn:active {
+    scale: 0.98;
+    opacity: 0.92;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+}
+
+.btn.primary {
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+    color: #f7ebd2;
+}
+
+.btn.primary:hover {
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+    scale: 1.02;
+}
+
+.btn.secondary {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    color: var(--ink);
+}
+
+.btn.secondary:hover {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+}
+
+.btn.danger {
+    background-image: url('project://database/Assets/Sprites/UI/DangerButton.png');
+    color: #faeed7;
+}
+
+.btn.danger:hover {
+    background-image: url('project://database/Assets/Sprites/UI/DangerButton.png');
+    scale: 1.02;
+}
+
+.icon-button {
+    -unity-slice-scale: 0.60px;
+    width: 38px;
+    height: 38px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    color: var(--ink);
+    font-size: 16px;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+.icon-button:hover {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    scale: 1.04;
+}
+
+/* --- Controles Unity Inputs/Sliders/Toggles --- */
+.unity-base-text-field__input {
+    background-color: #fbf3df;
+    border-width: 1.5px;
+    border-color: #4a3524;
+    border-radius: 3px;
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    padding: 4px 8px;
+}
+
+.unity-base-text-field__input:focus {
+    border-color: var(--ink);
+    background-color: #fff9eb;
+}
+
+.unity-base-slider__tracker {
+    height: 6px;
+    background-color: #ccb389;
+    border-width: 1.5px;
+    border-color: #2f2014;
+    border-radius: 2px;
+}
+
+.unity-base-slider__dragger {
+    width: 16px;
+    height: 20px;
+    margin-top: -8px;
+    background-color: #362216;
+    border-width: 1.5px;
+    border-color: #d6a452;
+    border-radius: 3px;
+}
+
+.unity-toggle__checkmark {
+    background-color: #f8eed7;
+    border-width: 2px;
+    border-color: #2a1d13;
+    border-radius: 3px;
+}
+
+/* --- Modales Base --- */
+.modal-overlay {
+    background-color: rgba(18, 12, 8, 0.62);
+}
+
+.modal-panel {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 28px 30px;
+}
+
+.modal-header {
+    border-bottom-width: 1.5px;
+    border-bottom-color: rgba(58, 40, 24, 0.35);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+}
+
+.modal-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    -unity-font-style: normal;
+    font-size: 27px;
+    color: var(--ink);
+    letter-spacing: 0.8px;
+}
+
+/* ==========================================================================
+   PASO 2: MENÚ PRINCIPAL, PAUSA, AJUSTES Y RANURAS DE GUARDADO
+   ========================================================================== */
+
+.in-main-menu .top-bar-floating,
+.in-main-menu .bottom-bar-floating,
+.in-main-menu .log-toast,
+.in-main-menu .log-history-drawer,
+.in-main-menu .view-mode-pill,
+.in-main-menu .room-badge,
+.in-main-menu .station-badge,
+.in-main-menu .room-action,
+.in-main-menu .token-name {
+    display: none;
+}
+
+.main-menu-overlay {
+    background-color: transparent;
+}
+
+.main-menu-backdrop-vignette {
+    background-color: rgba(24, 16, 10, 0.25);
+}
+
+.main-menu-card {
+    left: 62px;
+    top: 56px;
+    bottom: 56px;
+    width: 470px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 36px 34px 28px 34px;
+}
+
+.main-menu-brand {
+    align-items: center;
+    width: 100%;
+}
+
+.main-menu-icon-box {
+    width: 90px;
+    height: 90px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    margin-bottom: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-menu-icon {
+    width: 86px;
+    height: 86px;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_emblem_ship.png');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.main-menu-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    -unity-font-style: normal;
+    font-size: 40px;
+    color: var(--ink);
+    letter-spacing: 1.5px;
+    -unity-text-align: middle-center;
+    margin-bottom: 2px;
+}
+
+.main-menu-subtitle {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    -unity-font-style: normal;
+    font-size: 13px;
+    color: #824b1b;
+    letter-spacing: 2.5px;
+    -unity-text-align: middle-center;
+    margin-bottom: 10px;
+}
+
+.main-menu-divider {
+    width: 86%;
+    height: 3px;
+    background-color: rgba(45, 30, 19, 0.38);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(120, 82, 42, 0.35);
+    margin-top: 6px;
+    margin-bottom: 12px;
+}
+
+.main-menu-divider-diamond {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: #2f1f14;
+    border-width: 2px;
+    border-color: #f2e4c7;
+    rotate: 0deg;
+}
+
+.main-menu-tagline {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    -unity-font-style: normal;
+    font-size: 15px;
+    color: var(--ink-soft);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.main-menu-actions {
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.menu-action-btn {
+    border-width: 0;
+    border-radius: 0;
+    padding: 13px 20px;
+    margin-bottom: 11px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+}
+
+.menu-action-btn:hover {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    scale: 1.015;
+}
+
+.menu-action-btn.primary {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+}
+
+.menu-action-btn.primary:hover {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+    scale: 1.02;
+}
+
+.menu-action-btn.primary .menu-btn-title {
+    color: #f8eed8;
+}
+
+.menu-action-btn.primary .menu-btn-sub {
+    color: #dfc395;
+}
+
+.menu-action-btn.danger:hover {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/DangerButton.png');
+}
+
+.menu-action-btn.danger:hover .menu-btn-title {
+    color: #faeed7;
+}
+
+.menu-action-btn.danger:hover .menu-btn-sub {
+    color: #f0cfc6;
+}
+
+.menu-action-btn:disabled {
+    opacity: 0.48;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+}
+
+.menu-btn-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    -unity-font-style: normal;
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: 0.8px;
+}
+
+.menu-btn-sub {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 1px;
+}
+
+.main-menu-footer {
+    border-top-width: 1px;
+    border-top-color: rgba(58, 40, 24, 0.25);
+    padding-top: 12px;
+}
+
+.main-menu-version {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 13px;
+    color: var(--ink-muted);
+}
+
+.menu-quick-lang-btn {
+    min-width: 56px;
+    height: 30px;
+    font-size: 13px;
+    padding: 2px 10px;
+}
+
+.pause-panel {
+    width: 450px;
+    padding: 32px 30px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.pause-header {
+    border-bottom-width: 1.5px;
+    border-bottom-color: rgba(58, 40, 24, 0.30);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+}
+
+.pause-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    -unity-font-style: normal;
+    font-size: 28px;
+    color: var(--ink);
+    letter-spacing: 1px;
+}
+
+.pause-subtitle {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 14px;
+    color: var(--ink-muted);
+}
+
+.pause-toast {
+    background-color: rgba(37, 93, 52, 0.14);
+    border-color: var(--forest-green);
+    color: var(--forest-green);
+}
+
+.pause-btn {
+    height: 46px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.settings-panel {
+    width: 590px;
+    padding: 28px 32px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.settings-group {
+    border-bottom-color: rgba(58, 40, 24, 0.25);
+}
+
+.settings-group-label {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 14px;
+    color: var(--ink);
+    letter-spacing: 0.4px;
+}
+
+.settings-lang-btn.active {
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+    color: #f8eed8;
+}
+
+.settings-slider-val {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.settings-feedback-label {
+    color: var(--forest-green);
+}
+
+.slots-panel {
+    width: 700px;
+    padding: 28px 30px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.slots-subtitle {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 14px;
+    color: var(--ink-muted);
+}
+
+.slots-active-bar {
+    background-color: rgba(183, 132, 54, 0.16);
+    border-width: 1.5px;
+    border-color: rgba(84, 54, 24, 0.45);
+    border-radius: 3px;
+}
+
+.slots-active-label {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    color: #5e3813;
+}
+
+.slot-card {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 15px 18px;
+}
+
+.slot-card:hover {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    scale: 1.01;
+}
+
+.slot-card.is-active {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentRibbon.png');
+}
+
+.slot-card-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 17px;
+    color: var(--ink);
+}
+
+.slot-badge {
+    background-color: #362216;
+    color: #f7ecd5;
+    border-radius: 2px;
+}
+
+.slot-card-date,
+.slot-meta-text {
+    color: var(--ink-soft);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 13px;
+}
+
+.slot-ship-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.slot-ship-name.empty,
+.slot-meta-text.empty {
+    color: var(--ink-muted);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+}
+
+.autosave-toast {
+    left: auto;
+    right: auto;
+    top: 18px;
+    align-self: center;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/WoodPlaque.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 7px 18px;
+}
+
+.autosave-text {
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+/* ==========================================================================
+   PASO 3: HUD SUPERIOR (ICONOS A TINTA), DOCK INFERIOR, INSPECTOR Y BARCO
+   ========================================================================== */
+
+.hud-pill {
+    -unity-slice-scale: 0.65px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentRibbon.png');
+    border-width: 0;
+    border-radius: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+}
+
+.hud-pill:hover {
+    border-color: transparent;
+}
+
+.chip-compact {
+    margin-right: 13px;
+    border-radius: 3px;
+    padding: 2px 5px;
+}
+
+.chip-compact.cap-alert {
+    background-color: rgba(154, 81, 17, 0.16);
+    border-color: rgba(154, 81, 17, 0.55);
+}
+
+.chip-compact.cap-full {
+    background-color: rgba(142, 45, 36, 0.22);
+    border-color: var(--wax-red);
+}
+
+.chip-badge {
+    width: 21px;
+    height: 21px;
+    padding: 0;
+    margin-right: 5px;
+    border-radius: 0;
+    background-color: transparent;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.chip-compact.food .chip-badge {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_food.png');
+}
+
+.chip-compact.material .chip-badge {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_materials.png');
+}
+
+.chip-compact.people .chip-badge {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_crew.png');
+}
+
+.chip-compact.morale .chip-badge {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_morale.png');
+}
+
+.chip-compact.integrity .chip-badge {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_integrity.png');
+}
+
+.chip-compact.location .chip-badge {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_location.png');
+}
+
+.chip-compact.threat .chip-badge {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_pressure.png');
+}
+
+.turn-compact {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.pill-divider {
+    width: 1.5px;
+    height: 20px;
+    background-color: rgba(45, 30, 19, 0.28);
+}
+
+.chip-value {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.chip-value-alt {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.chip-value.value-warn {
+    color: var(--amber-warn);
+}
+
+.chip-value.value-danger {
+    color: var(--wax-red);
+}
+
+.icon-pill-btn {
+    -unity-slice-scale: 0.50px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+}
+
+#help-button {
+    width: auto;
+    min-width: 34px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.icon-pill-btn:hover {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    color: var(--ink);
+}
+
+.menu-hud-btn {
+    -unity-slice-scale: 0.50px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.view-mode-pill {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/WoodPlaque.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.view-mode-label {
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+/* --- Toast y Drawer de Log --- */
+.log-toast {
+    -unity-slice-scale: 0.60px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentRibbon.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 9px 16px;
+}
+
+.toast-badge {
+    background-color: #362216;
+    color: #f7ebd2;
+    border-radius: 2px;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+.toast-text {
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 13px;
+}
+
+.log-history-drawer {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 18px 20px;
+}
+
+.log-history-header {
+    border-bottom-color: rgba(58, 40, 24, 0.30);
+}
+
+.log-history-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 17px;
+    color: var(--ink);
+}
+
+.log-text {
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 14px;
+}
+
+/* --- Chapas de Salas y Estaciones sobre el Barco (Pequeñas e Integradas) --- */
+.room-slot {
+    border-radius: 3px;
+    border-color: rgba(30, 21, 14, 0.72);
+}
+
+.room-slot:hover {
+    border-color: #e6a83a;
+}
+
+.room-slot.empty {
+    background-color: rgba(34, 24, 15, 0.36);
+    border-color: rgba(235, 217, 182, 0.38);
+}
+
+.room-slot.empty:hover,
+.room-layer.build-mode-active .room-slot.empty {
+    background-color: rgba(94, 65, 36, 0.56);
+    border-color: #f0c05a;
+}
+
+.room-action {
+    -unity-slice-scale: 0.55px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    color: var(--ink);
+    opacity: 0.88;
+}
+
+.room-slot.empty:hover .room-action,
+.room-layer.build-mode-active .room-slot.empty .room-action {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    color: var(--ink);
+    opacity: 1;
+}
+
+.room-badge {
+    -unity-slice-scale: 0.55px;
+    left: 3px;
+    top: 3px;
+    height: 15px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/RoomPlaque.png');
+    border-width: 0;
+    border-radius: 0;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.room-slot:hover .room-badge {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+}
+
+.room-badge-name {
+    font-size: 8px;
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    letter-spacing: 0.2px;
+    margin-right: 4px;
+}
+
+.room-badge-count {
+    font-size: 8px;
+    color: #5c3614;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    letter-spacing: 0.4px;
+}
+
+.room-badge.full .room-badge-count {
+    color: var(--forest-green);
+}
+
+.station-badge {
+    -unity-slice-scale: 0.55px;
+    top: -19px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/RoomPlaque.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 2px 7px;
+}
+
+.exterior-station:hover .station-badge {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+}
+
+.station-badge-title {
+    font-size: 8.5px;
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    letter-spacing: 0.3px;
+    margin-right: 4px;
+}
+
+.station-badge-cap {
+    font-size: 9px;
+    color: #5c3614;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    letter-spacing: 0.5px;
+}
+
+.station-badge.full .station-badge-cap {
+    color: var(--forest-green);
+}
+
+.token-name {
+    background-color: #f3e6ca;
+    border-color: #24180f;
+    color: var(--ink);
+    border-radius: 2px;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+/* --- Tooltip Universal del Barco --- */
+.game-tooltip {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 14px 16px;
+}
+
+.tooltip-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.tooltip-tag {
+    background-color: #362216;
+    color: #f7ebd2;
+    border-radius: 2px;
+}
+
+.tooltip-desc {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+.tooltip-divider {
+    background-color: rgba(58, 40, 24, 0.30);
+}
+
+.tooltip-row-label {
+    color: var(--ink-muted);
+    font-size: 11px;
+}
+
+.tooltip-row-value {
+    color: var(--forest-green);
+    font-size: 11px;
+}
+
+.tooltip-hint {
+    color: #7d4716;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 11px;
+}
+
+/* --- Dock Inferior: Tripulación, Inspector, Zoom y Reloj --- */
+.bottom-bar-floating {
+    height: auto;
+    min-height: 78px;
+}
+
+.crew-cards-pill,
+.zoom-controls-pod,
+.nav-actions-pod {
+    -unity-slice-scale: 0.65px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentRibbon.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 8px 12px 9px 12px;
+}
+
+.crew-card.compact-card {
+    -unity-slice-scale: 0.65px;
+    width: 164px;
+    height: 64px;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 6px 8px 8px 8px;
+}
+
+.crew-card.compact-card:hover {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+}
+
+.crew-card.compact-card.selected {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    border-width: 2px;
+    border-color: var(--ink);
+}
+
+.portrait-box {
+    background-color: #d9c39a;
+    border-width: 1.5px;
+    border-color: #362417;
+    border-radius: 3px;
+}
+
+.card-name {
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-assignment {
+    color: var(--ink-muted);
+    font-size: 10px;
+}
+
+.card-assignment.is-active {
+    color: #7c4412;
+}
+
+.card-health-track {
+    bottom: 5px;
+    background-color: rgba(45, 30, 19, 0.25);
+}
+
+.card-health-fill-thin {
+    background-color: var(--forest-green);
+}
+
+.crew-inspector-drawer {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 18px 18px;
+}
+
+.inspector-header {
+    border-bottom-color: rgba(58, 40, 24, 0.28);
+}
+
+.inspector-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.inspector-subtitle {
+    color: #7b4514;
+    font-size: 12px;
+}
+
+.inspector-activity-badge {
+    background-color: rgba(37, 93, 52, 0.14);
+    border-color: rgba(37, 93, 52, 0.50);
+    color: var(--forest-green);
+    border-radius: 2px;
+}
+
+.inspector-shift-row {
+    background-color: #e4cfa7;
+    border-width: 1px;
+    border-color: rgba(58, 40, 24, 0.35);
+    border-radius: 3px;
+}
+
+.shift-tag {
+    color: var(--ink-muted);
+}
+
+.shift-val {
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+.mini-bar-label,
+.mini-bar-value {
+    color: var(--ink-soft);
+}
+
+.bar {
+    background-color: #ccb488;
+    border-width: 1px;
+    border-color: #3a2719;
+    border-radius: 2px;
+}
+
+.bar-fill {
+    border-radius: 1px;
+}
+
+.inspector-actions .action-inspector-btn {
+    width: 48.5%;
+    min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#carnet-button.inspector-carnet-btn {
+    width: 100%;
+    height: 36px;
+    font-size: 12.5px;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+}
+
+#relations-button.action-inspector-btn {
+    width: 100%;
+}
+
+/* --- Cola de Trabajos y Prioridades --- */
+.inspector-jobs-container,
+.carnet-jobs-container {
+    background-color: #e7d4af;
+    border-color: rgba(58, 40, 24, 0.35);
+    border-radius: 3px;
+}
+
+.jobs-header-title,
+.jobs-picker-label {
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+.job-row {
+    background-color: #f3e6cb;
+    border-color: rgba(58, 40, 24, 0.35);
+    border-radius: 2px;
+}
+
+.job-row-active {
+    background-color: #dfeccb;
+    border-color: var(--forest-green);
+}
+
+.job-row-dragging {
+    background-color: #f7dfa6;
+    border-color: var(--ink);
+}
+
+.job-priority-num {
+    color: #7c4412;
+}
+
+.job-name {
+    color: var(--ink);
+}
+
+.job-drag-handle {
+    color: var(--ink-muted);
+}
+
+.job-empty-label,
+.job-all-assigned-label,
+.jobs-add-label {
+    color: var(--ink-muted);
+}
+
+.job-btn-move {
+    background-color: #e4cfa7;
+    border-color: #4a3524;
+    color: var(--ink);
+}
+
+.job-btn-delete {
+    background-color: #8e2d24;
+    border-color: #4a1510;
+    color: #faeed7;
+}
+
+.job-add-pill-btn,
+.job-add-toggle-btn {
+    -unity-slice-scale: 0.50px;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    border-width: 0;
+    background-color: transparent;
+    color: var(--ink);
+}
+
+.job-add-pill-btn:hover,
+.job-add-toggle-btn:hover {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    color: var(--ink);
+}
+
+.jobs-picker-box {
+    background-color: #efe1c2;
+    border-color: rgba(58, 40, 24, 0.45);
+}
+
+/* --- Controles de Zoom y Velocidad --- */
+.zoom-btn {
+    -unity-slice-scale: 0.50px;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    border-width: 0;
+    background-color: transparent;
+    color: var(--ink);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    border-radius: 0;
+}
+
+.zoom-btn:hover {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+}
+
+.speed-pill-btn {
+    -unity-slice-scale: 0.50px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    color: var(--ink);
+    min-width: 34px;
+    height: 28px;
+    padding: 3px 8px;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+.speed-pill-btn:hover {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+}
+
+.speed-btn-active {
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+    color: #f8eed8;
+}
+
+.speed-pause-btn {
+    width: 32px;
+    height: 28px;
+    padding: 4px;
+    align-items: center;
+    justify-content: center;
+}
+
+.speed-pause-glyph {
+    width: 14px;
+    height: 14px;
+    background-image: url('project://database/Assets/Sprites/UI/Icons/icon_pause.png');
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: #1e150e;
+}
+
+.speed-pause-btn.speed-btn-active {
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+}
+
+.speed-pause-btn.speed-btn-active .speed-pause-glyph {
+    -unity-background-image-tint-color: #f8eed8;
+}
+
+.cycle-progress-bar {
+    background-color: #cbb288;
+    border-color: #2f2014;
+    border-radius: 2px;
+}
+
+.cycle-progress-fill {
+    background-color: #b77022;
+}
+
+.cycle-time-label {
+    color: var(--ink);
+    font-size: 11px;
+}
+
+.map-button-sub {
+    height: 44px;
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   PASO 4: MODALES PRINCIPALES (CONSTRUCCIÓN, EVENTOS, CARNET, RELACIONES, MAPA...)
+   ========================================================================== */
+
+/* --- Modal de Construcción de Salas (BuildRoomModal.uxml/uss) --- */
+.modal-panel.build-panel {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.build-header {
+    background-color: #e6d3ad;
+    border-bottom-width: 1.5px;
+    border-bottom-color: rgba(58, 40, 24, 0.35);
+}
+
+.build-header-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    -unity-font-style: normal;
+    font-size: 26px;
+    color: var(--ink);
+}
+
+.build-header-subtitle {
+    color: var(--ink-muted);
+    font-size: 14px;
+}
+
+.build-materials-pill {
+    background-color: #f3e6ca;
+    border-color: #362417;
+    border-radius: 3px;
+}
+
+.build-materials-text {
+    color: var(--ink);
+}
+
+.build-close-btn {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    border-width: 0;
+    color: var(--ink);
+}
+
+.build-close-btn:hover {
+    background-image: url('project://database/Assets/Sprites/UI/DangerButton.png');
+    color: #faeed7;
+}
+
+.build-categories-bar {
+    background-color: #ecdcba;
+    border-bottom-color: rgba(58, 40, 24, 0.25);
+}
+
+.build-category-chip {
+    background-color: #f4ead2;
+    border-color: #4a3524;
+    border-radius: 3px;
+    color: var(--ink-soft);
+}
+
+.build-category-chip:hover {
+    background-color: #faeec9;
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.build-category-chip.active {
+    background-color: #362216;
+    border-color: #d6a452;
+    color: #f7ebd2;
+}
+
+.room-card {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 11px 14px;
+}
+
+.room-card:hover {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+}
+
+.room-card.selected {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    border-width: 2px;
+    border-color: var(--ink);
+}
+
+.room-card-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.room-card-cost-chip {
+    background-color: #f5ebd4;
+    border-color: #4a3524;
+    border-radius: 3px;
+}
+
+.room-card-cost-text {
+    color: #6b3d12;
+}
+
+.room-card-badge.badge-built {
+    background-color: rgba(37, 93, 52, 0.16);
+    border-color: var(--forest-green);
+    color: var(--forest-green);
+}
+
+.room-card-badge.badge-missing {
+    background-color: rgba(142, 45, 36, 0.16);
+    border-color: var(--wax-red);
+    color: var(--wax-red);
+}
+
+.build-right-col {
+    background-color: #e7d4af;
+    border-color: #3a2719;
+    border-width: 1.5px;
+    border-radius: 4px;
+}
+
+.build-preview-frame {
+    background-color: #241911;
+    border-color: #3a2719;
+}
+
+.build-preview-category-badge {
+    background-color: #f3e6cb;
+    border-color: #2c1e14;
+    color: var(--ink);
+}
+
+.build-detail-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 25px;
+    color: var(--ink);
+}
+
+.build-detail-desc {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 14.5px;
+    color: var(--ink-soft);
+}
+
+.build-section-title {
+    color: #6f3f13;
+}
+
+.build-stat-row {
+    background-color: #f2e4c7;
+    border-width: 1px;
+    border-color: rgba(58, 40, 24, 0.25);
+}
+
+.build-stat-label,
+.build-cost-row-label {
+    color: var(--ink-soft);
+}
+
+.build-stat-val,
+.build-cost-row-val.success {
+    color: var(--forest-green);
+}
+
+.build-cost-row-val {
+    color: var(--ink);
+}
+
+.build-cost-row-val.warning,
+.build-block-reason {
+    color: var(--wax-red);
+}
+
+.build-best-with-tag {
+    background-color: #f2e4c7;
+    border-color: #5b3e24;
+    color: var(--ink);
+    border-radius: 3px;
+}
+
+.build-cost-section {
+    background-color: #dec89c;
+    border-color: #4a3524;
+}
+
+.build-confirm-btn {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+    border-width: 0;
+    color: #f8eed8;
+}
+
+.build-confirm-btn:hover {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+    scale: 1.015;
+}
+
+.build-confirm-btn:disabled {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButton.png');
+    color: var(--ink-muted);
+    opacity: 0.55;
+}
+
+/* --- Modal de Carnet de Tripulante --- */
+.carnet-portrait-box {
+    background-color: #dec79e;
+    border-width: 2px;
+    border-color: #2f2014;
+    border-radius: 4px;
+}
+
+.carnet-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 30px;
+    color: var(--ink);
+}
+
+.carnet-assignment {
+    color: var(--ink-muted);
+}
+
+.carnet-shift {
+    background-color: #e5d1a9;
+    border-color: #4a3524;
+    border-radius: 4px;
+}
+
+.carnet-shift-letter {
+    background-color: #362216;
+    border-color: #26180f;
+    color: #f7ebd2;
+    border-radius: 2px;
+}
+
+.carnet-shift-name {
+    color: var(--ink-soft);
+}
+
+.carnet-shift-value {
+    color: var(--ink);
+}
+
+.carnet-traits {
+    color: #7c4412;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+.carnet-relations {
+    color: var(--ink-soft);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+}
+
+.carnet-bars .bar-label {
+    color: var(--ink-soft);
+}
+
+.carnet-bars .bar {
+    background-color: #ccb488;
+    border-color: #3a2719;
+}
+
+.carnet-bars .bar-value {
+    color: var(--ink);
+}
+
+.carnet-actions .btn {
+    font-size: 11.5px;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.brig-action-btn {
+    min-height: 30px;
+    font-size: 12px;
+}
+
+.crew-inspector-drawer .brig-action-btn {
+    margin-top: 6px;
+    width: 100%;
+}
+
+/* --- Modal de Eventos Narrativos --- */
+.event-category {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.event-category.category-ship { color: #7a4515; }
+.event-category.category-loot { color: #6e4510; }
+.event-category.category-danger { color: var(--wax-red); }
+.event-category.category-relationship { color: #8c234d; }
+.event-category.category-production { color: #8b4c0d; }
+.event-category.category-world { color: #1d5d6b; }
+
+.event-description {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.event-hint {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 14px;
+    color: var(--ink-muted);
+}
+
+.event-option {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 12px 18px;
+}
+
+.event-option:hover {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    scale: 1.01;
+}
+
+.event-option.is-disabled {
+    opacity: 0.65;
+}
+
+.event-option-label {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 17px;
+    color: var(--ink);
+}
+
+.event-option-hint {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 13px;
+    color: var(--ink-muted);
+}
+
+.event-section-title {
+    color: #7c4412;
+}
+
+.event-outcome-text {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.event-outcome-effects {
+    color: var(--ink-soft);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+}
+
+/* --- Modal de Relaciones --- */
+.relations-subtitle {
+    color: var(--ink-muted);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 14px;
+}
+
+.relation-row {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.relation-names,
+.relation-value {
+    color: var(--ink);
+}
+
+.relation-status.is-love,
+.relation-value.is-love { color: #0e6f7a; }
+.relation-status.is-friends,
+.relation-value.is-friends { color: #1b568f; }
+.relation-status.is-neutral,
+.relation-value.is-neutral { color: var(--ink-muted); }
+.relation-status.is-rivals,
+.relation-value.is-rivals { color: #9c4a08; }
+.relation-status.is-enemies,
+.relation-value.is-enemies { color: var(--wax-red); }
+
+.relation-bar-bipolar {
+    background-color: #cbb488;
+    border-color: #2f2014;
+}
+
+.relation-center-mark {
+    background-color: #2f2014;
+}
+
+/* --- Modal de Mapa y Vientos + Tooltip de Mapa --- */
+.map-subtitle {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 14px;
+    color: var(--ink-muted);
+}
+
+.map-status {
+    color: #7c4412;
+}
+
+.map-node-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    color: var(--ink);
+}
+
+.map-node-desc,
+.map-node-info {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.map-section-title {
+    color: #7c4412;
+}
+
+.map-route.selected {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    border-width: 2px;
+    border-color: var(--ink);
+}
+
+.map-tooltip {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+    padding: 14px 16px;
+}
+
+.map-tooltip-sprite {
+    background-color: #e4cfa7;
+    border-color: #362417;
+}
+
+.map-tooltip-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 17px;
+    color: var(--ink);
+}
+
+.map-tooltip-biome {
+    color: #7c4412;
+}
+
+.map-tooltip-desc,
+.map-tooltip-meta {
+    color: var(--ink-soft);
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 13px;
+}
+
+.map-tooltip-sep {
+    background-color: rgba(58, 40, 24, 0.30);
+}
+
+.map-tooltip-travel {
+    color: #7a4515;
+}
+
+/* --- Modal de Saqueo / Expedición --- */
+.loot-node {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 24px;
+    color: var(--ink);
+}
+
+.loot-info {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 15px;
+    color: var(--ink-soft);
+}
+
+.loot-hint {
+    color: var(--ink-muted);
+}
+
+.loot-selected {
+    color: #7c4412;
+}
+
+.loot-row {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentCard.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.loot-row.is-selected {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentButtonHover.png');
+    border-width: 2px;
+    border-color: var(--ink);
+}
+
+.loot-row-name {
+    color: var(--ink);
+}
+
+.loot-row-meta {
+    color: var(--ink-muted);
+}
+
+/* --- Modal de Ayuda, Debug, Game Over y Wind Shift --- */
+.help-subtitle {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.help-body,
+.debug-note {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 15px;
+    color: var(--ink-soft);
+}
+
+.game-over-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 38px;
+    color: var(--wax-red);
+}
+
+.game-over-reason {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.game-over-turns,
+.game-over-stats,
+.game-over-record {
+    color: var(--ink-soft);
+}
+
+.game-over-summary-title,
+.game-over-score {
+    color: #7a4515;
+}
+
+.wind-shift-overlay {
+    background-color: rgba(18, 12, 8, 0.72);
+}
+
+.wind-shift-banner {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.wind-shift-eyebrow {
+    color: #7a4515;
+}
+
+.wind-shift-title {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    font-size: 46px;
+    color: var(--ink);
+}
+
+.wind-shift-separator {
+    background-color: #362216;
+}
+
+.wind-shift-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    color: #6b3c12;
+}
+
+.wind-shift-desc {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
+    font-size: 17px;
+    color: var(--ink-soft);
+}
+
+.wind-shift-button {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+    color: #f8eed8;
+}
+
+/* --- Editor de Personajes, Custom Prompt y Embarque Inicial --- */
+.custom-prompt-panel,
+.character-editor-panel,
+.embark-panel {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+    border-width: 0;
+    border-radius: 0;
+}
+
+.custom-prompt-avatar-box,
+.char-editor-preview-card,
+.char-editor-token-box,
+.char-editor-controls-col,
+.embark-ship-bar {
+    background-color: #e6d3ad;
+    border-width: 1.5px;
+    border-color: #4a3524;
+    border-radius: 4px;
+}
+
+.char-editor-portrait-box,
+.embark-tab-img {
+    background-color: #dec69a;
+    border-color: #2f2014;
+}
+
+.custom-prompt-name,
+.char-editor-preview-name {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    color: var(--ink);
+}
+
+.custom-prompt-subtitle,
+.char-editor-preview-role,
+.char-editor-token-hint,
+.embark-subtitle,
+.embark-token-hint,
+.embark-traits-hint,
+.color-picker-rgb-label {
+    color: var(--ink-muted);
+}
+
+.char-editor-section-header {
+    color: #7a4515;
+    border-bottom-color: rgba(58, 40, 24, 0.30);
+}
+
+.char-editor-field-label,
+.char-editor-stepper-label,
+.embark-ship-label {
+    color: var(--ink);
+}
+
+.char-editor-text-input .unity-text-field__input,
+.char-editor-text-input .unity-text-element {
+    background-color: #fbf3df;
+    color: var(--ink);
+    border-color: #4a3524;
+}
+
+.char-editor-text-input:focus .unity-text-field__input {
+    background-color: #ffffff;
+    border-color: var(--ink);
+}
+
+.char-editor-stepper-btn,
+.color-picker-trigger {
+    background-color: #f3e6cb;
+    border-color: #3a2719;
+    color: var(--ink);
+    border-radius: 3px;
+}
+
+.char-editor-stepper-btn:hover,
+.color-picker-trigger:hover {
+    background-color: #faeec9;
+    color: var(--ink);
+}
+
+.color-picker-trigger-hex {
+    color: var(--ink);
+}
+
+.color-picker-trigger-action {
+    color: #7a4515;
+}
+
+.color-picker-popover {
+    background-color: #f4ead2;
+    border-color: #2c1e14;
+}
+
+.color-picker-hex-input .unity-text-field__input {
+    background-color: #fbf3df;
+    color: var(--ink);
+    border-color: #4a3524;
+}
+
+.color-picker-done-btn {
+    background-color: #362216;
+    color: #f8eed8;
+}
+
+.embark-crew-tab {
+    background-color: #e6d3ad;
+    border-color: #4a3524;
+    border-radius: 4px;
+}
+
+.embark-crew-tab:hover {
+    background-color: #f5e6c4;
+}
+
+.embark-crew-tab.selected {
+    background-color: #fae8be;
+    border-color: var(--ink);
+    border-width: 2px;
+}
+
+.embark-tab-name {
+    color: var(--ink);
+}
+
+.embark-tab-traits,
+.embark-preview-traits {
+    color: #7c4412;
+}
+
+.embark-trait-chip {
+    background-color: #f3e6cb;
+    border-color: #5b3e24;
+    border-radius: 3px;
+}
+
+.embark-trait-chip:hover {
+    background-color: #faeec9;
+    border-color: var(--ink);
+}
+
+.embark-dice-btn {
+    width: auto;
+    min-width: 84px;
+    height: 34px;
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+.embark-trait-chip.selected,
+.embark-trait-chip.selected:hover {
+    background-color: #362216;
+    border-color: #d6a452;
+    color: #f8eed8;
+}
+
+.embark-trait-name {
+    color: var(--ink);
+}
+
+.embark-trait-chip.selected .embark-trait-name {
+    color: #f8eed8;
+}
+
+.embark-actions {
+    border-top-color: rgba(58, 40, 24, 0.30);
+}
+
+.embark-launch-btn {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+    color: #f8eed8;
+}
+
+.embark-launch-btn:hover {
+    background-color: transparent;
+    background-image: url('project://database/Assets/Sprites/UI/InkButtonPrimary.png');
+}
+
+.ship-name-label {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
+    color: #f8eed8;
+}

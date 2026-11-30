@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="crew-card" class="crew-card compact-card" picking-mode="Position">
+        <ui:VisualElement class="card-compact-content" picking-mode="Ignore">
+            <ui:VisualElement name="card-portrait-box" class="portrait-box" picking-mode="Ignore">
+                <ui:Image name="card-portrait" class="card-portrait" picking-mode="Ignore" />
+                <ui:Label name="card-initials" text="??" class="card-initials" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card-compact-meta" picking-mode="Ignore">
+                <ui:VisualElement class="card-name-row" picking-mode="Ignore">
+                    <ui:Label name="card-name" text="Name" class="card-name" picking-mode="Ignore" />
+                    <ui:VisualElement name="card-status-dots" class="card-status-dots" picking-mode="Ignore">
+                        <ui:VisualElement name="status-dot-hunger" class="status-dot hunger hidden" picking-mode="Ignore" />
+                        <ui:VisualElement name="status-dot-energy" class="status-dot energy hidden" picking-mode="Ignore" />
+                        <ui:VisualElement name="status-dot-morale" class="status-dot morale hidden" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="card-assignment" text="On deck" class="card-assignment" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <!-- Barra fina de Salud en la base de la ficha -->
+        <ui:VisualElement class="card-health-track" picking-mode="Ignore">
+            <ui:VisualElement name="card-health-fill" class="card-health-fill-thin" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Button name="card-hit" text="" class="hit-area" />
+
+        <!-- Elementos ocultos para preservar null-safety absoluto -->
+        <ui:VisualElement class="card-hidden-stats" style="display: none;" picking-mode="Ignore">
+            <ui:VisualElement name="card-shift">
+                <ui:Label name="card-stat-s" text="0" />
+                <ui:Label name="card-stat-h" text="0" />
+                <ui:Label name="card-stat-i" text="0" />
+                <ui:Label name="card-stat-f" text="0" />
+                <ui:Label name="card-stat-t" text="0" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card-bars">
+                <ui:Label name="card-hunger-label" text="HUNGER" />
+                <ui:VisualElement name="card-hunger-fill" />
+                <ui:Label name="card-hunger-value" text="0" />
+                <ui:Label name="card-energy-label" text="ENERGY" />
+                <ui:VisualElement name="card-energy-fill" />
+                <ui:Label name="card-energy-value" text="0" />
+                <ui:Label name="card-morale-label" text="MORALE" />
+                <ui:VisualElement name="card-morale-fill" />
+                <ui:Label name="card-morale-value" text="0" />
+                <ui:Label name="card-health-label" text="HEALTH" />
+                <ui:Label name="card-health-value" text="0" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

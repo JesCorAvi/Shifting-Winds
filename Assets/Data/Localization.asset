@@ -1,0 +1,3396 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d42c51aa8905d9843a2f921f22b5c510, type: 3}
+  m_Name: Localization
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.LocalizationDatabase
+  entries:
+  - key: ui.turn
+    english: Turn {0}
+    spanish: Turno {0}
+  - key: ui.food
+    english: FOOD
+    spanish: COMIDA
+  - key: ui.material
+    english: MATERIAL
+    spanish: MATERIAL
+  - key: ui.people
+    english: PEOPLE
+    spanish: PERSONAS
+  - key: ui.morale
+    english: MORALE
+    spanish: MORAL
+  - key: ui.integrity
+    english: INTEGRITY
+    spanish: INTEGRIDAD
+  - key: ui.phase
+    english: ENDLESS FLIGHT
+    spanish: VUELO SIN FIN
+  - key: ui.log
+    english: LOG
+    spanish: REGISTRO
+  - key: ui.log.empty
+    english: No news yet.
+    spanish: Sin novedades.
+  - key: ui.advance
+    english: ADVANCE TURN
+    spanish: AVANZAR TURNO
+  - key: ui.rest
+    english: REST
+    spanish: DESCANSAR
+  - key: ui.unassign
+    english: UNASSIGN
+    spanish: QUITAR DE SALA
+  - key: ui.debug
+    english: DEBUG (F1)
+    spanish: DEBUG (F1)
+  - key: ui.carnet
+    english: OPEN FULL PROFILE
+    spanish: ABRIR FICHA COMPLETA
+  - key: ui.help
+    english: 'Click or drag a crew token to a room.
+
+      Open MAP & WINDS to sail,
+      land and loot nodes.
+
+      Currents shift every 3 turns; a route commits when
+      you set sail.
+
+      While landed, loot with 1-3 crew and take off before danger
+      finds you.'
+    spanish: 'Clica o arrastra una ficha a una sala.
+
+      Abre MAPA Y VIENTOS para
+      navegar, aterrizar y saquear nodos.
+
+      Las corrientes cambian cada 3 turnos;
+      la ruta se compromete al zarpar.
+
+      En tierra, saquea con 1-3 tripulantes
+      y despega antes de que llegue el peligro.'
+  - key: ui.room.empty_title
+    english: EMPTY SLOT
+    spanish: "HUECO VAC\xCDO"
+  - key: ui.room.empty_hint
+    english: Click to build a room.
+    spanish: Pulsa para construir una sala.
+  - key: ui.room.available
+    english: '{0} rooms available.'
+    spanish: '{0} salas disponibles.'
+  - key: ui.room.build
+    english: BUILD
+    spanish: CONSTRUIR
+  - key: ui.room.unassigned
+    english: "Unassigned \xB7 click or drag"
+    spanish: "Sin asignar \xB7 clic o arrastra"
+  - key: ui.room.beds_free
+    english: "Free beds \xB7 click or drag"
+    spanish: "Camas libres \xB7 clic o arrastra"
+  - key: ui.room.assigned
+    english: 'Assigned: {0}'
+    spanish: 'Asignados: {0}'
+  - key: ui.room.resting
+    english: 'Resting: {0}'
+    spanish: 'Descansando: {0}'
+  - key: ui.room.beds_status
+    english: "Beds {0}/{1} \xB7 rest +{2} energy"
+    spanish: "Camas {0}/{1} \xB7 descanso +{2} energ\xEDa"
+  - key: ui.room.food_status
+    english: Food +{0} / turn
+    spanish: Comida +{0} / turno
+  - key: ui.room.no_cook
+    english: No cook. Assign someone to produce.
+    spanish: Sin cocinero. Asigna a alguien para producir.
+  - key: ui.room.repair_status
+    english: Hull repair +{0} / turn
+    spanish: "Reparaci\xF3n +{0} integridad / turno"
+  - key: ui.room.no_mechanic
+    english: No mechanic. Assign someone to repair.
+    spanish: "Sin mec\xE1nico. Asigna a alguien para reparar."
+  - key: ui.room.recreation_status
+    english: "Morale +{0} \xB7 trauma -{1} / turn to assigned crew"
+    spanish: "\xC1nimo +{0} \xB7 trauma -{1} / turno a los asignados"
+  - key: ui.room.no_staff
+    english: No staff. Assign someone to lift spirits.
+    spanish: Sin personal. Asigna a alguien para animar al grupo.
+  - key: ui.room.helm_pilot
+    english: "Pilot aboard \xB7 hull wear -{0}%"
+    spanish: "Piloto a bordo \xB7 desgaste del casco -{0}%"
+  - key: ui.room.no_pilot
+    english: No pilot. The hull wears twice as fast.
+    spanish: Sin piloto. El casco se desgasta el doble.
+  - key: ui.room.repair_button
+    english: "REPAIR \xB7 {0}M"
+    spanish: "REPARAR \xB7 {0}M"
+  - key: ui.build.title
+    english: BUILD ROOM
+    spanish: CONSTRUIR SALA
+  - key: ui.build.subtitle
+    english: "Slot {0} \xB7 Materials available: {1}"
+    spanish: "Hueco {0} \xB7 Material disponible: {1}"
+  - key: ui.build.button
+    english: BUILD
+    spanish: CONSTRUIR
+  - key: ui.build.no_materials
+    english: NOT ENOUGH MATERIAL
+    spanish: FALTA MATERIAL
+  - key: ui.cost
+    english: '{0} MATERIAL'
+    spanish: '{0} MATERIAL'
+  - key: ui.carnet.title
+    english: CREW ID CARD
+    spanish: CARNET DE TRIPULANTE
+  - key: ui.carnet.assignment
+    english: 'Assignment: {0}'
+    spanish: "Asignaci\xF3n: {0}"
+  - key: ui.carnet.traits
+    english: 'TRAITS
+
+      {0}'
+    spanish: 'RASGOS
+
+      {0}'
+  - key: ui.carnet.no_traits
+    english: No traits
+    spanish: Sin rasgos
+  - key: ui.carnet.relations
+    english: 'BONDS
+
+      {0}'
+    spanish: "V\xCDNCULOS\n{0}"
+  - key: ui.carnet.no_bonds
+    english: No strong bonds yet.
+    spanish: "A\xFAn no hay v\xEDnculos fuertes."
+  - key: ui.carnet.hunger
+    english: HUNGER
+    spanish: HAMBRE
+  - key: ui.carnet.energy
+    english: ENERGY
+    spanish: "ENERG\xCDA"
+  - key: ui.carnet.morale
+    english: MORALE
+    spanish: "\xC1NIMO"
+  - key: ui.carnet.health
+    english: HEALTH
+    spanish: SALUD
+  - key: ui.carnet.rest
+    english: REST
+    spanish: DESCANSAR
+  - key: ui.carnet.unassign
+    english: UNASSIGN
+    spanish: QUITAR DE SALA
+  - key: ui.carnet.close
+    english: CLOSE
+    spanish: CERRAR
+  - key: ui.debug.title
+    english: "DEBUG \xB7 TOOLS"
+    spanish: "DEBUG \xB7 HERRAMIENTAS"
+  - key: ui.debug.food
+    english: +10 FOOD
+    spanish: +10 COMIDA
+  - key: ui.debug.material
+    english: +20 MATERIAL
+    spanish: +20 MATERIAL
+  - key: ui.debug.recruit
+    english: RECRUIT
+    spanish: RECLUTAR
+  - key: ui.debug.heal
+    english: HEAL ALL
+    spanish: CURAR A TODOS
+  - key: ui.debug.damage
+    english: DAMAGE HULL -20
+    spanish: "DA\xD1AR CASCO -20"
+  - key: ui.debug.repair
+    english: REPAIR HULL +20
+    spanish: REPARAR CASCO +20
+  - key: ui.debug.kill
+    english: KILL SELECTED
+    spanish: MATAR SELECCIONADO
+  - key: ui.debug.defeat
+    english: FORCE DEFEAT
+    spanish: FORZAR DERROTA
+  - key: ui.debug.note
+    english: Test shortcuts. F1 or ESC to close.
+    spanish: Atajos de prueba. F1 o ESC para cerrar.
+  - key: ui.debug.language
+    english: 'LANGUAGE: {0}'
+    spanish: 'IDIOMA: {0}'
+  - key: ui.debug.event
+    english: TRIGGER EVENT
+    spanish: LANZAR EVENTO
+  - key: ui.relations
+    english: RELATIONS
+    spanish: RELACIONES
+  - key: ui.relations.title
+    english: CREW RELATIONS
+    spanish: "RELACIONES DE LA TRIPULACI\xD3N"
+  - key: ui.relations.subtitle
+    english: Crew who share a room grow closer or further apart. Friends lift morale;
+      rivals drag it down.
+    spanish: Los tripulantes que comparten sala se acercan o se distancian. Los amigos
+      suben la moral; los rivales la hunden.
+  - key: ui.relations.empty
+    english: Not enough crew to compare.
+    spanish: No hay suficientes tripulantes para comparar.
+  - key: ui.relations.friends
+    english: FRIENDS
+    spanish: AMIGOS
+  - key: ui.relations.rivals
+    english: RIVALS
+    spanish: RIVALES
+  - key: ui.relations.neutral
+    english: NEUTRAL
+    spanish: NEUTRAL
+  - key: ui.relations.sharing
+    english: " \xB7 sharing a room"
+    spanish: " \xB7 comparten sala"
+  - key: ui.relations.close
+    english: CLOSE
+    spanish: CERRAR
+  - key: ui.event.hint
+    english: Choose how the crew responds. A matching trait changes the outcome.
+    spanish: "Elige c\xF3mo responde la tripulaci\xF3n. Un rasgo compatible cambia
+      el desenlace."
+  - key: ui.event.continue
+    english: CONTINUE
+    spanish: CONTINUAR
+  - key: ui.event.trait_ready
+    english: "TRAIT \xB7 {0} \u2014 {1}"
+    spanish: "RASGO \xB7 {0} \u2014 {1}"
+  - key: ui.event.trait_missing
+    english: "TRAIT \xB7 {0} \u2014 no crew aboard"
+    spanish: "RASGO \xB7 {0} \u2014 nadie a bordo"
+  - key: ui.event.plain
+    english: NO TRAIT CHECK
+    spanish: SIN CONTROL DE RASGO
+  - key: ui.event.no_bed
+    english: NO FREE BUNK
+    spanish: SIN LITERA LIBRE
+  - key: ui.event.no_survivors
+    english: NO SURVIVORS LEFT
+    spanish: NO QUEDAN SUPERVIVIENTES
+  - key: ui.event.outcome
+    english: OUTCOME
+    spanish: DESENLACE
+  - key: ui.event.effects
+    english: EFFECTS
+    spanish: EFECTOS
+  - key: ui.gameover.title
+    english: RUN OVER
+    spanish: FIN DE LA PARTIDA
+  - key: ui.gameover.turns
+    english: 'Turns survived: {0}'
+    spanish: 'Turnos sobrevividos: {0}'
+  - key: ui.gameover.restart
+    english: RESTART
+    spanish: REINICIAR
+  - key: ui.gameover.crew_dead
+    english: The whole crew is dead.
+    spanish: "Toda la tripulaci\xF3n ha muerto."
+  - key: ui.gameover.hull_broken
+    english: The hull gave way and the airship went down.
+    spanish: "El casco se ha partido y el dirigible ha ca\xEDdo."
+  - key: ui.gameover.ended
+    english: The run is over.
+    spanish: Fin de la partida.
+  - key: assignment.deck
+    english: On deck
+    spanish: En cubierta
+  - key: room.slot
+    english: Slot {0}
+    spanish: Hueco {0}
+  - key: room.helm.name
+    english: Helm
+    spanish: "Tim\xF3n"
+  - key: room.helm.desc
+    english: Navigation. A pilot reduces hull wear.
+    spanish: "Navegaci\xF3n. Un piloto reduce el desgaste del casco."
+  - key: room.beds.name
+    english: Bunks
+    spanish: Camarotes
+  - key: room.beds.desc
+    english: Beds and rest. Sets crew capacity.
+    spanish: "Camas y descanso. Marca el tope de tripulaci\xF3n."
+  - key: room.kitchen.name
+    english: Kitchen
+    spanish: Cocina
+  - key: room.kitchen.desc
+    english: Produces Food based on crew Strength and efficiency.
+    spanish: "Produce Comida seg\xFAn la Fuerza y la eficiencia de los asignados."
+  - key: room.workshop.name
+    english: Workshop
+    spanish: Taller
+  - key: room.workshop.desc
+    english: Repairs the hull. A Handy crew member is more effective.
+    spanish: "Repara el casco. Manitas mejora la reparaci\xF3n."
+  - key: room.recreation.name
+    english: Rec Room
+    spanish: "Recreaci\xF3n"
+  - key: room.recreation.desc
+    english: Restores Morale for assigned crew and a little for everyone.
+    spanish: "Recupera \xC1nimo de los asignados y un poco del grupo."
+  - key: trait.Manitas.name
+    english: Handy
+    spanish: Manitas
+  - key: trait.Manitas.desc
+    english: Repairs the hull 50% faster in the Workshop.
+    spanish: "Repara el casco un 50% m\xE1s r\xE1pido en el Taller."
+  - key: trait.Gymrat.name
+    english: Gym Rat
+    spanish: Gymrat
+  - key: trait.Gymrat.desc
+    english: Works 20% faster in the Kitchen and Workshop.
+    spanish: "Trabaja un 20% m\xE1s r\xE1pido en Cocina y Taller."
+  - key: trait.Optimista.name
+    english: Optimist
+    spanish: Optimista
+  - key: trait.Optimista.desc
+    english: +3 morale each turn.
+    spanish: "+3 de \xE1nimo cada turno."
+  - key: trait.Pesimista.name
+    english: Pessimist
+    spanish: Pesimista
+  - key: trait.Pesimista.desc
+    english: -3 morale each turn.
+    spanish: "-3 de \xE1nimo cada turno."
+  - key: trait.Impulsivo.name
+    english: Impulsive
+    spanish: Impulsivo
+  - key: trait.Impulsivo.desc
+    english: "Acts before thinking in events. Often finds more loot \u2014 and more
+      trouble."
+    spanish: "Act\xFAa antes de pensar en los eventos. A menudo encuentra m\xE1s
+      bot\xEDn... y m\xE1s problemas."
+  - key: trait.Naturalista.name
+    english: Naturalist
+    spanish: Naturalista
+  - key: trait.Naturalista.desc
+    english: Reads weather and finds food in events. Will improve looting in forests
+      and farms.
+    spanish: "Lee el tiempo y encuentra comida en los eventos. Mejorar\xE1 el saqueo
+      en bosques y granjas."
+  - key: trait.Introvertido.name
+    english: Introvert
+    spanish: Introvertido
+  - key: trait.Introvertido.desc
+    english: Bonds slowly with roommates, but keeps a cool head in social events.
+    spanish: "Crea v\xEDnculos despacio con sus compa\xF1eros, pero mantiene la cabeza
+      fr\xEDa en eventos sociales."
+  - key: trait.Extrovertido.name
+    english: Extrovert
+    spanish: Extrovertido
+  - key: trait.Extrovertido.desc
+    english: Bonds quickly with roommates and shines in social events.
+    spanish: "Crea v\xEDnculos r\xE1pido con sus compa\xF1eros y brilla en eventos
+      sociales."
+  - key: event.storm.title
+    english: A Storm Front
+    spanish: Frente de tormenta
+  - key: event.storm.desc
+    english: Black clouds churn ahead. The airship groans as the wind tears at the
+      hull.
+    spanish: Nubes negras se arremolinan delante. El dirigible cruje mientras el
+      viento azota el casco.
+  - key: event.storm.opt1.label
+    english: Brace the hull
+    spanish: Reforzar el casco
+  - key: event.storm.opt1.trait
+    english: '{0} crawls along the struts and lashes the seams tight. The storm leaves
+      its mark, but the hull holds.'
+    spanish: '{0} recorre los puntales y ata las juntas con fuerza. La tormenta deja
+      su marca, pero el casco aguanta.'
+  - key: event.storm.opt1.default
+    english: The crew ties down what it can, but a seam bursts under the pressure.
+    spanish: "La tripulaci\xF3n asegura lo que puede, pero una junta revienta por
+      la presi\xF3n."
+  - key: event.storm.opt2.label
+    english: Ride the high winds
+    spanish: Subir a la corriente alta
+  - key: event.storm.opt2.trait
+    english: '{0} reads the clouds and finds a gap in the front. The ship slips through
+      almost untouched.'
+    spanish: '{0} lee las nubes y encuentra un hueco en el frente. La nave se cuela
+      casi intacta.'
+  - key: event.storm.opt2.default
+    english: The helm fights the wind blindly. The hull takes a beating.
+    spanish: "El tim\xF3n lucha contra el viento a ciegas. El casco recibe una paliza."
+  - key: event.storm.opt3.label
+    english: Lighten the load
+    spanish: Aligerar la carga
+  - key: event.storm.opt3.default
+    english: Crates go overboard to gain height. The storm passes, but the supplies
+      are gone.
+    spanish: "Las cajas caen al vac\xEDo para ganar altura. La tormenta pasa, pero
+      los suministros se han ido."
+  - key: event.crate.title
+    english: A Crate in the Rigging
+    spanish: Una caja en el aparejo
+  - key: event.crate.desc
+    english: A sealed supply crate is tangled in the ropes. The markings washed away
+      long ago.
+    spanish: "Una caja de suministros sellada est\xE1 enredada en las cuerdas. Las
+      marcas se borraron hace mucho."
+  - key: event.crate.opt1.label
+    english: Pry it open now
+    spanish: Forzarla ahora
+  - key: event.crate.opt1.trait
+    english: "{0} rips the lid off before anyone can stop it. The crate is full of
+      tools \u2014 and a sharp surprise."
+    spanish: "{0} arranca la tapa antes de que nadie pueda evitarlo. La caja est\xE1
+      llena de herramientas... y de una sorpresa cortante."
+  - key: event.crate.opt1.default
+    english: The crew works the lid open carefully. Useful scraps inside.
+    spanish: "La tripulaci\xF3n abre la tapa con cuidado. Dentro hay restos \xFAtiles."
+  - key: event.crate.opt2.label
+    english: Winch it onto the deck
+    spanish: Subirla con el cabrestante
+  - key: event.crate.opt2.trait
+    english: '{0} secures the crate with a proper harness. Everything inside survives
+      the trip.'
+    spanish: "{0} asegura la caja con un arn\xE9s adecuado. Todo lo que hay dentro
+      sobrevive al viaje."
+  - key: event.crate.opt2.default
+    english: The crate swings wildly and cracks against the hull. Half the contents
+      are lost.
+    spanish: La caja oscila sin control y choca contra el casco. Se pierde la mitad
+      del contenido.
+  - key: event.crate.opt3.label
+    english: Cut it loose
+    spanish: Cortar las cuerdas
+  - key: event.crate.opt3.default
+    english: The crate vanishes into the clouds. The crew breathes easier.
+    spanish: "La caja desaparece entre las nubes. La tripulaci\xF3n respira m\xE1s
+      tranquila."
+  - key: event.signal.title
+    english: A Distress Signal
+    spanish: "Una se\xF1al de socorro"
+  - key: event.signal.desc
+    english: A cracked relay repeats the same coordinates. Someone down there is
+      still alive.
+    spanish: "Un repetidor agrietado repite las mismas coordenadas. Alguien ah\xED
+      abajo sigue vivo."
+  - key: event.signal.opt1.label
+    english: Answer the call
+    spanish: Responder a la llamada
+  - key: event.signal.opt1.trait
+    english: '{0} talks the survivor through the wreckage. They climb aboard with
+      a shaky smile.'
+    spanish: "{0} gu\xEDa al superviviente entre los restos. Sube a bordo con una
+      sonrisa temblorosa."
+  - key: event.signal.opt1.default
+    english: The crew follows the signal and finds a survivor. There is barely room,
+      but no one is left behind.
+    spanish: "La tripulaci\xF3n sigue la se\xF1al y encuentra a un superviviente.
+      Apenas hay sitio, pero nadie se queda atr\xE1s."
+  - key: event.signal.opt2.label
+    english: Broadcast a warning
+    spanish: Emitir una advertencia
+  - key: event.signal.opt2.trait
+    english: '{0} keeps the channel open and lifts the crew''s spirits with a steady
+      voice.'
+    spanish: "{0} mantiene abierto el canal y anima a la tripulaci\xF3n con una voz
+      firme."
+  - key: event.signal.opt2.default
+    english: The warning goes out, but the silence afterward weighs on everyone.
+    spanish: La advertencia se emite, pero el silencio posterior pesa sobre todos.
+  - key: event.signal.opt3.label
+    english: Stay silent
+    spanish: Mantener silencio
+  - key: event.signal.opt3.trait
+    english: '{0} turns the radio off. They have heard too many traps dressed as
+      rescue.'
+    spanish: "{0} apaga la radio. Ha o\xEDdo demasiadas trampas disfrazadas de rescate."
+  - key: event.signal.opt3.default
+    english: The signal fades behind the clouds. Nobody says what they are thinking.
+    spanish: "La se\xF1al se desvanece tras las nubes. Nadie dice lo que piensa."
+  - key: event.fire.title
+    english: Fire in the Galley
+    spanish: Fuego en la cocina
+  - key: event.fire.desc
+    english: Grease has caught fire in the Kitchen. Smoke crawls along the ceiling.
+    spanish: La grasa se ha incendiado en la cocina. El humo trepa por el techo.
+  - key: event.fire.opt1.label
+    english: Smother it with wet cloth
+    spanish: "Sofocarlo con tela h\xFAmeda"
+  - key: event.fire.opt1.trait
+    english: '{0} cuts off the air and beats the flames down. The Kitchen survives.'
+    spanish: '{0} corta el aire y sofoca las llamas. La cocina sobrevive.'
+  - key: event.fire.opt1.default
+    english: The crew throws water and cloth at the flames. The fire dies, but the
+      stores are ruined.
+    spanish: "La tripulaci\xF3n lanza agua y tela a las llamas. El fuego muere, pero
+      los v\xEDveres est\xE1n arruinados."
+  - key: event.fire.opt2.label
+    english: Dump the burning stores
+    spanish: "Tirar los v\xEDveres ardiendo"
+  - key: event.fire.opt2.default
+    english: The burning shelves go out the hatch. The crew is safe, but dinner is
+      gone.
+    spanish: "Los estantes en llamas salen por la escotilla. La tripulaci\xF3n est\xE1
+      a salvo, pero la cena se ha ido."
+  - key: event.fire.opt3.label
+    english: Fight it bare-handed
+    spanish: Luchar a mano limpia
+  - key: event.fire.opt3.trait
+    english: '{0} charges into the smoke and drags the burning barrel out. The crew
+      cheers.'
+    spanish: "{0} entra en el humo y saca el barril ardiendo. La tripulaci\xF3n vitorea."
+  - key: event.fire.opt3.default
+    english: The crew fights the fire with whatever is at hand. It costs them.
+    spanish: "La tripulaci\xF3n lucha contra el fuego con lo que tiene a mano. Les
+      cuesta caro."
+  - key: event.nightmares.title
+    english: Night Terrors
+    spanish: Pesadillas
+  - key: event.nightmares.desc
+    english: A scream cuts through the night. Someone is reliving the fall of the
+      old world.
+    spanish: "Un grito corta la noche. Alguien revive la ca\xEDda del viejo mundo."
+  - key: event.nightmares.opt1.label
+    english: Sit with them until dawn
+    spanish: Quedarse con ellos hasta el amanecer
+  - key: event.nightmares.opt1.trait
+    english: '{0} sits beside them and talks about the day the winds changed. The
+      shaking stops.'
+    spanish: "{0} se sienta a su lado y habla del d\xEDa en que cambiaron los vientos.
+      El temblor se detiene."
+  - key: event.nightmares.opt1.default
+    english: The crew takes turns keeping watch. Nobody sleeps well.
+    spanish: "La tripulaci\xF3n hace turnos de vigilancia. Nadie duerme bien."
+  - key: event.nightmares.opt2.label
+    english: Let them cope alone
+    spanish: Dejar que lo superen solos
+  - key: event.nightmares.opt2.trait
+    english: '{0} knows better than to crowd them. By morning, they are steady again.'
+    spanish: "{0} sabe que no debe agobiarlos. Por la ma\xF1ana, vuelven a estar
+      estables."
+  - key: event.nightmares.opt2.default
+    english: The sobbing stops eventually. The silence is worse.
+    spanish: El llanto cesa con el tiempo. El silencio es peor.
+  - key: event.nightmares.opt3.label
+    english: Wake everyone for cards
+    spanish: Despertar a todos para jugar a las cartas
+  - key: event.nightmares.opt3.trait
+    english: '{0} deals the cards and starts a ridiculous story. Laughter breaks
+      the tension.'
+    spanish: "{0} reparte las cartas y empieza una historia absurda. La risa rompe
+      la tensi\xF3n."
+  - key: event.nightmares.opt3.default
+    english: The game starts badly and ends worse. Everyone goes back to bed tired.
+    spanish: La partida empieza mal y acaba peor. Todos vuelven a la cama cansados.
+  - key: event.farm.title
+    english: Ruined Fields
+    spanish: Campos en ruinas
+  - key: event.farm.desc
+    english: A dead farm drifts below the airship. There might be something left
+      in the silos.
+    spanish: Una granja muerta pasa bajo el dirigible. Puede que quede algo en los
+      silos.
+  - key: event.farm.opt1.label
+    english: Send a foraging party
+    spanish: "Enviar un grupo de b\xFAsqueda"
+  - key: event.farm.opt1.trait
+    english: '{0} finds a dry silo under the ash and fills every sack they can haul.'
+    spanish: '{0} encuentra un silo seco bajo la ceniza y llena todos los sacos que
+      pueden cargar.'
+  - key: event.farm.opt1.default
+    english: The party comes back with a few edible roots and a lot of ash.
+    spanish: "El grupo vuelve con unas pocas ra\xEDces comestibles y mucha ceniza."
+  - key: event.farm.opt2.label
+    english: Strip the sheds for parts
+    spanish: Desmantelar los cobertizos
+  - key: event.farm.opt2.trait
+    english: '{0} tears the old machinery apart and hauls back a full load of scrap.'
+    spanish: '{0} desmonta la vieja maquinaria y trae una carga completa de chatarra.'
+  - key: event.farm.opt2.default
+    english: The sheds are already picked clean. The crew wastes the day searching.
+    spanish: "Los cobertizos ya est\xE1n vac\xEDos. La tripulaci\xF3n pierde el d\xEDa
+      buscando."
+  - key: event.farm.opt3.label
+    english: Keep flying
+    spanish: Seguir volando
+  - key: event.farm.opt3.default
+    english: The farm disappears behind the clouds. The crew saves its strength.
+    spanish: "La granja desaparece tras las nubes. La tripulaci\xF3n ahorra fuerzas."
+  - key: event.argument.title
+    english: A Heated Argument
+    spanish: "Una discusi\xF3n acalorada"
+  - key: event.argument.desc
+    english: Two crew members are shouting over a spilled ration. The whole deck
+      is watching.
+    spanish: "Dos tripulantes gritan por una raci\xF3n derramada. Toda la cubierta
+      mira."
+  - key: event.argument.opt1.label
+    english: Step in and mediate
+    spanish: Intervenir y mediar
+  - key: event.argument.opt1.trait
+    english: '{0} gets both of them talking instead of shouting. The ration is forgotten.'
+    spanish: "{0} consigue que ambos hablen en vez de gritar. La raci\xF3n queda
+      olvidada."
+  - key: event.argument.opt1.default
+    english: The crew separates them before someone throws a punch. Nothing is settled.
+    spanish: "La tripulaci\xF3n los separa antes de que alguien lance un pu\xF1etazo.
+      Nada queda resuelto."
+  - key: event.argument.opt2.label
+    english: Let them settle it
+    spanish: Dejar que lo resuelvan
+  - key: event.argument.opt2.trait
+    english: '{0} lets them shout it out, then drags both to the galley. It works.'
+    spanish: '{0} deja que griten, luego arrastra a los dos a la cocina. Funciona.'
+  - key: event.argument.opt2.default
+    english: The argument ends with a split lip and a cold silence.
+    spanish: "La discusi\xF3n acaba con un labio partido y un silencio g\xE9lido."
+  - key: event.argument.opt3.label
+    english: Take away the ration
+    spanish: "Quitarles la raci\xF3n"
+  - key: event.argument.opt3.trait
+    english: '{0} coldly reminds them what real hunger feels like. The fight stops,
+      but nobody thanks them.'
+    spanish: '{0} les recuerda con frialdad lo que es el hambre de verdad. La pelea
+      termina, pero nadie se lo agradece.'
+  - key: event.argument.opt3.default
+    english: The punishment shames them both. The deck stays quiet.
+    spanish: "El castigo averg\xFCenza a ambos. La cubierta queda en silencio."
+  - key: event.stowaway.title
+    english: A Stowaway
+    spanish: "Un poliz\xF3n"
+  - key: event.stowaway.desc
+    english: A thin stranger crawls out of the cargo hold. They look more hungry
+      than dangerous.
+    spanish: "Un desconocido flaco sale del dep\xF3sito de carga. Parece m\xE1s hambriento
+      que peligroso."
+  - key: event.stowaway.opt1.label
+    english: Give them a bunk
+    spanish: Darles una litera
+  - key: event.stowaway.opt1.trait
+    english: '{0} shares a blanket and a few stories. By morning, the stranger is
+      one of the crew.'
+    spanish: "{0} comparte una manta y unas historias. Por la ma\xF1ana, el desconocido
+      es uno m\xE1s."
+  - key: event.stowaway.opt1.default
+    english: The stranger gets a bunk and a ration. The crew watches them all night.
+    spanish: "El desconocido recibe una litera y una raci\xF3n. La tripulaci\xF3n
+      lo vigila toda la noche."
+  - key: event.stowaway.opt2.label
+    english: Share a meal and let them go
+    spanish: Compartir comida y dejarlos marchar
+  - key: event.stowaway.opt2.trait
+    english: '{0} packs a ration and a kind word. The stranger leaves lighter, and
+      so does the crew.'
+    spanish: "{0} prepara una raci\xF3n y una palabra amable. El desconocido se va
+      m\xE1s ligero, y la tripulaci\xF3n tambi\xE9n."
+  - key: event.stowaway.opt2.default
+    english: The stranger eats quickly and slips away with a nod. The crew feels
+      the loss.
+    spanish: "El desconocido come r\xE1pido y se marcha con un gesto. La tripulaci\xF3n
+      siente la p\xE9rdida."
+  - key: event.stowaway.opt3.label
+    english: Search them for supplies
+    spanish: Registrarles en busca de suministros
+  - key: event.stowaway.opt3.trait
+    english: '{0} finds a hidden tool roll, then lets the stranger keep their boots.
+      Nobody argues.'
+    spanish: '{0} encuentra un rollo de herramientas escondido y deja que el desconocido
+      se quede con sus botas. Nadie protesta.'
+  - key: event.stowaway.opt3.default
+    english: The search turns ugly. There is little to show for it.
+    spanish: El registro se vuelve feo. Apenas hay nada que mostrar.
+  - key: event.effect.food
+    english: Food {0}
+    spanish: Comida {0}
+  - key: event.effect.materials
+    english: Material {0}
+    spanish: Material {0}
+  - key: event.effect.integrity
+    english: Hull {0}
+    spanish: Casco {0}
+  - key: event.effect.group
+    english: Crew {0} {1}
+    spanish: "Tripulaci\xF3n: {0} {1}"
+  - key: event.effect.involved
+    english: '{0}: {1} {2}'
+    spanish: '{0}: {1} {2}'
+  - key: event.effect.affinity
+    english: Bond {0}
+    spanish: "V\xEDnculo {0}"
+  - key: event.effect.recruit
+    english: New survivor
+    spanish: Nuevo superviviente
+  - key: event.stat.morale
+    english: morale
+    spanish: moral
+  - key: event.stat.health
+    english: health
+    spanish: salud
+  - key: event.stat.energy
+    english: energy
+    spanish: "energ\xEDa"
+  - key: event.stat.trauma
+    english: trauma
+    spanish: trauma
+  - key: log.event
+    english: 'Event: {0}.'
+    spanish: 'Evento: {0}.'
+  - key: log.event_result
+    english: '{0}'
+    spanish: '{0}'
+  - key: log.event_pending
+    english: Resolve the current event first.
+    spanish: Resuelve el evento actual primero.
+  - key: log.event_no_bed
+    english: There is no free bunk for a new survivor.
+    spanish: No hay litera libre para un nuevo superviviente.
+  - key: log.friends
+    english: '{0} and {1} are becoming friends.'
+    spanish: "{0} y {1} se est\xE1n haciendo amigos."
+  - key: log.rivals
+    english: '{0} and {1} are at each other''s throats.'
+    spanish: "{0} y {1} est\xE1n a la gre\xF1a."
+  - key: log.welcome
+    english: The airship takes off. Manage the crew and keep the hull intact.
+    spanish: "El dirigible despega. Gestiona a la tripulaci\xF3n y mant\xE9n el casco
+      entero."
+  - key: log.hint
+    english: Click a crew token and then a room, or drag the token. Open MAP & WINDS
+      to sail and loot. Use HOW TO PLAY for the full briefing.
+    spanish: "Clica un tripulante y luego una sala, o arrastra su ficha. Abre MAPA
+      Y VIENTOS para navegar y saquear. Usa C\xD3MO JUGAR para la gu\xEDa completa."
+  - key: log.select_first
+    english: Select a crew member in the roster first.
+    spanish: Selecciona primero un tripulante en la barra inferior.
+  - key: log.no_selection
+    english: No crew member selected.
+    spanish: No hay tripulante seleccionado.
+  - key: log.select_alive
+    english: Select a living crew member.
+    spanish: Selecciona un tripulante vivo.
+  - key: log.empty_slot_to_build
+    english: That slot is empty. Build a room first.
+    spanish: "Ese hueco est\xE1 vac\xEDo. Construye una sala primero."
+  - key: log.already_in
+    english: '{0} is already in {1}.'
+    spanish: "{0} ya est\xE1 en {1}."
+  - key: log.room_full
+    english: '{0} is full.'
+    spanish: "{0} est\xE1 lleno."
+  - key: log.move
+    english: '{0} moves from {1} to {2}.'
+    spanish: '{0} pasa de {1} a {2}.'
+  - key: log.assign
+    english: '{0} assigned to {1}.'
+    spanish: '{0} asignado a {1}.'
+  - key: log.unassign
+    english: '{0} returns to the deck.'
+    spanish: '{0} vuelve a cubierta.'
+  - key: log.already_deck
+    english: '{0} is already on deck.'
+    spanish: "{0} ya est\xE1 en cubierta."
+  - key: log.no_beds
+    english: No free beds. Build another Bunks room.
+    spanish: No hay camas libres. Construye otra Camarotes.
+  - key: log.build_invalid
+    english: Invalid slot.
+    spanish: "Hueco inv\xE1lido."
+  - key: log.build_occupied
+    english: That slot is already occupied.
+    spanish: "Ese hueco ya est\xE1 ocupado."
+  - key: log.build_not_buildable
+    english: That room cannot be built.
+    spanish: Esa sala no se puede construir.
+  - key: log.build_unique
+    english: Only one room of that type is allowed.
+    spanish: Solo puede haber una sala de ese tipo.
+  - key: log.build_no_material
+    english: 'Not enough material: need {0}, have {1}.'
+    spanish: 'Falta material: necesitas {0} y tienes {1}.'
+  - key: log.build
+    english: Built {0} for {1} material.
+    spanish: Construida {0} por {1} material.
+  - key: log.repair_max
+    english: The hull is already at maximum.
+    spanish: "El casco ya est\xE1 al m\xE1ximo."
+  - key: log.no_material
+    english: 'Not enough material: need {0}, have {1}.'
+    spanish: 'Falta material: necesitas {0} y tienes {1}.'
+  - key: log.repair
+    english: 'Emergency repair: +{0} integrity for {1} material.'
+    spanish: "Reparaci\xF3n de emergencia: +{0} integridad por {1} material."
+  - key: log.recruit_full
+    english: No free beds ({0}/{1}). Build another Bunks room.
+    spanish: No hay camas libres ({0}/{1}). Construye otra Camarotes.
+  - key: log.recruit_none
+    english: No more survivors available in the prototype.
+    spanish: No quedan supervivientes disponibles en el prototipo.
+  - key: log.recruit
+    english: '{0} has joined the crew.'
+    spanish: "{0} se ha unido a la tripulaci\xF3n."
+  - key: log.turn
+    english: "\u2014 Turn {0} \u2014"
+    spanish: "\u2014 Turno {0} \u2014"
+  - key: log.kitchen
+    english: 'Kitchen: +{0} food.'
+    spanish: 'Cocina: +{0} comida.'
+  - key: log.rations
+    english: 'Rations distributed: {0}. Food left: {1}.'
+    spanish: 'Raciones repartidas: {0}. Comida restante: {1}.'
+  - key: log.no_food
+    english: No food for {0} crew member(s). Hunger rises.
+    spanish: Sin comida para {0} tripulante(s). El hambre aprieta.
+  - key: log.workshop
+    english: 'Workshop: +{0} integrity.'
+    spanish: 'Taller: +{0} integridad.'
+  - key: log.wear
+    english: 'Hull wear: -{0}{1}.'
+    spanish: 'Desgaste del casco: -{0}{1}.'
+  - key: log.wear_pilot
+    english: ' (pilot at the helm)'
+    spanish: " (piloto en el tim\xF3n)"
+  - key: log.stable
+    english: The hull is holding steady.
+    spanish: El casco se mantiene estable.
+  - key: log.dead
+    english: '{0} has died.'
+    spanish: '{0} ha muerto.'
+  - key: log.starving
+    english: '{0} is starving.'
+    spanish: '{0} se muere de hambre.'
+  - key: log.exhausted
+    english: '{0} is exhausted.'
+    spanish: "{0} est\xE1 agotado."
+  - key: log.game_over
+    english: The run is over. Restart to try again.
+    spanish: La partida ha terminado. Reinicia para volver a intentarlo.
+  - key: log.debug_food
+    english: 'Debug: food {0} (total {1}).'
+    spanish: 'Debug: comida {0} (total {1}).'
+  - key: log.debug_material
+    english: 'Debug: material {0} (total {1}).'
+    spanish: 'Debug: material {0} (total {1}).'
+  - key: log.debug_damage
+    english: 'Debug: hull damaged {0} (integrity {1}).'
+    spanish: "Debug: casco da\xF1ado {0} (integridad {1})."
+  - key: log.debug_repair
+    english: 'Debug: hull repaired {0} (integrity {1}).'
+    spanish: 'Debug: casco reparado {0} (integridad {1}).'
+  - key: log.debug_heal
+    english: 'Debug: crew healed and needs restored.'
+    spanish: "Debug: tripulaci\xF3n curada y necesidades restauradas."
+  - key: log.debug_kill
+    english: 'Debug: {0} removed.'
+    spanish: 'Debug: {0} eliminado.'
+  - key: log.debug_defeat
+    english: 'Debug: run ended by force.'
+    spanish: 'Debug: fin forzado de la partida.'
+  - key: log.new_run
+    english: New run. The airship takes off again.
+    spanish: Nueva partida. El dirigible vuelve a despegar.
+  - key: log.new_run_hint
+    english: Click a crew token and then a room.
+    spanish: Clica un tripulante y luego una sala.
+  - key: ui.help.button
+    english: HOW TO PLAY
+    spanish: "C\xD3MO JUGAR"
+  - key: ui.help.title
+    english: HOW TO FLY
+    spanish: "C\xD3MO VOLAR"
+  - key: ui.help.subtitle
+    english: Keep the airship in the air for as long as you can.
+    spanish: "Mant\xE9n el dirigible en el aire todo lo que puedas."
+  - key: ui.help.body
+    english: 'Keep the airship flying. Assign crew to rooms, produce food, repair
+      the hull and sail the winds for salvage.
+
+
+      Crew who share a room build
+      bonds. Friends lift morale and work better together.
+
+
+      Open MAP & WINDS
+      to choose a route. Travel takes 2-4 turns and cannot be changed once you set
+      sail.
+
+
+      When you land, send 1-3 crew to loot. Traits change the outcome;
+      danger may follow.
+
+
+      Pressure rises every {0} turns. Survive as long
+      as you can and beat your best score.'
+    spanish: "Mant\xE9n el dirigible volando. Asigna tripulantes a las salas, produce
+      comida, repara el casco y navega los vientos en busca de bot\xEDn.\n\nLos que
+      comparten sala crean v\xEDnculos. Los amigos suben la moral y trabajan mejor
+      juntos.\n\nAbre MAPA Y VIENTOS para elegir ruta. El viaje dura 2-4 turnos y
+      no se puede cambiar al zarpar.\n\nAl aterrizar, env\xEDa a 1-3 tripulantes
+      a saquear. Los rasgos cambian el desenlace; puede llegar el peligro.\n\nLa
+      presi\xF3n sube cada {0} turnos. Sobrevive todo lo que puedas y supera tu mejor
+      marca."
+  - key: ui.help.close
+    english: GOT IT
+    spanish: ENTENDIDO
+  - key: ui.threat
+    english: PRESSURE
+    spanish: "PRESI\xD3N"
+  - key: ui.threat.0
+    english: CALM
+    spanish: CALMA
+  - key: ui.threat.1
+    english: STRAINED
+    spanish: TENSA
+  - key: ui.threat.2
+    english: HARSH
+    spanish: DURA
+  - key: ui.threat.3
+    english: SEVERE
+    spanish: SEVERA
+  - key: ui.threat.4
+    english: CRITICAL
+    spanish: "CR\xCDTICA"
+  - key: ui.map
+    english: MAP & WINDS
+    spanish: MAPA Y VIENTOS
+  - key: ui.map.traveling
+    english: "TRAVELING \xB7 {0}"
+    spanish: "VIAJANDO \xB7 {0}"
+  - key: ui.map.landed
+    english: "LANDED \xB7 LOOT"
+    spanish: "ATERRIZADO \xB7 SAQUEAR"
+  - key: ui.map.title
+    english: WINDS & ROUTES
+    spanish: VIENTOS Y RUTAS
+  - key: ui.map.subtitle
+    english: Currents shift every {0} turns. A route is committed once you set sail.
+    spanish: Las corrientes cambian cada {0} turnos. La ruta se compromete al zarpar.
+  - key: ui.map.status.anchored
+    english: Anchored at {0}. Currents shift in {1} turns.
+    spanish: Anclados en {0}. Las corrientes cambian en {1} turnos.
+  - key: ui.map.status.traveling
+    english: "Under way to {0} \xB7 {1} turns left."
+    spanish: "En camino a {0} \xB7 quedan {1} turnos."
+  - key: ui.map.status.landed
+    english: Landed at {0}. The ship is exposed.
+    spanish: "Aterrizados en {0}. La nave est\xE1 expuesta."
+  - key: ui.map.routes
+    english: ACTIVE CURRENTS
+    spanish: CORRIENTES ACTIVAS
+  - key: ui.map.route
+    english: "{0} \xB7 {1} turns"
+    spanish: "{0} \xB7 {1} turnos"
+  - key: ui.map.sail
+    english: SET SAIL
+    spanish: ZARPAR
+  - key: ui.map.loot
+    english: LOOT
+    spanish: SAQUEAR
+  - key: ui.map.takeoff
+    english: TAKE OFF
+    spanish: DESPEGAR
+  - key: ui.map.close
+    english: CLOSE
+    spanish: CERRAR
+  - key: ui.map.no_route
+    english: No active current to this node.
+    spanish: No hay corriente activa a este nodo.
+  - key: ui.map.current
+    english: CURRENT
+    spanish: ACTUAL
+  - key: ui.map.charges
+    english: '{0}/{1} salvage'
+    spanish: '{0}/{1} saqueo'
+  - key: ui.map.no_salvage
+    english: NO SALVAGE
+    spanish: SIN SAQUEO
+  - key: ui.map.node_travel
+    english: 'Travel: {0} turns'
+    spanish: 'Viaje: {0} turnos'
+  - key: ui.map.node_loot
+    english: "Base haul: Food {0} \xB7 Material {1}"
+    spanish: "Bot\xEDn base: Comida {0} \xB7 Material {1}"
+  - key: ui.map.node_info
+    english: "{0}/{1} salvage \xB7 Base haul: Food {2} \xB7 Material {3}"
+    spanish: "{0}/{1} saqueo \xB7 Bot\xEDn base: Comida {2} \xB7 Material {3}"
+  - key: ui.map.landed_hint
+    english: Take off before setting sail.
+    spanish: Despega antes de zarpar.
+  - key: ui.map.traveling_hint
+    english: The route is committed. Finish the journey first.
+    spanish: "La ruta est\xE1 comprometida. Termina el viaje primero."
+  - key: ui.location
+    english: LOCATION
+    spanish: "UBICACI\xD3N"
+  - key: ui.location.traveling
+    english: "{0} \xB7 {1} turns"
+    spanish: "{0} \xB7 {1} turnos"
+  - key: ui.location.landed
+    english: "{0} \xB7 LANDED"
+    spanish: "{0} \xB7 ATERRIZADO"
+  - key: ui.loot.title
+    english: LOOTING PARTY
+    spanish: PARTIDA DE SAQUEO
+  - key: ui.loot.node
+    english: 'Salvaging: {0}'
+    spanish: 'Saqueando: {0}'
+  - key: ui.loot.info
+    english: "Salvage left: {0}/{1} \xB7 Base haul: Food {2} \xB7 Material {3}"
+    spanish: "Saqueo restante: {0}/{1} \xB7 Bot\xEDn base: Comida {2} \xB7 Material
+      {3}"
+  - key: ui.loot.hint
+    english: Select 1-{0} crew. Traits change the outcome; injuries are possible.
+    spanish: Selecciona 1-{0} tripulantes. Los rasgos cambian el desenlace; puede
+      haber heridos.
+  - key: ui.loot.selected
+    english: '{0}/{1} selected'
+    spanish: '{0}/{1} seleccionados'
+  - key: ui.loot.confirm
+    english: SEND THE PARTY
+    spanish: ENVIAR LA PARTIDA
+  - key: ui.loot.cancel
+    english: CANCEL
+    spanish: CANCELAR
+  - key: ui.loot.close
+    english: CLOSE
+    spanish: CERRAR
+  - key: ui.loot.no_charges
+    english: This node has no salvage left.
+    spanish: Este nodo no tiene saqueo.
+  - key: ui.loot.row_meta
+    english: "{0} \xB7 Health {1}"
+    spanish: "{0} \xB7 Salud {1}"
+  - key: ui.event.category.ship
+    english: SHIP EVENT
+    spanish: EVENTO DE LA NAVE
+  - key: ui.event.category.loot
+    english: LOOTING
+    spanish: SAQUEO
+  - key: ui.event.category.danger
+    english: DANGER
+    spanish: PELIGRO
+  - key: ui.event.trait_missing_party
+    english: "TRAIT \xB7 {0} \u2014 not in the party"
+    spanish: "RASGO \xB7 {0} \u2014 no est\xE1 en la partida"
+  - key: ui.gameover.summary
+    english: RUN SUMMARY
+    spanish: RESUMEN DE LA PARTIDA
+  - key: ui.gameover.stats
+    english: "Nodes: {0} \xB7 Events: {1} \xB7 Loot runs: {2}\nRecruited: {3} \xB7
+      Lost: {4} \xB7 Pressure: {5}"
+    spanish: "Nodos: {0} \xB7 Eventos: {1} \xB7 Saqueos: {2}\nReclutados: {3} \xB7
+      Perdidos: {4} \xB7 Presi\xF3n: {5}"
+  - key: ui.gameover.score
+    english: 'Score: {0}'
+    spanish: "Puntuaci\xF3n: {0}"
+  - key: ui.gameover.best
+    english: 'Best: {0}'
+    spanish: 'Mejor: {0}'
+  - key: ui.gameover.new_best
+    english: "NEW BEST \xB7 {0}"
+    spanish: "\xA1NUEVO R\xC9CORD! \xB7 {0}"
+  - key: map.node.nest.name
+    english: The Nest
+    spanish: El Nido
+  - key: map.node.nest.desc
+    english: The crew's safe anchorage. There is nothing worth salvaging here.
+    spanish: "El anclaje seguro de la tripulaci\xF3n. No hay nada que saquear aqu\xED."
+  - key: map.node.ashfall.name
+    english: Ashfall
+    spanish: Ceniza
+  - key: map.node.ashfall.desc
+    english: A buried town under gray ash. Tools and scrap in equal measure.
+    spanish: Un pueblo enterrado bajo ceniza gris. Herramientas y chatarra a partes
+      iguales.
+  - key: map.node.greenhouse.name
+    english: Greenhouse
+    spanish: Invernadero
+  - key: map.node.greenhouse.desc
+    english: Cracked glass and dead vines, but the seed vault might still hold.
+    spanish: "Cristales rotos y enredaderas muertas, pero la c\xE1mara de semillas
+      podr\xEDa guardar algo."
+  - key: map.node.narrows.name
+    english: The Narrows
+    spanish: El Estrecho
+  - key: map.node.narrows.desc
+    english: A canyon choked with wrecked convoy trucks.
+    spanish: "Un ca\xF1\xF3n atascado de camiones de convoy destrozados."
+  - key: map.node.scrapyard.name
+    english: Scrapyard
+    spanish: El Desguace
+  - key: map.node.scrapyard.desc
+    english: A mountain of rusted machinery and stripped hulls.
+    spanish: "Una monta\xF1a de maquinaria oxidada y cascos desguazados."
+  - key: map.node.deadlake.name
+    english: Dead Lake
+    spanish: Lago Muerto
+  - key: map.node.deadlake.desc
+    english: A dry lakebed dotted with sunken boats and old camps.
+    spanish: Un lecho seco salpicado de barcas hundidas y campamentos viejos.
+  - key: event.loot_clinic.title
+    english: The Ruined Clinic
+    spanish: "La cl\xEDnica en ruinas"
+  - key: event.loot_clinic.desc
+    english: Dust and shattered glass. A few sealed cabinets might still hold something
+      useful.
+    spanish: "Polvo y cristales rotos. Puede que algunas vitrinas selladas guarden
+      algo \xFAtil."
+  - key: event.loot_clinic.opt1.label
+    english: Search the cabinets
+    spanish: Registrar las vitrinas
+  - key: event.loot_clinic.opt1.trait
+    english: "{0} pries the cabinets open without breaking the seals. Bandages and
+      pills \u2014 and a little food."
+    spanish: '{0} abre las vitrinas sin romper los sellos. Vendas, pastillas... y
+      algo de comida.'
+  - key: event.loot_clinic.opt1.default
+    english: The cabinets crumble at the touch. A few supplies survive.
+    spanish: Las vitrinas se deshacen al tocarlas. Sobreviven unos pocos suministros.
+  - key: event.loot_clinic.opt2.label
+    english: Smash and grab
+    spanish: Romper y coger
+  - key: event.loot_clinic.opt2.trait
+    english: '{0} kicks the cabinets apart and grabs everything in reach. Glass cuts
+      deep, but the haul is good.'
+    spanish: "{0} derriba las vitrinas a patadas y agarra todo lo que alcanza. El
+      cristal corta, pero el bot\xEDn es bueno."
+  - key: event.loot_clinic.opt2.default
+    english: The noise draws attention. The party grabs what it can and runs.
+    spanish: "El ruido llama la atenci\xF3n. La partida coge lo que puede y corre."
+  - key: event.loot_clinic.opt3.label
+    english: Leave it
+    spanish: Dejarlo
+  - key: event.loot_clinic.opt3.default
+    english: The clinic is too quiet. The party backs out.
+    spanish: "La cl\xEDnica est\xE1 demasiado silenciosa. La partida retrocede."
+  - key: event.loot_generator.title
+    english: The Dead Generator
+    spanish: El generador muerto
+  - key: event.loot_generator.desc
+    english: A hulking generator sits half-buried in ash. Its copper guts are still
+      intact.
+    spanish: "Un generador enorme est\xE1 semienterrado en ceniza. Sus tripas de
+      cobre siguen intactas."
+  - key: event.loot_generator.opt1.label
+    english: Strip the copper
+    spanish: Extraer el cobre
+  - key: event.loot_generator.opt1.trait
+    english: '{0} knows exactly where to cut. The copper comes free in clean coils.'
+    spanish: "{0} sabe exactamente d\xF3nde cortar. El cobre sale en bobinas limpias."
+  - key: event.loot_generator.opt1.default
+    english: The party hacks at the casing until their arms ache.
+    spanish: La partida golpea la carcasa hasta que le duelen los brazos.
+  - key: event.loot_generator.opt2.label
+    english: Drain the fuel lines
+    spanish: "Vaciar las l\xEDneas de combustible"
+  - key: event.loot_generator.opt2.trait
+    english: '{0} wrenches the lines open and fills every can they brought.'
+    spanish: "{0} abre las l\xEDneas a la fuerza y llena todas las latas que trajeron."
+  - key: event.loot_generator.opt2.default
+    english: The lines are dry and the cans stay empty.
+    spanish: "Las l\xEDneas est\xE1n secas y las latas se quedan vac\xEDas."
+  - key: event.loot_generator.opt3.label
+    english: Mark it and move on
+    spanish: Marcarlo y seguir
+  - key: event.loot_generator.opt3.default
+    english: The generator stays where it fell.
+    spanish: "El generador se queda donde cay\xF3."
+  - key: event.loot_survivor.title
+    english: Someone in the Rubble
+    spanish: Alguien entre los escombros
+  - key: event.loot_survivor.desc
+    english: A weak voice calls from under a collapsed wall. They are pinned, not
+      dead.
+    spanish: "Una voz d\xE9bil llama bajo una pared derrumbada. Est\xE1n atrapados,
+      no muertos."
+  - key: event.loot_survivor.opt1.label
+    english: Dig them out
+    spanish: "Sacarlos de ah\xED"
+  - key: event.loot_survivor.opt1.trait
+    english: '{0} lifts the slab and pulls the survivor free. They have a bad leg,
+      but they can walk.'
+    spanish: '{0} levanta la losa y saca al superviviente. Tiene una pierna mala,
+      pero puede caminar.'
+  - key: event.loot_survivor.opt1.default
+    english: The party digs with bare hands. The survivor is free, but it takes a
+      toll.
+    spanish: La partida cava con las manos desnudas. El superviviente queda libre,
+      pero les pasa factura.
+  - key: event.loot_survivor.opt2.label
+    english: Pass supplies through the gap
+    spanish: Pasar suministros por el hueco
+  - key: event.loot_survivor.opt2.trait
+    english: '{0} kneels by the gap and talks to them while passing water. The voice
+      grows steadier.'
+    spanish: "{0} se arrodilla junto al hueco y les habla mientras les pasa agua.
+      La voz se vuelve m\xE1s firme."
+  - key: event.loot_survivor.opt2.default
+    english: The party leaves a canteen and moves on. The voice follows them.
+    spanish: La partida deja una cantimplora y sigue. La voz los persigue.
+  - key: event.loot_survivor.opt3.label
+    english: Leave
+    spanish: Marcharse
+  - key: event.loot_survivor.opt3.default
+    english: The rubble settles behind them.
+    spanish: Los escombros se asientan a sus espaldas.
+  - key: event.loot_collapse.title
+    english: The Floor Gives Way
+    spanish: El suelo cede
+  - key: event.loot_collapse.desc
+    english: The floor of the old warehouse groans. Half the party is already inside.
+    spanish: "El suelo del viejo almac\xE9n cruje. Media partida ya est\xE1 dentro."
+  - key: event.loot_collapse.opt1.label
+    english: Pull them out
+    spanish: Sacarlos
+  - key: event.loot_collapse.opt1.trait
+    english: '{0} hauls two of them back through the gap before the floor drops.'
+    spanish: '{0} saca a dos por el hueco antes de que el suelo caiga.'
+  - key: event.loot_collapse.opt1.default
+    english: The party drags everyone out, but not before the floor takes its due.
+    spanish: La partida los saca a todos, pero el suelo se cobra su parte.
+  - key: event.loot_collapse.opt2.label
+    english: Cut the packs loose
+    spanish: Soltar las mochilas
+  - key: event.loot_collapse.opt2.trait
+    english: '{0} cuts the straps and shoves them toward the door. The packs fall
+      with the floor.'
+    spanish: '{0} corta las correas y los empuja hacia la puerta. Las mochilas caen
+      con el suelo.'
+  - key: event.loot_collapse.opt2.default
+    english: The packs go down with the floor. The party escapes empty-handed.
+    spanish: "Las mochilas caen con el suelo. La partida escapa con las manos vac\xEDas."
+  - key: event.loot_collapse.opt3.label
+    english: Freeze
+    spanish: Quedarse quietos
+  - key: event.loot_collapse.opt3.default
+    english: The floor holds, barely. Everyone backs out slowly.
+    spanish: El suelo aguanta, apenas. Todos retroceden despacio.
+  - key: event.loot_dogs.title
+    english: Wild Dogs
+    spanish: Perros salvajes
+  - key: event.loot_dogs.desc
+    english: A pack of thin dogs circles the salvage. They are hungry, not stupid.
+    spanish: "Una jaur\xEDa de perros flacos rodea el bot\xEDn. Tienen hambre, no
+      son tontos."
+  - key: event.loot_dogs.opt1.label
+    english: Fight them off
+    spanish: Ahuyentarlos
+  - key: event.loot_dogs.opt1.trait
+    english: '{0} charges the pack with a pipe. The dogs scatter, leaving their den.'
+    spanish: "{0} carga contra la jaur\xEDa con un tubo. Los perros se dispersan
+      y abandonan su guarida."
+  - key: event.loot_dogs.opt1.default
+    english: The party fights them off with sticks. It is ugly and close.
+    spanish: La partida los ahuyenta con palos. Es feo y demasiado cerca.
+  - key: event.loot_dogs.opt2.label
+    english: Throw them food
+    spanish: Lanzarles comida
+  - key: event.loot_dogs.opt2.trait
+    english: '{0} tosses a ration wide and calm. The pack follows it, not the party.'
+    spanish: "{0} lanza una raci\xF3n lejos y con calma. La jaur\xEDa la sigue a
+      ella, no a la partida."
+  - key: event.loot_dogs.opt2.default
+    english: The dogs take the ration and keep circling. The party retreats.
+    spanish: "Los perros se llevan la raci\xF3n y siguen rondando. La partida se
+      retira."
+  - key: event.loot_dogs.opt3.label
+    english: Back away
+    spanish: Retroceder
+  - key: event.loot_dogs.opt3.default
+    english: The party leaves the salvage to the dogs.
+    spanish: "La partida deja el bot\xEDn a los perros."
+  - key: event.danger_raiders.title
+    english: Scavengers on the Ridge
+    spanish: "Carro\xF1eros en la cresta"
+  - key: event.danger_raiders.desc
+    english: Figures with rifles are working their way down the slope toward the
+      airship. They have seen you.
+    spanish: Figuras con rifles bajan por la ladera hacia el dirigible. Os han visto.
+  - key: event.danger_raiders.opt1.label
+    english: Stand your ground
+    spanish: "Mantener la posici\xF3n"
+  - key: event.danger_raiders.opt1.trait
+    english: '{0} organizes the defense and holds the ramp. A few shots, no casualties.'
+    spanish: '{0} organiza la defensa y aguanta la rampa. Unos disparos, sin bajas.'
+  - key: event.danger_raiders.opt1.default
+    english: The crew fires wildly and drives them off. The hull pays for it.
+    spanish: "La tripulaci\xF3n dispara sin orden y los ahuyenta. El casco lo paga."
+  - key: event.danger_raiders.opt2.label
+    english: Pay them off
+    spanish: Pagarles
+  - key: event.danger_raiders.opt2.trait
+    english: '{0} counts out a bribe and haggles them down. They leave.'
+    spanish: '{0} cuenta un soborno y regatea hasta bajarlo. Se marchan.'
+  - key: event.danger_raiders.opt2.default
+    english: The scavengers take the offering and keep walking. It costs more than
+      it should.
+    spanish: "Los carro\xF1eros toman la ofrenda y siguen su camino. Cuesta m\xE1s
+      de lo que deber\xEDa."
+  - key: event.danger_raiders.opt3.label
+    english: Hide and wait
+    spanish: Esconderse y esperar
+  - key: event.danger_raiders.opt3.trait
+    english: '{0} kills the lights and keeps everyone still. The raiders pass.'
+    spanish: "{0} apaga las luces y mantiene a todos quietos. Los carro\xF1eros pasan
+      de largo."
+  - key: event.danger_raiders.opt3.default
+    english: The crew hides in the hold for hours. The raiders take a crate.
+    spanish: "La tripulaci\xF3n se esconde en la bodega durante horas. Los carro\xF1eros
+      se llevan una caja."
+  - key: event.danger_storm.title
+    english: A Storm Wall
+    spanish: Un muro de tormenta
+  - key: event.danger_storm.desc
+    english: The horizon turns black and starts to move. A storm wall is coming across
+      the flats.
+    spanish: El horizonte se vuelve negro y empieza a moverse. Un muro de tormenta
+      cruza la llanura.
+  - key: event.danger_storm.opt1.label
+    english: Climb through it
+    spanish: "Ascender a trav\xE9s"
+  - key: event.danger_storm.opt1.trait
+    english: '{0} reads the wall and finds the thin edge. The ship climbs through.'
+    spanish: "{0} lee el muro y encuentra su borde d\xE9bil. La nave asciende a trav\xE9s."
+  - key: event.danger_storm.opt1.default
+    english: The ship climbs blind and takes the full blow.
+    spanish: La nave asciende a ciegas y recibe el golpe completo.
+  - key: event.danger_storm.opt2.label
+    english: Anchor down and brace
+    spanish: Anclar y asegurar
+  - key: event.danger_storm.opt2.trait
+    english: '{0} lashes the hull to the ground and seals the vents. The ship shakes
+      but holds.'
+    spanish: '{0} ata el casco al suelo y sella las ventilaciones. La nave tiembla
+      pero aguanta.'
+  - key: event.danger_storm.opt2.default
+    english: The anchors tear loose and the hull screams.
+    spanish: Los anclajes se sueltan y el casco grita.
+  - key: event.danger_storm.opt3.label
+    english: Dump ballast
+    spanish: Soltar lastre
+  - key: event.danger_storm.opt3.default
+    english: The crew dumps cargo to keep the ship steady.
+    spanish: "La tripulaci\xF3n suelta carga para mantener la nave estable."
+  - key: event.danger_sandstorm.title
+    english: Ash Storm
+    spanish: Tormenta de ceniza
+  - key: event.danger_sandstorm.desc
+    english: The wind rises and the air turns gray. Ash gets into everything.
+    spanish: El viento arrecia y el aire se vuelve gris. La ceniza se mete en todo.
+  - key: event.danger_sandstorm.opt1.label
+    english: Seal the ship
+    spanish: Sellar la nave
+  - key: event.danger_sandstorm.opt1.trait
+    english: '{0} patches the vents and seals the deck. The crew breathes easy.'
+    spanish: "{0} parchea las ventilaciones y sella la cubierta. La tripulaci\xF3n
+      respira tranquila."
+  - key: event.danger_sandstorm.opt1.default
+    english: The crew stuffs rags into the gaps. It is not enough.
+    spanish: "La tripulaci\xF3n mete trapos en las grietas. No es suficiente."
+  - key: event.danger_sandstorm.opt2.label
+    english: Wait it out
+    spanish: Esperar a que pase
+  - key: event.danger_sandstorm.opt2.trait
+    english: '{0} keeps the crew busy with stories while the storm passes. Spirits
+      hold.'
+    spanish: "{0} mantiene a la tripulaci\xF3n entretenida con historias mientras
+      pasa la tormenta. El \xE1nimo aguanta."
+  - key: event.danger_sandstorm.opt2.default
+    english: The storm lasts longer than anyone expected. The crew sits in silence.
+    spanish: "La tormenta dura m\xE1s de lo esperado. La tripulaci\xF3n se sienta
+      en silencio."
+  - key: event.danger_sandstorm.opt3.label
+    english: Move deeper into the wreck
+    spanish: Adentrarse en los restos
+  - key: event.danger_sandstorm.opt3.trait
+    english: '{0} leads the crew into a sheltered trench. The ship waits alone.'
+    spanish: "{0} gu\xEDa a la tripulaci\xF3n a una trinchera resguardada. La nave
+      espera sola."
+  - key: event.danger_sandstorm.opt3.default
+    english: The party gets lost in the ash and comes back exhausted.
+    spanish: La partida se pierde en la ceniza y vuelve agotada.
+  - key: event.effect.party
+    english: Loot party {0} {1}
+    spanish: 'Partida: {0} {1}'
+  - key: loot.result
+    english: "Loot: {0} food \xB7 {1} material"
+    spanish: "Bot\xEDn: {0} comida \xB7 {1} material"
+  - key: loot.result_lost
+    english: The salvage never made it back.
+    spanish: "El bot\xEDn nunca regres\xF3."
+  - key: log.travel_start
+    english: The airship sets sail for {0}. {1} turns.
+    spanish: El dirigible zarpa hacia {0}. {1} turnos.
+  - key: log.travel_progress
+    english: "Under way to {0} \xB7 {1} turns left."
+    spanish: "En camino a {0} \xB7 quedan {1} turnos."
+  - key: log.arrived
+    english: Arrived at {0}. The airship lands.
+    spanish: Llegada a {0}. El dirigible aterriza.
+  - key: log.takeoff
+    english: The airship lifts off from {0}.
+    spanish: El dirigible despega de {0}.
+  - key: log.travel_invalid
+    english: Invalid destination.
+    spanish: "Destino inv\xE1lido."
+  - key: log.already_sailing
+    english: The airship is already under way.
+    spanish: "El dirigible ya est\xE1 en camino."
+  - key: log.takeoff_first
+    english: Take off before setting sail.
+    spanish: Despega antes de zarpar.
+  - key: log.no_current
+    english: No active current to {0}.
+    spanish: No hay corriente activa hacia {0}.
+  - key: log.not_landed
+    english: The airship is not on the ground.
+    spanish: "El dirigible no est\xE1 en tierra."
+  - key: log.loot_unavailable
+    english: There is nothing to loot here right now.
+    spanish: "Ahora mismo no hay nada que saquear aqu\xED."
+  - key: log.loot_start
+    english: The looting party goes down at {0} ({1} crew).
+    spanish: La partida de saqueo baja en {0} ({1} tripulantes).
+  - key: log.loot_base
+    english: Recovered {0} food and {1} material.
+    spanish: Se recuperaron {0} de comida y {1} de material.
+  - key: log.loot_lost
+    english: The looting party is lost. The salvage from {0} is abandoned.
+    spanish: "La partida de saqueo se ha perdido. El bot\xEDn de {0} queda abandonado."
+  - key: log.node_depleted
+    english: '{0} is picked clean.'
+    spanish: A {0} no le queda nada.
+  - key: log.node_replenished
+    english: New salvage has appeared at {0}.
+    spanish: "Ha aparecido nuevo bot\xEDn en {0}."
+  - key: log.landed_danger
+    english: Danger while the ship is on the ground!
+    spanish: "\xA1Peligro con la nave en tierra!"
+  - key: assignment.expedition
+    english: EXPEDITION ({0} turns)
+    spanish: "EXPEDICI\xD3N ({0} turnos)"
+  - key: log.loot_dispatched
+    english: Party sent to {0} ({1} crew, returns in {2} turns).
+    spanish: Partida enviada a {0} ({1} tripulantes, regreso en {2} turnos).
+  - key: log.expedition_progress
+    english: The party is still scavenging {0} ({1} turns left).
+    spanish: "La expedici\xF3n contin\xFAa explorando {0} ({1} turnos restantes)."
+  - key: log.expedition_returned
+    english: The scavenging party has returned safely from {0}!
+    spanish: "\xA1La partida de saqueo ha regresado con vida de {0}!"
+  - key: log.cannot_leave_expedition
+    english: Cannot set sail while a party is on the ground.
+    spanish: "No puedes zarpar mientras tengas una expedici\xF3n en tierra."
+  - key: log.cannot_takeoff_expedition
+    english: 'Cannot take off: party is still scavenging ({0} turns left).'
+    spanish: "No puedes despegar con una expedici\xF3n en tierra ({0} turnos restantes)."
+  - key: log.wind_shift
+    english: 'WIND SHIFT! Currents have changed: {0}.'
+    spanish: "\xA1CAMBIO DE VIENTO! Las corrientes han cambiado: {0}."
+  - key: log.wind_favorable
+    english: tailwind
+    spanish: viento a favor
+  - key: log.wind_unfavorable
+    english: crosswind
+    spanish: viento cruzado
+  - key: log.travel_start_detail
+    english: Heading to {0} ({1} turns, {2}).
+    spanish: Rumbo a {0} ({1} turnos, {2}).
+  - key: ui.wind_shift.title
+    english: WIND SHIFT
+    spanish: CAMBIO DE VIENTO
+  - key: ui.wind_shift.eyebrow
+    english: ATMOSPHERIC SHIFT
+    spanish: "EVENTO CLIM\xC1TICO"
+  - key: ui.wind_shift.close
+    english: CONTINUE FLIGHT
+    spanish: CONTINUAR VUELO
+  - key: biome.hub.name
+    english: Central Town
+    spanish: Pueblo Central
+  - key: biome.hub.desc
+    english: Safe crew shelter. No salvage left, ideal for anchoring.
+    spanish: "El refugio seguro de la tripulaci\xF3n. Sin bot\xEDn restante, ideal
+      para fondear."
+  - key: biome.forest.name
+    english: Forest
+    spanish: Bosque
+  - key: biome.forest.desc
+    english: Resilient timber trees and small game. Balanced basic resources.
+    spanish: "\xC1rboles de madera resistente y fauna menor. Recursos b\xE1sicos
+      equilibrados."
+  - key: biome.dense_forest.name
+    english: Dense Forest
+    spanish: Bosque Denso
+  - key: biome.dense_forest.desc
+    english: Wild vegetation and thick fog. Abundant forage, higher danger.
+    spanish: "Vegetaci\xF3n salvaje y densa niebla. Abundante alimento silvestre
+      pero riesgo elevado."
+  - key: biome.ruined_city.name
+    english: Ruined City
+    spanish: Ciudad Abandonada
+  - key: biome.ruined_city.desc
+    english: Crumbling skyscrapers and collapsed highways. Rich in scrap and materials.
+    spanish: Rascacielos derruidos y autopistas colapsadas. El mayor yacimiento de
+      materiales y chatarra.
+  - key: biome.small_town.name
+    english: Small Town
+    spanish: "Pueblo Peque\xF1o"
+  - key: biome.small_town.desc
+    english: Low houses buried in dust. May hold provisions and survivors.
+    spanish: Casas bajas enterradas en polvo. Puede haber provisiones y supervivientes.
+  - key: biome.nomad_settlement.name
+    english: Nomad Settlement
+    spanish: "Asentamiento N\xF3mada"
+  - key: biome.nomad_settlement.desc
+    english: Makeshift tents and convoys. Great place for bartering and recruitment.
+    spanish: Tiendas y convoyes improvisados. Gran lugar para trueques y reclutamiento.
+  - key: biome.desert.name
+    english: Desert
+    spanish: Desierto
+  - key: biome.desert.desc
+    english: Endless scorched dunes whipped by sandstorms. Fallen airship wreckage.
+    spanish: "Dunas eternas azotadas por tormentas de arena. Restos de naves ca\xEDdas."
+  - key: biome.ocean.name
+    english: Ocean
+    spanish: "Oc\xE9ano"
+  - key: biome.ocean.desc
+    english: Deep inhospitable waters. Fast currents but no land salvage.
+    spanish: "Aguas profundas e inh\xF3spitas. Corrientes de viento muy r\xE1pidas
+      pero sin bot\xEDn terrestre."
+  - key: biome.farm.name
+    english: Farm
+    spanish: Granja
+  - key: biome.farm.desc
+    english: Old silos and dry fields still holding grain and seeds.
+    spanish: "Antiguos silos y campos secos que a\xFAn conservan semillas y grano
+      conservado."
+  - key: biome.theme_park.name
+    english: Theme Park
+    spanish: Parque de Atracciones
+  - key: biome.theme_park.desc
+    english: Rusted rides and collapsed Ferris wheels. Surreal mood stirring nostalgia.
+    spanish: Atracciones oxidadas y norias colapsadas. Un lugar surrealista que despierta
+      nostalgia.
+  - key: biome.church.name
+    english: Abandoned Church
+    spanish: Iglesia Abandonada
+  - key: biome.church.desc
+    english: Ruined sanctuary with broken stained glass. Solemn atmosphere that eases
+      trauma.
+    spanish: "Templo en ruinas con vidrieras rotas. Atm\xF3sfera solemne que disipa
+      el trauma."
+  - key: map.node.pueblo_central.name
+    english: Central Town
+    spanish: Pueblo Central
+  - key: map.node.pueblo_central.desc
+    english: Starting point of the airship. No salvage left.
+    spanish: "Punto de partida de la nave. Sin bot\xEDn."
+  - key: map.node.granja_norte.name
+    english: Valley Farms
+    spanish: Granjas del Valle
+  - key: map.node.granja_norte.desc
+    english: Old grain silos beneath the northern winds.
+    spanish: Antiguos silos de grano bajo el viento norte.
+  - key: map.node.ciudad_alta.name
+    english: High Metropolis
+    spanish: "Metr\xF3polis Alta"
+  - key: map.node.ciudad_alta.desc
+    english: Cloud-shrouded skyscrapers packed with structural steel.
+    spanish: Rascacielos cubiertos de nubes repletos de acero.
+  - key: map.node.iglesia_cumbres.name
+    english: Peak Chapel
+    spanish: Capilla de las Alturas
+  - key: map.node.iglesia_cumbres.desc
+    english: Solitary monastery nestled among the rocky crags.
+    spanish: Monasterio solitario entre las rocas.
+  - key: map.node.desierto_sur.name
+    english: Red Dunes
+    spanish: Dunas Rojas
+  - key: map.node.desierto_sur.desc
+    english: Seas of scorched sand whipped by dry squalls.
+    spanish: Mares de arena calcinada.
+  - key: map.node.oceano_vacio.name
+    english: Silent Gulf
+    spanish: Golfo Silencioso
+  - key: map.node.oceano_vacio.desc
+    english: Dark waters churned by tempestuous air currents.
+    spanish: Aguas oscuras con corrientes tempestuosas.
+  - key: map.node.parque_olvidado.name
+    english: Forgotten Park
+    spanish: Parque del Olvido
+  - key: map.node.parque_olvidado.desc
+    english: Abandoned Ferris wheel and bleached carousels.
+    spanish: Noria abandonada y carruseles descoloridos.
+  - key: map.node.bosque_alto_o.name
+    english: Pine Forest
+    spanish: Bosque de Pinos
+  - key: map.node.bosque_alto_o.desc
+    english: Cold pinewoods lashed by prevailing winds.
+    spanish: "Pinares fr\xEDos azotados por el viento."
+  - key: map.node.asentamiento_o.name
+    english: Free Camp
+    spanish: Campamento Libre
+  - key: map.node.asentamiento_o.desc
+    english: Traders and nomads of the western plains.
+    spanish: "Comerciantes y n\xF3madas del oeste."
+  - key: map.node.bosque_denso_o.name
+    english: Umbral Jungle
+    spanish: "Selva Umbr\xEDa"
+  - key: map.node.bosque_denso_o.desc
+    english: Dense undergrowth bursting with wild berries and game.
+    spanish: Espesura densa llena de bayas y caza.
+  - key: map.node.ciudad_baja_o.name
+    english: West Industrial District
+    spanish: Distrito Industrial Oeste
+  - key: map.node.ciudad_baja_o.desc
+    english: Abandoned metal foundries and rusting factories.
+    spanish: Fundiciones de metal abandonadas.
+  - key: map.node.pueblo_viejo_o.name
+    english: Ford Village
+    spanish: Poblado del Vado
+  - key: map.node.pueblo_viejo_o.desc
+    english: Rural village with sturdy stone homesteads.
+    spanish: Aldea rural con casas de piedra.
+  - key: map.node.desierto_borde_o.name
+    english: Cracked Lands
+    spanish: Tierras Agrietadas
+  - key: map.node.desierto_borde_o.desc
+    english: Barren earth strewn with sun-bleached bones and scrap.
+    spanish: Tierra yerma salpicada de huesos y chatarra.
+  - key: map.node.granja_este.name
+    english: Golden Fields
+    spanish: Campos Dorados
+  - key: map.node.granja_este.desc
+    english: Dry orchards preserving resilient edible roots.
+    spanish: "Huertos secos con ra\xEDces comestibles."
+  - key: map.node.pueblo_este.name
+    english: Cliffside Village
+    spanish: Aldea del Risco
+  - key: map.node.pueblo_este.desc
+    english: A peaceful community of friendly survivors.
+    spanish: Comunidad de supervivientes amistosos.
+  - key: map.node.bosque_este.name
+    english: Misty Grove
+    spanish: Arboleda Brumosa
+  - key: map.node.bosque_este.desc
+    english: Thick woodland crisscrossed by ancient trails.
+    spanish: Bosque espeso con senderos marcados.
+  - key: map.node.asentamiento_este.name
+    english: Eastern Caravan
+    spanish: Caravana Oriental
+  - key: map.node.asentamiento_este.desc
+    english: Bustling trade outpost dealing in cloth and salvaged metal.
+    spanish: Puesto comercial de chatarra y telas.
+  - key: map.node.bosque_denso_este.name
+    english: Wild Frontier
+    spanish: Frontera Salvaje
+  - key: map.node.bosque_denso_este.desc
+    english: Impenetrable brush concealing long-lost secrets.
+    spanish: Maleza impenetrable y secretos olvidados.
+  - key: map.node.playa_este.name
+    english: Shattered Coast
+    spanish: Costa Quebrada
+  - key: map.node.playa_este.desc
+    english: Jagged cliffs beaten by relentless sea spray and updrafts.
+    spanish: Acantilados afilados batidos por la bruma marina.
+  - key: wind.pattern.north_gale.name
+    english: 'Pattern I: North Gale'
+    spanish: "Patr\xF3n I: Galerna del Norte"
+  - key: wind.pattern.north_gale.subtitle
+    english: Ascending winds driving the ship toward northern heights and ruins.
+    spanish: "Vientos ascendentes que impulsan la nave hacia las alturas y ruinas
+      norte\xF1as."
+  - key: wind.pattern.orbital_drift.name
+    english: 'Pattern II: Orbital Vortex'
+    spanish: "Patr\xF3n II: Torbellino Orbital"
+  - key: wind.pattern.orbital_drift.subtitle
+    english: A massive vortex sweeping the ship across lateral outposts.
+    spanish: "Un gran v\xF3rtice circundante que arrastra la nave a trav\xE9s de
+      los puestos laterales."
+  - key: wind.pattern.south_tempest.name
+    english: 'Pattern III: South Tempest'
+    spanish: "Patr\xF3n III: Temporal del Sur"
+  - key: wind.pattern.south_tempest.subtitle
+    english: Fierce gusts toward the open sea and southern dunes.
+    spanish: "R\xE1fagas intensas hacia el mar abierto y las dunas meridionales."
+  - key: wind.pattern.vertical_fountain.name
+    english: 'Pattern IV: Symmetric Convection'
+    spanish: "Patr\xF3n IV: Convecci\xF3n Sim\xE9trica"
+  - key: wind.pattern.vertical_fountain.subtitle
+    english: Thermal front splitting currents between zenith and nadir.
+    spanish: "Frente t\xE9rmico que bifurca las corrientes entre el cenit y el nadir
+      de la regi\xF3n."
+  - key: ui.map.turn
+    english: turn
+    spanish: turno
+  - key: ui.map.turns
+    english: turns
+    spanish: turnos
+  - key: wind.favorable
+    english: Favorable wind
+    spanish: Viento favorable
+  - key: wind.unfavorable
+    english: Unfavorable wind
+    spanish: Viento desfavorable
+  - key: ui.map.tooltip.loot
+    english: "Salvage: {0}/{1} charges (+{2} food, +{3} mat.) \xB7 {4}t expedition"
+    spanish: "Bot\xEDn: {0}/{1} cargas (+{2} com., +{3} mat.) \xB7 {4}t de expedici\xF3n"
+  - key: ui.map.tooltip.no_loot
+    english: "Shelter Zone \xB7 No salvageable loot"
+    spanish: "Zona de Refugio \xB7 Sin bot\xEDn de saqueo"
+  - key: ui.map.tooltip.here_landed
+    english: "\U0001F4CD Your ship is here (Landed)"
+    spanish: "\U0001F4CD Tu nave est\xE1 aqu\xED (Aterrizada)"
+  - key: ui.map.tooltip.here_anchored
+    english: "\U0001F4CD Your ship is here (Anchored)"
+    spanish: "\U0001F4CD Tu nave est\xE1 aqu\xED (Anclada)"
+  - key: ui.map.tooltip.in_flight
+    english: "\u2708 In flight to {0} ({1}t left)"
+    spanish: "\u2708 En vuelo hacia {0} ({1}t restantes)"
+  - key: ui.map.tooltip.route
+    english: "\u2708 Accessible route: {0} {1} ({2})"
+    spanish: "\u2708 Rumbo accesible: {0} {1} ({2})"
+  - key: ui.map.tooltip.no_current
+    english: "\u2716 No direct current (wait for wind shift)"
+    spanish: "\u2716 Sin corriente directa (espera cambio de vientos)"
+  - key: ui.map.expedition_active
+    english: Expedition in progress ({0} turns left).
+    spanish: "Expedici\xF3n en curso ({0} turnos restantes)."
+  - key: ui.map.status.expedition
+    english: "{0} \xB7 EXPEDITION ({1} turns left)"
+    spanish: "{0} \xB7 EXPEDICI\xD3N ({1} turnos restantes)"
+  - key: ui.button.expedition
+    english: "EXPEDITION \xB7 {0}"
+    spanish: "EXPEDICI\xD3N \xB7 {0}"
+  - key: custom.prompt.title
+    english: NEW CREW MEMBER
+    spanish: NUEVO TRIPULANTE
+  - key: custom.prompt.subtitle
+    english: '{0} has joined the crew. Would you like to customize their appearance,
+      name, and style?'
+    spanish: "\xA1{0} se ha unido a la nave! \xBFDeseas personalizar su nombre y
+      apariencia?"
+  - key: custom.prompt.skip
+    english: KEEP APPEARANCE
+    spanish: MANTENER ASPECTO
+  - key: custom.prompt.edit
+    english: CUSTOMIZE
+    spanish: PERSONALIZAR
+  - key: custom.editor.title
+    english: CUSTOMIZE CREW MEMBER
+    spanish: PERSONALIZAR TRIPULANTE
+  - key: custom.editor.save
+    english: SAVE CREW MEMBER
+    spanish: GUARDAR TRIPULANTE
+  - key: custom.editor.cancel
+    english: CANCEL
+    spanish: CANCELAR
+  - key: custom.editor.random_all
+    english: RANDOMIZE ALL
+    spanish: ALEATORIO COMPLETO
+  - key: custom.editor.random_name
+    english: RANDOM NAME
+    spanish: GENERAR NOMBRE
+  - key: custom.editor.reset
+    english: RESET
+    spanish: RESTABLECER
+  - key: custom.editor.identity
+    english: IDENTITY
+    spanish: IDENTIDAD
+  - key: custom.editor.firstname
+    english: 'First Name:'
+    spanish: 'Nombre:'
+  - key: custom.editor.surname
+    english: 'Surname:'
+    spanish: 'Apellido:'
+  - key: custom.editor.body_section
+    english: PHYSIQUE & SKIN
+    spanish: "FISIONOM\xCDA Y PIEL"
+  - key: custom.editor.body_type
+    english: 'Body Type:'
+    spanish: 'Tipo de Cuerpo:'
+  - key: custom.editor.skin_tone
+    english: 'Skin Tone:'
+    spanish: 'Tono de Piel:'
+  - key: custom.editor.hair_section
+    english: HAIR & FACIAL HAIR
+    spanish: CABELLO Y VELLO FACIAL
+  - key: custom.editor.hair_style
+    english: 'Hairstyle:'
+    spanish: 'Estilo de Pelo:'
+  - key: custom.editor.hair_color
+    english: 'Hair Color:'
+    spanish: 'Color de Pelo:'
+  - key: custom.editor.facial_hair
+    english: 'Facial Hair:'
+    spanish: 'Barba / Vello:'
+  - key: custom.editor.face_section
+    english: FACE & ACCESSORIES
+    spanish: ROSTRO Y ACCESORIOS
+  - key: custom.editor.face_detail
+    english: 'Facial Detail:'
+    spanish: 'Detalle Facial:'
+  - key: custom.editor.outfit_section
+    english: OUTFIT & CLOTHING
+    spanish: ATUENDO Y VESTIMENTA
+  - key: custom.editor.outfit
+    english: 'Outfit / Clothes:'
+    spanish: 'Ropa / Uniforme:'
+  - key: custom.editor.cloth_primary
+    english: 'Primary Color:'
+    spanish: 'Color Principal:'
+  - key: custom.editor.cloth_secondary
+    english: 'Secondary Color:'
+    spanish: 'Color Secundario:'
+  - key: custom.body.standard
+    english: Standard
+    spanish: "Est\xE1ndar"
+  - key: custom.body.slender
+    english: Slender
+    spanish: Delgado
+  - key: custom.body.muscular
+    english: Athletic
+    spanish: "Atl\xE9tico"
+  - key: custom.body.heavy
+    english: Heavy
+    spanish: Robusto
+  - key: custom.hair.bald
+    english: Bald
+    spanish: Calvo
+  - key: custom.hair.short
+    english: Short Crop
+    spanish: Corto
+  - key: custom.hair.messy
+    english: Messy Tufts
+    spanish: Despeinado
+  - key: custom.hair.ponytail
+    english: Ponytail
+    spanish: Coleta
+  - key: custom.hair.shaved
+    english: Undercut
+    spanish: Rapado Lateral
+  - key: custom.hair.braids
+    english: Warrior Braids
+    spanish: Trenzas
+  - key: custom.hair.long
+    english: Wild Mane
+    spanish: Melena Salvaje
+  - key: custom.hair.mohawk
+    english: Wasteland Mohawk
+    spanish: Cresta Mohawk
+  - key: custom.hair.topknot
+    english: High Topknot
+    spanish: "Mo\xF1o Alto"
+  - key: custom.hair.dreads
+    english: Desert Dreads
+    spanish: Rastas
+  - key: custom.facial.none
+    english: Clean Shaven
+    spanish: Sin Barba
+  - key: custom.facial.stubble
+    english: Five O'Clock Shadow
+    spanish: Barba Corta
+  - key: custom.facial.full_beard
+    english: Full Bushy Beard
+    spanish: Barba Espesa
+  - key: custom.facial.goatee
+    english: Pointed Goatee
+    spanish: Perilla
+  - key: custom.facial.mustache
+    english: Grown Mustache
+    spanish: Bigote
+  - key: custom.facial.braided
+    english: Braided Beard
+    spanish: Barba Trenzada
+  - key: custom.detail.none
+    english: Clean Face
+    spanish: Sin Detalles
+  - key: custom.detail.eyepatch
+    english: Leather Eyepatch
+    spanish: Parche de Ojo
+  - key: custom.detail.eye_scar
+    english: Eye Slash Scar
+    spanish: Cicatriz en Ojo
+  - key: custom.detail.cross_scar
+    english: Crossed Battle Scar
+    spanish: Cicatriz en Cruz
+  - key: custom.detail.goggles
+    english: Forehead Goggles
+    spanish: Gafas de Piloto
+  - key: custom.detail.war_paint
+    english: Rust War Paint
+    spanish: Pintura de Guerra
+  - key: custom.detail.dust_mask
+    english: Filter Dust Mask
+    spanish: "M\xE1scara de Polvo"
+  - key: custom.outfit.pilot
+    english: Flight Pilot Tunic
+    spanish: "T\xFAnica de Piloto"
+  - key: custom.outfit.mechanic
+    english: Mechanic Overalls
+    spanish: "Mono de Mec\xE1nico"
+  - key: custom.outfit.nomad
+    english: Nomad Wanderer Robes
+    spanish: "Ropajes N\xF3madas"
+  - key: custom.outfit.sailor
+    english: Heavy Sailor Coat
+    spanish: Capote Marinero
+  - key: custom.outfit.scrap
+    english: Riveted Scrap Armor
+    spanish: Armadura de Chatarra
+  - key: custom.outfit.wanderer
+    english: Rugged Scavenger Vest
+    spanish: Chaleco de Vagabundo
+  - key: custom.editor.token_hint
+    english: In-Ship Appearance
+    spanish: Aspecto en Nave
+  - key: embark.title
+    english: 'NEW EXPEDITION: PREPARE SHIP'
+    spanish: "NUEVA EXPEDICI\xD3N: PREPARAR NAVE"
+  - key: embark.subtitle
+    english: Customize your airship and select your starting crew before setting
+      sail.
+    spanish: "Personaliza tu nav\xEDo volador y selecciona la tripulaci\xF3n inicial
+      antes de zarpar."
+  - key: embark.ship_label
+    english: 'Airship Name:'
+    spanish: 'Nombre de la Nave:'
+  - key: embark.tab_prefix
+    english: Crew Member
+    spanish: Tripulante
+  - key: embark.traits_section
+    english: PERSONALITY TRAITS (CHOOSE UP TO 2)
+    spanish: RASGOS DE PERSONALIDAD (ELIGE HASTA 2)
+  - key: embark.traits_hint
+    english: Select initial traits for this crew member.
+    spanish: Selecciona los rasgos iniciales para este tripulante.
+  - key: embark.traits_none
+    english: No traits selected
+    spanish: Sin rasgos seleccionados
+  - key: embark.launch
+    english: "\U0001F680 SET SAIL: EMBARK"
+    spanish: "\U0001F680 ZARPAR: INICIAR EXPEDICI\xD3N"
+  - key: log.embark_success
+    english: The airship {0} sets sail into the shifting winds with its initial crew!
+    spanish: "\xA1La nave {0} zarpa hacia los vientos cambiantes con su tripulaci\xF3n
+      inicial!"
+  - key: menu.title
+    english: SHIFTING WINDS
+    spanish: SHIFTING WINDS
+  - key: menu.subtitle
+    english: EXPEDITION ACROSS THE SKIES
+    spanish: "EXPEDICI\xD3N EN LOS CIELOS"
+  - key: menu.new_game
+    english: START EXPEDITION
+    spanish: INICIAR PARTIDA
+  - key: menu.new_game_sub
+    english: Begin a new voyage across the skies
+    spanish: "Comienza una nueva traves\xEDa celeste"
+  - key: menu.continue
+    english: LOAD EXPEDITION
+    spanish: CARGAR PARTIDA
+  - key: menu.settings
+    english: SETTINGS
+    spanish: AJUSTES
+  - key: menu.settings_sub
+    english: Language, audio and preferences
+    spanish: Idioma, sonido y preferencias
+  - key: menu.quit
+    english: QUIT GAME
+    spanish: SALIR
+  - key: menu.quit_sub
+    english: Close the game
+    spanish: Cerrar el juego
+  - key: menu.no_save
+    english: NO SAVED GAME
+    spanish: SIN PARTIDA GUARDADA
+  - key: menu.save_info
+    english: "{0} \u2022 Turn {1} \u2022 {2} crew"
+    spanish: "{0} \u2022 Turno {1} \u2022 {2} tripulantes"
+  - key: menu.version
+    english: v0.9.4 Prototype
+    spanish: v0.9.4 Prototipo
+  - key: menu.tagline
+    english: Sail the skies, guide your crew, and endure the shifting currents.
+    spanish: "Surca los cielos, gu\xEDa a tu tripulaci\xF3n y sobrevive a las corrientes
+      cambiantes."
+  - key: menu.quick_lang
+    english: ES / EN
+    spanish: ES / EN
+  - key: settings.title
+    english: SETTINGS
+    spanish: AJUSTES
+  - key: settings.language
+    english: Language
+    spanish: Idioma
+  - key: settings.master_volume
+    english: Master Volume
+    spanish: Volumen Maestro
+  - key: settings.music_volume
+    english: Music Volume
+    spanish: "Volumen de M\xFAsica"
+  - key: settings.sfx_volume
+    english: Effects Volume
+    spanish: Volumen de Efectos
+  - key: settings.fullscreen
+    english: Fullscreen Mode
+    spanish: Pantalla Completa
+  - key: settings.reset_tutorials
+    english: Reset Tips & Tutorial
+    spanish: Reiniciar Consejos de Ayuda
+  - key: settings.reset_tutorials_done
+    english: Tutorial hints reset!
+    spanish: "\xA1Consejos reiniciados!"
+  - key: settings.close
+    english: BACK
+    spanish: VOLVER
+  - key: pause.title
+    english: EXPEDITION PAUSED
+    spanish: "EXPEDICI\xD3N EN PAUSA"
+  - key: pause.resume
+    english: RESUME EXPEDITION
+    spanish: "CONTINUAR EXPEDICI\xD3N"
+  - key: pause.save
+    english: SAVE EXPEDITION
+    spanish: GUARDAR PARTIDA
+  - key: pause.load
+    english: LOAD EXPEDITION
+    spanish: CARGAR PARTIDA
+  - key: pause.settings
+    english: SETTINGS
+    spanish: AJUSTES
+  - key: pause.main_menu
+    english: RETURN TO MAIN MENU
+    spanish: "MEN\xDA PRINCIPAL"
+  - key: pause.quit
+    english: QUIT TO DESKTOP
+    spanish: SALIR AL ESCRITORIO
+  - key: pause.saved_toast
+    english: Expedition saved successfully!
+    spanish: "\xA1Partida guardada con \xE9xito!"
+  - key: pause.loaded_toast
+    english: Expedition loaded successfully!
+    spanish: "\xA1Partida cargada con \xE9xito!"
+  - key: pause.return_confirm
+    english: Any unsaved changes will be lost. Return to Main Menu?
+    spanish: "\xBFVolver al men\xFA principal? Se perder\xE1 el progreso no guardado."
+  - key: ui.menu_button
+    english: MENU (ESC)
+    spanish: "MEN\xDA (ESC)"
+  - key: slots.title_manage
+    english: SAVE SLOTS
+    spanish: RANURAS DE GUARDADO
+  - key: slots.title_load
+    english: LOAD EXPEDITION
+    spanish: CARGAR PARTIDA
+  - key: slots.title_save
+    english: SAVE EXPEDITION
+    spanish: GUARDAR PARTIDA
+  - key: slots.title_new
+    english: CHOOSE SAVE SLOT
+    spanish: ELEGIR RANURA DE PARTIDA
+  - key: slots.subtitle_load
+    english: Select a slot to continue your voyage.
+    spanish: "Selecciona una ranura para continuar tu expedici\xF3n."
+  - key: slots.subtitle_save
+    english: Choose a slot to save your current progress.
+    spanish: Elige una ranura donde guardar tu progreso actual.
+  - key: slots.subtitle_new
+    english: Choose which slot to start your new voyage in.
+    spanish: "Elige en qu\xE9 ranura deseas iniciar tu nueva traves\xEDa."
+  - key: slots.active_indicator
+    english: 'Active: Slot {0}'
+    spanish: 'Ranura Activa en Juego: Ranura {0}'
+  - key: slots.slot_header
+    english: SLOT {0}
+    spanish: RANURA {0}
+  - key: slots.active_badge
+    english: ACTIVE
+    spanish: ACTIVA
+  - key: slots.empty
+    english: EMPTY SLOT
+    spanish: "RANURA VAC\xCDA"
+  - key: slots.empty_desc
+    english: No voyage saved. Ready for a new expedition.
+    spanish: "Sin expedici\xF3n guardada. Lista para una nueva traves\xEDa."
+  - key: slots.btn_load
+    english: LOAD
+    spanish: CARGAR
+  - key: slots.btn_save
+    english: SAVE HERE
+    spanish: "GUARDAR AQU\xCD"
+  - key: slots.btn_overwrite
+    english: OVERWRITE
+    spanish: SOBRESCRIBIR
+  - key: slots.btn_new
+    english: NEW VOYAGE
+    spanish: NUEVA PARTIDA
+  - key: slots.btn_delete
+    english: DELETE
+    spanish: BORRAR
+  - key: slots.close
+    english: BACK
+    spanish: VOLVER
+  - key: slots.active_prefix
+    english: 'ACTIVE SLOT: '
+    spanish: 'RANURA ACTIVA: '
+  - key: slots.autosave_toast
+    english: "Auto-saved \u2022 Slot {0}"
+    spanish: "Auto-guardado \u2022 Ranura {0}"
+  - key: slots.slot_format
+    english: 'Slot {0}: {1}'
+    spanish: 'Ranura {0}: {1}'
+  - key: slots.meta_format
+    english: "Turn {0} \u2022 {1} Crew \u2022 Integrity {2}% \u2022 {3} Food \u2022
+      {4} Mat."
+    spanish: "Turno {0} \u2022 {1} Tripulantes \u2022 Casco {2}% \u2022 {3} Comida
+      \u2022 {4} Mat."
+  - key: slots.toast_saved
+    english: Game saved to Slot {0}!
+    spanish: "\xA1Partida guardada en la Ranura {0}!"
+  - key: slots.toast_loaded
+    english: Slot {0} loaded successfully!
+    spanish: "\xA1Ranura {0} cargada con \xE9xito!"
+  - key: slots.toast_deleted
+    english: Slot {0} deleted.
+    spanish: Ranura {0} eliminada.
+  - key: slots.toast_autosave
+    english: Auto-saved to Slot {0} (Turn {1})
+    spanish: Auto-guardado en Ranura {0} (Turno {1})
+  - key: view.mode_exterior
+    english: EXTERIOR FLIGHT MODE
+    spanish: "MODO NAVEGACI\xD3N EXTERIOR"
+  - key: view.mode_xray
+    english: INTERIOR X-RAY MODE
+    spanish: MODO INTERIOR (RAYOS X)
+  - key: ui.tooltip.tag.interior
+    english: INTERIOR ROOM
+    spanish: SALA INTERIOR
+  - key: ui.tooltip.tag.deck
+    english: DECK STATION
+    spanish: "ESTACI\xD3N DE CUBIERTA"
+  - key: ui.tooltip.tag.bay
+    english: AVAILABLE BAY
+    spanish: "BAH\xCDA DISPONIBLE"
+  - key: ui.tooltip.bay_desc
+    english: Structural hull frame space ready to construct a new room with Materials.
+    spanish: "Espacio en el armaz\xF3n del casco preparado para construir una nueva
+      sala con Materiales."
+  - key: ui.tooltip.bay_effect
+    english: '{0} Materials in cargo'
+    spanish: "{0} Materiales en almac\xE9n"
+  - key: ui.tooltip.bay_crew
+    english: No room built
+    spanish: Sin sala construida
+  - key: ui.tooltip.bay_hint
+    english: Click [+ BUILD] to select a room to construct.
+    spanish: Pulsa en [+ CONSTRUIR] para elegir la sala a edificar.
+  - key: ui.tooltip.lbl_effect
+    english: 'Effect:'
+    spanish: 'Efecto:'
+  - key: ui.tooltip.lbl_crew
+    english: 'Crew:'
+    spanish: "Dotaci\xF3n:"
+  - key: ui.tooltip.crew_empty
+    english: 0/{0} (No crew assigned)
+    spanish: "0/{0} (Sin tripulaci\xF3n)"
+  - key: ui.tooltip.crew_count
+    english: '{0}/{1} ({2})'
+    spanish: '{0}/{1} ({2})'
+  - key: ui.tooltip.hint_room
+    english: Drag a crew member to assign or click to manage.
+    spanish: Arrastra un tripulante para asignar o pulsa para gestionar.
+  - key: ui.tooltip.hint_station
+    english: Drag a crew member here to assign to this deck station.
+    spanish: "Arrastra un tripulante aqu\xED para asignar a esta estaci\xF3n exterior."
+  - key: ui.tooltip.helm_effect_on
+    english: "Hull wear -{0}% \xB7 Helmsman bonus active"
+    spanish: "Desgaste del casco -{0}% \xB7 Bono Timonel activo"
+  - key: ui.tooltip.helm_effect_off
+    english: "No helmsman \xB7 Hull suffers double wear"
+    spanish: "Sin timonel \xB7 El casco sufre el doble de desgaste"
+  - key: ui.tooltip.mast_effect_full
+    english: 'Trimmed sails: -1 travel turn on long routes'
+    spanish: "Velas optimizadas: -1 turno de traves\xEDa en rutas largas"
+  - key: ui.tooltip.mast_effect_partial
+    english: "1 sailor at the rigging \xB7 Need 2 for full bonus"
+    spanish: "1 marinero en el velamen \xB7 Se necesitan 2 para bono completo"
+  - key: ui.tooltip.mast_effect_off
+    english: No sailors at the mast
+    spanish: "Sin marineros en el m\xE1stil"
+  - key: ui.tooltip.crows_effect_on
+    english: 'Lookout on watch: +25% loot at salvage nodes'
+    spanish: "Vig\xEDa en guardia: +25% bot\xEDn en nodos de saqueo"
+  - key: ui.tooltip.crows_effect_off
+    english: "No lookout \xB7 No early salvage spotting"
+    spanish: "Sin vig\xEDa \xB7 No hay anticipaci\xF3n de recursos"
+  - key: station.helm
+    english: HELM
+    spanish: "TIM\xD3N"
+  - key: station.mast
+    english: MAST
+    spanish: "M\xC1STIL"
+  - key: station.crow_nest
+    english: LOOKOUT
+    spanish: "VIG\xCDA"
+  - key: room.exterior_helm.name
+    english: Helm (Deck)
+    spanish: "Tim\xF3n (Cubierta)"
+  - key: room.exterior_helm.desc
+    english: Deck helm. A helmsman reduces hull wear and navigates shifting winds.
+    spanish: "Tim\xF3n en cubierta. Un piloto reduce el desgaste del casco y sortea
+      las corrientes."
+  - key: room.mast.name
+    english: Mast
+    spanish: "M\xE1stil"
+  - key: room.mast.desc
+    english: Mast and rigging. Up to 2 sailors handle sails and speed up travel.
+    spanish: "M\xE1stil y aparejos. Hasta 2 marineros operan el velamen y aceleran
+      la navegaci\xF3n."
+  - key: room.crow_nest.name
+    english: Crow's Nest
+    spanish: "Vig\xEDa"
+  - key: room.crow_nest.desc
+    english: Lookout aloft. Scans the skies, warns of hazards, and spots valuable
+      loot.
+    spanish: "Puesto de vig\xEDa en lo alto. Otea el horizonte, anticipa peligros
+      y descubre mejor bot\xEDn."
+  - key: log.lookout_bonus
+    english: The lookout spots hidden supplies (+{0} Food, +{1} Materials).
+    spanish: "El vig\xEDa avista suministros ocultos (+{0} Comida, +{1} Materiales)."
+  - key: log.mast_boost
+    english: Trimmed sails at the mast shorten travel by 1 turn.
+    spanish: "Las velas desplegadas en el m\xE1stil acortan el viaje en 1 turno."
+  - key: map.node.oceano_este.name
+    english: Eastern Ocean
+    spanish: "Oc\xE9ano Este"
+  - key: map.node.oceano_este.desc
+    english: Cliffs lined with the wreckage of lost airships.
+    spanish: "Acantilados con restos de barcos n\xE1ufragos."
+  - key: embark.random
+    english: RANDOM
+    spanish: AZAR
+  - key: embark.no_traits
+    english: No traits
+    spanish: Sin rasgos
+  - key: embark.crew_member
+    english: Crew Member {0}
+    spanish: Tripulante {0}
+  - key: custom.editor.role_default
+    english: Skyfarer
+    spanish: Tripulante del Viento
+  - key: ui.relations.enemies
+    english: ENEMIES
+    spanish: ENEMIGOS
+  - key: ui.relations.love
+    english: LOVE
+    spanish: AMOR
+  - key: log.relations.love
+    english: '{0} and {1} have fallen deeply in love!'
+    spanish: "\xA1{0} y {1} se han enamorado!"
+  - key: log.relations.friends
+    english: '{0} and {1} have forged a true friendship.'
+    spanish: '{0} y {1} se han hecho amigos.'
+  - key: log.relations.rivals
+    english: '{0} and {1} have become bitter rivals.'
+    spanish: '{0} y {1} se han vuelto rivales.'
+  - key: log.relations.enemies
+    english: '{0} and {1} are now sworn enemies!'
+    spanish: "\xA1{0} y {1} ahora son enemigos ac\xE9rrimos!"
+  - key: log.relations.neutral
+    english: '{0} and {1} are now on neutral terms.'
+    spanish: "La relaci\xF3n entre {0} y {1} es ahora neutral."
+  - key: ui.event.category.relationship
+    english: RELATIONSHIP DRAMA
+    spanish: "GIRO DE RELACI\xD3N"
+  - key: ui.event.category.production
+    english: PRODUCTION
+    spanish: "PRODUCCI\xD3N"
+  - key: ui.event.category.world
+    english: WORLD EVENT
+    spanish: EVENTO DEL MUNDO
+  - key: event.breakup.title
+    english: 'Dramatic Breakup: {0} & {1}'
+    spanish: "Ruptura Dram\xE1tica: {0} y {1}"
+  - key: event.breakup.desc
+    english: A heartbreaking confrontation shatters the bond between {0} and {1}.
+      What was once deep love collapses under the relentless pressure of the voyage.
+    spanish: "Una confrontaci\xF3n desgarradora estalla entre {0} y {1}. Lo que antes
+      era un amor apasionado se derrumba ante la brutal presi\xF3n del viaje."
+  - key: event.breakup.opt1.label
+    english: Mediate with emotional care
+    spanish: "Mediar con empat\xEDa emocional"
+  - key: event.breakup.opt1.trait
+    english: '{0} intervenes with gentle wisdom. The couple steps back before hatred
+      takes hold, parting ways with quiet sadness.'
+    spanish: "{0} interviene con templanza y sabidur\xEDa. La pareja se separa con
+      tristeza antes de que el odio los consuma."
+  - key: event.breakup.opt1.default
+    english: The clumsy attempt at mediation backfires. They turn on each other with
+      open fury, swearing lifelong hatred.
+    spanish: "El torpe intento de mediaci\xF3n fracasa. Estallan en c\xF3lera y se
+      declaran enemigos a muerte."
+  - key: event.breakup.opt2.label
+    english: Order an immediate separation
+    spanish: "Ordenar separaci\xF3n inmediata de salas"
+  - key: event.breakup.opt2.trait
+    english: '{0} enforces order swiftly. Bitter rivalry replaces their shared affection.'
+    spanish: "{0} impone orden con rapidez. Una fr\xEDa rivalidad sustituye su antiguo
+      afecto."
+  - key: event.breakup.opt2.default
+    english: They withdraw into sullen hostility. Cold rivalry takes root.
+    spanish: Se repliegan con hostilidad. Una distante rivalidad se instala entre
+      ambos.
+  - key: event.hate_to_love.title
+    english: 'From Hate to Love: {0} & {1}'
+    spanish: 'Del Odio al Amor: {0} y {1}'
+  - key: event.hate_to_love.desc
+    english: Trapped together resolving a catastrophic malfunction, an unexpected
+      spark ignites between {0} and {1}. Their hostility transforms into overpowering
+      passion.
+    spanish: "Atrapados juntos resolviendo una aver\xEDa catastr\xF3fica, una chispa
+      inesperada salta entre {0} y {1}. Su enemistad se transforma de golpe en una
+      pasi\xF3n arrolladora."
+  - key: event.hate_to_love.opt1.label
+    english: Surrender to the newfound passion
+    spanish: "Entregarse a la pasi\xF3n repentina"
+  - key: event.hate_to_love.opt1.trait
+    english: '{0} celebrates their unexpected union. The crew is stunned, but love
+      has conquered hostility!'
+    spanish: "{0} celebra su inesperada uni\xF3n. \xA1La tripulaci\xF3n queda asombrada
+      ante este amor apasionado!"
+  - key: event.hate_to_love.opt1.default
+    english: Past grievances dissolve completely. They fall deeply and passionately
+      in love!
+    spanish: "Los viejos rencores se desvanecen por completo. \xA1Han ca\xEDdo en
+      un amor ciego y apasionado!"
+  - key: event.hate_to_love.opt2.label
+    english: Channel the energy into camaraderie
+    spanish: "Canalizar la energ\xEDa en pura camarader\xEDa"
+  - key: event.hate_to_love.opt2.trait
+    english: '{0} turns their intensity into productive teamwork. They emerge as
+      firm, trusted friends.'
+    spanish: "{0} canaliza la energ\xEDa hacia el trabajo en equipo. Salen de all\xED
+      como s\xF3lidos amigos de confianza."
+  - key: event.hate_to_love.opt2.default
+    english: They acknowledge mutual respect. Their feud ends and a solid friendship
+      begins.
+    spanish: Reconocen su respeto mutuo. La enemistad termina y nace una amistad
+      sincera.
+  - key: event.effect.force_tier
+    english: Relationship forced to {0}!
+    spanish: "\xA1Relaci\xF3n forzada a {0}!"
+  - key: event.effect.pair_affinity
+    english: Couple bond {0}
+    spanish: "V\xEDnculo de pareja {0}"
+  - key: event.ship_event_014038.title
+    english: Ration Discovery
+    spanish: Descubrimiento de Provisiones
+  - key: event.ship_event_014038.desc
+    english: A sealed crate of edible provisions was found beneath the floorboards.
+    spanish: "Se ha encontrado un caj\xF3n sellado con v\xEDveres comestibles bajo
+      las tablas del suelo."
+  - key: event.ship_event_014038.opt1.label
+    english: Inspect and distribute food
+    spanish: Inspeccionar y repartir comida
+  - key: event.ship_event_014038.opt1.default
+    english: The supplies are in good condition. The crew enjoys an unexpected meal.
+    spanish: "Las provisiones est\xE1n en buen estado. La tripulaci\xF3n disfruta
+      de un fest\xEDn inesperado."
+  - key: event.ship_event_014049.title
+    english: Ration Discovery
+    spanish: Descubrimiento de Provisiones
+  - key: event.ship_event_014049.desc
+    english: A sealed crate of edible provisions was found beneath the floorboards.
+    spanish: "Se ha encontrado un caj\xF3n sellado con v\xEDveres comestibles bajo
+      las tablas del suelo."
+  - key: event.ship_event_014049.opt1.label
+    english: Inspect and distribute food
+    spanish: Inspeccionar y repartir comida
+  - key: event.ship_event_014049.opt1.default
+    english: The supplies are in good condition. The crew enjoys an unexpected meal.
+    spanish: "Las provisiones est\xE1n en buen estado. La tripulaci\xF3n disfruta
+      de un fest\xEDn inesperado."
+  - key: event.relationship_breakup.title
+    english: 'Bitter Estrangement: {0} & {1}'
+    spanish: 'Distanciamiento Amargo: {0} y {1}'
+  - key: event.relationship_breakup.desc
+    english: Tension between {0} and {1} reaches a boiling point over shared duties.
+      Words are exchanged that cannot be taken back.
+    spanish: "La tensi\xF3n entre {0} y {1} llega a un punto cr\xEDtico durante sus
+      labores. Se dicen cosas hirientes que no se pueden retirar."
+  - key: event.relationship_breakup.opt1.label
+    english: Accept the distance and part ways
+    spanish: Aceptar el distanciamiento y separarse
+  - key: event.relationship_breakup.opt1.default
+    english: They decide to keep their distance. The warmth that once bonded them
+      turns into enmity.
+    spanish: "Deciden mantener la distancia. El v\xEDnculo que una vez los uni\xF3
+      se enfr\xEDa hasta convertirse en enemistad."
+  - key: event.relationship_breakup.opt2.label
+    english: Try to intervene and de-escalate
+    spanish: "Intentar mediar para calmar los \xE1nimos"
+  - key: event.relationship_breakup.opt2.default
+    english: A calm intervention prevents disaster. They agree to disagree, stepping
+      back into tense rivalry.
+    spanish: "Una intervenci\xF3n sosegada evita el desastre. Acuerdan discrepar,
+      retrocediendo a una tensa rivalidad."
+  - key: event.relationship_breakup.opt2.fail
+    english: The attempt to mediate backfires horribly. Accusations fly and deep
+      resentment takes root.
+    spanish: "El intento de mediar empeora todo dr\xE1sticamente. Vuelan acusaciones
+      y nace un profundo resentimiento."
+  - key: ui.day
+    english: Day {0}
+    spanish: "D\xEDa {0}"
+  - key: ui.solar.dawn
+    english: Dawn
+    spanish: Amanecer
+  - key: ui.solar.day
+    english: Day
+    spanish: "D\xEDa"
+  - key: ui.solar.dusk
+    english: Dusk
+    spanish: Atardecer
+  - key: ui.solar.night
+    english: Night
+    spanish: Noche
+  - key: ui.food.abbr
+    english: FOD
+    spanish: COM
+  - key: ui.material.abbr
+    english: MAT
+    spanish: MAT
+  - key: ui.people.abbr
+    english: POP
+    spanish: POB
+  - key: ui.morale.abbr
+    english: MOR
+    spanish: MOR
+  - key: ui.integrity.abbr
+    english: INT
+    spanish: INT
+  - key: ui.log.history
+    english: LOG
+    spanish: HISTORIAL
+  - key: ui.log.history_title
+    english: FLIGHT LOG
+    spanish: REGISTRO DE VUELO
+  - key: ui.inspector.title
+    english: CREW INSPECTOR
+    spanish: INSPECTOR DE TRIPULANTE
+  - key: ui.inspector.close
+    english: CLOSE
+    spanish: CERRAR
+  - key: ui.event.no_food
+    english: NOT ENOUGH FOOD
+    spanish: COMIDA INSUFICIENTE
+  - key: ui.event.no_materials
+    english: NOT ENOUGH MATERIALS
+    spanish: MATERIALES INSUFICIENTES
+  - key: ui.event.no_stat
+    english: '{0} {1}+ REQUIRED'
+    spanish: REQUIERE {0} {1}+
+  - key: speed.paused
+    english: PAUSED
+    spanish: EN PAUSA
+  - key: speed.normal
+    english: NORMAL (1x)
+    spanish: NORMAL (1x)
+  - key: speed.fast
+    english: FAST (2x)
+    spanish: "R\xC1PIDO (2x)"
+  - key: speed.ultra
+    english: ULTRA (3x)
+    spanish: ULTRA (3x)
+  - key: job.helm
+    english: Helm
+    spanish: "Tim\xF3n"
+  - key: job.repair
+    english: Workshop
+    spanish: Taller
+  - key: job.cook
+    english: Kitchen
+    spanish: Cocina
+  - key: job.sail
+    english: Mast
+    spanish: "M\xE1stil"
+  - key: job.scout
+    english: Lookout
+    spanish: "Vig\xEDa"
+  - key: job.recreation
+    english: Recreation
+    spanish: "Recreaci\xF3n"
+  - key: job.storage
+    english: Storage
+    spanish: Almacenamiento
+  - key: job.study
+    english: Study
+    spanish: Estudio
+  - key: job.train
+    english: Train
+    spanish: Entrenamiento
+  - key: job.counsel
+    english: Counsel
+    spanish: "Orientaci\xF3n"
+  - key: job.cartography
+    english: Cartography
+    spanish: "Cartograf\xEDa"
+  - key: activity.idle
+    english: Idle on deck
+    spanish: Inactivo en cubierta
+  - key: activity.walking_station
+    english: 'Walking: {0}'
+    spanish: 'Caminando: {0}'
+  - key: activity.working
+    english: 'Working: {0}'
+    spanish: 'Trabajando: {0}'
+  - key: activity.walking_kitchen
+    english: Going to eat in Kitchen
+    spanish: Yendo a comer a la Cocina
+  - key: activity.eating
+    english: Eating in Kitchen
+    spanish: Comiendo en Cocina
+  - key: activity.walking_cabin
+    english: Going to sleep in Cabin
+    spanish: Yendo a dormir a Camarotes
+  - key: activity.sleeping
+    english: Sleeping in Cabin
+    spanish: Durmiendo en Camarotes
+  - key: activity.walking_brig
+    english: Escorted to Brig
+    spanish: "Yendo a la C\xE1rcel"
+  - key: activity.imprisoned
+    english: Locked in Brig
+    spanish: Encarcelado
+  - key: activity.walking_breakdown
+    english: 'Walking to repair: {0}'
+    spanish: 'Yendo a reparar: {0}'
+  - key: activity.repairing_breakdown
+    english: 'Repairing breakdown: {0}'
+    spanish: "Reparando aver\xEDa: {0}"
+  - key: activity.fighting
+    english: Brawling in {0}
+    spanish: Peleando en {0}
+  - key: activity.counseling
+    english: Providing counseling
+    spanish: Orientando a tripulante
+  - key: activity.being_counseled
+    english: In counseling session
+    spanish: "En sesi\xF3n de orientaci\xF3n"
+  - key: activity.studying
+    english: Studying in Library
+    spanish: Estudiando en Biblioteca
+  - key: activity.training
+    english: Training in Gymnasium
+    spanish: Entrenando en Gimnasio
+  - key: assignment.station
+    english: Station
+    spanish: "Estaci\xF3n"
+  - key: ui.room.storage_status
+    english: "Food: {0}/{1} \xB7 Mats: {2}/{3}"
+    spanish: "Comida: {0}/{1} \xB7 Mats: {2}/{3}"
+  - key: ui.room.library_status
+    english: 'Studying: {0} crew'
+    spanish: 'Estudiando: {0} tripulantes'
+  - key: ui.room.gym_status
+    english: 'Training: {0} crew'
+    spanish: 'Entrenando: {0} tripulantes'
+  - key: ui.room.brig_status
+    english: 'Inmates: {0}/{1}'
+    spanish: 'Presos: {0}/{1}'
+  - key: ui.room.cartographer_status
+    english: 'Travel speed: +{0}%'
+    spanish: 'Vel. viaje: +{0}%'
+  - key: ui.room.counselor_status
+    english: 'Active treatment: {0}'
+    spanish: 'En tratamiento: {0}'
+  - key: brig.btn_imprison
+    english: SEND TO BRIG
+    spanish: "ENVIAR A LA C\xC1RCEL"
+  - key: brig.btn_release
+    english: RELEASE
+    spanish: LIBERAR
+  - key: brig.tooltip_imprison
+    english: Confine this crew member to suppress disruptive behavior.
+    spanish: Encierra a este tripulante para contener conductas disruptivas.
+  - key: brig.tooltip_release
+    english: Release this crew member from confinement.
+    spanish: Libera a este tripulante de su encierro.
+  - key: brig.tooltip_no_space
+    english: No operational Brig built or no vacant cell.
+    spanish: "No hay C\xE1rcel operativa o no quedan celdas libres."
+  - key: breakdown.broken_label
+    english: BROKEN
+    spanish: AVERIADA
+  - key: breakdown.repairing_progress
+    english: REPAIRING ({0}%)
+    spanish: REPARANDO ({0}%)
+  - key: status.imprisoned
+    english: Imprisoned
+    spanish: Encarcelado
+  - key: status.imprisoned_desc
+    english: Confined to the Brig. Autonomy suspended.
+    spanish: "Encerrado en la C\xE1rcel. Autonom\xEDa suspendida."
+  - key: status.faith_critical
+    english: Faith Crisis
+    spanish: Crisis de Fe
+  - key: status.faith_critical_desc
+    english: Completely ignores orders in Job Priorities.
+    spanish: Ignora totalmente las tareas asignadas.
+  - key: status.faith_moderate
+    english: Low Faith
+    spanish: Fe Baja
+  - key: status.faith_moderate_desc
+    english: May occasionally disobey assigned job orders.
+    spanish: Puede desobedecer ocasionalmente las tareas asignadas.
+  - key: status.trauma_severe
+    english: Severe Trauma
+    spanish: Trauma Severo
+  - key: status.trauma_severe_desc
+    english: Confined to bunks in deep psychological distress.
+    spanish: "Postrado en la cama por colapso psicol\xF3gico."
+  - key: status.trauma_moderate
+    english: Moderate Trauma
+    spanish: Trauma Moderado
+  - key: status.trauma_moderate_desc
+    english: Drains energy significantly faster while working.
+    spanish: "Consume energ\xEDa m\xE1s r\xE1pido al trabajar."
+  - key: status.counseling
+    english: Counseling
+    spanish: "Orientaci\xF3n"
+  - key: status.counseling_desc
+    english: Receiving psychiatric therapy from the ship's counselor.
+    spanish: "En terapia psicol\xF3gica con el orientador del dirigible."
+  - key: status.mourning
+    english: In Mourning
+    spanish: De Luto
+  - key: status.mourning_desc
+    english: Grieving the loss of a fallen companion.
+    spanish: "Afligido por la muerte de un compa\xF1ero cercano."
+  - key: status.faith_drop_hunger
+    english: Starving
+    spanish: Hambre Extrema
+  - key: status.faith_drop_hunger_desc
+    english: Faith is eroding due to prolonged food scarcity.
+    spanish: La Fe se erosiona por la escasez prolongada de comida.
+  - key: status.faith_drop_damage
+    english: Hull Critical
+    spanish: Casco en Peligro
+  - key: status.faith_drop_damage_desc
+    english: Faith is eroding due to catastrophic hull conditions.
+    spanish: "La Fe se erosiona por el estado cr\xEDtico del casco."
+  - key: status.fighting
+    english: Brawling
+    spanish: Peleando
+  - key: status.fighting_desc
+    english: Engaged in a violent room brawl with a rival.
+    spanish: Enzarzado en una violenta pelea de sala con un rival.
+  - key: status.friend_synergy
+    english: Synergy
+    spanish: Sinergia
+  - key: status.friend_synergy_desc
+    english: 'Cooperating with a friend: productivity and morale bonus.'
+    spanish: "Trabajando con un amigo: bonificaci\xF3n de producci\xF3n y moral."
+  - key: ui.map.cartographer_prediction
+    english: 'Next Wind Shift: {0}'
+    spanish: "Pr\xF3ximo Viento: {0}"
+  - key: storage.food_capped
+    english: Food capacity reached ({0}). Production paused.
+    spanish: "Capacidad de comida alcanzada ({0}). Producci\xF3n pausada."
+  - key: storage.materials_capped
+    english: Materials capacity reached ({0}).
+    spanish: Capacidad de materiales alcanzada ({0}).
+  - key: study.intelligence_up
+    english: '{0} gained +1 Intelligence!'
+    spanish: "\xA1{0} ha ganado +1 Inteligencia!"
+  - key: gym.strength_up
+    english: '{0} gained +1 Strength!'
+    spanish: "\xA1{0} ha ganado +1 Fuerza!"
+  - key: ui.jobs.title
+    english: JOBS & PRIORITIES
+    spanish: PRIORIDADES DE TRABAJO
+  - key: ui.jobs.add_job
+    english: 'ADD JOB TO QUEUE:'
+    spanish: "A\xD1ADIR TAREA A LA COLA:"
+  - key: ui.jobs.empty
+    english: No jobs assigned. Add tasks below.
+    spanish: "Sin tareas asignadas. A\xF1ade tareas abajo."
+  - key: ui.location.traveling_countdown
+    english: "{0} \u2014 Arrival: {1} ({2}%)"
+    spanish: "{0} \u2014 Llegada: {1} ({2}%)"
+  - key: ui.map.traveling_time
+    english: "TRAVELING \xB7 {0}"
+    spanish: "VIAJANDO \xB7 {0}"
+  - key: ui.map.status.traveling_time
+    english: "Under way to {0} \xB7 ETA {1} ({2} turns)."
+    spanish: "En camino a {0} \xB7 Llegada en {1} ({2} turnos)."
+  - key: ui.map.tooltip.in_flight_time
+    english: 'In flight to {0}
+
+      ETA: {1} ({2} turns)'
+    spanish: 'En vuelo hacia {0}
+
+      Llegada estimada en {1} ({2} turnos)'
+  - key: ui.map.tooltip.route_time
+    english: "{0} {1} ({2} \xB7 ~{3})"
+    spanish: "{0} {1} ({2} \xB7 ~{3})"
+  - key: room.storage.name
+    english: Storage Bay
+    spanish: Almacenamiento
+  - key: room.storage.desc
+    english: Expands maximum storage capacity for Food and Materials.
+    spanish: "Ampl\xEDa la capacidad m\xE1xima de almac\xE9n para Comida y Materiales."
+  - key: room.library.name
+    english: Library
+    spanish: Biblioteca
+  - key: room.library.desc
+    english: Crew studying here permanently increases their Intelligence (SHIFT).
+    spanish: "Los tripulantes que estudian aqu\xED aumentan su Inteligencia permanentemente."
+  - key: room.gym.name
+    english: Gymnasium
+    spanish: Gimnasio
+  - key: room.gym.desc
+    english: Crew training here permanently increases their Strength (SHIFT).
+    spanish: "Los tripulantes que entrenan aqu\xED aumentan su Fuerza permanentemente."
+  - key: room.brig.name
+    english: Brig
+    spanish: "C\xE1rcel"
+  - key: room.brig.desc
+    english: Containment cell for rebellious crew members. Disables autonomy until
+      released.
+    spanish: "Celda de contenci\xF3n para tripulantes rebeldes. Anula su autonom\xEDa
+      hasta su liberaci\xF3n."
+  - key: room.cartographer.name
+    english: Cartographer's Office
+    spanish: "Cart\xF3grafo"
+  - key: room.cartographer.desc
+    english: Scales with Intelligence to speed up air travel and predict wind shift
+      directions.
+    spanish: "Escala con Inteligencia para acelerar viajes a\xE9reos y predecir la
+      direcci\xF3n del viento."
+  - key: room.counselor.name
+    english: Counselor's Quarters
+    spanish: Orientador
+  - key: room.counselor.desc
+    english: An assigned counselor rapidly treats critical Faith loss and severe
+      Trauma.
+    spanish: "Un orientador asignado rehabilita con rapidez la Fe cr\xEDtica y el
+      Trauma severo."
+  - key: event.stat.hunger
+    english: hunger
+    spanish: hambre
+  - key: event.effect.travel_turns
+    english: Travel time {0} turns
+    spanish: Tiempo de viaje {0} turnos
+  - key: event.effect.wind_shift
+    english: Sudden wind current shift!
+    spanish: "\xA1Cambio repentino de corrientes de viento!"
+  - key: event.effect.room_damaged
+    english: 'Room damaged: {0}'
+    spanish: 'Sala averiada: {0}'
+  - key: ui.event.random_room
+    english: Random room
+    spanish: Sala aleatoria
+  - key: event.effect.crew_killed
+    english: '{0} was lost!'
+    spanish: "\xA1{0} ha perecido!"
+  - key: event.effect.random_killed
+    english: A crew member was lost!
+    spanish: "\xA1Un tripulante ha ca\xEDdo al vac\xEDo!"
+  - key: event.effect.trait_granted
+    english: '{0} gained trait: {1}'
+    spanish: '{0} adquiere el rasgo: {1}'
+  - key: event.effect.trait_removed
+    english: '{0} lost trait: {1}'
+    spanish: '{0} pierde el rasgo: {1}'
+  - key: event.effect.pair_stat
+    english: Couple {0} {1}
+    spanish: 'Pareja: {0} {1}'
+  - key: event.effect.cost_food
+    english: -{0} Food
+    spanish: -{0} Comida
+  - key: event.effect.cost_materials
+    english: -{0} Materials
+    spanish: -{0} Materiales
+  - key: event.effect.stat_check
+    english: '{0} {1}+'
+    spanish: '{0} {1}+'
+  - key: event.effect.chance
+    english: '{0}% success chance'
+    spanish: "{0}% prob. de \xE9xito"
+  - key: event.stat.strength
+    english: Strength
+    spanish: Fuerza
+  - key: event.stat.intelligence
+    english: Intelligence
+    spanish: Inteligencia
+  - key: event.stat.faith
+    english: Faith
+    spanish: Fe
+  - key: log.new_day
+    english: "\u2014 Day {0} Dawns \u2014"
+    spanish: "\u2014 Amanece el D\xEDa {0} \u2014"
+  - key: log.wind_shift_imminent
+    english: 'Notice: Atmospheric pressure fluctuates. Wind shift imminent!'
+    spanish: "Aviso: La presi\xF3n atmosf\xE9rica fluct\xFAa. \xA1Giro de vientos
+      inminente!"
+  - key: ui.build.bay_subtitle
+    english: Bay {0}
+    spanish: "Bah\xEDa {0}"
+  - key: ui.build.balance_materials
+    english: '{0} / {1}'
+    spanish: '{0} / {1}'
+  - key: ui.build.cat_all
+    english: All
+    spanish: Todas
+  - key: ui.build.cat_living
+    english: Living
+    spanish: Vida
+  - key: ui.build.cat_production
+    english: Production
+    spanish: "Producci\xF3n"
+  - key: ui.build.cat_mind
+    english: Mind
+    spanish: Mente
+  - key: ui.build.cat_order
+    english: Order
+    spanish: Orden
+  - key: ui.build.cat_navigation
+    english: Navigation
+    spanish: "Navegaci\xF3n"
+  - key: ui.build.sec_provides
+    english: WHAT IT PROVIDES
+    spanish: "QU\xC9 APORTA"
+  - key: ui.build.sec_best_with
+    english: BEST WITH
+    spanish: MEJOR CON
+  - key: ui.build.sec_cost
+    english: CONSTRUCTION COST
+    spanish: "COSTE DE CONSTRUCCI\xD3N"
+  - key: ui.build.cost_materials
+    english: 'Materials: {0}'
+    spanish: 'Materiales: {0}'
+  - key: ui.build.cost_remaining
+    english: 'Remaining: {0}'
+    spanish: "Te quedar\xE1n: {0}"
+  - key: ui.build.cost_missing
+    english: 'Missing: {0}'
+    spanish: 'Faltan: {0}'
+  - key: ui.build.badge_built
+    english: BUILT
+    spanish: CONSTRUIDA
+  - key: ui.build.badge_unique_limit
+    english: UNIQUE
+    spanish: "\xDANICA"
+  - key: ui.build.badge_missing
+    english: NEED {0}
+    spanish: FALTAN {0}
+  - key: ui.build.button_confirm
+    english: BUILD ROOM
+    spanish: CONSTRUIR SALA
+  - key: ui.build.reason_no_mats
+    english: Insufficient materials to build ({0} needed)
+    spanish: Materiales insuficientes para construir ({0} necesarios)
+  - key: ui.build.reason_unique_built
+    english: This unique room has already been built on the ship
+    spanish: "Esta sala es \xFAnica y ya est\xE1 construida en el dirigible"
+  - key: ui.build.reason_bay_occupied
+    english: This bay is already occupied
+    spanish: "Esta bah\xEDa ya se encuentra ocupada"
+  - key: ui.map.unexplored_title
+    english: UNKNOWN WATERS
+    spanish: AGUAS INEXPLORADAS
+  - key: ui.map.unexplored_desc
+    english: Unexplored territory. Set sail to this node to reveal its biome, name,
+      and resources.
+    spanish: Territorio inexplorado. Zarpa hacia este nodo para descubrir su bioma,
+      nombre y recursos.
+  - key: ui.map.tooltip.unknown_loot
+    english: Unknown resources (unexplored)
+    spanish: Recursos desconocidos (sin explorar)
+  - key: ui.event.requires_trait_blocked
+    english: Requires {0}
+    spanish: Requiere {0}
+  - key: custom.editor.eyes
+    english: 'Eyes:'
+    spanish: 'Ojos:'
+  - key: custom.editor.eyebrows
+    english: 'Eyebrows:'
+    spanish: 'Cejas:'
+  - key: custom.editor.top_outfit
+    english: 'Top Garment:'
+    spanish: 'Ropa Arriba:'
+  - key: custom.editor.bottom_outfit
+    english: 'Bottom Garment:'
+    spanish: 'Ropa Abajo:'
+  - key: custom.picker.open
+    english: PICK
+    spanish: ELEGIR
+  - key: custom.picker.done
+    english: APPLY
+    spanish: LISTO
+  - key: custom.eyes.01
+    english: Sunglasses
+    spanish: Gafas de Sol
+  - key: custom.eyes.02
+    english: Calm Glasses
+    spanish: Gafas Serenas
+  - key: custom.eyes.03
+    english: Starry Eyes
+    spanish: Ojos Estrellados
+  - key: custom.eyes.04
+    english: Relaxed
+    spanish: Relajados
+  - key: custom.eyes.05
+    english: Dizzy Spiral
+    spanish: Espirales
+  - key: custom.eyes.06
+    english: Dot Eyes
+    spanish: "Bot\xF3n"
+  - key: custom.eyes.07
+    english: Sharp Gaze
+    spanish: Mirada Firme
+  - key: custom.eyebrows.01
+    english: Classic
+    spanish: "Cl\xE1sicas"
+  - key: custom.eyebrows.02
+    english: Notched
+    spanish: Con Corte
+  - key: custom.eyebrows.03
+    english: Pierced
+    spanish: Con Piercing
+  - key: custom.eyebrows.04
+    english: Thick
+    spanish: Gruesas
+  - key: custom.eyebrows.05
+    english: Thin
+    spanish: Finas
+  - key: custom.eyebrows.06
+    english: Straight
+    spanish: Rectas
+  - key: custom.eyebrows.07
+    english: Short
+    spanish: Cortas
+  - key: custom.hair.01
+    english: Spiky Crest
+    spanish: Cresta Puntiaguda
+  - key: custom.hair.02
+    english: Side Ponytail
+    spanish: Coleta Lateral
+  - key: custom.hair.03
+    english: Spiky Crop
+    spanish: Corto Despeinado
+  - key: custom.hair.04
+    english: Layered Fringe
+    spanish: Flequillo Largo
+  - key: custom.hair.05
+    english: Long Curls
+    spanish: Rizos Largos
+  - key: custom.hair.06
+    english: Fluffy Curls
+    spanish: Rizos Cortos
+  - key: custom.hair.07
+    english: Swept Back
+    spanish: "Tup\xE9"
+  - key: custom.hair.08
+    english: Straight Bob
+    spanish: Media Melena
+  - key: custom.hair.09
+    english: Bangs Bob
+    spanish: Melena con Flequillo
+  - key: custom.top.01
+    english: Wolf Tee
+    spanish: Camiseta Lobo
+  - key: custom.top.02
+    english: Open Jacket
+    spanish: Chaqueta Abierta
+  - key: custom.top.03
+    english: Crew Sweater
+    spanish: Sudadera
+  - key: custom.top.04
+    english: Jersey #16
+    spanish: Camiseta 16
+  - key: custom.bottom.01
+    english: Cargo Pants
+    spanish: "Pantal\xF3n Largo"
+  - key: custom.bottom.02
+    english: Belted Slacks
+    spanish: "Pantal\xF3n con Cintur\xF3n"
+  - key: custom.bottom.03
+    english: Laced Shorts
+    spanish: "Pantal\xF3n Corto"
+  - key: custom.bottom.04
+    english: Sport Shorts
+    spanish: Bermudas
+  - key: brig.cannot_assign_imprisoned
+    english: '{0} is confined in the Brig. Release them first.'
+    spanish: "{0} est\xE1 en la C\xE1rcel. Lib\xE9ralo primero."
+  - key: breakdown.cannot_assign_broken
+    english: '{0} is broken and cannot accept workers.'
+    spanish: "{0} est\xE1 averiada y no admite trabajadores."
+  - key: ui.alert.food_near_cap
+    english: 'Notice: Food storage almost full ({0}/{1}).'
+    spanish: "Aviso: Almac\xE9n de comida casi lleno ({0}/{1})."
+  - key: ui.alert.food_full_cap
+    english: 'Alert: Food storage at capacity ({0}/{1}). Excess will be discarded.'
+    spanish: "Alerta: Almac\xE9n de comida al l\xEDmite ({0}/{1}). Se descartar\xE1
+      el exceso."
+  - key: ui.alert.materials_near_cap
+    english: 'Notice: Material storage almost full ({0}/{1}).'
+    spanish: "Aviso: Almac\xE9n de materiales casi lleno ({0}/{1})."
+  - key: ui.alert.materials_full_cap
+    english: 'Alert: Material storage at capacity ({0}/{1}). Excess will be discarded.'
+    spanish: "Alerta: Almac\xE9n de materiales al l\xEDmite ({0}/{1}). Se descartar\xE1
+      el exceso."
+  - key: ui.jobs.hide_add
+    english: "\u25B2 Hide Available Tasks"
+    spanish: "\u25B2 Ocultar Tareas Disponibles"
+  - key: ui.jobs.available_header
+    english: 'BUILT STATIONS ON AIRSHIP:'
+    spanish: 'ESTACIONES CONSTRUIDAS EN EL BARCO:'
+  - key: ui.jobs.all_assigned
+    english: All built tasks assigned
+    spanish: Todas las tareas construidas asignadas
+  - key: ui.jobs.drag_tooltip
+    english: Drag to reorder priority
+    spanish: Arrastra para reordenar la prioridad
+  - key: room.stat.crew_cap
+    english: Crew Capacity
+    spanish: Capacidad de tripulantes
+  - key: room.stat.energy_rest
+    english: Energy Recovery
+    spanish: "Recuperaci\xF3n de energ\xEDa"
+  - key: room.stat.food_prod
+    english: Base Food Production
+    spanish: "Producci\xF3n base de comida"
+  - key: room.stat.food_scaling
+    english: Strength Scaling
+    spanish: Escalado por Fuerza
+  - key: room.stat.hull_repair
+    english: Base Hull Repair
+    spanish: "Reparaci\xF3n base de casco"
+  - key: room.stat.breakdown_fix
+    english: Repair Breakdowns
+    spanish: "Repara aver\xEDas de sala"
+  - key: room.stat.morale_boost
+    english: Morale Recovery
+    spanish: "Recuperaci\xF3n de moral"
+  - key: room.stat.trauma_relief
+    english: Trauma Recovery
+    spanish: Alivio de trauma
+  - key: room.stat.storage_food
+    english: Food Capacity Bonus
+    spanish: "Bono almac\xE9n comida"
+  - key: room.stat.storage_mats
+    english: Material Capacity Bonus
+    spanish: "Bono almac\xE9n materiales"
+  - key: room.stat.int_training
+    english: Intelligence Gain
+    spanish: Estudio de Inteligencia
+  - key: room.stat.str_training
+    english: Strength Gain
+    spanish: Entrenamiento de Fuerza
+  - key: room.stat.brig_contain
+    english: Autonomous Lock
+    spanish: "Anula autonom\xEDa"
+  - key: room.stat.brig_contain_val
+    english: Suppresses disobedience
+    spanish: Suprime desobediencia
+  - key: room.stat.brig_fight_stop
+    english: Rivalry Control
+    spanish: Control de rivales
+  - key: room.stat.brig_fight_stop_val
+    english: Prevents fights & riots
+    spanish: Evita peleas y altercados
+  - key: room.stat.travel_speed
+    english: Air Travel Speed
+    spanish: Velocidad de viaje
+  - key: room.stat.wind_forecast
+    english: Wind Forecast
+    spanish: "Predicci\xF3n de viento"
+  - key: room.stat.faith_rehab
+    english: Critical Faith Rehab
+    spanish: "Rehabilitaci\xF3n de Fe"
+  - key: room.stat.trauma_rehab
+    english: Severe Trauma Rehab
+    spanish: Alivio de Trauma severo
+  - key: room.best.strength
+    english: Strength (SHIFT)
+    spanish: Fuerza (SHIFT)
+  - key: room.best.intelligence
+    english: Intelligence (SHIFT)
+    spanish: Inteligencia (SHIFT)
+  - key: room.best.handy
+    english: Handy trait (+50% repair)
+    spanish: "Rasgo Manitas (+50% reparaci\xF3n)"
+  - key: room.best.gymrat
+    english: Gymrat trait (+20% food)
+    spanish: Rasgo Gymrat (+20% comida)
+  - key: room.best.optimist
+    english: Optimist trait (+Morale)
+    spanish: Rasgo Optimista (+Moral)
+  - key: room.best.counselor
+    english: High Faith / Counseling
+    spanish: "Fe alta / Orientaci\xF3n"
+  - key: hunt.sighting
+    english: Prey sighted in the cloud currents!
+    spanish: "\xA1Presa avistada en las corrientes nubosas!"
+  - key: hunt.aiming
+    english: Aiming harpoon...
+    spanish: "Apuntando arp\xF3n..."
+  - key: hunt.throw
+    english: Harpoon away!
+    spanish: "\xA1Lanzamiento de arp\xF3n!"
+  - key: hunt.hit
+    english: Direct hit! Prey harpooned!
+    spanish: "\xA1Blanco directo! Presa arponada"
+  - key: hunt.miss
+    english: Missed! The harpoon plunged into the clouds.
+    spanish: "\xA1Tiro fallido! El arp\xF3n cay\xF3 al vac\xEDo"
+  - key: hunt.retry
+    english: Preparing next attempt ({0}/{1})...
+    spanish: Preparando nuevo intento ({0}/{1})...
+  - key: hunt.catch_reward
+    english: +{0} Food (Catch prepared)
+    spanish: +{0} Comida (Presa faenada)
+  - key: hunt.exhausted
+    english: The prey escaped into the wind currents.
+    spanish: "La presa escap\xF3 entre las corrientes"
+  - key: trait.Biologo.name
+    english: Biologist
+    spanish: "Bi\xF3logo"
+  - key: trait.Biologo.desc
+    english: Identifies edible flora, fungi, and wildlife hazards.
+    spanish: "Identifica flora, hongos y peligros biol\xF3gicos con facilidad."
+  - key: trait.Nudista.name
+    english: Nudist
+    spanish: Nudista
+  - key: trait.Nudista.desc
+    english: Feels most free without clothes or social constraints.
+    spanish: Se siente verdaderamente libre sin ataduras ni prejuicios.
+  - key: trait.Canibal.name
+    english: Cannibal
+    spanish: "Can\xEDbal"
+  - key: trait.Canibal.desc
+    english: Has crossed dark culinary lines to survive the fall.
+    spanish: "Ha cruzado l\xEDmites oscuros para sobrevivir al fin del mundo."
+  - key: trait.Autoritario.name
+    english: Authoritarian
+    spanish: Autoritario
+  - key: trait.Autoritario.desc
+    english: Expects strict obedience and command presence.
+    spanish: Espera obediencia estricta y respeto ante su autoridad.
+  - key: trait.Progresista.name
+    english: Progressive
+    spanish: Progresista
+  - key: trait.Progresista.desc
+    english: Values cooperation, reform, and shared decisions.
+    spanish: "Valora la cooperaci\xF3n, la apertura y las decisiones compartidas."
+  - key: trait.Endogamo.name
+    english: Inbred
+    spanish: "End\xF3gamo"
+  - key: trait.Endogamo.desc
+    english: Clings to closed-circle customs and tight bloodlines.
+    spanish: "Se siente c\xF3modo en c\xEDrculos cerrados y costumbres endog\xE1micas."
+  - key: trait.Discapacitado.name
+    english: Disabled
+    spanish: Discapacitado
+  - key: trait.Discapacitado.desc
+    english: Faces physical hurdles with resilience and draws unexpected empathy.
+    spanish: "Afronta limitaciones f\xEDsicas con temple y despierta empat\xEDa inesperada."
+  - key: trait.Perezoso.name
+    english: Lazy
+    spanish: Perezoso
+  - key: trait.Perezoso.desc
+    english: Prefers cutting corners and avoids exhausting chores.
+    spanish: Evita el esfuerzo extra y suele tomar atajos arriesgados.
+  - key: trait.Creyente.name
+    english: Believer
+    spanish: Creyente
+  - key: trait.Creyente.desc
+    english: Finds meaning and solace in faith amidst ruins.
+    spanish: "Encuentra prop\xF3sito y consuelo espiritual entre las ruinas."
+  - key: trait.Ateo.name
+    english: Atheist
+    spanish: Ateo
+  - key: trait.Ateo.desc
+    english: Focuses on cold reality and practical craftsmanship.
+    spanish: "Se apoya en la realidad material y la utilidad pr\xE1ctica."
+  - key: trait.Inmaduro.name
+    english: Immature
+    spanish: Inmaduro
+  - key: trait.Inmaduro.desc
+    english: Treats strange situations lightly and chases whims.
+    spanish: Se toma las situaciones con ligereza e impulsos infantiles.
+  - key: trait.Madurito.name
+    english: Mature
+    spanish: Madurito
+  - key: trait.Madurito.desc
+    english: Judges situations with seasoned life experience.
+    spanish: "Juzga cada situaci\xF3n con la experiencia de los a\xF1os."
+  - key: trait.Filosofo.name
+    english: Philosopher
+    spanish: "Fil\xF3sofo"
+  - key: trait.Filosofo.desc
+    english: Inspires others by questioning life above and below the clouds.
+    spanish: "Inspira a los dem\xE1s reflexionando sobre la vida en los cielos."
+  - key: trait.Cientifico.name
+    english: Scientist
+    spanish: "Cient\xEDfico"
+  - key: trait.Cientifico.desc
+    english: Understands old-world labs, gear, and medical kits.
+    spanish: "Comprende laboratorios, equipo t\xE9cnico y material m\xE9dico."
+  - key: event.effect.node_replenish
+    english: Fungus regrows (+1 salvage charge)
+    spanish: Vuelve a crecer (+1 carga de saqueo)
+  - key: log.no_wind_route
+    english: No wind current flows in that direction.
+    spanish: "No hay corriente de viento en esa direcci\xF3n."
+  - key: tutorial.welcome.title
+    english: FLIGHT TRAINING
+    spanish: ENTRENAMIENTO DE VUELO
+  - key: tutorial.welcome.subtitle
+    english: Welcome aboard the Wandering Zephyr!
+    spanish: "\xA1Bienvenido a bordo del C\xE9firo Errante!"
+  - key: tutorial.welcome.desc
+    english: Would you like an interactive guided tour across the ship systems (vital
+      resources, circadian clock, crew autonomy, room bays, and sky map)?
+    spanish: "\xBFDeseas realizar un recorrido interactivo guiado por los sistemas
+      del dirigible (recursos vitales, reloj circadiano, autonom\xEDa de tripulantes,
+      bah\xEDas de salas y mapa celeste)?"
+  - key: tutorial.welcome.start
+    english: START FLIGHT TRAINING
+    spanish: INICIAR ENTRENAMIENTO
+  - key: tutorial.welcome.skip
+    english: SKIP & SAIL FREELY
+    spanish: SALTAR Y SURCAR LIBREMENTE
+  - key: tutorial.step_badge
+    english: STEP {0}/7
+    spanish: PASO {0}/7
+  - key: tutorial.btn.next
+    english: "Next \u276F"
+    spanish: "Siguiente \u276F"
+  - key: tutorial.btn.finish
+    english: "Ready to Fly! \u276F"
+    spanish: "\xA1Listo para Volar! \u276F"
+  - key: tutorial.btn.skip
+    english: Skip Tutorial
+    spanish: Saltar Tutorial
+  - key: tutorial.objective_label
+    english: 'Objective:'
+    spanish: 'Objetivo:'
+  - key: tutorial.completed.toast
+    english: Flight training completed! Good luck in the skies.
+    spanish: "\xA1Entrenamiento completado! Buena suerte en los cielos."
+  - key: tutorial.topbar.title
+    english: Vital Resources & Circadian Clock
+    spanish: Recursos Vitales y Reloj Circadiano
+  - key: tutorial.topbar.desc
+    english: The top HUD monitors Food, Materials, and Hull Integrity. Warehouse
+      rooms expand storage caps. On the right, the 24-hour clock progresses through
+      solar phases (Dawn, Day, Dusk, Night) with simulation speeds (0x Pause, 1x,
+      2x, 3x).
+    spanish: "En el HUD superior supervisas Comida, Materiales e Integridad del casco.
+      Las salas de Almac\xE9n ampl\xEDan los topes. A la derecha, el Reloj de 24
+      horas avanza por fases (Amanecer, D\xEDa, Ocaso, Noche) con velocidades de
+      simulaci\xF3n (0x Pausa, 1x, 2x, 3x)."
+  - key: tutorial.topbar.obj
+    english: Click a simulation speed (1x, 2x, 3x) or press Space to toggle pause.
+    spanish: Haz clic en una velocidad (1x, 2x, 3x) o pulsa Espacio para alternar
+      la pausa.
+  - key: tutorial.camera.title
+    english: Camera Controls & Airship Views
+    spanish: "Control de C\xE1mara y Visi\xF3n de la Nave"
+  - key: tutorial.camera.desc
+    english: Drag the mouse or use arrow keys to pan. Use the scroll wheel to zoom
+      in and out. Zooming transitions smoothly between the exterior deck overview
+      and interior living bays.
+    spanish: "Arrastra el rat\xF3n o usa las flechas para mover la vista. Usa la
+      rueda para hacer zoom. El zoom transiciona suavemente entre la panor\xE1mica
+      exterior de cubierta y las bah\xEDas interiores."
+  - key: tutorial.camera.obj
+    english: Scroll the mouse wheel to zoom or drag to pan the camera.
+    spanish: "Usa la rueda del rat\xF3n para hacer zoom o arrastra para mover la
+      c\xE1mara."
+  - key: tutorial.crew.title
+    english: Crew Needs & S-H-I-F-T Attributes
+    spanish: Necesidades de Tripulantes y Atributos S-H-I-F-T
+  - key: tutorial.crew.desc
+    english: Each sailor has biological needs (Hunger, Energy, Morale), unique personality
+      traits, and SHIFT stats (Strength, Health, Intelligence, Faith, Trauma). Critical
+      Faith or high Trauma leads to breakdown or disobedience.
+    spanish: "Cada tripulante tiene necesidades biol\xF3gicas (Hambre, Energ\xEDa,
+      Moral), rasgos \xFAnicos y atributos SHIFT (Fuerza, Salud, Inteligencia, Fe
+      y Trauma). La Fe cr\xEDtica o el Trauma alto provocan colapsos o desobediencia."
+  - key: tutorial.crew.obj
+    english: Click any crew token on deck or open the Crew Carnet inspector.
+    spanish: "Haz clic en un tripulante en cubierta o abre el Carnet de tripulaci\xF3n."
+  - key: tutorial.jobs.title
+    english: Autonomous Priority Queue
+    spanish: "Cola Aut\xF3noma de Prioridades"
+  - key: tutorial.jobs.desc
+    english: 'Sailors act autonomously: they check their ordered JobPriorities queue
+      and seek open stations. If hunger drops below 25%, they pause to eat in the
+      Kitchen; if exhausted, they rest in Bunks.'
+    spanish: "Los tripulantes operan de forma aut\xF3noma: eval\xFAan su cola ordenada
+      de prioridades y buscan puestos libres. Si el hambre baja del 25%, van a comer
+      a la Cocina; si se agotan, duermen en los Camarotes."
+  - key: tutorial.jobs.obj
+    english: Open the Priorities panel and assign or reorder tasks for your sailor.
+    spanish: Abre el panel de Prioridades y asigna o reordena tareas para tu tripulante.
+  - key: tutorial.rooms.title
+    english: Interior Bays, Stations & Breakdowns
+    spanish: "Bah\xEDas Interiores, Estaciones y Aver\xEDas"
+  - key: tutorial.rooms.desc
+    english: 'The airship holds 8 interior bays (10 constructible rooms: Kitchen,
+      Workshop, Gym, Library, Brig, Counselor...) and 3 deck stations (Helm, Mast,
+      Crow''s Nest). Broken rooms halt work and drain hull integrity until Workshop
+      workers repair them.'
+    spanish: "El dirigible dispone de 8 bah\xEDas interiores (10 tipos de salas:
+      Cocina, Taller, Gimnasio, Biblioteca, C\xE1rcel, Orientador...) y 3 estaciones
+      en cubierta (Tim\xF3n, M\xE1stil, Vig\xEDa). Las salas averiadas quedan inoperativas
+      y da\xF1an el casco hasta ser reparadas por operarios del Taller."
+  - key: tutorial.rooms.obj
+    english: Click an interior room bay or deck station to inspect it.
+    spanish: "Haz clic en una bah\xEDa interior o estaci\xF3n de cubierta para examinarla."
+  - key: tutorial.map.title
+    english: Archipelago Map & Wind Currents
+    spanish: "Mapa de Archipi\xE9lago y Corrientes de Viento"
+  - key: tutorial.map.desc
+    english: 'Open the nautical chart to plan flight routes. Wind currents rotate
+      periodically: tailwinds accelerate travel, while headwinds slow you down and
+      increase wear. Cartographers boost voyage speed!'
+    spanish: "Abre la carta n\xE1utica para planificar rutas de vuelo. Las corrientes
+      de viento rotan peri\xF3dicamente: volar a favor acelera tu viaje; volar en
+      contra te ralentiza y desgasta el casco. \xA1Los Cart\xF3grafos aumentan la
+      velocidad de vuelo!"
+  - key: tutorial.map.obj
+    english: Click the Map button to open the nautical chart.
+    spanish: "Haz clic en el bot\xF3n del Mapa para abrir la carta n\xE1utica."
+  - key: tutorial.expeditions.title
+    english: Expeditions, Dilemmas & Mental Health
+    spanish: Expediciones, Dilemas y Salud Mental
+  - key: tutorial.expeditions.desc
+    english: Landing at archipelago nodes allows sending looting expeditions (beware
+      of airship assaults!). The asynchronous Narrative Director presents moral dilemmas
+      affecting faith and trauma. The Counselor helps rehabilitate stressed crew
+      members!
+    spanish: "Al aterrizar en nodos terrestres puedes enviar expediciones a saquear
+      recursos (\xA1cuidado con los asaltos al dirigible!). El Director Narrativo
+      as\xEDncrono plantear\xE1 dilemas morales que afectar\xE1n la fe y el trauma.
+      \xA1El Orientador te ayudar\xE1 a rehabilitarlos!"
+  - key: tutorial.expeditions.obj
+    english: Training complete! Click Finish to begin your voyage across the skies.
+    spanish: "\xA1Entrenamiento completado! Haz clic en Finalizar para comenzar tu
+      traves\xEDa celeste."
+  - key: tutorial.menu.restart
+    english: Restart Flight Tutorial
+    spanish: Reiniciar Tutorial Interactivo
+  - key: tutorial.menu.restart_done
+    english: Flight tutorial restarted!
+    spanish: "\xA1Tutorial interactivo reiniciado!"

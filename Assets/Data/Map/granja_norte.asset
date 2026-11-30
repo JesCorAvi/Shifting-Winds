@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 995bf46364a6b3043bdeac359b6e9cfc, type: 3}
+  m_Name: granja_norte
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.MapNodeDefinition
+  nodeId: granja_norte
+  displayName: Granjas del Valle
+  description: Antiguos silos de grano bajo el viento norte.
+  biome: {fileID: 11400000, guid: 44e26b17ac3323e4a8593a43d89564c3, type: 2}
+  mapPosition: {x: -124, y: 224}
+  icon: {fileID: 0}
+  uniqueArtworkOverride: {fileID: 0}
+  placeholderColor: {r: 0.5, g: 0.48, b: 0.22, a: 1}
+  lootFood: 0
+  lootMaterials: 0
+  maxLootCharges: 0
+  replenishTurns: 0
+  customExpeditionTurns: 0

@@ -1,0 +1,278 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66682c7d1eeb23448bf4c2e801d6d40d, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.GameDatabase
+  config: {fileID: 11400000, guid: a8b6afc9bcb56b2418ebd637b1cd2c87, type: 2}
+  startingRooms:
+  - {fileID: 11400000, guid: 443762458a2f3ce4daa2612d6b347594, type: 2}
+  - {fileID: 11400000, guid: b8814423b043cdf4c8d5a3bb0e9e9f59, type: 2}
+  - {fileID: 11400000, guid: 879babe4eddb1f04ba3e34001dab985b, type: 2}
+  buildableRooms:
+  - {fileID: 11400000, guid: 13afe7176be6ebb46a7f46e6834c2387, type: 2}
+  - {fileID: 11400000, guid: f75eda8f59588a344842039785e74488, type: 2}
+  - {fileID: 11400000, guid: fdd6c3d27144f014b86d7cc747b0c571, type: 2}
+  - {fileID: 11400000, guid: cde9b6458d311b345a219b8365cea87d, type: 2}
+  - {fileID: 11400000, guid: 75725e6db6124a24187976b8d7779fca, type: 2}
+  - {fileID: 11400000, guid: 5d9470593e8e19c43bd7995b8532cc80, type: 2}
+  - {fileID: 11400000, guid: bed182aaff7d44146baac03976349ee9, type: 2}
+  - {fileID: 11400000, guid: c3b4de6c708ce5b4b8c40bb7ceaa6e42, type: 2}
+  - {fileID: 11400000, guid: adeea4dcbfb8aa644a9f08111ff9658b, type: 2}
+  - {fileID: 11400000, guid: 601004288706df54eb20ddd01e6f98ab, type: 2}
+  crew:
+  - {fileID: 11400000, guid: 89226c37326c99f49b73d5276fddf672, type: 2}
+  - {fileID: 11400000, guid: 81184fc42ff74a240b7928fb9162406c, type: 2}
+  - {fileID: 11400000, guid: c805bd7d64e4e364aabd6a1a6ea69276, type: 2}
+  - {fileID: 11400000, guid: 4c5fca72ea659ad4d9f58f74166b394e, type: 2}
+  - {fileID: 11400000, guid: ee1e84ef4095d6941925a33574ee1c31, type: 2}
+  traits:
+  - {fileID: 11400000, guid: 8104d712bfc31cb488050549030dac5b, type: 2}
+  - {fileID: 11400000, guid: 88df18daabc95ec4b8e9ef52e6462ea6, type: 2}
+  - {fileID: 11400000, guid: a87303a2189b4f94191495744f66f4dd, type: 2}
+  - {fileID: 11400000, guid: 56d02684c73648848a09a178b7a69dbd, type: 2}
+  - {fileID: 11400000, guid: 5096643585ca12546b171c0a1bccd21f, type: 2}
+  - {fileID: 11400000, guid: 0f4c506d0471ff245b64e4367693d95f, type: 2}
+  - {fileID: 11400000, guid: 699cd1111058db44b889077e95f70dfb, type: 2}
+  - {fileID: 11400000, guid: 3f4198304ca1f924897efd14f76f7d6c, type: 2}
+  - {fileID: 11400000, guid: de8c17eb0c12722469b80fd74702eaa9, type: 2}
+  - {fileID: 11400000, guid: 4aa9c1e99ace5dd4f97ae06e686cfa8b, type: 2}
+  - {fileID: 11400000, guid: c1460643e94002540a0d4ea77d6b4924, type: 2}
+  - {fileID: 11400000, guid: 110b4f4da6699554387f067a340a4240, type: 2}
+  - {fileID: 11400000, guid: 16ed6a6f00ed7024eb088aceed9a911b, type: 2}
+  - {fileID: 11400000, guid: b12c383ca16d7a84bacb6c683500c837, type: 2}
+  - {fileID: 11400000, guid: 4b045aae07b532b4fabe8436c47aacb9, type: 2}
+  - {fileID: 11400000, guid: 4e9105ed1ec694d41b66ab7e963de284, type: 2}
+  - {fileID: 11400000, guid: a40463870458a684da7332a27fbd09d7, type: 2}
+  - {fileID: 11400000, guid: fa4604c86f629d44cb612d49a5343f7c, type: 2}
+  - {fileID: 11400000, guid: 3ac1a0e155757664bbed9e218375a568, type: 2}
+  - {fileID: 11400000, guid: 457e861a0c095744ea570e23ca77dc63, type: 2}
+  - {fileID: 11400000, guid: 05f2a1c98c707b4438eb7dfa97cebeef, type: 2}
+  - {fileID: 11400000, guid: 3100b05db3ebed7408733e949da9d7b1, type: 2}
+  traitCompatibility: {fileID: 11400000, guid: ff383ddff12b5634698f81b0b1c3c8bc, type: 2}
+  characterLibrary: {fileID: 11400000, guid: f431bd2103630a94fb3fb32853e44ce1, type: 2}
+  events:
+  - {fileID: 11400000, guid: 6b8a6705a4854b04bbef6825d0fea64c, type: 2}
+  - {fileID: 11400000, guid: 0e34938edef374645804c08e6b05cc79, type: 2}
+  - {fileID: 11400000, guid: 0d3bb36b6a8d8224296f992de1bc6a9a, type: 2}
+  - {fileID: 11400000, guid: a702625469599864784fad68cb442fc3, type: 2}
+  - {fileID: 11400000, guid: bf58ac47bcac5f648a83c88772cbb0bb, type: 2}
+  - {fileID: 11400000, guid: bb5014d37ab0c894a9a99ea438849e39, type: 2}
+  - {fileID: 11400000, guid: 63a11adcf45e13344b023c4a1517622f, type: 2}
+  - {fileID: 11400000, guid: d2fe2fe99bf42514da98ffe089043feb, type: 2}
+  - {fileID: 11400000, guid: 0a1d2563a9415f34ea7152361e9e4fc5, type: 2}
+  - {fileID: 11400000, guid: 1d64c436861dd184290d311e4aaa7dfc, type: 2}
+  - {fileID: 11400000, guid: eeb432a0fad65f340b70232dad75e074, type: 2}
+  - {fileID: 11400000, guid: 7acc14f2f8ff4af448cc971ea6e551b1, type: 2}
+  - {fileID: 11400000, guid: b83715126c389a94a9debd2f7ec061c5, type: 2}
+  - {fileID: 11400000, guid: 2e5376313f84c4a4687261f9675c9f44, type: 2}
+  - {fileID: 11400000, guid: 910d67ee95659d84886997ac576d942a, type: 2}
+  biomes:
+  - {fileID: 11400000, guid: b2ccad2a52091d04a9a655ca64726a42, type: 2}
+  - {fileID: 11400000, guid: bcd6d9872391c1643919a318313e1ef5, type: 2}
+  - {fileID: 11400000, guid: 51265962f3359894fb784fd65dd552aa, type: 2}
+  - {fileID: 11400000, guid: 98f381a8f0c48ff4183fbbd68e8db5fd, type: 2}
+  - {fileID: 11400000, guid: a23f62077f17ace42aeb17f2c6f4503f, type: 2}
+  - {fileID: 11400000, guid: 9c8b115f29b89404982f558e5739c8d0, type: 2}
+  - {fileID: 11400000, guid: 2a23773121baf644caea7852671ca9e1, type: 2}
+  - {fileID: 11400000, guid: c1eb0333baac034449b932eb25921443, type: 2}
+  - {fileID: 11400000, guid: 44e26b17ac3323e4a8593a43d89564c3, type: 2}
+  - {fileID: 11400000, guid: 84ebfaeeb9d7b9e43b8a3a6c54c29ba7, type: 2}
+  - {fileID: 11400000, guid: 1fd97fc73ab26b74e85a929b02383e20, type: 2}
+  mapNodes:
+  - {fileID: 11400000, guid: 1cfc7b8b4df72cd40a598373be528453, type: 2}
+  - {fileID: 11400000, guid: 2f92891f72b88f84e902c723880426dd, type: 2}
+  - {fileID: 11400000, guid: ca0344d425e484b48b223dfc88e4d634, type: 2}
+  - {fileID: 11400000, guid: 563c85a4ccd63eb41a4b4650ed22043b, type: 2}
+  - {fileID: 11400000, guid: 6e56adc77f608124e844df99ea67ce42, type: 2}
+  - {fileID: 11400000, guid: 67aff82f250431149b115514e6b67000, type: 2}
+  - {fileID: 11400000, guid: a6203cea70e6c1649b725ab8aac4ab76, type: 2}
+  - {fileID: 11400000, guid: c52c50a96ba8e724c87613bca6fb12f8, type: 2}
+  - {fileID: 11400000, guid: 7323d18ac9d62164ca61805b224d2c89, type: 2}
+  - {fileID: 11400000, guid: aae311e5bddf5364ba821372b3f3a6e0, type: 2}
+  - {fileID: 11400000, guid: 1759040615b005440aa017d6e87bfeb8, type: 2}
+  - {fileID: 11400000, guid: c3706457d22ea70498d8b22f3f65119e, type: 2}
+  - {fileID: 11400000, guid: b4b18ffc939afaf479cc8216510bb063, type: 2}
+  - {fileID: 11400000, guid: adf95434c2ee2b146b55466a8f6c764a, type: 2}
+  - {fileID: 11400000, guid: 21ea9393f8113a54b9b944bd2360be16, type: 2}
+  - {fileID: 11400000, guid: 75eecbed077bcc147a569451769ed29c, type: 2}
+  - {fileID: 11400000, guid: 65c0c3afc43322a44836783ceec26fb4, type: 2}
+  - {fileID: 11400000, guid: 814b57ad5acadf64395e32781b031bd7, type: 2}
+  - {fileID: 11400000, guid: 7b8a3e52a488b834a81b815c39e72f34, type: 2}
+  windPatterns:
+  - {fileID: 11400000, guid: d10290b7772aeac49bafd5e77abf18a4, type: 2}
+  - {fileID: 11400000, guid: f243777566662764b903a327cfa2c708, type: 2}
+  - {fileID: 11400000, guid: 89bf2e83dc3173a4495b65929eb043ef, type: 2}
+  - {fileID: 11400000, guid: 362257d1ed48e7c4abcdd0ab766c5abc, type: 2}
+  shipLayout: {fileID: 11400000, guid: 38cbdd7a58609d646a88806b03f4c93d, type: 2}
+  localization: {fileID: 11400000, guid: 0bcad8b503d4cfd47a52e4061f2806a0, type: 2}
+  shipHullSprite: {fileID: 21300000, guid: a5087026118cfef4fbab69d4c630f656, type: 3}
+  shipSail1Sprite: {fileID: 21300000, guid: 35f394c72444ba54a82522fe8ff23266, type: 3}
+  shipSail2Sprite: {fileID: 21300000, guid: 7c6adb40843a2a7458ab5abf27e8f58f, type: 3}
+  shipSail3Sprite: {fileID: 21300000, guid: c27ba09c582381e48963d0b3463b25f2, type: 3}
+  shipExteriorCoverSprite: {fileID: 0}
+  shipPerspectiveHullSprite: {fileID: 0}
+  shipPerspectiveMastsSprite: {fileID: 0}
+  flightGroundAerialSprite: {fileID: 21300000, guid: d54fa90ce21f5e64aafdf1b5a89fc0ff, type: 3}
+  shipGroundShadowSprite: {fileID: 21300000, guid: bb9af615f8c887e4fac74c5d4bd1a844, type: 3}
+  shipBalloonSprite: {fileID: 0}
+  shipInteriorHullSprite: {fileID: 0}
+  shipLandedSprite: {fileID: 0}
+  skySprite: {fileID: 0}
+  skyForeSprite: {fileID: 0}
+  skyDaySprite: {fileID: -5049658926849725475, guid: 61a845246a9176f46b3d5ff6b270ef5c, type: 3}
+  terrainDeepSprite: {fileID: 0}
+  terrainForeSprite: {fileID: 0}
+  sunSprite: {fileID: 0}
+  moonSprite: {fileID: 0}
+  starfieldSprite: {fileID: 0}
+  oceanSprite: {fileID: -5898235485208261372, guid: e28aaf239c200dc4caa9c0ecbd6210c5, type: 3}
+  mountain1Sprite: {fileID: 3789047031967571376, guid: ed747d0f80c27a4478a801672342fc8d, type: 3}
+  mountain2Sprite: {fileID: 6421162747398262441, guid: 0e9122b1b5c63ef49a1db3c2ed83b811, type: 3}
+  mountain3Sprite: {fileID: 7532502526293069902, guid: 7188866cbe5c58a4c959904eb80e10cf, type: 3}
+  mistSprite: {fileID: 981433090685387232, guid: c08d3baae0b610f4697e4e27e154c1d6, type: 3}
+  groundPrairieSprite: {fileID: 1818623686361246168, guid: f6b2fd24975d6a74bac962c8654870f5, type: 3}
+  cloudGroundShadowSprite: {fileID: 21300000, guid: bb9af615f8c887e4fac74c5d4bd1a844, type: 3}
+  defaultFlyingBeastSprite: {fileID: 21300000, guid: a6ed066c4b44ecf459a7cc1725c075d7, type: 3}
+  flyingBeastSprites:
+  - {fileID: 21300000, guid: a6ed066c4b44ecf459a7cc1725c075d7, type: 3}
+  - {fileID: 21300000, guid: 1f446815941ff0b40a92e178fa7d9ef2, type: 3}
+  fishingRodSprite: {fileID: 21300000, guid: 5a3519ce55c2eb94aa8d1fef8395ab30, type: 3}
+  fishingBaitSprite: {fileID: 0}
+  maxActiveClouds: 14
+  maxActiveLowClouds: 6
+  cloudCategories:
+  - categoryId: grande
+    displayName: "C\xFAmulos Grandes (Hero Clouds)"
+    sprites:
+    - {fileID: 21300000, guid: 95bbf0017375cbc4c8a9bd79f85d9d37, type: 3}
+    spawnWeight: 0.2
+    minSpeed: 20
+    maxSpeed: 38
+    minScale: 1
+    maxScale: 1.35
+    minAltitude: 60
+    maxAltitude: 450
+    minOpacity: 0.75
+    maxOpacity: 0.95
+    parallaxMult: 0.18
+    isForeground: 0
+    allowInLowLayer: 0
+  - categoryId: mediana
+    displayName: "C\xFAmulos Medianos (Cuerpo Principal)"
+    sprites:
+    - {fileID: 21300000, guid: cb77d7e942cca7240992002cdaacabcc, type: 3}
+    - {fileID: 21300000, guid: 9e4bc745c882fec42a7a8025a0003cf5, type: 3}
+    - {fileID: 21300000, guid: 7f0945afd346e31449ce3adab977f16f, type: 3}
+    - {fileID: 21300000, guid: 70b7c09cb26f72247a29ef5f4756b552, type: 3}
+    - {fileID: 21300000, guid: 866cb0f80170f4c4f9c0cebd31b5423e, type: 3}
+    spawnWeight: 0.4
+    minSpeed: 35
+    maxSpeed: 65
+    minScale: 0.85
+    maxScale: 1.2
+    minAltitude: 100
+    maxAltitude: 580
+    minOpacity: 0.7
+    maxOpacity: 0.9
+    parallaxMult: 0.25
+    isForeground: 0
+    allowInLowLayer: 0
+  - categoryId: "peque\xF1a"
+    displayName: "Jirones R\xE1pidos y Peque\xF1os"
+    sprites:
+    - {fileID: 21300000, guid: 21535e2d85f399f41a9f070143454475, type: 3}
+    - {fileID: 21300000, guid: 3515afb34a1c51543ad2616ef016ff83, type: 3}
+    spawnWeight: 0.2
+    minSpeed: 65
+    maxSpeed: 110
+    minScale: 0.75
+    maxScale: 1.1
+    minAltitude: 150
+    maxAltitude: 650
+    minOpacity: 0.55
+    maxOpacity: 0.8
+    parallaxMult: 0.35
+    isForeground: 1
+    allowInLowLayer: 1
+  - categoryId: debil
+    displayName: "Estratos Tenues y Velo Atmosf\xE9rico"
+    sprites:
+    - {fileID: 21300000, guid: 475bba206e62d9e41b294fe97f9d1aed, type: 3}
+    - {fileID: 21300000, guid: 981d23b122ff345459db5cd70bf6365d, type: 3}
+    - {fileID: 21300000, guid: 50d2f4b1d50e37a4590390859769fce7, type: 3}
+    - {fileID: 21300000, guid: 725651283b510624a9e0000746f37819, type: 3}
+    spawnWeight: 0.25
+    minSpeed: 15
+    maxSpeed: 32
+    minScale: 1.1
+    maxScale: 1.55
+    minAltitude: 30
+    maxAltitude: 350
+    minOpacity: 0.3
+    maxOpacity: 0.6
+    parallaxMult: 0.12
+    isForeground: 0
+    allowInLowLayer: 1
+  windShiftBannerSprite: {fileID: 0}
+  windShiftAudio: {fileID: 0}
+  brokenRoomOverlaySprite: {fileID: 0}
+  repairingRoomIconSprite: {fileID: 0}
+  faithLowIconSprite: {fileID: 0}
+  traumaHighIconSprite: {fileID: 0}
+  imprisonedIconSprite: {fileID: 0}
+  counselingIconSprite: {fileID: 0}
+  mourningIconSprite: {fileID: 0}
+  faithDropHungerIconSprite: {fileID: 0}
+  faithDropShipDamageIconSprite: {fileID: 0}
+  rivalFightIconSprite: {fileID: 0}
+  friendSynergyIconSprite: {fileID: 0}
+  windPredictionArrowSprite: {fileID: 0}
+  expeditionSplashEntries:
+  - biome: 0
+    sprites:
+    - {fileID: 2331208214908867779, guid: 3a350283269946349be0387012ba1eb3, type: 3}
+    - {fileID: -7805057095181979647, guid: d64588cfcdeb1da42b9353f757cb1fcb, type: 3}
+  - biome: 1
+    sprites:
+    - {fileID: -552306867610614409, guid: 2207c682f06719448b8de064654363a9, type: 3}
+  - biome: 2
+    sprites:
+    - {fileID: -4324009827127102304, guid: ec0180306ef12eb4e8370523a38a1326, type: 3}
+  - biome: 3
+    sprites:
+    - {fileID: -5670208635959205460, guid: 11f4477568d36cd43920f395781e7b1a, type: 3}
+  - biome: 4
+    sprites:
+    - {fileID: 8489561940268228151, guid: 71d153cf1f0099849a6fcea07806508b, type: 3}
+  - biome: 5
+    sprites:
+    - {fileID: 3777547652090576854, guid: 2f149f2138949484abb95f7d9c48ac85, type: 3}
+  - biome: 6
+    sprites:
+    - {fileID: 919523031983413188, guid: 092abeee03e0e6549b9d60beca8ce7b9, type: 3}
+    - {fileID: 8436290385223518647, guid: d7f46141b754c9a4e99e315584251861, type: 3}
+  - biome: 7
+    sprites:
+    - {fileID: 382910437922509690, guid: cbeaf98b767a1f449b4a93e3e7cc17bf, type: 3}
+  - biome: 8
+    sprites:
+    - {fileID: -4061303624989780132, guid: a066ad9a6ddc88c4286637d9899a8ac0, type: 3}
+  - biome: 9
+    sprites:
+    - {fileID: 3649061565696326996, guid: 408d70219b230214eb04995893cecde7, type: 3}
+  - biome: 11
+    sprites:
+    - {fileID: -6812255469674709557, guid: 785ee43a4621d894987a8b43758b095e, type: 3}
+  - biome: 10
+    sprites:
+    - {fileID: -6812255469674709557, guid: 785ee43a4621d894987a8b43758b095e, type: 3}
+  bunkerSplashSprite: {fileID: -6812255469674709557, guid: 785ee43a4621d894987a8b43758b095e, type: 3}
