@@ -46,7 +46,8 @@ namespace ShiftingWinds
 
                 int optionIndex = i;
                 CrewMember involved = EventSystem.FindInvolvedCrew(state, option, candidates);
-                bool canChoose = EventSystem.CanChooseOption(state, option, candidates);
+                bool trainingBlocked = TutorialSystem.IsLearningProtectionActive(state) && HasLethalOutcome(option);
+                bool canChoose = EventSystem.CanChooseOption(state, option, candidates) && !trainingBlocked;
 
                 VisualElement row = new VisualElement();
                 row.AddToClassList("expedition-option");
@@ -80,7 +81,7 @@ namespace ShiftingWinds
                     {
                         metaRow.Add(BuildOptionRequirementBadge(
                             GameIconGenerator.LockIcon,
-                            BuildMissingRequirementText(state, option, involved),
+                            BuildMissingRequirementText(state, option, involved, trainingBlocked),
                             isLocked: true));
                     }
                     else if (option.requiredTrait != TraitId.None && involved != null)
@@ -111,6 +112,8 @@ namespace ShiftingWinds
         private string BuildCinematicOptionSubHint(EventCategory category, EventOption option, bool canChoose)
         {
             List<string> tags = new List<string>();
+            if (HasLethalOutcome(option))
+                tags.Add(Localization.T("ui.event.risk.death"));
             if (option.requiredFood > 0)
                 tags.Add(Localization.T("event.effect.cost_food", option.requiredFood));
             if (option.requiredMaterials > 0)
@@ -156,10 +159,13 @@ namespace ShiftingWinds
             return badge;
         }
 
-        private static string BuildMissingRequirementText(GameState state, EventOption option, CrewMember involved)
+        private static string BuildMissingRequirementText(GameState state, EventOption option, CrewMember involved, bool trainingBlocked = false)
         {
             if (option == null)
                 return Localization.T("ui.event.blocked");
+
+            if (trainingBlocked)
+                return Localization.T("ui.event.training_safe");
 
             if (option.requiredTrait != TraitId.None && involved == null)
                 return Localization.T("ui.exp_cinematic.req_trait", Localization.TraitName(option.requiredTrait));

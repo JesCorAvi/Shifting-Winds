@@ -23,6 +23,7 @@ namespace ShiftingWinds
         private Label foodValue;
         private Label materialValue;
         private Label peopleValue;
+        private Button peopleUpgradeButton;
         private Label moraleValue;
         private Label integrityValue;
         private Label foodRateLabel;
@@ -34,6 +35,7 @@ namespace ShiftingWinds
 
         private Label locationLabel;
         private Label locationValue;
+        private VisualElement threatChip;
         private Label threatLabel;
         private Label threatValue;
 
@@ -82,6 +84,7 @@ namespace ShiftingWinds
                 turnLabel.text = Localization.T("ui.day", state.Turn);
             if (peopleValue != null)
                 peopleValue.text = $"{state.LivingCrewCount}/{state.CrewCapacity}";
+            UpdatePeopleUpgradeButton(state);
             if (moraleValue != null)
                 moraleValue.text = $"{state.AverageMorale:0}";
             if (integrityValue != null)
@@ -373,6 +376,23 @@ namespace ShiftingWinds
             SetRateBadge(integrityRateLabel, rates.HullNetPerDay, "0.0", "%");
         }
 
+        private void UpdatePeopleUpgradeButton(GameState state)
+        {
+            if (peopleUpgradeButton == null || state == null || state.Config == null)
+                return;
+
+            RoomState beds = state.GetFirstBuiltRoom(RoomType.Beds);
+            bool canUpgrade = beds != null && !beds.IsBroken && beds.Capacity < state.Config.maxCrew;
+            peopleUpgradeButton.style.display = canUpgrade ? DisplayStyle.Flex : DisplayStyle.None;
+
+            if (!canUpgrade)
+                return;
+
+            bool affordable = state.Materials >= state.Config.bedsUpgradeCost;
+            peopleUpgradeButton.SetEnabled(affordable);
+            peopleUpgradeButton.style.opacity = affordable ? 1f : 0.45f;
+        }
+
         private void UpdateFoodRateBadge(DailyResourceRates rates)
         {
             if (foodRateLabel == null)
@@ -439,6 +459,69 @@ namespace ShiftingWinds
             RegisterTopBarChipTooltip(peopleChip, TopBarResourceKind.People);
             RegisterTopBarChipTooltip(moraleChip, TopBarResourceKind.Morale);
             RegisterTopBarChipTooltip(integrityChip, TopBarResourceKind.Integrity);
+            RegisterThreatChipTooltip(threatChip);
+        }
+
+        private void RegisterThreatChipTooltip(VisualElement chip)
+        {
+            if (chip == null) return;
+            chip.RegisterCallback<PointerEnterEvent>(evt =>
+            {
+                evt.StopPropagation();
+                ShowThreatTooltip(evt);
+            });
+            chip.RegisterCallback<PointerMoveEvent>(evt =>
+            {
+                evt.StopPropagation();
+                MoveTooltip(evt);
+            });
+            chip.RegisterCallback<PointerLeaveEvent>(evt => HideTooltip());
+        }
+
+        private void ShowThreatTooltip(PointerEnterEvent evt)
+        {
+            if (gameTooltip == null || controller == null || controller.State == null || controller.State.Config == null)
+                return;
+
+            if (suppressTooltipsUntilPointerMove || suppressTooltipsFrames > 0 || IsExpeditionCinematicActive || IsAnyModalOpen())
+            {
+                HideTooltip();
+                return;
+            }
+
+            GameState state = controller.State;
+            GameConfig config = state.Config;
+            int interval = Mathf.Max(1, config.difficultyTierTurns);
+            int maxTier = Mathf.Max(0, config.difficultyMaxTier);
+            int tier = DifficultySystem.GetTier(state);
+
+            string nextText;
+            if (tier >= maxTier)
+            {
+                nextText = Localization.T("ui.tooltip.threat_max");
+            }
+            else
+            {
+                int nextThresholdTurn = (tier + 1) * interval + 1;
+                int daysToNext = Mathf.Max(0, nextThresholdTurn - state.Turn);
+                nextText = Localization.T("ui.tooltip.threat_next", daysToNext);
+            }
+
+            isInteriorTooltipActive = false;
+            SetTooltipStatRowsVisible(true);
+
+            if (tooltipIcon != null) tooltipIcon.text = string.Empty;
+            if (tooltipTitle != null) tooltipTitle.text = Localization.T("ui.threat").ToUpperInvariant();
+            if (tooltipTag != null) tooltipTag.text = Localization.T("ui.tooltip.tag.difficulty");
+            if (tooltipDesc != null) tooltipDesc.text = Localization.T("ui.tooltip.threat_desc", interval);
+            if (tooltipLblEffect != null) tooltipLblEffect.text = Localization.T("ui.tooltip.lbl_current");
+            if (tooltipEffect != null) tooltipEffect.text = Localization.T("ui.tooltip.threat_current", DifficultySystem.GetTierName(tier), state.Turn);
+            if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_next");
+            if (tooltipCrew != null) tooltipCrew.text = nextText;
+            if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.threat_hint");
+
+            gameTooltip.RemoveFromClassList("hidden");
+            PositionTooltip(evt.position);
         }
 
         private void RegisterTopBarChipTooltip(VisualElement chip, TopBarResourceKind kind)
@@ -507,6 +590,14 @@ namespace ShiftingWinds
                     title = Localization.T("ui.people").ToUpperInvariant();
                     tag = Localization.T("ui.tooltip.tag.ship_stat");
                     desc = Localization.T("ui.tooltip.people_desc");
+                    RoomState bedsRoom = state.GetFirstBuiltRoom(RoomType.Beds);
+                    if (bedsRoom != null && state.Config != null)
+                    {
+                        string bedLine = bedsRoom.Capacity >= state.Config.maxCrew
+                            ? Localization.T("ui.tooltip.people_beds_max", bedsRoom.Capacity)
+                            : Localization.T("ui.tooltip.people_beds_upgrade", bedsRoom.Capacity, state.Config.bedsUpgradeCost);
+                        desc = $"{desc}\n{bedLine}";
+                    }
                     currentText = $"{state.LivingCrewCount} / {state.CrewCapacity}";
                     statusText = state.LivingCrewCount >= state.CrewCapacity
                         ? Localization.T("ui.tooltip.status_full_cap")

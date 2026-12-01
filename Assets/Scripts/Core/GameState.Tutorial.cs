@@ -4,6 +4,8 @@ namespace ShiftingWinds
     {
         public bool TutorialCompleted = false;
         public TutorialStepId CurrentTutorialStep = TutorialStepId.None;
+        public bool TutorialObjectiveCompleted = false;
+        public bool TutorialLootObjectiveSeen = false;
 
         /// <summary>
         /// Indica si el jugador se encuentra actualmente realizando el tutorial interactivo.

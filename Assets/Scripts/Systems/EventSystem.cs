@@ -185,6 +185,41 @@ namespace ShiftingWinds
             return selected;
         }
 
+        /// <summary>
+        /// Selección con un evento excluido. Se usa en el tutorial para evitar que la
+        /// primera expedición caiga en eventos con un abanico de opciones demasiado hostil.
+        /// </summary>
+        public static EventDefinition SelectEventExcluding(
+            GameState state,
+            IReadOnlyList<EventDefinition> events,
+            EventCategory category,
+            string excludedEventId,
+            bool ignoreCooldown = false)
+        {
+            if (state == null || state.IsGameOver || events == null || events.Count == 0)
+                return null;
+
+            List<EventDefinition> candidates = new List<EventDefinition>();
+            foreach (EventDefinition evt in events)
+            {
+                if (evt == null || evt.category != category)
+                    continue;
+                if (!string.IsNullOrEmpty(excludedEventId) && evt.eventId == excludedEventId)
+                    continue;
+                if (!IsEligible(state, evt, ignoreCooldown))
+                    continue;
+
+                candidates.Add(evt);
+            }
+
+            if (candidates.Count == 0)
+                return null;
+
+            EventDefinition selected = PickWeighted(candidates, state);
+            state.MarkEventTriggered(selected.eventId, state.Turn);
+            return selected;
+        }
+
         public static bool IsEligible(GameState state, EventDefinition evt, bool ignoreCooldown = false)
         {
             if (state == null || evt == null)

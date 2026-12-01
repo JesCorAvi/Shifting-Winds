@@ -27,6 +27,7 @@ namespace ShiftingWinds
 
         public bool CanAfford { get; private set; }
         public bool IsAlreadyBuilt { get; private set; }
+        public bool IsTutorialRecommended { get; private set; }
         public bool IsBlocked => !CanAfford || IsAlreadyBuilt;
 
         public RoomCardElement(RoomDefinition definition, RoomInfoModel info)
@@ -141,12 +142,26 @@ namespace ShiftingWinds
                 badgeLabel.AddToClassList("room-card-badge");
                 badgeLabel.AddToClassList("badge-missing");
             }
+            else if (IsTutorialRecommended)
+            {
+                badgeLabel.style.display = DisplayStyle.Flex;
+                badgeLabel.text = Localization.T("ui.build.tutorial_pick");
+                badgeLabel.ClearClassList();
+                badgeLabel.AddToClassList("room-card-badge");
+                badgeLabel.AddToClassList("badge-tutorial");
+            }
             else
             {
                 badgeLabel.style.display = DisplayStyle.None;
             }
 
             costText.text = $"{Definition.buildCost}M";
+        }
+
+        public void SetTutorialRecommended(bool recommended)
+        {
+            IsTutorialRecommended = recommended;
+            EnableInClassList("tutorial-pick", recommended);
         }
 
         public void SetSelected(bool selected)

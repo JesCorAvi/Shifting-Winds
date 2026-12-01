@@ -625,6 +625,7 @@ namespace ShiftingWinds
 
             SuppressTooltipsAfterModalReturn();
             controller.SimulationTime?.SetPausedByModal(false);
+            controller.TryTriggerSurvivorEncounter();
             Refresh();
             if (!IsRopeAscentActive())
                 CheckPendingCustomization();

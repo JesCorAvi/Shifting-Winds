@@ -247,6 +247,7 @@ namespace ShiftingWinds
                 return;
 
             hasMovedPan = true;
+            NotifyTutorialCameraMoved();
             // Los límites de paneo se adaptan dinámicamente al nivel de zoom para poder centrar cualquier habitación
             float activeScale = ShipWorldBaseScale * Mathf.Max(currentZoom, targetZoom);
             float dynamicMaxPanX = Mathf.Max(MaxPanX, ShipSize.x * activeScale * 0.65f);

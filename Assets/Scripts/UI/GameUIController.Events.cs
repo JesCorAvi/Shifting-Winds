@@ -107,7 +107,9 @@ namespace ShiftingWinds
                     ? controller.PendingLooters
                     : null;
                 CrewMember involved = EventSystem.FindInvolvedCrew(state, option, candidates);
-                bool canChoose = EventSystem.CanChooseOption(state, option, candidates);
+                bool trainingBlocked = TutorialSystem.IsLearningProtectionActive(state) && HasLethalOutcome(option);
+                bool canChoose = EventSystem.CanChooseOption(state, option, candidates) && !trainingBlocked;
+                bool isPartyScoped = candidates != null;
 
                 VisualElement row = new VisualElement();
                 row.AddToClassList("event-option");
@@ -117,7 +119,7 @@ namespace ShiftingWinds
                 Label label = new Label(option.GetLabel());
                 label.AddToClassList("event-option-label");
 
-                Label hint = new Label(BuildEventOptionHint(evt.category, option, involved, canChoose, candidates != null));
+                Label hint = new Label(BuildEventOptionHint(evt.category, option, involved, canChoose, isPartyScoped, trainingBlocked));
                 hint.AddToClassList("event-option-hint");
 
                 Button hit = new Button(() => controller.ChooseEventOption(optionIndex));
@@ -137,7 +139,8 @@ namespace ShiftingWinds
             EventOption option,
             CrewMember involved,
             bool canChoose,
-            bool isPartyScoped = false)
+            bool isPartyScoped = false,
+            bool trainingBlocked = false)
         {
             List<string> tags = new List<string>();
 
@@ -180,6 +183,9 @@ namespace ShiftingWinds
                 return mainHint;
 
             List<string> blockers = new List<string>();
+            if (trainingBlocked)
+                blockers.Add(Localization.T("ui.event.training_safe"));
+
             if (option.requiresFreeBed && controller.State != null)
             {
                 if (controller.State.LivingCrewCount >= controller.State.CrewCapacity)

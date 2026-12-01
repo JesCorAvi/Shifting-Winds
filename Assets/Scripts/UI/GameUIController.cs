@@ -323,11 +323,20 @@ namespace ShiftingWinds
             if (!IsAnyModalOpen() && !isTyping)
             {
                 if (Keyboard.current.spaceKey.wasPressedThisFrame)
+                {
                     controller.ToggleSimulationPause();
+                    NotifyTutorialSpeedChanged();
+                }
                 else if (Keyboard.current.digit1Key.wasPressedThisFrame || Keyboard.current.numpad1Key.wasPressedThisFrame)
+                {
                     controller.SetSimulationSpeed(SimulationSpeed.Normal);
+                    NotifyTutorialSpeedChanged();
+                }
                 else if (Keyboard.current.digit2Key.wasPressedThisFrame || Keyboard.current.numpad2Key.wasPressedThisFrame)
+                {
                     controller.SetSimulationSpeed(SimulationSpeed.Fast);
+                    NotifyTutorialSpeedChanged();
+                }
                 else if (Keyboard.current.numpadPlusKey.wasPressedThisFrame || Keyboard.current.pageUpKey.wasPressedThisFrame)
                     AdjustZoom(0.12f);
                 else if (Keyboard.current.numpadMinusKey.wasPressedThisFrame || Keyboard.current.pageDownKey.wasPressedThisFrame)
@@ -359,6 +368,7 @@ namespace ShiftingWinds
                     targetPanOffset += keyPan * panSpeed;
                     targetPanOffset.x = Mathf.Clamp(targetPanOffset.x, -MaxPanX, MaxPanX);
                     targetPanOffset.y = Mathf.Clamp(targetPanOffset.y, -MaxPanY, MaxPanY);
+                    NotifyTutorialCameraMoved();
                 }
             }
 

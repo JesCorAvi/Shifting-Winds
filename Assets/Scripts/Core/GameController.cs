@@ -412,7 +412,12 @@ namespace ShiftingWinds
 
             State.Map.Expedition = null;
 
-            EventDefinition lootEvent = EventSystem.SelectEvent(State, eventPool, EventCategory.Loot);
+            bool tutorialFirstLoot = TutorialSystem.IsLearningProtectionActive(State);
+            EventDefinition lootEvent = tutorialFirstLoot
+                ? EventSystem.SelectEventExcluding(State, eventPool, EventCategory.Loot, "bunker_buried_hatch")
+                : EventSystem.SelectEvent(State, eventPool, EventCategory.Loot);
+            if (lootEvent == null && tutorialFirstLoot)
+                lootEvent = EventSystem.SelectEventExcluding(State, eventPool, EventCategory.Loot, "bunker_buried_hatch", true);
             if (lootEvent == null)
                 lootEvent = EventSystem.SelectEvent(State, eventPool, EventCategory.Loot, true);
 
@@ -675,6 +680,11 @@ namespace ShiftingWinds
         private void TryTriggerLootDanger()
         {
             if (State == null || State.Config == null)
+                return;
+
+            // La primera expedición del tutorial es una lección segura: no se encadenan
+            // eventos de peligro hasta que el jugador termine el entrenamiento.
+            if (TutorialSystem.IsLearningProtectionActive(State))
                 return;
 
             MapNodeDefinition landedNode = State.Map != null ? MapSystem.GetNodeDefinition(State, State.Map.CurrentNodeIndex) : null;

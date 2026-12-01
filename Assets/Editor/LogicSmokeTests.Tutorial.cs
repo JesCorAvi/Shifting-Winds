@@ -54,52 +54,79 @@ namespace ShiftingWinds.Editor
             Check(testState.CurrentTutorialStep == TutorialStepId.Completed, "SkipTutorial at mid-point sets Completed");
             Check(testState.TutorialCompleted, "tutorialCompleted is true when skipped mid-journey");
 
-            // 5. Avance secuencial y disparadores reactivos por todos los pasos (1..7)
+            // 5. Avance secuencial, objetivos obligatorios y primera misión (1..7)
             TutorialSystem.StartTutorial(testState);
             Check(testState.CurrentTutorialStep == TutorialStepId.TopBarAndClock, "StartTutorial sets TopBarAndClock");
+            Check(!testState.TutorialObjectiveCompleted, "new step starts with pending objective");
+            Check(!TutorialSystem.CanAdvanceFromObjective(testState), "cannot advance before completing objective");
 
-            // Paso 1 -> 2 con trigger reactivo
+            // Paso 1: el disparador reactivo completa el objetivo, pero no avanza solo
             bool wrongTrigger = TutorialSystem.TryTriggerReactiveAction(testState, TutorialStepId.RoomsAndBreakdowns);
-            Check(!wrongTrigger, "wrong trigger does not advance tutorial");
+            Check(!wrongTrigger, "wrong trigger does not complete tutorial");
             Check(testState.CurrentTutorialStep == TutorialStepId.TopBarAndClock, "step remains TopBarAndClock after wrong trigger");
 
             bool rightTrigger = TutorialSystem.TryTriggerReactiveAction(testState, TutorialStepId.TopBarAndClock);
-            Check(rightTrigger, "correct trigger advances tutorial step");
+            Check(rightTrigger, "correct trigger completes the step objective");
+            Check(testState.TutorialObjectiveCompleted, "objective completion flag is set");
+            Check(TutorialSystem.CanAdvanceFromObjective(testState), "can advance after objective completion");
+            Check(testState.CurrentTutorialStep == TutorialStepId.TopBarAndClock, "reactive trigger does not auto-advance");
+            TutorialSystem.NextStep(testState);
             Check(testState.CurrentTutorialStep == TutorialStepId.CameraAndViews, "advanced to CameraAndViews");
+            Check(!testState.TutorialObjectiveCompleted, "objective flag resets on next step");
             Check(TutorialSystem.IsLearningProtectionActive(testState), "learning protection remains true during step 2");
 
-            // Paso 2 -> 3 (CameraAndViews -> CrewAndShiftStats)
+            // Paso 2 -> 3
+            Check(TutorialSystem.TryTriggerReactiveAction(testState, TutorialStepId.CameraAndViews), "reactive trigger on camera movement");
             TutorialSystem.NextStep(testState);
             Check(testState.CurrentTutorialStep == TutorialStepId.CrewAndShiftStats, "advanced to CrewAndShiftStats");
             Check(testState.TutorialStepNumber == 3, "step number is 3");
 
-            // Paso 3 -> 4 (CrewAndShiftStats -> AutonomousJobQueue) vía trigger reactivo
+            // Paso 3 -> 4
             Check(TutorialSystem.TryTriggerReactiveAction(testState, TutorialStepId.CrewAndShiftStats), "reactive trigger on crew select");
+            TutorialSystem.NextStep(testState);
             Check(testState.CurrentTutorialStep == TutorialStepId.AutonomousJobQueue, "advanced to AutonomousJobQueue");
             Check(testState.TutorialStepNumber == 4, "step number is 4");
 
-            // Paso 4 -> 5 (AutonomousJobQueue -> RoomsAndBreakdowns)
-            Check(TutorialSystem.TryTriggerReactiveAction(testState, TutorialStepId.AutonomousJobQueue), "reactive trigger on job priority edit");
+            // Paso 4: cocinero y mecánico distintos
+            Check(!TutorialSystem.HasCookAndMechanic(testState), "no cook/mechanic pair before assignment");
+            testState.Crew[0].JobPriorities.Add(CrewJobType.Cook);
+            testState.Crew[1].JobPriorities.Add(CrewJobType.Repair);
+            Check(TutorialSystem.HasCookAndMechanic(testState), "cook and mechanic are detected");
+            Check(TutorialSystem.TryCompleteObjective(testState), "step 4 objective completed");
+            TutorialSystem.NextStep(testState);
             Check(testState.CurrentTutorialStep == TutorialStepId.RoomsAndBreakdowns, "advanced to RoomsAndBreakdowns");
             Check(testState.TutorialStepNumber == 5, "step number is 5");
 
-            // Paso 5 -> 6 (RoomsAndBreakdowns -> MapAndWinds)
-            Check(TutorialSystem.TryTriggerReactiveAction(testState, TutorialStepId.RoomsAndBreakdowns), "reactive trigger on room inspect");
+            // Paso 5: construir al menos una sala nueva
+            Check(!TutorialSystem.HasBuiltNewRoom(testState), "no new buildable room before construction");
+            int emptySlot = testState.Rooms.FindIndex(r => r != null && !r.IsBuilt);
+            RoomDefinition buildDef = database.buildableRooms.Find(r => r != null && r.buildable);
+            Check(emptySlot >= 0 && buildDef != null, "empty bay and buildable definition available");
+            if (emptySlot >= 0 && buildDef != null)
+                Check(testState.TryBuildRoom(emptySlot, buildDef, out _), "tutorial room built successfully");
+            Check(TutorialSystem.HasBuiltNewRoom(testState), "new buildable room is detected");
+            Check(TutorialSystem.TryCompleteObjective(testState), "step 5 objective completed");
+            TutorialSystem.NextStep(testState);
             Check(testState.CurrentTutorialStep == TutorialStepId.MapAndWinds, "advanced to MapAndWinds");
             Check(testState.TutorialStepNumber == 6, "step number is 6");
             Check(TutorialSystem.IsLearningProtectionActive(testState), "learning protection is active during MapAndWinds");
 
-            // Paso 6 -> 7 (MapAndWinds -> ExpeditionsAndEvents)
+            // Paso 6 -> 7
             Check(TutorialSystem.TryTriggerReactiveAction(testState, TutorialStepId.MapAndWinds), "reactive trigger on map open");
+            TutorialSystem.NextStep(testState);
             Check(testState.CurrentTutorialStep == TutorialStepId.ExpeditionsAndEvents, "advanced to ExpeditionsAndEvents");
             Check(testState.TutorialStepNumber == 7, "step number is 7");
-            Check(!TutorialSystem.IsLearningProtectionActive(testState), "learning protection lifts at ExpeditionsAndEvents for normal gameplay");
+            Check(TutorialSystem.IsLearningProtectionActive(testState), "learning protection covers the first expedition");
+            Check(!testState.TutorialObjectiveCompleted, "first expedition objective starts pending");
 
-            // Paso 7 -> Completed
+            // Paso 7: primera expedición resuelta
+            testState.TutorialLootObjectiveSeen = true;
+            Check(TutorialSystem.TryCompleteObjective(testState), "first expedition objective completed");
             TutorialSystem.NextStep(testState);
             Check(testState.CurrentTutorialStep == TutorialStepId.Completed, "final NextStep sets Completed");
             Check(testState.TutorialCompleted, "TutorialCompleted is true upon finish");
             Check(!testState.IsTutorialActive, "IsTutorialActive is false after finish");
+            Check(!TutorialSystem.IsLearningProtectionActive(testState), "learning protection lifts after completion");
 
             // 6. Localización dinámica en tiempo real (Inglés y Español)
             string[] tutorialKeys = new string[]
@@ -114,6 +141,7 @@ namespace ShiftingWinds.Editor
                 "tutorial.btn.finish",
                 "tutorial.btn.skip",
                 "tutorial.objective_label",
+                "tutorial.objective_complete",
                 "tutorial.completed.toast",
                 "tutorial.topbar.title",
                 "tutorial.topbar.desc",
@@ -149,6 +177,7 @@ namespace ShiftingWinds.Editor
                 Check(text != key, $"English localization for '{key}' did not return fallback key");
             }
             Check(Localization.T("tutorial.step_badge", 1) == "STEP 1/7", "English step_badge formatting");
+            Check(Localization.T("tutorial.welcome.subtitle", "Test Ship").Contains("Test Ship"), "English welcome subtitle uses ship name");
 
             // Probar Español
             Localization.SetLanguage(GameLanguage.Spanish);
@@ -159,6 +188,7 @@ namespace ShiftingWinds.Editor
                 Check(text != key, $"Spanish localization for '{key}' did not return fallback key");
             }
             Check(Localization.T("tutorial.step_badge", 1) == "PASO 1/7", "Spanish step_badge formatting");
+            Check(Localization.T("tutorial.welcome.subtitle", "Nave de Prueba").Contains("Nave de Prueba"), "Spanish welcome subtitle uses ship name");
 
             // 7. Persistencia JSON y retrocompatibilidad
             // Caso A: Guardado y carga con tutorial en curso

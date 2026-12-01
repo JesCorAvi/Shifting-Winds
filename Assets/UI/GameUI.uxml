@@ -110,6 +110,7 @@
                     <ui:VisualElement name="people-chip" class="chip-compact people">
                         <ui:Label name="people-label" text="" class="chip-badge" />
                         <ui:Label name="people-value" text="3/3" class="chip-value" />
+                        <ui:Button name="people-upgrade-btn" text="+1" class="chip-upgrade-btn" />
                     </ui:VisualElement>
                     <ui:VisualElement name="morale-chip" class="chip-compact morale">
                         <ui:Label name="morale-label" text="" class="chip-badge" />
@@ -621,6 +622,21 @@
                 <ui:VisualElement class="custom-prompt-actions">
                     <ui:Button name="custom-prompt-skip" text="MANTENER ASPECTO" class="btn secondary custom-prompt-btn" />
                     <ui:Button name="custom-prompt-edit" text="PERSONALIZAR" class="btn primary custom-prompt-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Confirmación de mejora de Camas (+1 cama) -->
+        <ui:VisualElement name="beds-upgrade-modal" class="modal-overlay hidden">
+            <ui:VisualElement class="modal-panel custom-prompt-panel beds-upgrade-panel">
+                <ui:VisualElement class="modal-header">
+                    <ui:Label name="beds-upgrade-title" text="MEJORAR CAMAS" class="modal-title" />
+                </ui:VisualElement>
+                <ui:Label name="beds-upgrade-desc" text="" class="custom-prompt-subtitle beds-upgrade-desc" />
+                <ui:Label name="beds-upgrade-info" text="" class="beds-upgrade-info" />
+                <ui:VisualElement class="custom-prompt-actions">
+                    <ui:Button name="beds-upgrade-cancel" text="CANCELAR" class="btn secondary custom-prompt-btn" />
+                    <ui:Button name="beds-upgrade-confirm" text="CONFIRMAR +1 CAMA" class="btn primary custom-prompt-btn" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

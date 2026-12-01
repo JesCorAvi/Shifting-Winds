@@ -73,8 +73,8 @@ namespace ShiftingWinds.Editor
 
             RoomDefinition bedsStart = CreateRoom(
                 "Beds_Start", RoomType.Beds, "Camas", "C",
-                "Camas y descanso. Marca el tope de tripulación.",
-                new Color(0.31f, 0.26f, 0.40f), 2, 3, 0, false, false);
+                "Camas y descanso. Marca el tope de tripulación. Se mejora en el sitio.",
+                new Color(0.31f, 0.26f, 0.40f), 2, 4, 0, false, false);
 
             RoomDefinition kitchenStart = CreateRoom(
                 "Kitchen_Start", RoomType.Kitchen, "Cocina", "K",
@@ -85,11 +85,6 @@ namespace ShiftingWinds.Editor
                 "Workshop_Start", RoomType.Workshop, "Taller", "W",
                 "Repara el casco. Manitas mejora la reparación.",
                 new Color(0.21f, 0.31f, 0.29f), 2, 0, 0, false, false);
-
-            RoomDefinition bedsExtra = CreateRoom(
-                "Beds_Extra", RoomType.Beds, "Camas", "C",
-                "Añade 2 camas al barco. Sube el tope de tripulación.",
-                new Color(0.31f, 0.26f, 0.40f), 2, 2, 20, true, false);
 
             RoomDefinition kitchen = CreateRoom(
                 "Kitchen", RoomType.Kitchen, "Cocina", "K",
@@ -172,7 +167,7 @@ namespace ShiftingWinds.Editor
             database.traitCompatibility = traitMatrix;
             database.characterLibrary = charLib;
             database.startingRooms = new List<RoomDefinition> { workshopStart, bedsStart, kitchenStart };
-            database.buildableRooms = new List<RoomDefinition> { bedsExtra, kitchen, workshop, recreation, storage, library, gym, brig, cartographer, counselor };
+            database.buildableRooms = new List<RoomDefinition> { kitchen, workshop, recreation, storage, library, gym, brig, cartographer, counselor };
             database.crew = new List<CrewDefinition> { elena, marco, nadia, tomas, lucia };
             database.traits = allTraits;
             database.events = CreateEventAssets();

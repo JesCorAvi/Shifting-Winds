@@ -82,6 +82,46 @@ namespace ShiftingWinds
             return true;
         }
 
+        // ==================== MEJORA DE CAMAS ====================
+        /// <summary>
+        /// Añade una cama a la sala de Camas existente. No se construyen más salas
+        /// de Camas: la única sala se mejora en el sitio.
+        /// </summary>
+        public bool TryUpgradeBeds(RoomState room, out string message)
+        {
+            message = string.Empty;
+
+            if (room == null || !room.IsBuilt || room.Type != RoomType.Beds)
+            {
+                message = Localization.T("log.beds_upgrade_invalid");
+                return false;
+            }
+
+            if (room.IsBroken)
+            {
+                message = Localization.T("log.beds_upgrade_broken", room.DisplayName);
+                return false;
+            }
+
+            if (room.Capacity >= Config.maxCrew)
+            {
+                message = Localization.T("log.beds_upgrade_max", Config.maxCrew);
+                return false;
+            }
+
+            int cost = Mathf.Max(0, Config.bedsUpgradeCost);
+            if (Materials < cost)
+            {
+                message = Localization.T("log.no_material", cost, Materials);
+                return false;
+            }
+
+            Materials -= cost;
+            room.BonusBeds++;
+            message = Localization.T("log.beds_upgrade", room.DisplayName, room.Capacity, cost);
+            return true;
+        }
+
         // ==================== CÁRCEL Y CONTENCIÓN ====================
         public int BrigCapacity => BuiltRooms(RoomType.Brig).Where(r => !r.IsBroken).Sum(r => r.Capacity);
         public int ImprisonedCount => Crew.Count(c => c != null && c.IsAlive && c.IsImprisoned);

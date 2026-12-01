@@ -213,6 +213,24 @@ namespace ShiftingWinds.Editor
                     Check(bunkerResolved != null && bunkerResolved == realDb.bunkerSplashSprite,
                         "bunker event resolves bunker splash art regardless of host node biome");
                 }
+
+                EventDefinition survivorAsset = UnityEditor.AssetDatabase.LoadAssetAtPath<EventDefinition>("Assets/Data/Events/survivor_encounter.asset");
+                Check(survivorAsset != null, "survivor_encounter event asset exists");
+                if (survivorAsset != null)
+                {
+                    Check(survivorAsset.options.Count == 3, "survivor_encounter has three options");
+                    Check(survivorAsset.options[0].requiredTrait == TraitId.Filosofo
+                          && survivorAsset.options[0].requiresTraitPresent
+                          && survivorAsset.options[0].requiresFreeBed,
+                        "survivor Filosofo option is trait-gated and needs a free bed");
+                    Check(survivorAsset.options[1].hasSuccessChance
+                          && Mathf.Approximately(survivorAsset.options[1].successChancePercent, 50f)
+                          && survivorAsset.options[1].requiresFreeBed,
+                        "survivor plain option is a 50% recruit requiring a free bed");
+                    Check(survivorAsset.options[2].defaultOutcome != null
+                          && !survivorAsset.options[2].defaultOutcome.recruit,
+                        "survivor send-away option never recruits");
+                }
             }
             finally
             {

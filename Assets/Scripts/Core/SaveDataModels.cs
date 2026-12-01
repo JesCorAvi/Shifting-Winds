@@ -53,6 +53,9 @@ namespace ShiftingWinds
         public bool windShiftWarningEmitted = false;
         public bool tutorialCompleted = false;
         public int currentTutorialStep = 0;
+        public bool tutorialObjectiveCompleted = false;
+        public bool tutorialLootObjectiveSeen = false;
+        public int lastSurvivorEncounterLootRun = -999;
 
         public List<SavedCrewData> crew = new List<SavedCrewData>();
         public List<SavedRoomData> rooms = new List<SavedRoomData>();
@@ -113,6 +116,7 @@ namespace ShiftingWinds
         public bool isBuilt;
         public string roomType;
         public int instanceNumber = 1;
+        public int bonusBeds = 0;
         public bool isBroken;
         public float repairProgress;
     }

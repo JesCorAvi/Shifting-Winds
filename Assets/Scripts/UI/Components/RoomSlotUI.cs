@@ -186,7 +186,7 @@ namespace ShiftingWinds
                 }
                 case RoomType.Beds:
                     int bedOccupants = (state != null) ? state.GetSleepingOccupants(room) : room.Workers.Count;
-                    return Localization.T("ui.room.beds_status", bedOccupants, room.Definition.bedCapacity, state.Config.sleepEnergyRecoveryPerSecond.ToString("0.#"));
+                    return Localization.T("ui.room.beds_status", bedOccupants, room.Capacity, state.Config.sleepEnergyRecoveryPerSecond.ToString("0.#"));
                 case RoomType.Recreation:
                     return room.Workers.Count > 0
                         ? Localization.T(

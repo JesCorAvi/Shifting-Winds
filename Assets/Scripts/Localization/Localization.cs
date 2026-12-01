@@ -124,6 +124,8 @@ namespace ShiftingWinds
             "ui.map.cannot_takeoff_tooltip",
             "ui.help.subtitle",
             "ui.help.body",
+            "tutorial.welcome.subtitle",
+            "tutorial.topbar.obj",
             "tutorial.topbar.desc",
             "tutorial.camera.desc",
             "tutorial.crew.title",

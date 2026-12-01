@@ -179,6 +179,7 @@ namespace ShiftingWinds
             list.Add(E("event.effect.force_tier", "Relationship forced to {0}!", "¡Relación forzada a {0}!"));
             list.Add(E("event.effect.pair_affinity", "Couple bond {0}", "Vínculo de pareja {0}"));
             list.Add(E("event.effect.recruit", "New survivor", "Nuevo superviviente"));
+            list.Add(E("event.survivor.title", "A Survivor Approaches", "Un superviviente se acerca"));
             list.Add(E("event.stat.morale", "morale", "moral"));
             list.Add(E("event.stat.health", "health", "salud"));
             list.Add(E("event.stat.energy", "energy", "energía"));
@@ -254,6 +255,10 @@ namespace ShiftingWinds
             list.Add(E("log.build_no_material", "Not enough material: need {0}, have {1}.", "Falta material: necesitas {0} y tienes {1}."));
             list.Add(E("log.build", "Built {0} for {1} material.", "Construida {0} por {1} material."));
             list.Add(E("log.repair_max", "The hull is already at maximum.", "El casco ya está al máximo."));
+            list.Add(E("log.beds_upgrade", "Bunks upgraded: {0} now has {1} beds (-{2} materials).", "Camas mejoradas: {0} ahora tiene {1} camas (-{2} materiales)."));
+            list.Add(E("log.beds_upgrade_max", "The bunks are already at the crew limit ({0}).", "Las camas ya alcanzan el límite de tripulación ({0})."));
+            list.Add(E("log.beds_upgrade_broken", "{0} is broken and cannot be upgraded.", "{0} está averiada y no se puede mejorar."));
+            list.Add(E("log.beds_upgrade_invalid", "That is not a valid Bunks room.", "Esa no es una sala de Camas válida."));
             list.Add(E("log.no_material", "Not enough material: need {0}, have {1}.", "Falta material: necesitas {0} y tienes {1}."));
             list.Add(E("log.repair", "Emergency repair: +{0} integrity for {1} material.", "Reparación de emergencia: +{0} integridad por {1} material."));
             list.Add(E("log.recruit_full", "No free beds ({0}/{1}). Build another Bunks room.", "No hay camas libres ({0}/{1}). Construye otra Camarotes."));

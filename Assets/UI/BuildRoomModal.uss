@@ -257,6 +257,10 @@
     background-color: var(--build-card-bg-selected);
 }
 
+.room-card.tutorial-pick {
+    border-color: #f0b64a;
+}
+
 .room-card:focus {
     border-color: var(--build-border-brass-bright);
 }
@@ -355,6 +359,13 @@
     border-width: 1px;
     border-color: #ef4444;
     color: #fca5a5;
+}
+
+.room-card-badge.badge-tutorial {
+    background-color: rgba(240, 182, 74, 0.20);
+    border-width: 1px;
+    border-color: #f0b64a;
+    color: #ffd875;
 }
 
 /* =========================================================================

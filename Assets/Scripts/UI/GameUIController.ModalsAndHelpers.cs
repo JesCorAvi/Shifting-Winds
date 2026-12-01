@@ -232,6 +232,7 @@ namespace ShiftingWinds
                 || IsOpen(firstLangModal)
                 || IsOpen(pauseModal)
                 || IsOpen(slotsModal)
+                || IsOpen(bedsUpgradeModal)
                 || IsExpeditionCinematicActive;
         }
 

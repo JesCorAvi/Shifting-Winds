@@ -11,6 +11,7 @@ namespace ShiftingWinds
         public int SlotIndex;
         public RoomDefinition Definition;
         public int InstanceNumber = 1;
+        public int BonusBeds = 0;
         public readonly List<CrewMember> Workers = new List<CrewMember>();
 
         // Averías localizadas y reparación física
@@ -35,7 +36,7 @@ namespace ShiftingWinds
                 if (Definition == null)
                     return 0;
 
-                return Definition.type == RoomType.Beds ? Definition.bedCapacity : Definition.workSlots;
+                return Definition.type == RoomType.Beds ? Definition.bedCapacity + BonusBeds : Definition.workSlots;
             }
         }
 
@@ -148,6 +149,7 @@ namespace ShiftingWinds
             Clear();
             Definition = null;
             InstanceNumber = 1;
+            BonusBeds = 0;
             IsBroken = false;
             RepairProgress = 0f;
             IsBeingRepaired = false;

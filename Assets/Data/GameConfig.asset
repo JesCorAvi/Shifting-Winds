@@ -15,7 +15,7 @@ MonoBehaviour:
   startingFood: 15
   startingMaterials: 20
   startingCrew: 3
-  maxCrew: 5
+  maxCrew: 10
   startingIntegrity: 100
   maxIntegrity: 100
   startingHunger: 80
@@ -136,6 +136,9 @@ MonoBehaviour:
   baseMaxMaterials: 60
   storageFoodBonus: 30
   storageMaterialsBonus: 30
+  bedsUpgradeCost: 15
+  survivorEncounterChance: 0.5
+  survivorEncounterCooldownExpeditions: 3
   libraryStudySecondsPerPoint: 120
   gymTrainSecondsPerPoint: 120
   cartographerTravelSpeedBonusPerInt: 0.04

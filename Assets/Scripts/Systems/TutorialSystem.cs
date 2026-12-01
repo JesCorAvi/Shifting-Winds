@@ -19,7 +19,7 @@ namespace ShiftingWinds
         public static bool IsLearningProtectionActive(GameState state)
         {
             if (state == null) return false;
-            return state.IsTutorialActive && state.CurrentTutorialStep < TutorialStepId.ExpeditionsAndEvents;
+            return state.IsTutorialActive;
         }
 
         /// <summary>
@@ -31,6 +31,8 @@ namespace ShiftingWinds
             TutorialStepId old = state.CurrentTutorialStep;
             state.CurrentTutorialStep = TutorialStepId.WelcomePrompt;
             state.TutorialCompleted = false;
+            state.TutorialObjectiveCompleted = false;
+            state.TutorialLootObjectiveSeen = false;
             OnStepChanged?.Invoke(old, TutorialStepId.WelcomePrompt);
         }
 
@@ -43,6 +45,8 @@ namespace ShiftingWinds
             TutorialStepId old = state.CurrentTutorialStep;
             state.CurrentTutorialStep = TutorialStepId.TopBarAndClock;
             state.TutorialCompleted = false;
+            state.TutorialObjectiveCompleted = false;
+            state.TutorialLootObjectiveSeen = false;
             OnStepChanged?.Invoke(old, TutorialStepId.TopBarAndClock);
         }
 
@@ -67,6 +71,8 @@ namespace ShiftingWinds
             TutorialStepId old = state.CurrentTutorialStep;
             state.TutorialCompleted = false;
             state.CurrentTutorialStep = TutorialStepId.TopBarAndClock;
+            state.TutorialObjectiveCompleted = false;
+            state.TutorialLootObjectiveSeen = false;
             OnStepChanged?.Invoke(old, TutorialStepId.TopBarAndClock);
         }
 
@@ -112,6 +118,7 @@ namespace ShiftingWinds
             }
 
             state.CurrentTutorialStep = next;
+            state.TutorialObjectiveCompleted = false;
             if (next == TutorialStepId.Completed)
             {
                 state.TutorialCompleted = true;
@@ -122,17 +129,104 @@ namespace ShiftingWinds
         }
 
         /// <summary>
-        /// Intenta avanzar el tutorial si el jugador realiza la acción requerida por el paso actual.
+        /// Marca como completado el objetivo del paso actual. El jugador debe pulsar
+        /// Siguiente para avanzar; así puede leer el resultado y el refuerzo visual.
+        /// </summary>
+        public static bool TryCompleteObjective(GameState state)
+        {
+            if (state == null || !state.IsTutorialActive || state.TutorialObjectiveCompleted)
+                return false;
+
+            state.TutorialObjectiveCompleted = true;
+            return true;
+        }
+
+        /// <summary>
+        /// Disparador reactivo de una acción concreta. Completa el objetivo del paso
+        /// si la acción coincide con el paso actual, pero no avanza automáticamente.
         /// </summary>
         public static bool TryTriggerReactiveAction(GameState state, TutorialStepId triggeringStep)
         {
-            if (state == null || !state.IsTutorialActive) return false;
+            if (state == null || !state.IsTutorialActive)
+                return false;
 
-            if (state.CurrentTutorialStep == triggeringStep)
+            if (state.CurrentTutorialStep != triggeringStep)
+                return false;
+
+            return TryCompleteObjective(state);
+        }
+
+        public static bool CanAdvanceFromObjective(GameState state)
+        {
+            return state == null || !state.IsTutorialActive || state.TutorialObjectiveCompleted;
+        }
+
+        /// <summary>
+        /// Comprueba que haya al menos un cocinero y un mecánico distintos, ya sea por
+        /// cola de prioridades o por asignación manual a Cocina/Taller.
+        /// </summary>
+        public static bool HasCookAndMechanic(GameState state)
+        {
+            if (state == null || state.Crew == null)
+                return false;
+
+            CrewMember cook = null;
+            CrewMember mechanic = null;
+
+            for (int i = 0; i < state.Crew.Count; i++)
             {
-                NextStep(state);
-                return true;
+                CrewMember crew = state.Crew[i];
+                if (crew == null || !crew.IsAlive)
+                    continue;
+
+                if (cook == null && IsCook(crew))
+                    cook = crew;
+                if (mechanic == null && IsMechanic(crew))
+                    mechanic = crew;
+
+                if (cook != null && mechanic != null && cook != mechanic)
+                    return true;
             }
+
+            return false;
+        }
+
+        private static bool IsCook(CrewMember crew)
+        {
+            if (crew.JobPriorities != null && crew.JobPriorities.Contains(CrewJobType.Cook))
+                return true;
+            if (crew.CurrentJob == CrewJobType.Cook)
+                return true;
+            return crew.AssignedRoom != null && crew.AssignedRoom.IsBuilt
+                   && crew.AssignedRoom.Type == RoomType.Kitchen;
+        }
+
+        private static bool IsMechanic(CrewMember crew)
+        {
+            if (crew.JobPriorities != null && crew.JobPriorities.Contains(CrewJobType.Repair))
+                return true;
+            if (crew.CurrentJob == CrewJobType.Repair)
+                return true;
+            return crew.AssignedRoom != null && crew.AssignedRoom.IsBuilt
+                   && crew.AssignedRoom.Type == RoomType.Workshop;
+        }
+
+        /// <summary>
+        /// Comprueba que el jugador haya construido al menos una sala nueva
+        /// (las salas iniciales no son construibles).
+        /// </summary>
+        public static bool HasBuiltNewRoom(GameState state)
+        {
+            if (state == null || state.Rooms == null)
+                return false;
+
+            for (int i = 0; i < state.Rooms.Count; i++)
+            {
+                RoomState room = state.Rooms[i];
+                if (room != null && room.IsBuilt && room.Definition != null && room.Definition.buildable)
+                    return true;
+            }
+
             return false;
         }
     }

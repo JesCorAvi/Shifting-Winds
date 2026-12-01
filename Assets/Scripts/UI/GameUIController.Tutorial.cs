@@ -302,6 +302,7 @@ namespace ShiftingWinds
 
             if (!state.TutorialCompleted && state.CurrentTutorialStep == TutorialStepId.None)
             {
+                UpdateTutorialLocalization();
                 TutorialSystem.ShowWelcomePrompt(state);
             }
         }
@@ -316,9 +317,22 @@ namespace ShiftingWinds
 
             GameState state = controller.State;
 
+            // Partidas nuevas guardadas en el embarque: si el tutorial aún no se ha
+            // completado ni iniciado, se ofrece al cargar la partida.
+            if (!state.TutorialCompleted && state.CurrentTutorialStep == TutorialStepId.None && !state.IsInitialEmbarkationPending)
+            {
+                UpdateTutorialLocalization();
+                TutorialSystem.ShowWelcomePrompt(state);
+            }
+
+            EvaluateTutorialObjective(state);
+
             // 1. Modal de Bienvenida
             if (state.CurrentTutorialStep == TutorialStepId.WelcomePrompt && !state.TutorialCompleted)
             {
+                controller.SimulationTime?.SetPausedByModal(true);
+                if (tutorialWelcomeSubtitle != null)
+                    tutorialWelcomeSubtitle.text = Localization.T("tutorial.welcome.subtitle", state.ShipName);
                 if (tutorialWelcomeModal != null)
                 {
                     tutorialWelcomeModal.style.display = DisplayStyle.Flex;
@@ -344,6 +358,15 @@ namespace ShiftingWinds
 
             // 2. Si no está activo el tutorial interactivo
             if (!state.IsTutorialActive)
+            {
+                HideTutorialAll();
+                return;
+            }
+
+            // Durante eventos y cinemáticas la tarjeta se oculta para no tapar la acción;
+            // el objetivo se sigue evaluando en el siguiente Refresh.
+            if (controller.HasPendingEvent || IsExpeditionCinematicActive || IsRopeAscentActive()
+                || IsOpen(mapModal) || IsOpen(lootModal) || IsOpen(buildModal) || IsOpen(bedsUpgradeModal))
             {
                 HideTutorialAll();
                 return;
@@ -375,6 +398,10 @@ namespace ShiftingWinds
             {
                 bool isLast = (step == TutorialStepId.ExpeditionsAndEvents);
                 tutorialBtnNext.text = Localization.T(isLast ? "tutorial.btn.finish" : "tutorial.btn.next");
+
+                bool canAdvance = TutorialSystem.CanAdvanceFromObjective(controller != null ? controller.State : null);
+                tutorialBtnNext.SetEnabled(canAdvance);
+                tutorialBtnNext.style.opacity = canAdvance ? 1f : 0.45f;
             }
 
             string titleKey = "tutorial.topbar.title";
@@ -422,7 +449,27 @@ namespace ShiftingWinds
 
             if (tutorialStepTitle != null) tutorialStepTitle.text = Localization.T(titleKey);
             if (tutorialStepDesc != null) tutorialStepDesc.text = Localization.T(descKey);
-            if (tutorialObjText != null) tutorialObjText.text = Localization.T(objKey);
+
+            bool completed = controller != null && controller.State != null && controller.State.TutorialObjectiveCompleted;
+            if (tutorialObjText != null)
+            {
+                tutorialObjText.text = completed
+                    ? Localization.T("tutorial.objective_complete")
+                    : Localization.T(objKey);
+                tutorialObjText.style.color = completed
+                    ? new Color(0.18f, 0.38f, 0.10f, 1f)
+                    : new Color(0.45f, 0.24f, 0.07f, 1f);
+            }
+
+            if (tutorialObjBox != null)
+            {
+                tutorialObjBox.style.backgroundColor = completed
+                    ? new Color(0.76f, 0.86f, 0.62f, 0.95f)
+                    : new Color(0.89f, 0.81f, 0.65f, 0.95f);
+                tutorialObjBox.style.borderLeftColor = completed
+                    ? new Color(0.30f, 0.52f, 0.18f, 1f)
+                    : new Color(0.62f, 0.35f, 0.11f, 1f);
+            }
         }
 
         private void UpdateTutorialHighlighter(TutorialStepId step)
@@ -450,13 +497,27 @@ namespace ShiftingWinds
                         target = root.Q<Button>("carnet-button");
                     break;
                 case TutorialStepId.RoomsAndBreakdowns:
-                    target = roomSlots != null && roomSlots.Count > 0 ? roomSlots[0].Root : null;
+                    if (roomSlots != null)
+                    {
+                        for (int i = 0; i < roomSlots.Count; i++)
+                        {
+                            RoomSlotUI slot = roomSlots[i];
+                            if (slot != null && (slot.CurrentRoom == null || !slot.CurrentRoom.IsBuilt))
+                            {
+                                target = slot.Root;
+                                break;
+                            }
+                        }
+
+                        if (target == null && roomSlots.Count > 0)
+                            target = roomSlots[0].Root;
+                    }
                     break;
                 case TutorialStepId.MapAndWinds:
                     target = mapButton ?? root.Q<Button>("map-button");
                     break;
                 case TutorialStepId.ExpeditionsAndEvents:
-                    target = tutorialGuideCard;
+                    target = mapButton ?? root.Q<Button>("map-button");
                     break;
             }
 
@@ -536,7 +597,13 @@ namespace ShiftingWinds
         public void UpdateTutorialLocalization()
         {
             if (tutorialWelcomeTitle != null) tutorialWelcomeTitle.text = Localization.T("tutorial.welcome.title");
-            if (tutorialWelcomeSubtitle != null) tutorialWelcomeSubtitle.text = Localization.T("tutorial.welcome.subtitle");
+            if (tutorialWelcomeSubtitle != null)
+            {
+                string shipName = controller != null && controller.State != null && !string.IsNullOrEmpty(controller.State.ShipName)
+                    ? controller.State.ShipName
+                    : Localization.T("ui.ship_default_name");
+                tutorialWelcomeSubtitle.text = Localization.T("tutorial.welcome.subtitle", shipName);
+            }
             if (tutorialWelcomeDesc != null) tutorialWelcomeDesc.text = Localization.T("tutorial.welcome.desc");
             if (tutorialWelcomeBtnStart != null) tutorialWelcomeBtnStart.text = Localization.T("tutorial.welcome.start");
             if (tutorialWelcomeBtnSkip != null) tutorialWelcomeBtnSkip.text = Localization.T("tutorial.welcome.skip");
@@ -557,6 +624,7 @@ namespace ShiftingWinds
         private void OnTutorialWelcomeStartClicked()
         {
             if (controller == null || controller.State == null) return;
+            controller.SimulationTime?.SetPausedByModal(false);
             Hide(tutorialWelcomeModal);
             if (tutorialWelcomeModal != null)
                 tutorialWelcomeModal.style.display = DisplayStyle.None;
@@ -568,6 +636,7 @@ namespace ShiftingWinds
         private void OnTutorialWelcomeSkipClicked()
         {
             if (controller == null || controller.State == null) return;
+            controller.SimulationTime?.SetPausedByModal(false);
             Hide(tutorialWelcomeModal);
             if (tutorialWelcomeModal != null)
                 tutorialWelcomeModal.style.display = DisplayStyle.None;
@@ -578,6 +647,9 @@ namespace ShiftingWinds
         private void OnTutorialNextClicked()
         {
             if (controller == null || controller.State == null) return;
+            if (!TutorialSystem.CanAdvanceFromObjective(controller.State))
+                return;
+
             TutorialStepId next = TutorialSystem.NextStep(controller.State);
             if (next == TutorialStepId.Completed)
             {
@@ -635,10 +707,7 @@ namespace ShiftingWinds
         public void NotifyTutorialJobsAction()
         {
             if (controller == null || controller.State == null) return;
-            if (TutorialSystem.TryTriggerReactiveAction(controller.State, TutorialStepId.AutonomousJobQueue))
-            {
-                Refresh();
-            }
+            Refresh();
         }
 
         /// <summary>
@@ -647,10 +716,7 @@ namespace ShiftingWinds
         public void NotifyTutorialRoomInspected()
         {
             if (controller == null || controller.State == null) return;
-            if (TutorialSystem.TryTriggerReactiveAction(controller.State, TutorialStepId.RoomsAndBreakdowns))
-            {
-                Refresh();
-            }
+            Refresh();
         }
 
         /// <summary>

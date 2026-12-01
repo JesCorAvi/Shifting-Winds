@@ -13,7 +13,7 @@ namespace ShiftingWinds
         public int startingFood = 15;
         public int startingMaterials = 20;
         public int startingCrew = 3;
-        public int maxCrew = 5;
+        public int maxCrew = 10;
         public float startingIntegrity = 100f;
         public float maxIntegrity = 100f;
 
@@ -231,6 +231,14 @@ namespace ShiftingWinds
         public int storageFoodBonus = 30;
         [Tooltip("Capacidad adicional de Materiales otorgada por cada sala de Almacenamiento construida.")]
         public int storageMaterialsBonus = 30;
+
+        [Header("Camas y Supervivientes")]
+        [Tooltip("Coste en Materiales para añadir 1 cama a la sala de Camas existente.")]
+        [Min(0)] public int bedsUpgradeCost = 15;
+        [Tooltip("Probabilidad de que aparezca un superviviente al final de una expedición, si la nave no está llena.")]
+        [Range(0f, 1f)] public float survivorEncounterChance = 0.5f;
+        [Tooltip("Expediciones de espera mínima entre dos encuentros de supervivientes.")]
+        [Min(0)] public int survivorEncounterCooldownExpeditions = 3;
 
         [Header("Entrenamiento SHIFT (Biblioteca y Gimnasio)")]
         [Tooltip("Segundos de estudio continuo requeridos en la Biblioteca para aumentar permanentemente +1 de Inteligencia.")]

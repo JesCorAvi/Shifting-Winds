@@ -430,6 +430,25 @@ namespace ShiftingWinds.Editor
             Check(Mathf.Abs(reloaded.Crew[0].TrainProgress - 8.1f) < 0.1f, "Crew TrainProgress preserved in save/load");
             Check(reloaded.ProcessedBereavementDeaths.Count > 0, "ProcessedBereavementDeaths list preserved in save/load");
 
+            // 11b. Camas: la sala existente se mejora en el sitio, +1 cama por mejora
+            GameState bedState = GameState.Create(database);
+            RoomState bedRoom = bedState.GetFirstBuiltRoom(RoomType.Beds);
+            Check(bedRoom != null, "starting Beds room exists for upgrade tests");
+            if (bedRoom != null)
+            {
+                int startCapacity = bedRoom.Capacity;
+                bedState.Materials = 100;
+                Check(bedState.TryUpgradeBeds(bedRoom, out _), "Beds upgrade succeeds with materials");
+                Check(bedRoom.Capacity == startCapacity + 1, "Beds upgrade adds exactly one bed");
+                Check(bedState.BedCapacity == startCapacity + 1, "BedCapacity reflects upgraded room capacity");
+
+                for (int i = 0; i < 10; i++)
+                    bedState.TryUpgradeBeds(bedRoom, out _);
+
+                Check(bedRoom.Capacity == config.maxCrew, "Beds upgrade caps at max crew");
+                Check(!bedState.TryUpgradeBeds(bedRoom, out _), "Beds cannot be upgraded beyond max crew");
+            }
+
             // 12. RoomInfoProvider: Validación del catálogo de salas para el Build Room Modal
             RoomType[] buildableTypes = new[]
             {

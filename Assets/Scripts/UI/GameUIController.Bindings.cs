@@ -20,10 +20,28 @@ namespace ShiftingWinds
             peopleChip = root.Q<VisualElement>("people-chip");
             moraleChip = root.Q<VisualElement>("morale-chip");
             integrityChip = root.Q<VisualElement>("integrity-chip");
+            threatChip = root.Q<VisualElement>("threat-chip");
             BindTopBarTooltips();
             foodValue = root.Q<Label>("food-value");
             materialValue = root.Q<Label>("material-value");
             peopleValue = root.Q<Label>("people-value");
+            peopleUpgradeButton = root.Q<Button>("people-upgrade-btn");
+            if (peopleUpgradeButton != null)
+            {
+                peopleUpgradeButton.focusable = false;
+                peopleUpgradeButton.clicked += OpenBedsUpgradeConfirmation;
+                peopleUpgradeButton.RegisterCallback<PointerEnterEvent>(evt =>
+                {
+                    evt.StopPropagation();
+                    ShowBedsUpgradeTooltip(evt);
+                });
+                peopleUpgradeButton.RegisterCallback<PointerMoveEvent>(evt =>
+                {
+                    evt.StopPropagation();
+                    MoveTooltip(evt);
+                });
+            }
+            BindBedsUpgradeModal();
             moraleValue = root.Q<Label>("morale-value");
             integrityValue = root.Q<Label>("integrity-value");
             foodRateLabel = root.Q<Label>("food-rate");

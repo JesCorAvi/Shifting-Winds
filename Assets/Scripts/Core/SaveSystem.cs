@@ -189,7 +189,10 @@ namespace ShiftingWinds
                     hoursUntilWindShift = state.HoursUntilWindShift,
                     windShiftWarningEmitted = state.WindShiftWarningEmitted,
                     tutorialCompleted = state.TutorialCompleted,
-                    currentTutorialStep = (int)state.CurrentTutorialStep
+                    currentTutorialStep = (int)state.CurrentTutorialStep,
+                    tutorialObjectiveCompleted = state.TutorialObjectiveCompleted,
+                    tutorialLootObjectiveSeen = state.TutorialLootObjectiveSeen,
+                    lastSurvivorEncounterLootRun = state.LastSurvivorEncounterLootRun
                 };
 
                 // Guardar salas interiores
@@ -204,6 +207,7 @@ namespace ShiftingWinds
                             isBuilt = r.IsBuilt,
                             roomType = r.Definition != null ? r.Definition.type.ToString() : "",
                             instanceNumber = r.InstanceNumber,
+                            bonusBeds = r.BonusBeds,
                             isBroken = r.IsBroken,
                             repairProgress = r.RepairProgress
                         });
@@ -441,6 +445,9 @@ namespace ShiftingWinds
                 state.WindShiftWarningEmitted = data.windShiftWarningEmitted;
                 state.TutorialCompleted = data.tutorialCompleted || (data.turn > 1 && !data.isInitialEmbarkationPending);
                 state.CurrentTutorialStep = (TutorialStepId)data.currentTutorialStep;
+                state.TutorialObjectiveCompleted = data.tutorialObjectiveCompleted;
+                state.TutorialLootObjectiveSeen = data.tutorialLootObjectiveSeen;
+                state.LastSurvivorEncounterLootRun = data.lastSurvivorEncounterLootRun;
 
                 // Restaurar Salas Interiores
                 for (int i = 0; i < state.Rooms.Count; i++)
@@ -469,6 +476,7 @@ namespace ShiftingWinds
                                 {
                                     room.Definition = def;
                                     room.InstanceNumber = srd.instanceNumber;
+                                    room.BonusBeds = Mathf.Max(0, srd.bonusBeds);
                                     room.IsBroken = srd.isBroken;
                                     room.RepairProgress = srd.repairProgress;
 

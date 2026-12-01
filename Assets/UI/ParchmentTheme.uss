@@ -794,6 +794,28 @@ TextField {
     color: var(--amber-warn);
 }
 
+.chip-upgrade-btn {
+    width: 30px;
+    height: 24px;
+    min-width: 30px;
+    margin-left: 5px;
+    padding: 0;
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    background-color: rgba(214, 164, 82, 0.20);
+    border-width: 1px;
+    border-color: #d6a452;
+    border-radius: 5px;
+    color: #6b3d12;
+}
+
+.chip-upgrade-btn:hover {
+    background-color: #d6a452;
+    border-color: #3a2719;
+    color: #f7ebd2;
+}
+
 .icon-pill-btn {
     -unity-slice-scale: 0.50px;
     border-width: 0;
@@ -1486,6 +1508,11 @@ TextField {
     border-color: var(--ink);
 }
 
+.room-card.tutorial-pick {
+    border-width: 2px;
+    border-color: #d6a452;
+}
+
 .room-card-title {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
     color: var(--ink);
@@ -1512,6 +1539,13 @@ TextField {
     background-color: rgba(142, 45, 36, 0.16);
     border-color: var(--wax-red);
     color: var(--wax-red);
+}
+
+.room-card-badge.badge-tutorial {
+    background-color: rgba(214, 164, 82, 0.20);
+    border-width: 1px;
+    border-color: #d6a452;
+    color: #6b3d12;
 }
 
 .build-right-col {
@@ -2413,6 +2447,14 @@ TextField {
     background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
     border-width: 0;
     border-radius: 0;
+}
+
+.beds-upgrade-panel {
+    background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
+}
+
+.beds-upgrade-info {
+    color: var(--ink);
 }
 
 .custom-prompt-avatar-box,

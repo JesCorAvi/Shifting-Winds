@@ -33,6 +33,7 @@ namespace ShiftingWinds
         public IEnumerable<RoomState> AllStations => Rooms.Concat(ExteriorStations);
         public readonly List<CrewRelationship> Relationships = new List<CrewRelationship>();
         public float RelationshipInteractionTimer = 0f;
+        public int LastSurvivorEncounterLootRun = -999;
         public readonly List<MapNodeDefinition> MapNodes = new List<MapNodeDefinition>();
         public MapState Map;
         public RunStats Stats = new RunStats();
@@ -161,7 +162,7 @@ namespace ShiftingWinds
             MapSystem.InitializeMap(this);
         }
 
-        public int BedCapacity => BuiltRooms(RoomType.Beds).Sum(r => r.Definition.bedCapacity);
+        public int BedCapacity => BuiltRooms(RoomType.Beds).Sum(r => r.Capacity);
         public int CrewCapacity => Mathf.Min(BedCapacity, Config.maxCrew);
         public int LivingCrewCount => Crew.Count(c => c.IsAlive);
         public bool HasRecruitAvailable => LivingCrewCount < CrewCapacity;

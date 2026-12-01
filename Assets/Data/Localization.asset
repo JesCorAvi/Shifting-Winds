@@ -56,26 +56,20 @@ MonoBehaviour:
     english: OPEN FULL PROFILE
     spanish: ABRIR FICHA COMPLETA
   - key: ui.help
-    english: 'Click or drag a crew token to a room.
+    english: 'Click or drag a crew token to a room, or set their Priority Queue.
 
-      Open MAP & WINDS to sail,
-      land and loot nodes.
+      Open
+      MAP & WINDS to sail in real time, land and loot nodes.
 
-      Currents shift every 3 turns; a route commits when
-      you set sail.
+      Wind currents
+      shift periodically; Cartographers boost speed and forecast shifts.
 
-      While landed, loot with 1-3 crew and take off before danger
-      finds you.'
-    spanish: 'Clica o arrastra una ficha a una sala.
-
-      Abre MAPA Y VIENTOS para
-      navegar, aterrizar y saquear nodos.
-
-      Las corrientes cambian cada 3 turnos;
-      la ruta se compromete al zarpar.
-
-      En tierra, saquea con 1-3 tripulantes
-      y despega antes de que llegue el peligro.'
+      While
+      landed, loot with 1-3 crew and watch out for ground danger.'
+    spanish: "Pulsa o arrastra un tripulante a una sala, o configura su Cola de Prioridades.\nAbre
+      MAPA Y VIENTOS para navegar en tiempo real, aterrizar y saquear nodos.\nLas
+      corrientes cambian peri\xF3dicamente; el Cart\xF3grafo acelera el viaje y predice
+      cambios.\nEn tierra, saquea con 1-3 tripulantes y vigila el peligro en la superficie."
   - key: ui.room.empty_title
     english: EMPTY SLOT
     spanish: "HUECO VAC\xCDO"
@@ -101,8 +95,8 @@ MonoBehaviour:
     english: 'Resting: {0}'
     spanish: 'Descansando: {0}'
   - key: ui.room.beds_status
-    english: "Beds {0}/{1} \xB7 rest +{2} energy"
-    spanish: "Camas {0}/{1} \xB7 descanso +{2} energ\xEDa"
+    english: "Beds {0}/{1} \xB7 rest +{2}/s energy"
+    spanish: "Camas {0}/{1} \xB7 descanso +{2}/s energ\xEDa"
   - key: ui.room.food_status
     english: Food +{0} / turn
     spanish: Comida +{0} / turno
@@ -905,33 +899,87 @@ MonoBehaviour:
     english: Keep the airship in the air for as long as you can.
     spanish: "Mant\xE9n el dirigible en el aire todo lo que puedas."
   - key: ui.help.body
-    english: 'Keep the airship flying. Assign crew to rooms, produce food, repair
-      the hull and sail the winds for salvage.
+    english: '1. REAL-TIME & CIRCADIAN CLOCK
+
+      The 24-hour clock cycles through
+      Dawn, Day, Dusk, and Night. Use Pause (Space), 1x, or 2x speed.
 
 
-      Crew who share a room build
-      bonds. Friends lift morale and work better together.
+      2.
+      AUTONOMOUS CREW & PRIORITY QUEUES
+
+      Select any crew member to build their
+      Priority Queue (drag & drop or arrows). Crew automatically take open stations,
+      eat in the Kitchen when hungry (<25%), and sleep in Bunks when tired or at
+      night.
 
 
-      Open MAP & WINDS
-      to choose a route. Travel takes 2-4 turns and cannot be changed once you set
-      sail.
+      3. S-H-I-F-T & MENTAL HEALTH
+
+      Crew have Strength (train
+      in Gym), Health, Intelligence (study in Library), Faith, and Trauma. Low Faith
+      causes disobedience; high Trauma causes breakdowns. Use the Counselor to rehabilitate
+      stressed crew, or the Brig to confine brawlers and rebels.
 
 
-      When you land, send 1-3 crew to loot. Traits change the outcome;
-      danger may follow.
+      4. INTERIOR
+      ROOMS & DECK STATIONS
+
+      Build in up to 8 interior bays. Bunks start with
+      4 beds and are upgraded from the crew capacity chip (+1 bed); free beds allow
+      survivors to join after expeditions. Other types: Kitchen (harpoon fishing:
+      +2 food per catch), Workshop (repairs hull & breakdowns), Recreation, Storage
+      (expands Food/Materials caps), Library, Gym, Brig, Cartographer (faster flight
+      & wind forecast), and Counselor. Assign crew on deck to Helm (-wear), Mast
+      (+speed), and Crow''s Nest (+loot).
 
 
-      Pressure rises every {0} turns. Survive as long
-      as you can and beat your best score.'
-    spanish: "Mant\xE9n el dirigible volando. Asigna tripulantes a las salas, produce
-      comida, repara el casco y navega los vientos en busca de bot\xEDn.\n\nLos que
-      comparten sala crean v\xEDnculos. Los amigos suben la moral y trabajan mejor
-      juntos.\n\nAbre MAPA Y VIENTOS para elegir ruta. El viaje dura 2-4 turnos y
-      no se puede cambiar al zarpar.\n\nAl aterrizar, env\xEDa a 1-3 tripulantes
-      a saquear. Los rasgos cambian el desenlace; puede llegar el peligro.\n\nLa
-      presi\xF3n sube cada {0} turnos. Sobrevive todo lo que puedas y supera tu mejor
-      marca."
+      5. BREAKDOWNS, BONDS & BRAWLS
+
+      Broken
+      rooms halt work and drain hull integrity until Workshop workers repair them
+      in person. Friends sharing a room boost efficiency and morale; rivals may start
+      brawls.
+
+
+      6. MAP, WINDS & EXPEDITIONS
+
+      Open MAP & WINDS to plot
+      routes in real time. Tailwinds speed up travel; headwinds slow you down. When
+      landed, send 1-3 crew to salvage nodes (ground danger can hurt the party).
+
+
+      7.
+      ESCALATING PRESSURE
+
+      Pressure rises every {0} days, increasing hull wear
+      and danger. Survive as long as you can and beat your best score. If hull reaches
+      0 or all crew die, the run ends.'
+    spanish: "1. TIEMPO REAL Y RELOJ CIRCADIANO\nEl reloj de 24 horas avanza por
+      Amanecer, D\xEDa, Ocaso y Noche. Usa Pausa (Espacio), 1x o 2x.\n\n2. AUTONOM\xCDA
+      Y COLA DE PRIORIDADES\nSelecciona un tripulante para ordenar su Cola de Prioridades
+      (arrastrar o flechas). Ir\xE1n solos a puestos libres, comer\xE1n en la Cocina
+      si tienen hambre (<25%) y dormir\xE1n en Camas al agotarse o de noche.\n\n3.
+      ATRIBUTOS S-H-I-F-T Y SALUD MENTAL\nCada tripulante tiene Fuerza (entrenable
+      en Gimnasio), Salud, Inteligencia (estudiable en Biblioteca), Fe y Trauma.
+      Fe baja provoca desobediencia; Trauma alto provoca colapsos. Usa el Orientador
+      para rehabilitarlos o la C\xE1rcel para aislar rebeldes y peleas.\n\n4. SALAS
+      INTERIORES Y ESTACIONES DE CUBIERTA\nConstruye en las 8 bah\xEDas. Las Camas
+      empiezan con 4 plazas y se mejoran desde la p\xEDldora de tripulaci\xF3n (+1
+      cama); las camas libres permiten que los supervivientes se unan tras las expediciones.
+      Otros tipos: Cocina (pesca de arp\xF3n: +2 comida por captura), Taller (repara
+      casco y aver\xEDas), Recreaci\xF3n, Almacenamiento (ampl\xEDa topes de Comida/Materiales),
+      Biblioteca, Gimnasio, C\xE1rcel, Cart\xF3grafo (acelera vuelos y predice vientos)
+      y Orientador. En cubierta: Tim\xF3n (-desgaste), M\xE1stil (+velocidad) y Vig\xEDa
+      (+bot\xEDn).\n\n5. AVER\xCDAS, V\xCDNCULOS Y PELEAS\nLas salas averiadas dejan
+      de funcionar y da\xF1an el casco hasta que operarios del Taller las reparen
+      en persona. Los amigos rinden m\xE1s y suben la moral; los rivales pueden pelearse.\n\n6.
+      MAPA, VIENTOS Y EXPEDICIONES\nAbre MAPA Y VIENTOS para trazar rutas en tiempo
+      real. El viento a favor acelera el viaje; en contra lo frena. Al aterrizar,
+      env\xEDa 1-3 tripulantes a saquear (el peligro en tierra puede herir a la partida).\n\n7.
+      PRESI\xD3N CRECIENTE\nLa presi\xF3n sube cada {0} d\xEDas, aumentando el desgaste
+      y el peligro. Sobrevive todo lo que puedas y supera tu mejor marca. Si el casco
+      llega a 0 o muere toda la tripulaci\xF3n, la partida termina."
   - key: ui.help.close
     english: GOT IT
     spanish: ENTENDIDO
@@ -1698,27 +1746,27 @@ MonoBehaviour:
     english: Jagged cliffs beaten by relentless sea spray and updrafts.
     spanish: Acantilados afilados batidos por la bruma marina.
   - key: wind.pattern.north_gale.name
-    english: 'North Gale'
-    spanish: "Galerna del Norte"
+    english: North Gale
+    spanish: Galerna del Norte
   - key: wind.pattern.north_gale.subtitle
     english: Ascending winds driving the ship toward northern heights and ruins.
     spanish: "Vientos ascendentes que impulsan la nave hacia las alturas y ruinas
       norte\xF1as."
   - key: wind.pattern.orbital_drift.name
-    english: 'Orbital Vortex'
-    spanish: "Torbellino Orbital"
+    english: Orbital Vortex
+    spanish: Torbellino Orbital
   - key: wind.pattern.orbital_drift.subtitle
     english: A massive vortex sweeping the ship across lateral outposts.
     spanish: "Un gran v\xF3rtice circundante que arrastra la nave a trav\xE9s de
       los puestos laterales."
   - key: wind.pattern.south_tempest.name
-    english: 'South Tempest'
-    spanish: "Temporal del Sur"
+    english: South Tempest
+    spanish: Temporal del Sur
   - key: wind.pattern.south_tempest.subtitle
     english: Fierce gusts toward the open sea and southern dunes.
     spanish: "R\xE1fagas intensas hacia el mar abierto y las dunas meridionales."
   - key: wind.pattern.vertical_fountain.name
-    english: 'Symmetric Convection'
+    english: Symmetric Convection
     spanish: "Convecci\xF3n Sim\xE9trica"
   - key: wind.pattern.vertical_fountain.subtitle
     english: Thermal front splitting currents between zenith and nadir.
@@ -3255,8 +3303,8 @@ MonoBehaviour:
     english: FLIGHT TRAINING
     spanish: ENTRENAMIENTO DE VUELO
   - key: tutorial.welcome.subtitle
-    english: Welcome aboard the Wandering Zephyr!
-    spanish: "\xA1Bienvenido a bordo del C\xE9firo Errante!"
+    english: Welcome aboard the {0}!
+    spanish: "\xA1Bienvenido a bordo del {0}!"
   - key: tutorial.welcome.desc
     english: Would you like an interactive guided tour across the ship systems (vital
       resources, circadian clock, crew autonomy, room bays, and sky map)?
@@ -3300,9 +3348,10 @@ MonoBehaviour:
       horas avanza por fases (Amanecer, D\xEDa, Ocaso, Noche) con velocidades de
       simulaci\xF3n (0x Pausa, 1x, 2x, 3x)."
   - key: tutorial.topbar.obj
-    english: Click a simulation speed (1x, 2x, 3x) or press Space to toggle pause.
-    spanish: Haz clic en una velocidad (1x, 2x, 3x) o pulsa Espacio para alternar
-      la pausa.
+    english: Click a speed button (1x or 2x) or press Space/1/2 to change the simulation
+      speed.
+    spanish: "Haz clic en una velocidad (1x o 2x) o pulsa Espacio/1/2 para cambiar
+      la velocidad de simulaci\xF3n."
   - key: tutorial.camera.title
     english: Camera Controls & Airship Views
     spanish: "Control de C\xE1mara y Visi\xF3n de la Nave"
@@ -3334,63 +3383,204 @@ MonoBehaviour:
     english: Autonomous Priority Queue
     spanish: "Cola Aut\xF3noma de Prioridades"
   - key: tutorial.jobs.desc
-    english: 'Sailors act autonomously: they check their ordered JobPriorities queue
-      and seek open stations. If hunger drops below 25%, they pause to eat in the
-      Kitchen; if exhausted, they rest in Bunks.'
-    spanish: "Los tripulantes operan de forma aut\xF3noma: eval\xFAan su cola ordenada
-      de prioridades y buscan puestos libres. Si el hambre baja del 25%, van a comer
-      a la Cocina; si se agotan, duermen en los Camarotes."
+    english: Crew act autonomously using their ordered Priority Queue (drag & drop
+      or arrows) to staff built rooms. An empty queue leaves a crew member idle.
+      When hungry (<25%), they eat in the Kitchen; when exhausted or at night, they
+      sleep in Bunks. Cooks also hunt on deck for extra food. Friends sharing a room
+      boost morale and work faster!
+    spanish: "Los tripulantes act\xFAan de forma aut\xF3noma seg\xFAn su Cola de
+      Prioridades (arrastrar o flechas) para cubrir salas construidas. Una cola vac\xEDa
+      deja al tripulante inactivo. Si tienen hambre (<25%), comen en la Cocina; si
+      se agotan o es de noche, duermen en Camas. Los cocineros tambi\xE9n cazan en
+      cubierta para conseguir comida extra. \xA1Los amigos en la misma sala suben
+      la moral y rinden m\xE1s!"
   - key: tutorial.jobs.obj
-    english: Open the Priorities panel and assign or reorder tasks for your sailor.
-    spanish: Abre el panel de Prioridades y asigna o reordena tareas para tu tripulante.
+    english: Assign at least one Cook and a different Mechanic (priority queue or
+      direct room assignment).
+    spanish: "Asigna al menos un Cocinero y un Mec\xE1nico distinto (cola de prioridades
+      o asignaci\xF3n directa a la sala)."
   - key: tutorial.rooms.title
     english: Interior Bays, Stations & Breakdowns
     spanish: "Bah\xEDas Interiores, Estaciones y Aver\xEDas"
   - key: tutorial.rooms.desc
-    english: 'The airship holds 8 interior bays (10 constructible rooms: Kitchen,
-      Workshop, Gym, Library, Brig, Counselor...) and 3 deck stations (Helm, Mast,
-      Crow''s Nest). Broken rooms halt work and drain hull integrity until Workshop
-      workers repair them.'
-    spanish: "El dirigible dispone de 8 bah\xEDas interiores (10 tipos de salas:
-      Cocina, Taller, Gimnasio, Biblioteca, C\xE1rcel, Orientador...) y 3 estaciones
-      en cubierta (Tim\xF3n, M\xE1stil, Vig\xEDa). Las salas averiadas quedan inoperativas
-      y da\xF1an el casco hasta ser reparadas por operarios del Taller."
+    english: 'Empty bays show + BUILD; each room costs Materials and has work slots.
+      Bunks start with 4 beds and are upgraded from the crew capacity chip in the
+      top bar (+1 bed): survivors can join after expeditions when a bed is free.
+      Other types: Kitchen (hunts on deck for extra food), Workshop (hull & breakdown
+      repairs), Recreation, Storage, Library, Gym, Brig, Cartographer, and Counselor.
+      Broken rooms stop working and damage the hull until Workshop crew repair them.
+      Recommended first builds: Gym (Strength for cooking, repair and harpoon) and
+      Recreation (team morale aura).'
+    spanish: "Las bah\xEDas vac\xEDas muestran + CONSTRUIR; cada sala cuesta Materiales
+      y tiene puestos de trabajo. Las Camas empiezan con 4 plazas y se mejoran desde
+      la p\xEDldora de tripulaci\xF3n de la barra superior (+1 cama): los supervivientes
+      pueden unirse tras las expediciones si hay una cama libre. Otros tipos: Cocina
+      (caza en cubierta para conseguir comida), Taller (repara casco y aver\xEDas),
+      Recreaci\xF3n, Almacenamiento, Biblioteca, Gimnasio, C\xE1rcel, Cart\xF3grafo
+      y Orientador. Las salas averiadas se detienen y da\xF1an el casco hasta que
+      el Taller las repare. Recomendadas como primeras salas: Gimnasio (Fuerza para
+      cocina, reparaci\xF3n y arp\xF3n) y Recreaci\xF3n (aura de moral de equipo)."
   - key: tutorial.rooms.obj
-    english: Click an interior room bay or deck station to inspect it.
-    spanish: "Haz clic en una bah\xEDa interior o estaci\xF3n de cubierta para examinarla."
+    english: Build at least one new room in an empty interior bay.
+    spanish: "Construye al menos una sala nueva en una bah\xEDa interior vac\xEDa."
   - key: tutorial.map.title
     english: Archipelago Map & Wind Currents
     spanish: "Mapa de Archipi\xE9lago y Corrientes de Viento"
   - key: tutorial.map.desc
-    english: 'Open the nautical chart to plan flight routes. Wind currents rotate
-      periodically: tailwinds accelerate travel, while headwinds slow you down and
-      increase wear. Cartographers boost voyage speed!'
-    spanish: "Abre la carta n\xE1utica para planificar rutas de vuelo. Las corrientes
-      de viento rotan peri\xF3dicamente: volar a favor acelera tu viaje; volar en
-      contra te ralentiza y desgasta el casco. \xA1Los Cart\xF3grafos aumentan la
-      velocidad de vuelo!"
+    english: 'Open MAP & WINDS to chart real-time flights. Wind currents rotate periodically:
+      tailwinds speed up travel, while headwinds slow you down and wear the hull.
+      Assign a Cartographer to fly faster and forecast wind shifts, crew the Mast
+      & Helm, and post a lookout in the Crow''s Nest for +25% loot.'
+    spanish: "Abre MAPA Y VIENTOS para trazar rutas en tiempo real. Las corrientes
+      rotan peri\xF3dicamente: el viento a favor acelera el viaje y en contra lo
+      frena y desgasta el casco. Asigna un Cart\xF3grafo para volar m\xE1s r\xE1pido
+      y predecir cambios de viento, cubre el M\xE1stil y el Tim\xF3n, y aposta un
+      vig\xEDa en la Cofia para +25% de bot\xEDn."
   - key: tutorial.map.obj
-    english: Click the Map button to open the nautical chart.
-    spanish: "Haz clic en el bot\xF3n del Mapa para abrir la carta n\xE1utica."
+    english: Open MAP & WINDS to review the available routes and wind currents.
+    spanish: Abre MAPA Y VIENTOS para revisar las rutas disponibles y las corrientes
+      de viento.
   - key: tutorial.expeditions.title
     english: Expeditions, Dilemmas & Mental Health
     spanish: Expediciones, Dilemas y Salud Mental
   - key: tutorial.expeditions.desc
-    english: Landing at archipelago nodes allows sending looting expeditions (beware
-      of airship assaults!). The asynchronous Narrative Director presents moral dilemmas
-      affecting faith and trauma. The Counselor helps rehabilitate stressed crew
-      members!
-    spanish: "Al aterrizar en nodos terrestres puedes enviar expediciones a saquear
-      recursos (\xA1cuidado con los asaltos al dirigible!). El Director Narrativo
-      as\xEDncrono plantear\xE1 dilemas morales que afectar\xE1n la fe y el trauma.
-      \xA1El Orientador te ayudar\xE1 a rehabilitarlos!"
+    english: Open MAP & WINDS, choose a route, travel and land. Use LOOT to send
+      1-3 crew and resolve the salvage event. Ground danger can hurt the party, and
+      lethal choices are disabled during training. Dilemmas test Faith and Trauma;
+      escalating Pressure increases hull wear. Everything is also in HOW TO PLAY.
+    spanish: "Abre MAPA Y VIENTOS, elige una ruta, viaja y aterriza. Usa SAQUEAR
+      para enviar 1-3 tripulantes y resuelve el evento. El peligro en tierra puede
+      herir a la partida; durante el entrenamiento las opciones letales est\xE1n
+      desactivadas. Los dilemas ponen a prueba Fe y Trauma; la Presi\xF3n creciente
+      aumenta el desgaste. Todo est\xE1 tambi\xE9n en C\xD3MO JUGAR."
   - key: tutorial.expeditions.obj
-    english: Training complete! Click Finish to begin your voyage across the skies.
-    spanish: "\xA1Entrenamiento completado! Haz clic en Finalizar para comenzar tu
-      traves\xEDa celeste."
+    english: Travel to a node, land, send a salvage party, and resolve the event.
+    spanish: "Viaja a un nodo, aterriza, env\xEDa una partida de saqueo y resuelve
+      el evento."
   - key: tutorial.menu.restart
     english: Restart Flight Tutorial
     spanish: Reiniciar Tutorial Interactivo
   - key: tutorial.menu.restart_done
     english: Flight tutorial restarted!
     spanish: "\xA1Tutorial interactivo reiniciado!"
+  - key: tutorial.objective_complete
+    english: Objective complete! Continue when ready.
+    spanish: "\xA1Objetivo completado! Contin\xFAa cuando quieras."
+  - key: ui.ship_default_name
+    english: Wandering Zephyr
+    spanish: "C\xE9firo Errante"
+  - key: ui.event.risk.death
+    english: DEATH RISK
+    spanish: RIESGO DE MUERTE
+  - key: ui.event.training_safe
+    english: DISABLED DURING TRAINING
+    spanish: DESACTIVADA DURANTE EL ENTRENAMIENTO
+  - key: ui.tooltip.materials_pending_repair
+    english: 'Pending breakdown repairs: {0} Materials'
+    spanish: 'Reparaciones pendientes: {0} Materiales'
+  - key: ui.tooltip.materials_no_pending
+    english: No pending breakdown repairs
+    spanish: "Sin aver\xEDas pendientes"
+  - key: ui.tooltip.morale_friends_line
+    english: "\u2022 Shared-room friendships: +{0}/d avg"
+    spanish: "\u2022 Amistades en sala compartida: +{0}/d media"
+  - key: ui.map.status.anchored_hours
+    english: Anchored at {0}. Currents shift in {1:0.#}h.
+    spanish: Anclados en {0}. Las corrientes cambian en {1:0.#}h.
+  - key: room.stat.morale_aura
+    english: Team Morale Aura
+    spanish: Aura de moral de equipo
+  - key: ui.build.tutorial_pick
+    english: FIRST-BUILD PICK
+    spanish: RECOMENDADA
+  - key: ui.room.beds_upgrade
+    english: UPGRADE +1 ({0}M)
+    spanish: MEJORAR +1 ({0}M)
+  - key: ui.room.beds_max
+    english: BEDS MAX
+    spanish: "CAMAS AL M\xC1XIMO"
+  - key: log.beds_upgrade
+    english: 'Bunks upgraded: {0} now has {1} beds (-{2} materials).'
+    spanish: 'Camas mejoradas: {0} ahora tiene {1} camas (-{2} materiales).'
+  - key: log.beds_upgrade_max
+    english: The bunks are already at the crew limit ({0}).
+    spanish: "Las camas ya alcanzan el l\xEDmite de tripulaci\xF3n ({0})."
+  - key: log.beds_upgrade_broken
+    english: '{0} is broken and cannot be upgraded.'
+    spanish: "{0} est\xE1 averiada y no se puede mejorar."
+  - key: log.beds_upgrade_invalid
+    english: That is not a valid Bunks room.
+    spanish: "Esa no es una sala de Camas v\xE1lida."
+  - key: event.survivor.title
+    english: A Survivor Approaches
+    spanish: Un superviviente se acerca
+  - key: ui.tooltip.people_hint
+    english: Upgrade the Bunks from the crew capacity chip to make room for more
+      crew.
+    spanish: "Mejora las Camas desde la p\xEDldora de tripulaci\xF3n para hacer sitio
+      a m\xE1s tripulantes."
+  - key: ui.tooltip.people_beds_upgrade
+    english: "Bunks: {0} beds \xB7 +1 bed costs {1} Materials."
+    spanish: "Camas: {0} plazas \xB7 +1 cama cuesta {1} Materiales."
+  - key: ui.tooltip.people_beds_max
+    english: "Bunks: {0} beds \xB7 maximum crew capacity."
+    spanish: "Camas: {0} plazas \xB7 capacidad m\xE1xima de tripulaci\xF3n."
+  - key: ui.tooltip.tag.upgrade
+    english: UPGRADE
+    spanish: MEJORA
+  - key: ui.tooltip.lbl_cost
+    english: 'Cost:'
+    spanish: 'Coste:'
+  - key: ui.tooltip.beds_upgrade_desc
+    english: Adds one bed to the existing bunks.
+    spanish: "A\xF1ade una cama a las literas existentes."
+  - key: ui.tooltip.beds_upgrade_effect
+    english: "Bunks: {0} \u2192 {1} \xB7 +1 bed"
+    spanish: "Camas: {0} \u2192 {1} \xB7 +1 cama"
+  - key: ui.tooltip.beds_upgrade_cost
+    english: "{0} Materials \xB7 Available: {1}"
+    spanish: "{0} Materiales \xB7 Disponibles: {1}"
+  - key: ui.tooltip.beds_upgrade_hint
+    english: Click +1 to upgrade the bunks.
+    spanish: Haz clic en +1 para mejorar las Camas.
+  - key: ui.beds_upgrade.title
+    english: UPGRADE BUNKS
+    spanish: MEJORAR CAMAS
+  - key: ui.beds_upgrade.desc
+    english: "Add one bed to the ship's bunks. Capacity: {0} \u2192 {1}. Crew limit:
+      {2}."
+    spanish: "A\xF1ade una cama a las literas del barco. Capacidad: {0} \u2192 {1}.
+      L\xEDmite de tripulaci\xF3n: {2}."
+  - key: ui.beds_upgrade.info
+    english: "Cost: {0} Materials \xB7 You have: {1}"
+    spanish: "Coste: {0} Materiales \xB7 Tienes: {1}"
+  - key: ui.beds_upgrade.confirm
+    english: CONFIRM +1 BED ({0} M)
+    spanish: CONFIRMAR +1 CAMA ({0} M)
+  - key: ui.beds_upgrade.cancel
+    english: CANCEL
+    spanish: CANCELAR
+  - key: ui.tooltip.tag.difficulty
+    english: DIFFICULTY
+    spanish: DIFICULTAD
+  - key: ui.tooltip.lbl_next
+    english: 'Next:'
+    spanish: 'Siguiente:'
+  - key: ui.tooltip.threat_desc
+    english: Pressure rises every {0} days as the voyage drags on. Higher pressure
+      means faster hull wear, more events, more breakdowns and greater landing danger.
+    spanish: "La presi\xF3n sube cada {0} d\xEDas seg\xFAn avanza el viaje. A m\xE1s
+      presi\xF3n: m\xE1s desgaste del casco, m\xE1s eventos, m\xE1s aver\xEDas y
+      m\xE1s peligro al aterrizar."
+  - key: ui.tooltip.threat_current
+    english: "Current: {0} \xB7 Day {1}"
+    spanish: "Actual: {0} \xB7 D\xEDa {1}"
+  - key: ui.tooltip.threat_next
+    english: Next level in {0} day(s).
+    spanish: "Sube de nivel en {0} d\xEDa(s)."
+  - key: ui.tooltip.threat_max
+    english: Maximum pressure reached.
+    spanish: "Presi\xF3n m\xE1xima alcanzada."
+  - key: ui.tooltip.threat_hint
+    english: 'This is not the wind: currents are shown in MAP & WINDS.'
+    spanish: "No es el viento: las corrientes est\xE1n en MAPA Y VIENTOS."

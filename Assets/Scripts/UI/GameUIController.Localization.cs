@@ -44,7 +44,7 @@ namespace ShiftingWinds
             if (threatLabel != null)
             {
                 threatLabel.text = string.Empty;
-                if (threatLabel.parent != null) threatLabel.parent.tooltip = Localization.T("ui.threat");
+                if (threatLabel.parent != null) threatLabel.parent.tooltip = string.Empty;
             }
 
             RefreshBuildModalLocalization();

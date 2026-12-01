@@ -31,13 +31,16 @@ namespace ShiftingWinds
                     w != null && w.IsAlive && !w.IsImprisoned && !w.IsFighting && !w.IsOnExpedition &&
                     w.ActivityState == CrewActivityState.Working));
 
+            bool tutorialGrace = TutorialSystem.IsLearningProtectionActive(state);
+
             for (int i = 0; i < crewList.Count; i++)
             {
                 CrewMember crew = crewList[i];
                 if (crew == null || !crew.IsAlive || crew.IsOnExpedition)
                     continue;
 
-                UpdateCrewNeeds(crew, state, config, dt, hasActiveRecreation);
+                if (!tutorialGrace)
+                    UpdateCrewNeeds(crew, state, config, dt, hasActiveRecreation);
                 UpdateCrewStateMachine(crew, state, config, dt);
             }
 

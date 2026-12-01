@@ -152,6 +152,8 @@ namespace ShiftingWinds
 
             if (buildModal != null)
                 buildModal.Focus();
+
+            UpdateTutorialStepUI();
         }
 
         public void HideBuild()
@@ -161,6 +163,10 @@ namespace ShiftingWinds
 
             Hide(buildModal);
             pendingBuildSlot = -1;
+
+            // La tarjeta guía se ocultó mientras el modal estaba abierto; al cerrar
+            // hay que reevaluar para que vuelva a mostrarse.
+            UpdateTutorialStepUI();
         }
 
         public void RefreshBuildModal()
@@ -183,8 +189,12 @@ namespace ShiftingWinds
                 buildSubtitle.text = Localization.T("ui.build.subtitle", pendingBuildSlot + 1, state.Materials);
 
             // Refrescar estado y etiquetas de todas las tarjetas
+            bool tutorialPick = IsTutorialFirstBuildStep();
             for (int i = 0; i < roomCards.Count; i++)
+            {
+                roomCards[i].SetTutorialRecommended(tutorialPick && IsTutorialPickRoom(roomCards[i].Definition));
                 roomCards[i].RefreshState(state);
+            }
 
             // Filtrar y actualizar tarjeta seleccionada
             FilterRoomCards();
@@ -285,6 +295,19 @@ namespace ShiftingWinds
             FilterRoomCards();
         }
 
+        private bool IsTutorialFirstBuildStep()
+        {
+            return controller != null && controller.State != null
+                && controller.State.IsTutorialActive
+                && controller.State.CurrentTutorialStep == TutorialStepId.RoomsAndBreakdowns;
+        }
+
+        private static bool IsTutorialPickRoom(RoomDefinition definition)
+        {
+            return definition != null
+                && (definition.type == RoomType.Gym || definition.type == RoomType.Recreation);
+        }
+
         private void SetupRoomCards()
         {
             if (buildCardsScroll == null)
@@ -312,6 +335,7 @@ namespace ShiftingWinds
 
                 RoomInfoModel info = RoomInfoProvider.GetRoomInfo(def.type, cfg, def);
                 RoomCardElement card = new RoomCardElement(def, info);
+                card.SetTutorialRecommended(IsTutorialFirstBuildStep() && IsTutorialPickRoom(def));
                 card.Clicked += OnRoomCardClicked;
                 card.DoubleClicked += OnRoomCardDoubleClicked;
 
@@ -349,6 +373,23 @@ namespace ShiftingWinds
         {
             if (roomCards == null || roomCards.Count == 0)
                 return;
+
+            // En el paso de construcción del tutorial, preseleccionar una de las
+            // salas recomendadas si el jugador puede pagarla.
+            if (IsTutorialFirstBuildStep())
+            {
+                for (int i = 0; i < roomCards.Count; i++)
+                {
+                    RoomCardElement recommended = roomCards[i];
+                    if (recommended.style.display != DisplayStyle.None
+                        && IsTutorialPickRoom(recommended.Definition)
+                        && !recommended.IsBlocked)
+                    {
+                        SelectRoomCard(recommended);
+                        return;
+                    }
+                }
+            }
 
             // Intentar seleccionar la primera sala construible que el jugador pueda pagar
             RoomCardElement candidate = null;

@@ -80,6 +80,7 @@ namespace ShiftingWinds
                 return;
 
             GameConfig config = state.Config;
+            bool tutorialProtection = TutorialSystem.IsLearningProtectionActive(state);
 
             // 1. Simulación continua de tripulantes autónomos y colas de prioridades
             CrewAutonomousAISystem.Update(state, dt);
@@ -88,19 +89,21 @@ namespace ShiftingWinds
             CrewMentalHealthSystem.Update(state, config, dt, controller);
 
             // 1c. Sinergias de amigos y peleas de rivales en salas
-            RoomSynergyAndFightsSystem.Update(state, config, dt, controller);
+            if (!tutorialProtection)
+                RoomSynergyAndFightsSystem.Update(state, config, dt, controller);
 
             // 1d. Estudio y entrenamiento SHIFT (Biblioteca y Gimnasio)
             TrainingAndStudySystem.Update(state, config, dt, controller);
 
             // 1e. Averías localizadas y reparaciones físicas del Taller
-            if (!TutorialSystem.IsLearningProtectionActive(state))
+            if (!tutorialProtection)
             {
                 ShipBreakdownSystem.Update(state, config, dt, controller);
             }
 
             // 2. Desgaste continuo de integridad del casco
-            UpdateContinuousHullWear(state, config, dt);
+            if (!tutorialProtection)
+                UpdateContinuousHullWear(state, config, dt);
 
             // 3. Avance continuo de viaje en curso
             UpdateContinuousTravel(state, config, dt, controller);
@@ -108,14 +111,16 @@ namespace ShiftingWinds
             // 3b. Avance continuo de expedición en curso (saqueo en tierra)
             UpdateContinuousExpedition(state, config, dt, controller);
 
-            // 4. Reloj Circadiano de 24 Horas
-            UpdateCircadianClock(state, config, dt, controller);
+            // 4. Reloj Circadiano de 24 Horas (congelado durante el tutorial)
+            if (!tutorialProtection)
+                UpdateCircadianClock(state, config, dt, controller);
 
             // 5. Director Narrativo Asíncrono
             UpdateNarrativeDirector(state, config, dt, controller);
 
             // 6. Meteorología Dinámica Asíncrona (Rotación de vientos)
-            UpdateDynamicWeather(state, config, dt, controller);
+            if (!tutorialProtection)
+                UpdateDynamicWeather(state, config, dt, controller);
         }
 
         /// <summary>
