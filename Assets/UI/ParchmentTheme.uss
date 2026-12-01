@@ -920,13 +920,13 @@ TextField {
 }
 
 .room-slot.empty {
-    background-color: rgba(34, 24, 15, 0.36);
-    border-color: rgba(235, 217, 182, 0.38);
+    background-color: transparent;
+    border-color: transparent;
 }
 
 .room-slot.empty:hover,
 .room-layer.build-mode-active .room-slot.empty {
-    background-color: rgba(94, 65, 36, 0.56);
+    background-color: transparent;
     border-color: #f0c05a;
 }
 

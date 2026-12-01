@@ -94,13 +94,14 @@ namespace ShiftingWinds
             }
         }
 
-        public void SetRoom(RoomState room, GameState state, Sprite emptyRoomSprite)
+        public void SetRoom(RoomState room, GameState state)
         {
             CurrentRoom = room;
             if (room == null || !room.IsBuilt)
             {
                 Root.AddToClassList("empty");
-                ApplyRoomBackgroundSprite(emptyRoomSprite, new Color(0.12f, 0.09f, 0.07f, 1f));
+                // La bahía vacía debe dejar ver el casco del barco: sin sprite ni relleno propio.
+                ApplyRoomBackgroundSprite(null, Color.clear);
 
                 if (Badge != null)
                     Badge.style.display = DisplayStyle.None;

@@ -125,14 +125,14 @@ namespace ShiftingWinds.Editor
                 layout.crewTokenUiSize = new Vector2(27f, 46f);
                 layout.slotPositions = new List<Vector2>
                 {
-                    new Vector2( -999.5f,  -787.2f),
-                    new Vector2( -450.5f,  -774.2f),
-                    new Vector2(  320.5f,  -754.2f),
-                    new Vector2(  869.5f,  -738.2f),
-                    new Vector2( -996.5f, -1093.1f),
-                    new Vector2( -446.5f, -1079.1f),
-                    new Vector2(  322.5f, -1061.1f),
-                    new Vector2(-1559.5f,  -533.2f)
+                    new Vector2(-1022.3f,  -763.5f),
+                    new Vector2( -437.8f,  -763.5f),
+                    new Vector2(  142.2f,  -763.5f),
+                    new Vector2(  721.9f,  -763.5f),
+                    new Vector2(-1022.3f, -1077.8f),
+                    new Vector2( -437.8f, -1077.8f),
+                    new Vector2(  142.2f, -1077.8f),
+                    new Vector2(  721.9f, -1077.8f)
                 };
                 layout.crewDeckPositions = new List<Vector2>
                 {

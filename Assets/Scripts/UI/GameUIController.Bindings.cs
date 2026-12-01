@@ -254,10 +254,6 @@ namespace ShiftingWinds
                 tooltipLblEffect = gameTooltip.Q<Label>("tooltip-lbl-effect");
                 tooltipLblCrew = gameTooltip.Q<Label>("tooltip-lbl-crew");
             }
-#if UNITY_EDITOR
-            cachedEmptyRoomSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Rooms/Room_Empty.png");
-#endif
-
             exteriorStationsLayer = root.Q<VisualElement>("exterior-stations-layer");
             if (exteriorStationsLayer != null)
                 exteriorStationsLayer.pickingMode = PickingMode.Ignore;

@@ -27,14 +27,14 @@ namespace ShiftingWinds
         [Tooltip("Orden: 0 Taller, 1 Camarotes, 2 Cocina, 3 hueco superior, 4-7 huecos restantes.")]
         public List<Vector2> slotPositions = new List<Vector2>
         {
-            new Vector2( -999.5f,  -787.2f), // Slot 0: Taller (Upper Aft)
-            new Vector2( -450.5f,  -774.2f), // Slot 1: Camarotes (Upper Mid-Aft)
-            new Vector2(  320.5f,  -754.2f), // Slot 2: Cocina (Upper Mid-Fore)
-            new Vector2(  869.5f,  -738.2f), // Slot 3: Hueco superior (Upper Bow)
-            new Vector2( -996.5f, -1093.1f), // Slot 4: Hueco inferior (Lower Aft)
-            new Vector2( -446.5f, -1079.1f), // Slot 5: Hueco inferior (Lower Mid-Aft)
-            new Vector2(  322.5f, -1061.1f), // Slot 6: Hueco inferior (Lower Mid-Fore)
-            new Vector2(-1559.5f,  -533.2f)  // Slot 7: Camarote de popa (Stern Cabin)
+            new Vector2(-1022.3f,  -763.5f), // Slot 0: Taller (Upper column 1)
+            new Vector2( -437.8f,  -763.5f), // Slot 1: Camarotes (Upper column 2)
+            new Vector2(  142.2f,  -763.5f), // Slot 2: Cocina (Upper column 3)
+            new Vector2(  721.9f,  -763.5f), // Slot 3: Hueco superior (Upper column 4)
+            new Vector2(-1022.3f, -1077.8f), // Slot 4: Hueco inferior (Lower column 1)
+            new Vector2( -437.8f, -1077.8f), // Slot 5: Hueco inferior (Lower column 2)
+            new Vector2(  142.2f, -1077.8f), // Slot 6: Hueco inferior (Lower column 3)
+            new Vector2(  721.9f, -1077.8f)  // Slot 7: Hueco inferior (Lower column 4)
         };
 
         [Header("Fichas de tripulante en cubierta")]

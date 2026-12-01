@@ -17,7 +17,6 @@ namespace ShiftingWinds
         private Label tooltipHint;
         private Label tooltipLblEffect;
         private Label tooltipLblCrew;
-        private Sprite cachedEmptyRoomSprite;
 
         private void LayoutRoom(RoomSlotUI room)
         {
@@ -27,6 +26,22 @@ namespace ShiftingWinds
             room.Root.style.height = size.y;
             room.Root.style.left = position.x - size.x * 0.5f;
             room.Root.style.top = position.y - size.y * 0.5f;
+        }
+
+        /// <summary>
+        /// Vuelve a aplicar las posiciones del ShipLayout a las bahías ya creadas.
+        /// La usa la herramienta de edición de bahías para previsualizar en Play.
+        /// </summary>
+        public void RefreshRoomLayout()
+        {
+            if (roomSlots == null)
+                return;
+
+            for (int i = 0; i < roomSlots.Count; i++)
+            {
+                if (roomSlots[i] != null)
+                    LayoutRoom(roomSlots[i]);
+            }
         }
 
         private void OnRoomClicked(int slotIndex)
@@ -151,14 +166,14 @@ namespace ShiftingWinds
         {
             switch (index)
             {
-                case 0: return new Vector2( -999.5f,  -787.2f); // Taller (Upper Aft)
-                case 1: return new Vector2( -450.5f,  -774.2f); // Camarotes (Upper Mid-Aft)
-                case 2: return new Vector2(  320.5f,  -754.2f); // Cocina (Upper Mid-Fore)
-                case 3: return new Vector2(  869.5f,  -738.2f); // Hueco superior (Upper Bow)
-                case 4: return new Vector2( -996.5f, -1093.1f); // Hueco inferior (Lower Aft)
-                case 5: return new Vector2( -446.5f, -1079.1f); // Hueco inferior (Lower Mid-Aft)
-                case 6: return new Vector2(  322.5f, -1061.1f); // Hueco inferior (Lower Mid-Fore)
-                default: return new Vector2(-1559.5f,  -533.2f); // Slot 7: Camarote popa (Stern Cabin)
+                case 0: return new Vector2(-1022.3f,  -763.5f); // Taller (Upper column 1)
+                case 1: return new Vector2( -437.8f,  -763.5f); // Camarotes (Upper column 2)
+                case 2: return new Vector2(  142.2f,  -763.5f); // Cocina (Upper column 3)
+                case 3: return new Vector2(  721.9f,  -763.5f); // Hueco superior (Upper column 4)
+                case 4: return new Vector2(-1022.3f, -1077.8f); // Hueco inferior (Lower column 1)
+                case 5: return new Vector2( -437.8f, -1077.8f); // Hueco inferior (Lower column 2)
+                case 6: return new Vector2(  142.2f, -1077.8f); // Hueco inferior (Lower column 3)
+                default: return new Vector2(  721.9f, -1077.8f); // Slot 7: Hueco inferior (Lower column 4)
             }
         }
 

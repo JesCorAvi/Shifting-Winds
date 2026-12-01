@@ -469,7 +469,9 @@
     width: 149px;
     height: 77px;
     background-color: var(--panel);
-    -unity-background-scale-mode: stretch-to-fill;
+    /* La ilustración de cada sala llena la bahía conservando su proporción:
+       se recorta una fracción imperceptible en lugar de deformarse. */
+    -unity-background-scale-mode: scale-and-crop;
     border-radius: 6px;
     border-width: 1.5px;
     border-color: rgba(45, 30, 20, 0.85);
@@ -483,7 +485,7 @@
 }
 
 .room-slot.empty {
-    border-color: rgba(70, 50, 35, 0.85);
+    border-color: transparent;
 }
 
 .room-badge {
@@ -545,14 +547,14 @@
 
 .room-slot.empty {
     border-width: 1.5px;
-    border-color: rgba(255, 255, 255, 0.15);
-    background-color: rgba(12, 18, 26, 0.35);
+    border-color: transparent;
+    background-color: transparent;
 }
 
 .room-slot.empty:hover,
 .room-layer.build-mode-active .room-slot.empty {
     border-color: rgba(240, 173, 78, 0.65);
-    background-color: rgba(24, 34, 48, 0.65);
+    background-color: transparent;
 }
 
 .room-action {

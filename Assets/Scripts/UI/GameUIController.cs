@@ -439,7 +439,7 @@ namespace ShiftingWinds
             for (int i = 0; i < roomSlots.Count; i++)
             {
                 RoomState room = state.Rooms[roomSlots[i].SlotIndex];
-                roomSlots[i].SetRoom(room, state, cachedEmptyRoomSprite);
+                roomSlots[i].SetRoom(room, state);
             }
 
             if (stationHelmCap != null && state.ExteriorHelm != null)
