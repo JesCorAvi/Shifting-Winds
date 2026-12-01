@@ -48,6 +48,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: 8936842264440403508, guid: 76e8cee81d03a1b449738056ee904ffe, type: 3}
   options:
   - labelKey: 
     labelEnglish: Share sky tales in the square

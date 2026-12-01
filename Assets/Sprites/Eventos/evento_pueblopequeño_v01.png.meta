@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3a350283269946349be0387012ba1eb3
+guid: 76e8cee81d03a1b449738056ee904ffe
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2331208214908867779
-    second: evento_bosque_v01_0
+      213: 8936842264440403508
+    second: "evento_pueblopeque\xF1o_v01_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: evento_bosque_v01_0
+      name: "evento_pueblopeque\xF1o_v01_0"
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3c49d1b258d1a5020800000000000000
-      internalID: 2331208214908867779
+      spriteID: 436faa9a0ba060c70800000000000000
+      internalID: 8936842264440403508
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      evento_bosque_v01_0: 2331208214908867779
+      "evento_pueblopeque\xF1o_v01_0": 8936842264440403508
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

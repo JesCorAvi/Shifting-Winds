@@ -386,16 +386,16 @@ namespace ShiftingWinds
             switch (biome)
             {
                 case BiomeCategory.Forest:
-                    paths = new[] { "Assets/Sprites/Eventos/evento_bosque_v01.png", "Assets/Sprites/Eventos/evento_bosque_v02.png" };
+                    paths = new[] { "Assets/Sprites/Eventos/evento_bosque_v02.png" };
                     break;
                 case BiomeCategory.DenseForest:
-                    paths = new[] { "Assets/Sprites/Eventos/evento_bosque_denso_v01.png", "Assets/Sprites/Eventos/evento_bosque_v02.png" };
+                    paths = new[] { "Assets/Sprites/Eventos/eventos_bosquedenso_v01.png" };
                     break;
                 case BiomeCategory.RuinedCity:
                     paths = new[] { "Assets/Sprites/Eventos/evento_ciudad_v01.png" };
                     break;
                 case BiomeCategory.SmallTown:
-                    paths = new[] { "Assets/Sprites/Eventos/evento_pueblo_v01.png", "Assets/Sprites/Eventos/evento_ciudad_v01.png" };
+                    paths = new[] { "Assets/Sprites/Eventos/evento_pueblopequeño_v01.png" };
                     break;
                 case BiomeCategory.NomadSettlement:
                     paths = new[] { "Assets/Sprites/Eventos/evento_asentamiento_nomada_v01.png" };
@@ -404,7 +404,7 @@ namespace ShiftingWinds
                     paths = new[] { "Assets/Sprites/Eventos/evento_desierto_v01.png" };
                     break;
                 case BiomeCategory.Ocean:
-                    paths = new[] { "Assets/Sprites/Eventos/evento_oceano_v01.png", "Assets/Sprites/Eventos/evento_oceano_v02.png" };
+                    paths = new[] { "Assets/Sprites/Eventos/evento_oceano_v02.png" };
                     break;
                 case BiomeCategory.Farm:
                     paths = new[] { "Assets/Sprites/Eventos/evento_granja_v01.png" };
@@ -416,11 +416,13 @@ namespace ShiftingWinds
                     paths = new[] { "Assets/Sprites/Eventos/evento_iglesia_v01.png" };
                     break;
                 case BiomeCategory.Bunker:
-                case BiomeCategory.CentralHub:
                     paths = new[] { "Assets/Sprites/Eventos/evento_bunker_v01.png" };
                     break;
+                case BiomeCategory.CentralHub:
+                    paths = new[] { "Assets/Sprites/Eventos/evento_pueblopequeño_v01.png" };
+                    break;
                 default:
-                    paths = new[] { "Assets/Sprites/Eventos/evento_bosque_v01.png" };
+                    paths = new[] { "Assets/Sprites/Eventos/evento_bosque_v02.png" };
                     break;
             }
 

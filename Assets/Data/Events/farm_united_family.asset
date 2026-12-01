@@ -48,6 +48,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: 382910437922509690, guid: cbeaf98b767a1f449b4a93e3e7cc17bf, type: 3}
   options:
   - labelKey: 
     labelEnglish: Observe the family over coffee

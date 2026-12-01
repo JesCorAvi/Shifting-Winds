@@ -1,0 +1,39 @@
+=== STARTING ROOMS ===
+slot 0: Taller type=Workshop
+slot 1: Camarotes type=Beds
+slot 2: Cocina type=Kitchen
+=== BIOMES ===
+hub: cat=CentralHub food=0 mats=0 charges=0 expTurns=1 danger=0 favored=Extrovertido
+forest: cat=Forest food=6 mats=6 charges=1 expTurns=1 danger=0,35 favored=Naturalista
+dense_forest: cat=DenseForest food=11 mats=4 charges=1 expTurns=2 danger=0,55 favored=Naturalista
+ruined_city: cat=RuinedCity food=2 mats=14 charges=1 expTurns=2 danger=0,7 favored=Manitas
+small_town: cat=SmallTown food=7 mats=7 charges=1 expTurns=1 danger=0,4 favored=Extrovertido
+nomad_settlement: cat=NomadSettlement food=8 mats=5 charges=1 expTurns=1 danger=0,3 favored=Optimista
+desert: cat=Desert food=0 mats=9 charges=1 expTurns=1 danger=0,65 favored=Gymrat
+ocean: cat=Ocean food=1 mats=1 charges=1 expTurns=1 danger=0,45 favored=Manitas
+farm: cat=Farm food=14 mats=2 charges=1 expTurns=1 danger=0,25 favored=Naturalista
+theme_park: cat=ThemePark food=4 mats=8 charges=1 expTurns=2 danger=0,5 favored=Optimista
+church: cat=AbandonedChurch food=1 mats=5 charges=1 expTurns=1 danger=0,3 favored=Optimista
+=== TRAITS ===
+Manitas (Manitas)
+Gymrat (Gymrat)
+Optimista (Optimista)
+Pesimista (Pesimista)
+Impulsivo (Impulsivo)
+Naturalista (Naturalista)
+Introvertido (Introvertido)
+Extrovertido (Extrovertido)
+Biologo (Biologo)
+Nudista (Nudista)
+Canibal (Canibal)
+Autoritario (Autoritario)
+Progresista (Progresista)
+Endogamo (Endogamo)
+Discapacitado (Discapacitado)
+Perezoso (Perezoso)
+Creyente (Creyente)
+Ateo (Ateo)
+Inmaduro (Inmaduro)
+Madurito (Madurito)
+Filosofo (Filosofo)
+Cientifico (Cientifico)

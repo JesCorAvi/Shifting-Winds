@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 092abeee03e0e6549b9d60beca8ce7b9
+guid: 2f64537c25719d34297845e86acacb56
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 919523031983413188
-    second: evento_oceano_v01_0
+      213: -9212350845277745566
+    second: eventos_bosquedenso_v01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: evento_oceano_v01_0
+      name: eventos_bosquedenso_v01_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4c75924635dc2cc00800000000000000
-      internalID: 919523031983413188
+      spriteID: 26e43f027b7272080800000000000000
+      internalID: -9212350845277745566
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      evento_oceano_v01_0: 919523031983413188
+      eventos_bosquedenso_v01_0: -9212350845277745566
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

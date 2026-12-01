@@ -48,6 +48,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: -9212350845277745566, guid: 2f64537c25719d34297845e86acacb56, type: 3}
   options:
   - labelKey: 
     labelEnglish: Light a small candle

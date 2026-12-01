@@ -48,6 +48,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: -7805057095181979647, guid: d64588cfcdeb1da42b9353f757cb1fcb, type: 3}
   options:
   - labelKey: 
     labelEnglish: Harvest without cutting the root

@@ -48,6 +48,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: 8489561940268228151, guid: 71d153cf1f0099849a6fcea07806508b, type: 3}
   options:
   - labelKey: 
     labelEnglish: Demand they halt before you

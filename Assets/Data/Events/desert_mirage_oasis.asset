@@ -48,6 +48,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: 3777547652090576854, guid: 2f149f2138949484abb95f7d9c48ac85, type: 3}
   options:
   - labelKey: 
     labelEnglish: Reflect on the ship as your oasis

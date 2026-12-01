@@ -21,7 +21,7 @@ MonoBehaviour:
   groundLandscape: {fileID: 0}
   mapPinIcon: {fileID: 21300000, guid: 486d6edccd7318a478e27c53656630ab, type: 3}
   expeditionSplashSprites:
-  - {fileID: -552306867610614409, guid: 2207c682f06719448b8de064654363a9, type: 3}
+  - {fileID: -9212350845277745566, guid: 2f64537c25719d34297845e86acacb56, type: 3}
   ambientColor: {r: 0.14, g: 0.35, b: 0.2, a: 1}
   groundColor: {r: 0.08, g: 0.2, b: 0.12, a: 1}
   defaultFood: 11

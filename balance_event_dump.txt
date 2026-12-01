@@ -1,0 +1,207 @@
+=== EVENTOS SERIALIZADOS ===
+
+[abandoned_church_cross] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/AbandonedChurch minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Salvage the finest structural stone" trait=Ateo needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : mat=9, pMorale=2
+    default: mat=9, pMorale=2
+  OPT1: "Step inside to pay respects" trait=Creyente needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : pTrauma=-5, pFaith=14
+    default: pTrauma=-5, pFaith=14
+  OPT2: "Search through the rubble" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: mat=3
+  OPT3: "Walk around the churchyard" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pEnergy=-3
+
+[argument] cat=Ship weight=0,9 minTurn=4 cd=4 oneShot=False nav=Any reqBiome=False/Forest minCrew=2 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Step in and mediate" trait=Extrovertido needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : gMorale=3, lowestPair=14
+    default: gMorale=-2, lowestPair=-4
+  OPT1: "Let them settle it" trait=Impulsivo needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : gMorale=1, iMorale=2, lowestPair=-2
+    default: gMorale=-4, gHealth=-2, lowestPair=-10
+  OPT2: "Take away the ration" trait=Pesimista needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : gMorale=-2, lowestPair=4
+    default: gMorale=-3, lowestPair=2
+
+[breakup] cat=Relationship weight=1,2 minTurn=2 cd=5 oneShot=False nav=Any reqBiome=False/Forest minCrew=2 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Mediate with emotional care" trait=Optimista needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : drasticRel=true, forceTier=true, tier=Rivalry, forceAff=-20
+    default: gMorale=-5, drasticRel=true, forceTier=true, tier=Enemies, forceAff=-75
+  OPT1: "Order an immediate separation" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: drasticRel=true, forceTier=true, tier=Rivalry, forceAff=-30
+
+[bunker_buried_hatch] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=False/CentralHub minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Investigate the bunker laboratory" trait=Cientifico needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : mat=7, pHealth=15
+    default: mat=7, pHealth=15
+  OPT1: "Strike the crumbling wall in dread" trait=Pesimista needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : food=4, mat=6, pFaith=-8
+    default: food=4, mat=6, pFaith=-8
+  OPT2: "Follow the dusty hall to the mess" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: food=5
+  OPT3: "Leave the cold silence at once" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pMorale=-4, pFaith=-8
+
+[dense_forest_canopy] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/DenseForest minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Light a small candle" trait=Manitas needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : food=5, mat=3
+    default: food=5, mat=3
+  OPT1: "Slip quietly back from the dark" trait=Introvertido needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : iMorale=2
+    default: iMorale=2
+  OPT2: "Explore in near-total darkness" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pHealth=-35, pTrauma=8
+  OPT3: "Push deep into the dark hollow" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=True/35%
+    trait  : (sin efecto)
+    default: food=5, mat=4, pHealth=-10
+    FAIL   : pTrauma=14, killRandom=true
+
+[desert_mirage_oasis] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/Desert minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Reflect on the ship as your oasis" trait=Creyente needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : pMorale=4, pFaith=12
+    default: pMorale=4, pFaith=12
+  OPT1: "Dismiss the optical illusion" trait=Inmaduro needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: (sin efecto)
+  OPT2: "Turn back after ten paces" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: food=3, pHealth=12
+  OPT3: "March toward the oasis" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: food=5, pHealth=-18
+
+[relationship_breakup] cat=Relationship weight=1 minTurn=1 cd=4 oneShot=False nav=Any reqBiome=False/Forest minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Acknowledge the connection and forgive" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pairMorale=25, drasticRel=true, forceTier=true, tier=Love, forceAff=80
+  OPT1: "Call a temporary truce" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: drasticRel=true, forceTier=true, tier=Neutral
+
+[farm_united_family] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/Farm minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Observe the family over coffee" trait=Madurito needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : iMorale=-6, iFaith=-10
+    default: iMorale=-6, iFaith=-10
+  OPT1: "Join them as kin" trait=Endogamo needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : food=4, iFaith=12
+    default: food=4, iFaith=12
+  OPT2: "Politely ask for leftovers" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: food=6, pMorale=5
+  OPT3: "Demand they surrender all food" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pHealth=-28, pTrauma=6
+
+[forest_giant_mushroom] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/Forest minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Harvest without cutting the root" trait=Naturalista needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : food=4, replenishNode=true
+    default: food=4, replenishNode=true
+  OPT1: "Inspect the surrounding insects" trait=Biologo needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : food=5, pFaith=6
+    default: food=5, pFaith=6
+  OPT2: "Take the mushroom" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=True/65%
+    trait  : (sin efecto)
+    default: food=4
+    FAIL   : food=1, pHealth=-10, pEnergy=-12
+  OPT3: "Leave the mushroom behind" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pMorale=2
+
+[hate_to_love] cat=Relationship weight=1 minTurn=2 cd=6 oneShot=False nav=Any reqBiome=False/Forest minCrew=2 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Surrender to the newfound passion" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: gMorale=8, drasticRel=true, forceTier=true, tier=Love, forceAff=75
+  OPT1: "Channel the energy into camaraderie" trait=Manitas needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : mat=5, gMorale=4, drasticRel=true, forceTier=true, tier=Friendship, forceAff=35
+    default: drasticRel=true, forceTier=true, tier=Friendship, forceAff=25
+
+[nomad_settlement_caravan] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/NomadSettlement minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Demand they halt before you" trait=Autoritario needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : pFaith=-8, iMorale=-8
+    default: pFaith=-8, iMorale=-8
+  OPT1: "Meet the passing nomads openly" trait=Discapacitado needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : food=3, mat=3, pFaith=10
+    default: food=3, mat=3, pFaith=10
+  OPT2: "Stand waiting with arms open" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pMorale=5, pFaith=2
+  OPT3: "Sing and dance Judas loudly" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: mat=5, pEnergy=-5, pFaith=8
+
+[ocean_calm_shore] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/Ocean minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Strip bare and bask in freedom" trait=Nudista needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : iHealth=-16, iFaith=14
+    default: iHealth=-16, iFaith=14
+  OPT1: "Unwind in peaceful solitude" trait=Introvertido needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : iMorale=6, iHealth=10, iFaith=10
+    default: iMorale=6, iHealth=10, iFaith=10
+  OPT2: "Improvise bait and fish" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: food=5
+  OPT3: "Go for a swim" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pMorale=4, pEnergy=-8, pStrength=1
+
+[ruined_city_wind_beams] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/RuinedCity minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Heave the fallen storeroom beam" trait=Gymrat needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : food=5, mat=3
+    default: food=5, mat=3
+  OPT1: "Indulge in the grim leftovers" trait=Canibal needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : iTrauma=4, iHunger=100, iFaith=-6
+    default: iTrauma=4, iHunger=100, iFaith=-6
+  OPT2: "Explore the ruined streets" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pMorale=-3, pFaith=-8
+  OPT3: "Bury the dead" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pEnergy=-6, pFaith=10
+
+[small_town_children] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/SmallTown minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Share sky tales in the square" trait=Filosofo needsTraitPresent=True freeBed=True costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : pFaith=10, recruit=true
+    default: pFaith=10, recruit=true
+  OPT1: "Chase the children into a game" trait=Perezoso needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : pTrauma=12, killInvolved=true
+    default: pTrauma=12, killInvolved=true
+  OPT2: "Sneak over to steal crops" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: food=4, pHealth=-14
+  OPT3: "Call out for the town leader" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: mat=6, pMorale=3
+
+[theme_park_rusted_rides] cat=Loot weight=1 minTurn=1 cd=2 oneShot=False nav=OnlyWhileLanded reqBiome=True/ThemePark minCrew=1 maxCrew=0 shipHull=False
+  req: lowFood=False highFood=False lowMat=False lowInt=False injured=False highTrauma=False traitCrew=False/None room=False/0
+  OPT0: "Revive the carousel gears" trait=Optimista needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : pMorale=8, pFaith=10
+    default: pMorale=8, pFaith=10
+  OPT1: "Rush onto the roller coaster" trait=Impulsivo needsTraitPresent=True freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : food=6, iHealth=-8
+    default: food=6, iHealth=-8
+  OPT2: "Test the Ferris wheel controls" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: pMorale=-3, pHealth=-22
+  OPT3: "Ignore the Ferris wheel" trait=None needsTraitPresent=False freeBed=False costFood=0 costMat=0 stat=None>=4 chance=False/75%
+    trait  : (sin efecto)
+    default: mat=6

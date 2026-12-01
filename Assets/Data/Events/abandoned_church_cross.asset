@@ -48,6 +48,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: 3649061565696326996, guid: 408d70219b230214eb04995893cecde7, type: 3}
   options:
   - labelKey: 
     labelEnglish: Salvage the finest structural stone

@@ -48,6 +48,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: 8436290385223518647, guid: d7f46141b754c9a4e99e315584251861, type: 3}
   options:
   - labelKey: 
     labelEnglish: Strip bare and bask in freedom

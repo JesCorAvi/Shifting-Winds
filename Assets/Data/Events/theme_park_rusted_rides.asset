@@ -48,6 +48,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: -4061303624989780132, guid: a066ad9a6ddc88c4286637d9899a8ac0, type: 3}
   options:
   - labelKey: 
     labelEnglish: Revive the carousel gears

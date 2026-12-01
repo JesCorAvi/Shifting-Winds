@@ -49,6 +49,7 @@ MonoBehaviour:
   maxThreatTier: 0
   requiresBuiltRoom: 0
   requiredRoom: 0
+  splashArtOverride: {fileID: -4324009827127102304, guid: ec0180306ef12eb4e8370523a38a1326, type: 3}
   options:
   - labelKey: 
     labelEnglish: Heave the fallen storeroom beam
