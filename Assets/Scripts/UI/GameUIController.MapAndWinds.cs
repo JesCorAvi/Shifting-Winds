@@ -9,6 +9,7 @@ namespace ShiftingWinds
         private int selectedMapNode = -1;
         private int lastMapExpeditionCountdownSec = -1;
         private int lastMapTravelCountdownSec = -1;
+        private int lastMapStructureSignature;
 
         private VisualElement mapModal;
         private Label mapTitle;
@@ -71,7 +72,9 @@ namespace ShiftingWinds
                 selectedMapNode = controller.State.Map != null ? controller.State.Map.CurrentNodeIndex : -1;
             }
 
-            RefreshMap();
+            // No reconstruir nodos y rutas cada vez que se abre el mapa: si la
+            // estructura no cambió, basta con refrescar los textos de estado.
+            RefreshMapIfStructureChanged(controller.State);
             MemoryTrace.Mark("OpenMap after RefreshMap");
         }
 
@@ -87,6 +90,7 @@ namespace ShiftingWinds
             GameState state = controller.State;
             if (state == null || state.Map == null || mapCanvas == null)
                 return;
+            if (state.MapNodes == null || state.MapNodes.Count == 0) return;
 
             MemoryTrace.Mark("RefreshMap start");
             if (mapCanvas.style.backgroundImage.value == null || mapCanvas.style.backgroundImage.value.sprite == null)
@@ -103,64 +107,20 @@ namespace ShiftingWinds
             }
 
             mapRoutes.Clear();
-            WindPatternDefinition currentPattern = WindSystem.GetActivePattern(state);
-            string baseSubtitle = currentPattern != null
-                ? $"{Localization.WindPatternName(currentPattern)} · {Localization.WindPatternSubtitle(currentPattern)}"
-                : Localization.T("ui.map.subtitle", WindSystem.GetTurnsUntilShift(state));
-
-            // Predicción meteorológica anticipada del Cartógrafo
-            if (MapSystem.CanPredictNextWind(state, out WindPatternDefinition nextPattern))
-            {
-                mapSubtitle.text = $"{baseSubtitle} | {Localization.T("ui.map.cartographer_prediction", Localization.WindPatternName(nextPattern))}";
-            }
-            else
-            {
-                mapSubtitle.text = baseSubtitle;
-            }
-
-            if (state.Map.Travel != null)
-            {
-                MapTravel travel = state.Map.Travel;
-                float remSec = Mathf.Max(0f, travel.RemainingSeconds);
-                int minutes = Mathf.FloorToInt(remSec / 60f);
-                int seconds = Mathf.FloorToInt(remSec % 60f);
-                string timeStr = $"{minutes:00}:{seconds:00}";
-
-                mapStatus.text = Localization.T(
-                    "ui.map.status.traveling_time",
-                    MapSystem.GetTravelDestinationName(state),
-                    timeStr,
-                    travel.TurnsRemaining);
-            }
-            else if (state.Map.IsExpeditionActive)
-            {
-                MapExpedition exp = state.Map.Expedition;
-                float remSec = Mathf.Max(0f, exp.RemainingSeconds);
-                int minutes = Mathf.FloorToInt(remSec / 60f);
-                int seconds = Mathf.FloorToInt(remSec % 60f);
-                string timeStr = $"{minutes:00}:{seconds:00}";
-                mapStatus.text = Localization.T("ui.map.status.expedition", MapSystem.GetCurrentNodeName(state), timeStr);
-            }
-            else if (state.Map.IsLanded)
-            {
-                mapStatus.text = Localization.T("ui.map.status.landed", MapSystem.GetCurrentNodeName(state));
-            }
-            else
-            {
-                mapStatus.text = Localization.T(
-                    "ui.map.status.anchored_hours",
-                    MapSystem.GetCurrentNodeName(state),
-                    WindSystem.GetHoursUntilShift(state));
-            }
+            RefreshMapStatusOnly(state);
 
             // Actualizar la niebla de guerra: descubrir nodo actual y nodos alcanzables directamente
             MapSystem.UpdateNodeDiscovery(state);
 
             // 1. Líneas de ruta: Todas las rutas de las corrientes activas se ven desde el inicio de la partida
             List<WindRoute> routes = WindSystem.GetActiveRoutes(state);
-            foreach (WindRoute route in routes)
+            if (routes != null)
             {
-                AddMapRouteLine(state, route);
+                foreach (WindRoute route in routes)
+                {
+                    if (route != null)
+                        AddMapRouteLine(state, route);
+                }
             }
 
             if (state.Map.Travel != null)
@@ -188,6 +148,7 @@ namespace ShiftingWinds
 
             MemoryTrace.Mark("RefreshMap after nodes");
             RefreshMapSide(state);
+            lastMapStructureSignature = ComputeMapStructureSignature(state);
             MemoryTrace.Mark("RefreshMap after side");
         }
 
@@ -592,11 +553,16 @@ namespace ShiftingWinds
 
         private void RefreshMapSide(GameState state)
         {
+            if (state == null || state.Map == null || state.MapNodes == null || state.MapNodes.Count == 0) return;
+            if (mapNodeName == null || mapNodeDesc == null || mapNodeInfo == null || mapRoutes == null) return;
+
             int displayIndex = selectedMapNode >= 0 && selectedMapNode < state.MapNodes.Count
                 ? selectedMapNode
                 : state.Map.CurrentNodeIndex;
 
+            if (displayIndex < 0 || displayIndex >= state.MapNodes.Count) displayIndex = 0;
             MapNodeDefinition definition = state.MapNodes[displayIndex];
+            if (definition == null) return;
             bool isRevealed = IsNodeRevealed(state, displayIndex);
 
             mapNodeName.text = isRevealed ? Localization.MapNodeName(definition) : Localization.T("ui.map.unexplored_title");
@@ -678,7 +644,7 @@ namespace ShiftingWinds
             else
             {
                 List<WindRoute> routes = WindSystem.GetRoutesFrom(state, state.Map.CurrentNodeIndex);
-                if (routes.Count == 0)
+                if (routes == null || routes.Count == 0)
                 {
                     AddMapRoutesHint(Localization.T("ui.map.no_route"));
                 }

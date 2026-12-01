@@ -104,6 +104,7 @@ namespace ShiftingWinds
                 CharacterSpriteGenerator.DefaultLibrary = database.characterLibrary;
             bootstrap = gameBootstrap;
             layout = database.shipLayout;
+            PrepareRuntimePanelSettings();
 
             root = document != null ? document.rootVisualElement : null;
             if (root == null)
@@ -132,16 +133,13 @@ namespace ShiftingWinds
             // Iniciar en la Pantalla de Inicio cinemática con vista exterior de la nave y tripulación patrullando
             isMainMenuActive = true;
             root.AddToClassList("in-main-menu");
-            if (mainMenuOverlay != null)
-                mainMenuOverlay.RemoveFromClassList("hidden");
+            ShowMainMenuOverlay();
 
-            targetZoom = 0.85f;
-            currentZoom = 0.85f;
             targetElevation = 0f;
             cameraElevation = 0f;
-            targetPanOffset = new Vector2(170f, 15f);
-            currentPanOffset = targetPanOffset;
             exteriorHullOpacity = 0f;
+            ApplyMainMenuFraming(true);
+            currentPanOffset = targetPanOffset;
 
             Refresh();
             InitializeExpeditionRopes();
@@ -225,12 +223,17 @@ namespace ShiftingWinds
 
             if (!isMainMenuActive && controller != null && controller.State != null)
             {
-                UpdateTopBarHUD(controller.State);
+                if (Time.unscaledTime - lastTopBarFrameUpdate >= 0.25f)
+                {
+                    lastTopBarFrameUpdate = Time.unscaledTime;
+                    UpdateTopBarHUD(controller.State);
+                }
 
                 // Progreso de reparación en tiempo real: el operario camina hasta la sala,
                 // se queda allí y la barra de avería avanza mientras trabaja.
-                if (roomSlots != null)
+                if (roomSlots != null && Time.unscaledTime - lastRepairVisualsFrameUpdate >= 0.25f)
                 {
+                    lastRepairVisualsFrameUpdate = Time.unscaledTime;
                     for (int i = 0; i < roomSlots.Count; i++)
                         roomSlots[i]?.RefreshRepairVisuals(controller.State);
                 }
@@ -242,14 +245,14 @@ namespace ShiftingWinds
                 {
                     if (controller.State.Map.Travel != null)
                     {
-                        // Reconstruir el mapa entero cada frame durante el viaje genera
-                        // cientos de elementos UI y churn de memoria en WebGL. Solo hace
-                        // falta refrescar cuando cambia el segundo mostrado en la cuenta atrás.
+                        // Reconstruir el mapa entero cada segundo durante el viaje genera
+                        // cientos de elementos UI y churn de memoria en WebGL. La cuenta
+                        // atrás solo necesita actualizar los textos de estado.
                         int travelSec = Mathf.CeilToInt(Mathf.Max(0f, controller.State.Map.Travel.RemainingSeconds));
                         if (travelSec != lastMapTravelCountdownSec)
                         {
                             lastMapTravelCountdownSec = travelSec;
-                            RefreshMap();
+                            RefreshMapStatusOnly(controller.State);
                         }
                     }
                     else
@@ -261,13 +264,15 @@ namespace ShiftingWinds
                             if (expSec != lastMapExpeditionCountdownSec)
                             {
                                 lastMapExpeditionCountdownSec = expSec;
-                                RefreshMap();
+                                RefreshMapStatusOnly(controller.State);
                             }
                         }
                     }
                 }
-                if (controller.SelectedCrew != null && crewInspectorDrawer != null && !crewInspectorDrawer.ClassListContains("hidden"))
+                if (controller.SelectedCrew != null && crewInspectorDrawer != null && !crewInspectorDrawer.ClassListContains("hidden") &&
+                    Time.unscaledTime - lastCrewInspectorFrameUpdate >= 0.25f)
                 {
+                    lastCrewInspectorFrameUpdate = Time.unscaledTime;
                     UpdateCrewInspector(controller.SelectedCrew, true);
                 }
             }
@@ -340,6 +345,14 @@ namespace ShiftingWinds
 
             bool isTyping = root != null && root.focusController != null && root.focusController.focusedElement is TextField;
 
+            if (!isTyping && Keyboard.current.pKey.wasPressedThisFrame)
+            {
+                if (IsOpen(pauseModal))
+                    HidePauseMenu();
+                else if (!IsAnyModalOpen() && !IsOpen(embarkModal) && !IsOpen(gameOverModal))
+                    TogglePauseMenu();
+            }
+
             if (!IsAnyModalOpen() && !isTyping)
             {
                 if (Keyboard.current.spaceKey.wasPressedThisFrame)
@@ -405,8 +418,6 @@ namespace ShiftingWinds
                     CloseCreditsOverlay();
                 else if (IsOpen(settingsModal))
                     HideSettingsModal();
-                else if (IsOpen(pauseModal))
-                    HidePauseMenu();
                 else if (IsOpen(helpModal))
                     HideHelp();
                 else if (IsOpen(lootModal))
@@ -427,10 +438,6 @@ namespace ShiftingWinds
                     SkipCustomPrompt();
                 else if (IsOpen(debugModal))
                     HideDebug();
-                else if (!IsOpen(embarkModal) && !IsOpen(gameOverModal))
-                {
-                    TogglePauseMenu();
-                }
             }
         }
 
@@ -514,7 +521,7 @@ namespace ShiftingWinds
                 RefreshMastery();
 
             if (IsOpen(mapModal))
-                RefreshMap();
+                RefreshMapIfStructureChanged(state);
 
             if (IsOpen(lootModal))
                 RefreshLootModal();

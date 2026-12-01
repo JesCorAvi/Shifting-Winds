@@ -31,6 +31,7 @@ namespace ShiftingWinds
 
         private VisualElement currentHighlightedElement;
         private float tutorialPulseTimer = 0f;
+        private float lastTutorialPulseUpdate = 0f;
 
         #endregion
 
@@ -552,6 +553,10 @@ namespace ShiftingWinds
                 return;
 
             tutorialPulseTimer += dt;
+            if (Time.unscaledTime - lastTutorialPulseUpdate < 0.1f)
+                return;
+            lastTutorialPulseUpdate = Time.unscaledTime;
+
             float alpha = 0.55f + 0.45f * (0.5f + 0.5f * Mathf.Sin(tutorialPulseTimer * 5f));
             Color c = new Color(0.98f, 0.78f, 0.25f, alpha);
             tutorialHighlighter.style.borderLeftColor = c;

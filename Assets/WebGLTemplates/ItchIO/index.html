@@ -89,10 +89,10 @@
         // },
       };
 
-      // El canvas mantiene una resolución interna fija de 1920x1080 (100% de la
-      // referencia; nunca baja del 85% = 1632x918). El CSS lo escala al tamaño
-      // disponible del iframe manteniendo 16:9, así que en 720p se ve completo
-      // y nítido en lugar de renderizarse a 1280x720 o menos.
+      // El canvas mantiene una resolución interna de al menos 1920x1080 y sube
+      // hasta 2560x1440 en pantallas 2K o con densidad alta. El CSS lo escala
+      // al tamaño del iframe manteniendo 16:9, así que los textos no se ven
+      // borrosos por ampliar un framebuffer de 1080p.
       config.matchWebGLToCanvasSize = false;
 
       // If you would like all file writes inside Unity Application.persistentDataPath
@@ -128,8 +128,18 @@
 #endif
 
       } else {
-        // Desktop style: el canvas llena el contenedor; el CSS mantiene el 16:9
-        // y lo escala al tamaño del iframe (itch.io usa embeds de distinto tamaño).
+        // Desktop: ajustamos el framebuffer interno al tamaño de la pantalla,
+        // con un mínimo de 1080p y un máximo de 1440p para no disparar la memoria.
+        // Usamos screen.width para que el 2K también se vea nítido al entrar en
+        // pantalla completa desde el iframe de itch.io.
+        var screenWidth = window.screen && window.screen.width
+          ? window.screen.width
+          : window.innerWidth;
+        var renderWidth = Math.min(
+          2560,
+          Math.max(1920, Math.round(screenWidth * Math.min(window.devicePixelRatio || 1, 1.5))));
+        canvas.width = renderWidth;
+        canvas.height = Math.round(renderWidth * 9 / 16);
       }
 
 #if BACKGROUND_FILENAME

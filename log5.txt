@@ -1,0 +1,2046 @@
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [UnityMemory] Configuration Parameters - Can be set up in boot.config
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-allocator-temp-initial-block-size-main=262144"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-allocator-temp-initial-block-size-worker=262144"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-temp-allocator-size-audio-worker=65536"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-temp-allocator-size-background-worker=32768"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-bucket-allocator-granularity=16"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-bucket-allocator-bucket-count=8"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-bucket-allocator-block-size=4194304"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-bucket-allocator-block-count=1"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-main-allocator-block-size=16777216"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-thread-allocator-block-size=16777216"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-gfx-main-allocator-block-size=16777216"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-gfx-thread-allocator-block-size=16777216"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-cache-allocator-block-size=4194304"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-typetree-allocator-block-size=2097152"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-profiler-bucket-allocator-granularity=16"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-profiler-bucket-allocator-bucket-count=8"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-profiler-bucket-allocator-block-size=4194304"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-profiler-bucket-allocator-block-count=1"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-profiler-allocator-block-size=16777216"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-profiler-editor-allocator-block-size=1048576"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-temp-allocator-size-main=4194304"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-job-temp-allocator-block-size=2097152"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-job-temp-allocator-block-size-background=1048576"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Input System module state changed to: Initialized.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [Physics::Module] Initialized fallback backend.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [Physics::Module] Id: 0xdecafbad
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Loading player data from data.unity3d
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Initialize engine version: 6000.3.8f1 (1c7db571dde0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [Subsystems] Discovering subsystems at path UnitySubsystems
+
+40143e416c472baf959a53fa894cc44e.loader.js:1 Creating WebGL 2.0 context.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Renderer: WebKit WebGL
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Vendor:   WebKit
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 GLES:     3
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9  EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge EXT_texture_norm16 KHR_parallel_shader_compile NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear OVR_multiview2 WEBGL_blend_func_extended WEBGL_clip_cull_distance WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_provoking_vertex WEBGL_shader_pixel_local_storage WEBGL_stencil_texturing EXT_blend_sampler GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_E
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 XT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_shader_compile GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_OVR_multiview2 GL_WEBGL_blend_func_extended GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_provoking_vertex GL_WEBGL_shader_pixel_local_storage GL_WEBGL_stencil_texturing GL_EXT_blend_sampler
+
+WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat
+WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat
+WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat
+WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat
+WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat
+WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat
+848932dff57438026d95e6cbaa3950c4.framework.js:9 OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [Physics::Module] Selected backend.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [Physics::Module] Name: PhysX
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [Physics::Module] Id: 0xf2b8ea05
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [Physics::Module] SDK Version: 4.1.2
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [Physics::Module] Integration Version: 1.0.0
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [Physics::Module] Threading Mode: Single-Threaded
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 ERROR: Shader 
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Hidden/CoreSRP/CoreCopy shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 ERROR: Shader 
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Hidden/Universal/HDRDebugView shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Input System initialize...
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 UnloadTime: 0.900000 ms
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [MEM] build=9550f94808ba47b3b03c157726bf4ee0 version=1.0 screen=1920x1080 interval=10s
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+tryToResumeAudioContext @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+40143e416c472baf959a53fa894cc44e.loader.js:1 [UnityCache] 'http://127.0.0.1:8000/Build/f827eef075c042936748bf39212aa356.data' successfully downloaded and stored in the browser cache
+848932dff57438026d95e6cbaa3950c4.framework.js:9 The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+tryToResumeAudioContext @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Audio context resumed after 1.224 seconds.
+installHook.js:1 Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior.
+overrideMethod @ installHook.js:1
+_JS_FileSystem_Sync @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+$func80237 @ f39cb1a00460495965526ed1453d5408.wasm:0x1315941
+$func5524 @ f39cb1a00460495965526ed1453d5408.wasm:0x1345c6
+$func6435 @ f39cb1a00460495965526ed1453d5408.wasm:0x1739bc
+$func13173 @ f39cb1a00460495965526ed1453d5408.wasm:0x33e508
+$func38448 @ f39cb1a00460495965526ed1453d5408.wasm:0xad7cf6
+$func73147 @ f39cb1a00460495965526ed1453d5408.wasm:0x1186d59
+$func27946 @ f39cb1a00460495965526ed1453d5408.wasm:0x84c78a
+$func27947 @ f39cb1a00460495965526ed1453d5408.wasm:0x84c82d
+$func8584 @ f39cb1a00460495965526ed1453d5408.wasm:0x21637d
+$func14838 @ f39cb1a00460495965526ed1453d5408.wasm:0x4094b8
+$func24571 @ f39cb1a00460495965526ed1453d5408.wasm:0x79c181
+$func24457 @ f39cb1a00460495965526ed1453d5408.wasm:0x77a149
+$func24314 @ f39cb1a00460495965526ed1453d5408.wasm:0x75f204
+$func47453 @ f39cb1a00460495965526ed1453d5408.wasm:0xe1573e
+$func45039 @ f39cb1a00460495965526ed1453d5408.wasm:0xdc1b5d
+$func9727 @ f39cb1a00460495965526ed1453d5408.wasm:0x24cc10
+$func1886 @ f39cb1a00460495965526ed1453d5408.wasm:0x8d674
+$func38224 @ f39cb1a00460495965526ed1453d5408.wasm:0xac82ee
+$func1180 @ f39cb1a00460495965526ed1453d5408.wasm:0x6f627
+$func6414 @ f39cb1a00460495965526ed1453d5408.wasm:0x1722df
+$func72087 @ f39cb1a00460495965526ed1453d5408.wasm:0x1138966
+$func69651 @ f39cb1a00460495965526ed1453d5408.wasm:0x10bb92b
+$func76731 @ f39cb1a00460495965526ed1453d5408.wasm:0x121bbc3
+$func40047 @ f39cb1a00460495965526ed1453d5408.wasm:0xb99012
+$func40047 @ f39cb1a00460495965526ed1453d5408.wasm:0xb9907e
+$func71287 @ f39cb1a00460495965526ed1453d5408.wasm:0x110a873
+_JS_CallAsLongAsNoExceptionsSeen @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+$func71286 @ f39cb1a00460495965526ed1453d5408.wasm:0x1106cdd
+callUserCallback @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+runIter @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+installHook.js:1 [AmbientFauna] No se encontró el sprite de hormiga en Resources: Criaturas voladoras/Hormiga corta hoja/hormiga_cortahoja_v04
+
+overrideMethod @ installHook.js:1
+_JS_Log_Dump @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+$func14165 @ f39cb1a00460495965526ed1453d5408.wasm:0x3ca99c
+$func6385 @ f39cb1a00460495965526ed1453d5408.wasm:0x170a02
+$func71357 @ f39cb1a00460495965526ed1453d5408.wasm:0x110f4d0
+$func38429 @ f39cb1a00460495965526ed1453d5408.wasm:0xad6e1f
+$func422 @ f39cb1a00460495965526ed1453d5408.wasm:0x50dea
+$func73501 @ f39cb1a00460495965526ed1453d5408.wasm:0x1194705
+$func24753 @ f39cb1a00460495965526ed1453d5408.wasm:0x7b2424
+$func14892 @ f39cb1a00460495965526ed1453d5408.wasm:0x40e3f1
+$func47975 @ f39cb1a00460495965526ed1453d5408.wasm:0xe2771d
+$func4077 @ f39cb1a00460495965526ed1453d5408.wasm:0xed9f7
+$func57196 @ f39cb1a00460495965526ed1453d5408.wasm:0xf31b8c
+$func602 @ f39cb1a00460495965526ed1453d5408.wasm:0x591ca
+$func659 @ f39cb1a00460495965526ed1453d5408.wasm:0x5bbc5
+$func14865 @ f39cb1a00460495965526ed1453d5408.wasm:0x40d76f
+$func24631 @ f39cb1a00460495965526ed1453d5408.wasm:0x7af6bf
+$func24457 @ f39cb1a00460495965526ed1453d5408.wasm:0x77a170
+$func24314 @ f39cb1a00460495965526ed1453d5408.wasm:0x75f204
+$func47453 @ f39cb1a00460495965526ed1453d5408.wasm:0xe1573e
+$func45039 @ f39cb1a00460495965526ed1453d5408.wasm:0xdc1b5d
+$func9727 @ f39cb1a00460495965526ed1453d5408.wasm:0x24cc10
+$func1886 @ f39cb1a00460495965526ed1453d5408.wasm:0x8d674
+$func38224 @ f39cb1a00460495965526ed1453d5408.wasm:0xac82ee
+$func1180 @ f39cb1a00460495965526ed1453d5408.wasm:0x6f627
+$func6414 @ f39cb1a00460495965526ed1453d5408.wasm:0x1722df
+$func72087 @ f39cb1a00460495965526ed1453d5408.wasm:0x1138966
+$func69651 @ f39cb1a00460495965526ed1453d5408.wasm:0x10bb92b
+$func76731 @ f39cb1a00460495965526ed1453d5408.wasm:0x121bbc3
+$func40047 @ f39cb1a00460495965526ed1453d5408.wasm:0xb99012
+$func40047 @ f39cb1a00460495965526ed1453d5408.wasm:0xb9907e
+$func71287 @ f39cb1a00460495965526ed1453d5408.wasm:0x110a873
+_JS_CallAsLongAsNoExceptionsSeen @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+$func71286 @ f39cb1a00460495965526ed1453d5408.wasm:0x1106cdd
+callUserCallback @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+runIter @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+requestAnimationFrame
+requestAnimationFrame @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_scheduler_rAF @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+Browser_mainLoop_runner @ 848932dff57438026d95e6cbaa3950c4.framework.js:9
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=88MB reserved=99MB mono=65MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 37 unused Assets to reduce memory usage. Loaded Objects now: 2196.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 42.000000 ms (FindLiveObjects: 0.000000 ms CreateObjectMapping: 0.099999 ms MarkObjects: 41.900001 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=92MB reserved=104MB mono=66MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] SlotChoose before Initialize alloc=102MB reserved=114MB mono=68MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] SlotChoose after Initialize alloc=102MB reserved=114MB mono=77MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] OpenEmbark start alloc=102MB reserved=114MB mono=77MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] OpenEmbark after library alloc=102MB reserved=114MB mono=77MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] OpenEmbark before SwitchTab alloc=102MB reserved=114MB mono=77MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=103MB reserved=114MB mono=78MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=104MB reserved=115MB mono=78MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] OpenEmbark after SwitchTab alloc=104MB reserved=115MB mono=78MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] OpenEmbark after Show alloc=104MB reserved=115MB mono=78MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] SlotChoose after OpenEmbark alloc=104MB reserved=115MB mono=78MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=104MB reserved=116MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=104MB reserved=116MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=104MB reserved=116MB mono=71MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 63 unused Assets to reduce memory usage. Loaded Objects now: 2217.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 48.299999 ms (FindLiveObjects: 0.100000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 48.199999 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=104MB reserved=116MB mono=71MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] Music switch MainMenu->Gameplay alloc=104MB reserved=116MB mono=72MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] Music switch done Gameplay alloc=104MB reserved=116MB mono=72MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=104MB reserved=116MB mono=74MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=104MB reserved=116MB mono=74MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=104MB reserved=116MB mono=75MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=104MB reserved=116MB mono=75MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=104MB reserved=116MB mono=76MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=104MB reserved=116MB mono=76MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=104MB reserved=116MB mono=77MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=104MB reserved=116MB mono=77MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=104MB reserved=116MB mono=73MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=104MB reserved=116MB mono=75MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=76MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=76MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=76MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=78MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=72MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=72MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=113MB reserved=125MB mono=73MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2217.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 49.400000 ms (FindLiveObjects: 0.100000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 49.300000 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=113MB reserved=125MB mono=72MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=72MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=72MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [MEM] alloc=113MB reserved=125MB mono=73MB monoHeap=89MB wasm=571MB gc=73MB screen=2048x1152 ui=1749 tex=275/16MB clips=4/31 clipMem=0MB pcm=223MB topAudio=bgm_gameplay_loop/139MB rts=6/29MB music=Gameplay->Gameplay clip=bgm_gameplay_loop state=Loaded playing=True disabled=False turn=1 time=06:00 crew=3 food=15 mat=20 hull=100 travel=False exp=False fights=0 logs=2
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=80MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=81MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=81MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=82MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=84MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=74MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=74MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=82MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=82MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=113MB reserved=125MB mono=83MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2219.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 48.199999 ms (FindLiveObjects: 0.199999 ms CreateObjectMapping: 0.000000 ms MarkObjects: 48.000000 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=113MB reserved=125MB mono=73MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=73MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=73MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=82MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=82MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=83MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=83MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=84MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=84MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview start alloc=113MB reserved=125MB mono=73MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] EmbarkPreview end alloc=113MB reserved=125MB mono=73MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [SaveSystem] Partida guardada con éxito en Ranura 1 (/idbfs/4411def9d576984c8d78253236b2a62f/shifting_winds_slot_1.json)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [MEM] alloc=114MB reserved=126MB mono=75MB monoHeap=89MB wasm=571MB gc=75MB screen=2048x1152 ui=1775 tex=285/16MB clips=5/31 clipMem=0MB pcm=223MB topAudio=bgm_gameplay_loop/139MB rts=6/29MB music=Gameplay->Gameplay clip=bgm_gameplay_loop state=Loaded playing=True disabled=False turn=1 time=06:18 crew=3 food=15 mat=20 hull=100 travel=False exp=False fights=0 logs=4
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=114MB reserved=126MB mono=80MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2237.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 56.500000 ms (FindLiveObjects: 0.200000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 56.100000 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=114MB reserved=126MB mono=75MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] OpenMap start alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] OpenMap after Show alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap start alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap after parchment alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap after nodes alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap after side alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] OpenMap after RefreshMap alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2237.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 59.099999 ms (FindLiveObjects: 0.000000 ms CreateObjectMapping: 0.099999 ms MarkObjects: 59.000000 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [MEM] alloc=114MB reserved=126MB mono=80MB monoHeap=89MB wasm=571MB gc=80MB screen=2048x1152 ui=1900 tex=285/16MB clips=8/31 clipMem=0MB pcm=224MB topAudio=bgm_gameplay_loop/139MB rts=6/29MB music=Gameplay->Gameplay clip=bgm_gameplay_loop state=Loaded playing=True disabled=False turn=1 time=07:37 crew=3 food=15 mat=20 hull=100 travel=False exp=False fights=0 logs=4
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap start alloc=114MB reserved=126MB mono=80MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap after parchment alloc=114MB reserved=126MB mono=80MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap after nodes alloc=114MB reserved=126MB mono=80MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap after side alloc=114MB reserved=126MB mono=80MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2237.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 58.599999 ms (FindLiveObjects: 0.099999 ms CreateObjectMapping: 0.100001 ms MarkObjects: 58.399999 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap start alloc=114MB reserved=126MB mono=78MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap after parchment alloc=114MB reserved=126MB mono=78MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap after nodes alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] RefreshMap after side alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=114MB reserved=126MB mono=79MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2237.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 59.700001 ms (FindLiveObjects: 0.200001 ms CreateObjectMapping: 0.100000 ms MarkObjects: 59.300000 ms  DeleteObjects: 0.100000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [MEM] alloc=114MB reserved=126MB mono=74MB monoHeap=89MB wasm=571MB gc=74MB screen=2048x1152 ui=1899 tex=285/16MB clips=13/31 clipMem=0MB pcm=231MB topAudio=bgm_gameplay_loop/139MB rts=6/29MB music=Gameplay->Gameplay clip=bgm_gameplay_loop state=Loaded playing=True disabled=False turn=1 time=10:17 crew=3 food=15 mat=20 hull=99 travel=True exp=False fights=0 logs=7
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=114MB reserved=126MB mono=75MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2237.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 59.800000 ms (FindLiveObjects: 0.100000 ms CreateObjectMapping: 0.200000 ms MarkObjects: 59.500000 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [MEM] alloc=114MB reserved=126MB mono=70MB monoHeap=89MB wasm=571MB gc=70MB screen=2048x1152 ui=1899 tex=285/16MB clips=13/31 clipMem=0MB pcm=231MB topAudio=bgm_gameplay_loop/139MB rts=6/29MB music=Gameplay->Gameplay clip=bgm_gameplay_loop state=Loaded playing=True disabled=False turn=1 time=12:57 crew=3 food=18 mat=20 hull=98 travel=True exp=False fights=0 logs=7
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [MEM] alloc=114MB reserved=126MB mono=72MB monoHeap=89MB wasm=571MB gc=72MB screen=2048x1152 ui=1899 tex=287/16MB clips=13/31 clipMem=0MB pcm=231MB topAudio=bgm_gameplay_loop/139MB rts=6/29MB music=Gameplay->Gameplay clip=bgm_gameplay_loop state=Loaded playing=True disabled=False turn=1 time=15:37 crew=3 food=15 mat=20 hull=97 travel=True exp=False fights=0 logs=7
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=114MB reserved=126MB mono=78MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2241.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 60.699999 ms (FindLiveObjects: 0.199999 ms CreateObjectMapping: 0.200001 ms MarkObjects: 60.299999 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] Music switch Gameplay->Expedition alloc=114MB reserved=126MB mono=75MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] Music switch done Expedition alloc=114MB reserved=126MB mono=75MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [MEM] alloc=114MB reserved=126MB mono=76MB monoHeap=89MB wasm=571MB gc=76MB screen=2048x1152 ui=1980 tex=291/16MB clips=16/31 clipMem=0MB pcm=259MB topAudio=bgm_gameplay_loop/139MB rts=6/29MB music=Expedition->Expedition clip=bgm_gameplay_tension state=Loaded playing=True disabled=False turn=1 time=16:19 crew=3 food=15 mat=20 hull=97 travel=False exp=False fights=0 logs=11
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=114MB reserved=126MB mono=76MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2250.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 63.200000 ms (FindLiveObjects: 0.200000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 62.900000 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [SaveSystem] Partida guardada con éxito en Ranura 1 (/idbfs/4411def9d576984c8d78253236b2a62f/shifting_winds_slot_1.json)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [SaveSystem] Partida guardada con éxito en Ranura 1 (/idbfs/4411def9d576984c8d78253236b2a62f/shifting_winds_slot_1.json)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [MEM] alloc=114MB reserved=126MB mono=71MB monoHeap=89MB wasm=571MB gc=71MB screen=2048x1152 ui=2008 tex=297/16MB clips=17/31 clipMem=0MB pcm=259MB topAudio=bgm_gameplay_loop/139MB rts=6/29MB music=Expedition->Expedition clip=bgm_gameplay_tension state=Loaded playing=True disabled=False turn=1 time=16:19 crew=3 food=24 mat=42 hull=97 travel=False exp=False fights=0 logs=18
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC before alloc=114MB reserved=126MB mono=71MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 2260.
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Total: 62.500000 ms (FindLiveObjects: 0.200000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 62.300000 ms  DeleteObjects: 0.000000 ms)
+
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] GC after alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] Music switch Expedition->Gameplay alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [TRACE] Music switch done Gameplay alloc=114MB reserved=126MB mono=70MB
+
+848932dff57438026d95e6cbaa3950c4.framework.js:9 Trying to get length of sound which is not loaded yet.
+848932dff57438026d95e6cbaa3950c4.framework.js:9 [SaveSystem] Partida guardada con éxito en Ranura 1 (/idbfs/4411def9d576984c8d78253236b2a62f/shifting_winds_slot_1.json)
+

@@ -71,7 +71,13 @@ namespace ShiftingWinds
             );
         }
 
-        private static Color[] GetSpritePixelsSafe(Sprite sprite, out int sw, out int sh)
+        // Tope de lectura para las rutas antiguas de retrato/cuerpo. Antes se creaba un
+        // RenderTexture del tamaño completo de la textura (4960x3507 = ~69,6 MB) por capa,
+        // aunque el sprite solo ocupara una región pequeña. En WebGL esos picos hacían crecer
+        // el heap en pasos de ~139 MB durante la edición de tripulantes.
+        private const int MaxRasterReadSize = 512;
+
+        private static Color32[] GetSpritePixelsSafe(Sprite sprite, out int sw, out int sh)
         {
             sw = 0;
             sh = 0;
@@ -81,35 +87,30 @@ namespace ShiftingWinds
             if (tex == null) return null;
 
             Rect rect = sprite.rect;
-            int sx = Mathf.Clamp((int)rect.x, 0, tex.width);
-            int sy = Mathf.Clamp((int)rect.y, 0, tex.height);
-            sw = Mathf.Clamp((int)rect.width, 1, tex.width - sx);
-            sh = Mathf.Clamp((int)rect.height, 1, tex.height - sy);
+            int sx = Mathf.Clamp((int)rect.x, 0, tex.width - 1);
+            int sy = Mathf.Clamp((int)rect.y, 0, tex.height - 1);
+            int regionW = Mathf.Clamp((int)rect.width, 1, tex.width - sx);
+            int regionH = Mathf.Clamp((int)rect.height, 1, tex.height - sy);
 
-            if (tex.isReadable)
-            {
-                try
-                {
-                    return tex.GetPixels(sx, sy, sw, sh);
-                }
-                catch
-                {
-                    // Fallback to RenderTexture si falla GetPixels
-                }
-            }
+            float scale = Mathf.Min(1f, (float)MaxRasterReadSize / Mathf.Max(regionW, regionH));
+            sw = Mathf.Max(1, Mathf.RoundToInt(regionW * scale));
+            sh = Mathf.Max(1, Mathf.RoundToInt(regionH * scale));
 
-            RenderTexture rt = RenderTexture.GetTemporary(tex.width, tex.height, 0, RenderTextureFormat.ARGB32);
+            RenderTexture rt = RenderTexture.GetTemporary(sw, sh, 0, RenderTextureFormat.ARGB32);
             RenderTexture prev = RenderTexture.active;
+            Texture2D readableCopy = null;
             try
             {
-                Graphics.Blit(tex, rt);
+                // Recorta solo la región del sprite y la reduce al tope de lectura.
+                Graphics.Blit(tex, rt,
+                    new Vector2((float)regionW / tex.width, (float)regionH / tex.height),
+                    new Vector2((float)sx / tex.width, (float)sy / tex.height));
+
                 RenderTexture.active = rt;
-                Texture2D readableCopy = new Texture2D(sw, sh, TextureFormat.RGBA32, false);
-                readableCopy.ReadPixels(new Rect(sx, sy, sw, sh), 0, 0);
-                readableCopy.Apply();
-                Color[] pixels = readableCopy.GetPixels();
-                Object.DestroyImmediate(readableCopy);
-                return pixels;
+                readableCopy = new Texture2D(sw, sh, TextureFormat.RGBA32, false);
+                readableCopy.ReadPixels(new Rect(0, 0, sw, sh), 0, 0);
+                readableCopy.Apply(false, false);
+                return readableCopy.GetPixels32();
             }
             catch (System.Exception ex)
             {
@@ -120,61 +121,14 @@ namespace ShiftingWinds
             {
                 RenderTexture.active = prev;
                 RenderTexture.ReleaseTemporary(rt);
+                if (readableCopy != null)
+                    Object.DestroyImmediate(readableCopy);
             }
-        }
-
-        private static Color SampleArea(Color[] src, int sw, int sh, float u0, float v0, float u1, float v1)
-        {
-            int x0 = Mathf.Clamp((int)u0, 0, sw - 1);
-            int x1 = Mathf.Clamp((int)Mathf.Ceil(u1), x0 + 1, sw);
-            int y0 = Mathf.Clamp((int)v0, 0, sh - 1);
-            int y1 = Mathf.Clamp((int)Mathf.Ceil(v1), y0 + 1, sh);
-
-            if (x1 - x0 == 1 && y1 - y0 == 1)
-            {
-                return src[y0 * sw + x0];
-            }
-
-            float totalWeight = 0f;
-            float r = 0f, g = 0f, b = 0f, a = 0f;
-
-            for (int y = y0; y < y1; y++)
-            {
-                float wy = 1f;
-                if (y < v0) wy -= (v0 - y);
-                if (y + 1 > v1) wy -= (y + 1 - v1);
-                wy = Mathf.Clamp01(wy);
-
-                for (int x = x0; x < x1; x++)
-                {
-                    float wx = 1f;
-                    if (x < u0) wx -= (u0 - x);
-                    if (x + 1 > u1) wx -= (x + 1 - u1);
-                    wx = Mathf.Clamp01(wx);
-
-                    float w = wx * wy;
-                    if (w <= 0.001f) continue;
-
-                    Color c = src[y * sw + x];
-                    float alpha = c.a;
-                    r += c.r * alpha * w;
-                    g += c.g * alpha * w;
-                    b += c.b * alpha * w;
-                    a += alpha * w;
-                    totalWeight += w;
-                }
-            }
-
-            if (totalWeight <= 0.0001f || a <= 0.0001f)
-                return Color.clear;
-
-            return new Color(r / a, g / a, b / a, a / totalWeight);
         }
 
         /// <summary>
-        /// Variante de <see cref="SampleArea(Color[],int,int,float,float,float,float)"/> para búferes
-        /// Color32 (4 bytes por píxel). Evita el Color[] de 16 bytes por píxel que en WebGL puede
-        /// consumir cientos de MB en un solo frame antes de que el GC llegue a ejecutarse.
+        /// Variante de muestreo para búferes Color32 (4 bytes por píxel). Evita el Color[]
+        /// de 16 bytes por píxel que en WebGL puede consumir cientos de MB en un frame.
         /// </summary>
         private static Color SampleArea(Color32[] src, int sw, int sh, float u0, float v0, float u1, float v1)
         {
@@ -232,7 +186,7 @@ namespace ShiftingWinds
 
             try
             {
-                Color[] srcPixels = GetSpritePixelsSafe(srcSprite, out int sw, out int sh);
+                Color32[] srcPixels = GetSpritePixelsSafe(srcSprite, out int sw, out int sh);
                 if (srcPixels == null || srcPixels.Length == 0 || sw <= 0 || sh <= 0)
                     return false;
 

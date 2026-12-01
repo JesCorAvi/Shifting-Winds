@@ -145,17 +145,20 @@ namespace ShiftingWinds
                 musicFade = Mathf.MoveTowards(musicFade, 0f, Time.unscaledDeltaTime * 2.2f);
                 if (musicFade <= 0.001f)
                 {
-                    if (currentMusicTrack == MusicTrack.Gameplay && musicSource.clip != null && musicSource.isPlaying)
+                    if (currentMusicTrack == MusicTrack.Gameplay && musicSource.clip != null &&
+                        musicSource.clip.loadState == AudioDataLoadState.Loaded && musicSource.isPlaying)
                         savedGameplayPlaybackTime = musicSource.time;
 
-                    AudioClip previousClip = musicSource.clip;
+                    MemoryTrace.Mark($"Music switch {currentMusicTrack}->{targetMusicTrack}");
                     currentMusicTrack = targetMusicTrack;
                     AudioClip nextClip = GetClipForTrack(currentMusicTrack);
                     if (nextClip != null)
                     {
+                        EnsureClipLoaded(nextClip);
                         musicSource.clip = nextClip;
                         musicSource.Play();
-                        if (currentMusicTrack == MusicTrack.Gameplay && savedGameplayPlaybackTime > 0f)
+                        if (currentMusicTrack == MusicTrack.Gameplay && savedGameplayPlaybackTime > 0f &&
+                            nextClip.loadState == AudioDataLoadState.Loaded)
                             musicSource.time = Mathf.Clamp(savedGameplayPlaybackTime, 0f, Mathf.Max(0f, nextClip.length - 0.05f));
                     }
                     else
@@ -163,11 +166,12 @@ namespace ShiftingWinds
                         musicSource.Stop();
                     }
 
-                    // En WebGL cada pista descomprimida ocupa decenas de MB del heap. Al salir
-                    // del menú liberamos la pista anterior, que ya no se va a reproducir, para
-                    // dejar margen antes de que suene la música de gameplay. El bucle de gameplay
-                    // se conserva cacheado porque se reanuda al volver de una expedición.
-                    ReleasePreviousMusicClip(previousClip, nextClip);
+                    // Importante para WebGL: no llamar a UnloadAudioData() sobre la pista
+                    // anterior. Unity WebGL decodifica el OGG completo a float32 y, tras
+                    // descargarlo, el siguiente Play() vuelve a decodificar otra copia
+                    // (el bucle de gameplay son ~139 MB ya en mono). Las pistas se
+                    // mantienen cargadas y se reutilizan durante toda la sesión.
+                    MemoryTrace.Mark($"Music switch done {currentMusicTrack}");
                 }
                 musicSource.volume = musicVolume * musicFade;
             }
@@ -176,22 +180,6 @@ namespace ShiftingWinds
                 musicFade = Mathf.MoveTowards(musicFade, 1f, Time.unscaledDeltaTime * 1.8f);
                 musicSource.volume = musicVolume * musicFade;
             }
-        }
-
-        /// <summary>
-        /// Libera el PCM descomprimido de la pista de música anterior cuando ya no se usa.
-        /// La pista de gameplay se mantiene en caché para no volver a descomprimirla al
-        /// regresar de una expedición (evita picos de memoria en WebGL).
-        /// </summary>
-        private void ReleasePreviousMusicClip(AudioClip previousClip, AudioClip nextClip)
-        {
-            if (previousClip == null || previousClip == nextClip)
-                return;
-
-            if (bank != null && previousClip == bank.bgmGameplayLoop)
-                return;
-
-            previousClip.UnloadAudioData();
         }
 
         public static void SetMusicTrack(MusicTrack track)
@@ -208,11 +196,23 @@ namespace ShiftingWinds
                 AudioClip clip = mgr.GetClipForTrack(track);
                 if (clip != null)
                 {
+                    EnsureClipLoaded(clip);
                     mgr.musicSource.clip = clip;
                     mgr.musicSource.volume = 0f;
                     mgr.musicSource.Play();
                 }
             }
+        }
+
+        /// <summary>
+        /// Carga una sola vez el PCM de la pista. En WebGL, AudioClip.UnloadAudioData()
+        /// seguido de Play() provoca una nueva decodificación completa del OGG; por eso
+        /// las pistas se mantienen cargadas y se reutilizan.
+        /// </summary>
+        private static void EnsureClipLoaded(AudioClip clip)
+        {
+            if (clip != null && clip.loadState == AudioDataLoadState.Unloaded)
+                clip.LoadAudioData();
         }
 
         /// <summary>

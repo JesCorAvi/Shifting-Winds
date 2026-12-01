@@ -661,6 +661,9 @@ namespace ShiftingWinds
             settingsLblLanguage = root.Q<Label>("settings-lbl-language");
             settingsLangEs = root.Q<Button>("settings-lang-es");
             settingsLangEn = root.Q<Button>("settings-lang-en");
+            settingsLblUiScale = root.Q<Label>("settings-lbl-ui-scale");
+            settingsSliderUiScale = root.Q<Slider>("settings-slider-ui-scale");
+            settingsValUiScale = root.Q<Label>("settings-val-ui-scale");
             settingsLblMaster = root.Q<Label>("settings-lbl-master");
             settingsSliderMaster = root.Q<Slider>("settings-slider-master");
             settingsValMaster = root.Q<Label>("settings-val-master");
@@ -678,10 +681,12 @@ namespace ShiftingWinds
             firstLangModal = root.Q<VisualElement>("first-lang-modal");
             firstLangEnBtn = root.Q<Button>("first-lang-en-btn");
             firstLangEsBtn = root.Q<Button>("first-lang-es-btn");
-            firstLangEnFlag = root.Q<Image>("first-lang-en-flag");
-            firstLangEsFlag = root.Q<Image>("first-lang-es-flag");
             firstLangSelectionNote = root.Q<Label>("first-lang-selection-note");
             firstLangConfirmBtn = root.Q<Button>("first-lang-confirm-btn");
+            firstLangUiScaleLabel = root.Q<Label>("first-lang-ui-scale-label");
+            firstLangSliderUiScale = root.Q<Slider>("first-lang-slider-ui-scale");
+            firstLangValUiScale = root.Q<Label>("first-lang-val-ui-scale");
+            firstLangUiScaleHint = root.Q<Label>("first-lang-ui-scale-hint");
 
             // Pause Modal & HUD
             pauseModal = root.Q<VisualElement>("pause-modal");

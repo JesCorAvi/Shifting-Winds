@@ -9,11 +9,14 @@ namespace ShiftingWinds
         {
             public int Width;
             public int Height;
-            public Color[] Pixels;
+            public Color32[] Pixels;
             public float RefLuminance;
         }
 
         private static readonly Dictionary<long, CachedLayerBuffer> layerBufferCache = new Dictionary<long, CachedLayerBuffer>();
+        private static readonly Queue<long> layerCacheOrder = new Queue<long>();
+        private static Color32[] livePortraitPixels;
+        private static Color32[] liveTokenPixels;
 
         // Normalized crop regions for the 4960x3507 aligned canvas in Assets/Sprites/Personajes
         // Portrait (1600x1600): x=[1615..3215], y_topdown=[95..1695]
@@ -229,7 +232,7 @@ namespace ShiftingWinds
             float cropW = srcX1 - srcX0;
             float cropH = srcY1 - srcY0;
 
-            Color[] resampled = new Color[targetW * targetH];
+            Color32[] resampled = new Color32[targetW * targetH];
             int[] hist = new int[64];
             float[] histLumSum = new float[64];
             int validSampleCount = 0;
@@ -249,7 +252,7 @@ namespace ShiftingWinds
                     float u1 = srcX0 + ((float)(x + 1) / targetW) * cropW;
 
                     Color c = SampleArea(srcPixels, sw, sh, u0, v0, u1, v1);
-                    resampled[y * targetW + x] = c;
+                    resampled[y * targetW + x] = (Color32)c;
 
                     if (c.a > 0.5f)
                     {
@@ -293,6 +296,8 @@ namespace ShiftingWinds
                 RefLuminance = refLum
             };
             layerBufferCache[cacheKey] = built;
+            layerCacheOrder.Enqueue(cacheKey);
+            TrimLayerCache();
             return built;
         }
 
@@ -468,9 +473,10 @@ namespace ShiftingWinds
                 targetSprite = Sprite.Create(targetTex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
             }
 
-            Color32[] pixels = new Color32[size * size];
-            RenderLayeredCharacterPixels(pixels, size, size, appearance, library, isPortrait: true);
-            targetTex.SetPixels32(pixels);
+            if (livePortraitPixels == null || livePortraitPixels.Length != size * size)
+                livePortraitPixels = new Color32[size * size];
+            RenderLayeredCharacterPixels(livePortraitPixels, size, size, appearance, library, isPortrait: true);
+            targetTex.SetPixels32(livePortraitPixels);
             targetTex.Apply();
             return targetSprite;
         }
@@ -507,9 +513,10 @@ namespace ShiftingWinds
                 targetSprite = Sprite.Create(targetTex, new Rect(0, 0, width, height), new Vector2(0.5f, 0.0f), 100f);
             }
 
-            Color32[] pixels = new Color32[width * height];
-            RenderLayeredCharacterPixels(pixels, width, height, appearance, library, isPortrait: false);
-            targetTex.SetPixels32(pixels);
+            if (liveTokenPixels == null || liveTokenPixels.Length != width * height)
+                liveTokenPixels = new Color32[width * height];
+            RenderLayeredCharacterPixels(liveTokenPixels, width, height, appearance, library, isPortrait: false);
+            targetTex.SetPixels32(liveTokenPixels);
             targetTex.Apply();
             return targetSprite;
         }

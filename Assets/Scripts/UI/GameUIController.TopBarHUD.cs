@@ -61,6 +61,14 @@ namespace ShiftingWinds
 
         #region TopBar HUD Logic
 
+        private float lastTopBarFrameUpdate;
+
+        private static void SetLabelTextIfChanged(TextElement label, string text)
+        {
+            if (label != null && label.text != text)
+                label.text = text;
+        }
+
         private void UpdateTopBarHUD(GameState state)
         {
             if (state == null)
@@ -80,15 +88,11 @@ namespace ShiftingWinds
                 materialCapAlertState = GetCapState(state.Materials, state.MaxMaterials);
             }
 
-            if (turnLabel != null)
-                turnLabel.text = Localization.T("ui.day", state.Turn);
-            if (peopleValue != null)
-                peopleValue.text = $"{state.LivingCrewCount}/{state.CrewCapacity}";
+            SetLabelTextIfChanged(turnLabel, Localization.T("ui.day", state.Turn));
+            SetLabelTextIfChanged(peopleValue, $"{state.LivingCrewCount}/{state.CrewCapacity}");
             UpdatePeopleUpgradeButton(state);
-            if (moraleValue != null)
-                moraleValue.text = $"{state.AverageMorale:0}";
-            if (integrityValue != null)
-                integrityValue.text = $"{state.Integrity:0}%";
+            SetLabelTextIfChanged(moraleValue, $"{state.AverageMorale:0}");
+            SetLabelTextIfChanged(integrityValue, $"{state.Integrity:0}%");
 
             UpdateResourceCapacityDisplay(foodValue, foodChip, state.Food, state.MaxFood, 3f, 0f, ref foodCapAlertState, "food");
             UpdateResourceCapacityDisplay(materialValue, materialChip, state.Materials, state.MaxMaterials, 10f, 0f, ref materialCapAlertState, "materials");
@@ -143,7 +147,7 @@ namespace ShiftingWinds
         {
             if (valueLabel != null)
             {
-                valueLabel.text = $"{current}/{max}";
+                SetLabelTextIfChanged(valueLabel, $"{current}/{max}");
                 valueLabel.RemoveFromClassList("value-warn");
                 valueLabel.RemoveFromClassList("value-danger");
             }
@@ -210,19 +214,19 @@ namespace ShiftingWinds
                 int pct = Mathf.RoundToInt(progress * 100f);
 
                 string dest = MapSystem.GetTravelDestinationName(state);
-                locationValue.text = Localization.T("ui.location.traveling_countdown", dest, timeStr, pct);
+                SetLabelTextIfChanged(locationValue, Localization.T("ui.location.traveling_countdown", dest, timeStr, pct));
             }
             else if (state.Map.IsExpeditionActive)
             {
-                locationValue.text = $"{MapSystem.GetCurrentNodeName(state)} [EXP]";
+                SetLabelTextIfChanged(locationValue, $"{MapSystem.GetCurrentNodeName(state)} [EXP]");
             }
             else if (state.Map.IsLanded)
             {
-                locationValue.text = Localization.T("ui.location.landed", MapSystem.GetCurrentNodeName(state));
+                SetLabelTextIfChanged(locationValue, Localization.T("ui.location.landed", MapSystem.GetCurrentNodeName(state)));
             }
             else
             {
-                locationValue.text = MapSystem.GetCurrentNodeName(state);
+                SetLabelTextIfChanged(locationValue, MapSystem.GetCurrentNodeName(state));
             }
         }
 
@@ -238,7 +242,7 @@ namespace ShiftingWinds
                 int minutes = Mathf.FloorToInt(remSec / 60f);
                 int seconds = Mathf.FloorToInt(remSec % 60f);
                 string timeStr = $"{minutes:00}:{seconds:00}";
-                mapButton.text = Localization.T("ui.map.traveling_time", timeStr);
+                SetLabelTextIfChanged(mapButton, Localization.T("ui.map.traveling_time", timeStr));
             }
             else if (state.Map.IsExpeditionActive)
             {
@@ -247,15 +251,15 @@ namespace ShiftingWinds
                 int minutes = Mathf.FloorToInt(remSec / 60f);
                 int seconds = Mathf.FloorToInt(remSec % 60f);
                 string timeStr = $"{minutes:00}:{seconds:00}";
-                mapButton.text = Localization.T("ui.button.expedition", timeStr);
+                SetLabelTextIfChanged(mapButton, Localization.T("ui.button.expedition", timeStr));
             }
             else if (state.Map.IsLanded)
             {
-                mapButton.text = Localization.T("ui.map.landed");
+                SetLabelTextIfChanged(mapButton, Localization.T("ui.map.landed"));
             }
             else
             {
-                mapButton.text = Localization.T("ui.map");
+                SetLabelTextIfChanged(mapButton, Localization.T("ui.map"));
             }
         }
 
@@ -265,7 +269,7 @@ namespace ShiftingWinds
                 return;
 
             int tier = DifficultySystem.GetTier(state);
-            threatValue.text = DifficultySystem.GetTierName(tier);
+            SetLabelTextIfChanged(threatValue, DifficultySystem.GetTierName(tier));
             threatValue.RemoveFromClassList("value-warn");
             threatValue.RemoveFromClassList("value-danger");
 
@@ -331,8 +335,7 @@ namespace ShiftingWinds
                     if (cycleProgressFill != null)
                         cycleProgressFill.style.width = Length.Percent(travelProgress * 100f);
 
-                    if (cycleTimeLabel != null)
-                        cycleTimeLabel.text = $"{state.SolarPhaseSymbol} {state.FormattedTime} • {Mathf.CeilToInt(travel.RemainingSeconds)}s";
+                    SetLabelTextIfChanged(cycleTimeLabel, $"{state.SolarPhaseSymbol} {state.FormattedTime} • {Mathf.CeilToInt(travel.RemainingSeconds)}s");
                 }
                 else if (state.Map != null && state.Map.IsExpeditionActive)
                 {
@@ -344,8 +347,7 @@ namespace ShiftingWinds
                     if (cycleProgressFill != null)
                         cycleProgressFill.style.width = Length.Percent(expProgress * 100f);
 
-                    if (cycleTimeLabel != null)
-                        cycleTimeLabel.text = $"{state.SolarPhaseSymbol} {state.FormattedTime} • EXP {Mathf.CeilToInt(exp.RemainingSeconds)}s";
+                    SetLabelTextIfChanged(cycleTimeLabel, $"{state.SolarPhaseSymbol} {state.FormattedTime} • EXP {Mathf.CeilToInt(exp.RemainingSeconds)}s");
                 }
                 else
                 {
@@ -353,11 +355,8 @@ namespace ShiftingWinds
                     if (cycleProgressFill != null)
                         cycleProgressFill.style.width = Length.Percent(dayProgress * 100f);
 
-                    if (cycleTimeLabel != null)
-                    {
-                        string alertMarker = state.IsWindShiftImminent ? " (!)" : "";
-                        cycleTimeLabel.text = $"{state.SolarPhaseSymbol} {state.FormattedTime}{alertMarker}";
-                    }
+                    string alertMarker = state.IsWindShiftImminent ? " (!)" : "";
+                    SetLabelTextIfChanged(cycleTimeLabel, $"{state.SolarPhaseSymbol} {state.FormattedTime}{alertMarker}");
                 }
             }
         }
@@ -410,7 +409,7 @@ namespace ShiftingWinds
 
             string minStr = FormatSignedRate(rates.FoodNetMinPerDay, "0.0", string.Empty);
             string maxStr = FormatSignedRate(rates.FoodNetMaxPerDay, "0.0", string.Empty);
-            foodRateLabel.text = $"{minStr}..{maxStr}/d";
+            SetLabelTextIfChanged(foodRateLabel, $"{minStr}..{maxStr}/d");
 
             if (rates.FoodNetMinPerDay >= -0.05f)
                 foodRateLabel.AddToClassList("rate-pos");
@@ -429,17 +428,17 @@ namespace ShiftingWinds
 
             if (netPerDay > 0.05f)
             {
-                label.text = $"+{netPerDay.ToString(format)}{unit}/d";
+                SetLabelTextIfChanged(label, $"+{netPerDay.ToString(format)}{unit}/d");
                 label.AddToClassList("rate-pos");
             }
             else if (netPerDay < -0.05f)
             {
-                label.text = $"{netPerDay.ToString(format)}{unit}/d";
+                SetLabelTextIfChanged(label, $"{netPerDay.ToString(format)}{unit}/d");
                 label.AddToClassList("rate-neg");
             }
             else
             {
-                label.text = $"0{unit}/d";
+                SetLabelTextIfChanged(label, $"0{unit}/d");
             }
         }
 

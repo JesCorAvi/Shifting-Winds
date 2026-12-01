@@ -2075,6 +2075,9 @@ MonoBehaviour:
   - key: settings.language
     english: Language
     spanish: Idioma
+  - key: settings.ui_scale
+    english: "UI & Text Size"
+    spanish: "Tama\xF1o de interfaz y texto"
   - key: settings.master_volume
     english: Master Volume
     spanish: Volumen Maestro
@@ -2127,8 +2130,8 @@ MonoBehaviour:
     english: Any unsaved changes will be lost. Return to Main Menu?
     spanish: "\xBFVolver al men\xFA principal? Se perder\xE1 el progreso no guardado."
   - key: ui.menu_button
-    english: MENU (ESC)
-    spanish: "MEN\xDA (ESC)"
+    english: MENU (P)
+    spanish: "MEN\xDA (P)"
   - key: slots.title_manage
     english: SAVE SLOTS
     spanish: RANURAS DE GUARDADO

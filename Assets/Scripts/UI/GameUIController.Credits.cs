@@ -107,7 +107,7 @@ namespace ShiftingWinds
                 creditsSpeedBtn.text = "1x";
 
             BuildCreditsContent();
-            mainMenuOverlay?.AddToClassList("hidden");
+            HideMainMenuOverlay();
             Show(creditsOverlay);
             targetElevation = 1f;
             targetPanOffset = new Vector2(215f, 15f);
@@ -137,7 +137,7 @@ namespace ShiftingWinds
             {
                 targetElevation = 0f;
                 targetPanOffset = new Vector2(170f, 15f);
-                mainMenuOverlay?.RemoveFromClassList("hidden");
+                ShowMainMenuOverlay();
             }
         }
 

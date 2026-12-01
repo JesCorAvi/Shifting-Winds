@@ -484,7 +484,13 @@ namespace ShiftingWinds
             float elevationVerticalShift = Mathf.Lerp(0f, 120f, smoothElevation);
             float elevationTilt = Mathf.Lerp(0f, -2.0f, smoothElevation);
 
-            float baseLeft = (ReferenceWidth - ShipSize.x) * 0.5f;
+            // Compensa el escalado de PanelSettings para que el barco mantenga su
+            // tamaño físico mientras el HUD y los textos sí cambian de tamaño.
+            float uiScale = Mathf.Max(0.01f, currentUiScale);
+            float layoutWidth = ReferenceWidth / uiScale;
+            float worldScaleCompensation = 1f / uiScale;
+
+            float baseLeft = (layoutWidth - ShipSize.x) * 0.5f;
             shipElement.style.left = baseLeft + currentPanOffset.x;
             shipElement.style.top = currentShipFloatingTop + currentPanOffset.y + elevationVerticalShift;
             shipElement.style.rotate = new Rotate(Angle.Degrees(currentShipTilt + elevationTilt));
@@ -492,7 +498,9 @@ namespace ShiftingWinds
             // Escala imponente equilibrada en 1920x1080 (+12%) pivoteando en el centro del casco/salas (58%) para que el zoom no empuje las salas fuera
             float camScaleSmooth = Mathf.Clamp01(unscaledDt * 14f);
             currentZoom = Mathf.Lerp(currentZoom, targetZoom, camScaleSmooth);
-            float displayScale = ShipWorldBaseScale * currentZoom * Mathf.Lerp(1.0f, 0.96f, smoothElevation);
+            float displayScale = ShipWorldBaseScale * currentZoom
+                                 * Mathf.Lerp(1.0f, 0.96f, smoothElevation)
+                                 * worldScaleCompensation;
             shipElement.style.scale = new Scale(new Vector2(displayScale, displayScale));
 
             // Pivote centrado verticalmente en el casco (58%) para acercar hacia las salas sin desplazar el barco

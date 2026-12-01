@@ -86,6 +86,11 @@ namespace ShiftingWinds
         private List<TraitDefinition>[] embarkTraits = new List<TraitDefinition>[3];
 
         private readonly CrewColorPickerGroup embarkColorPickers = new CrewColorPickerGroup();
+        private readonly List<TraitDefinition> embarkTraitButtonDefs = new List<TraitDefinition>();
+        private readonly List<Button> embarkTraitButtons = new List<Button>();
+        private bool embarkTraitChipsBuilt;
+        private bool embarkPalettesBuilt;
+        private GameLanguage embarkTraitChipsLanguage;
         private CrewColorPickerUI embarkSkinPicker;
         private CrewColorPickerUI embarkHairPicker;
         private CrewColorPickerUI embarkTopColorPicker;
@@ -95,6 +100,9 @@ namespace ShiftingWinds
         private Sprite liveEmbarkPortraitSprite;
         private Texture2D liveEmbarkTokenTex;
         private Sprite liveEmbarkTokenSprite;
+        private bool embarkPreviewScheduled;
+        private float lastEmbarkPreviewRequestTime;
+        private const float EmbarkPreviewMinInterval = 0.05f;
 
         private static readonly string[] RandomShipNamesEs = new string[]
         {
@@ -230,8 +238,6 @@ namespace ShiftingWinds
             if (embarkTraitsContainer == null)
                 return;
 
-            embarkTraitsContainer.Clear();
-
             List<TraitDefinition> availableTraits = database != null && database.traits != null
                 ? database.traits
                 : new List<TraitDefinition>();
@@ -243,23 +249,52 @@ namespace ShiftingWinds
                 embarkTraits[currentEmbarkIndex] = currentTraits;
             }
 
-            foreach (TraitDefinition t in availableTraits)
+            bool languageChanged = embarkTraitChipsLanguage != Localization.CurrentLanguage;
+            bool needsBuild = !embarkTraitChipsBuilt
+                              || languageChanged
+                              || embarkTraitButtons.Count != availableTraits.Count
+                              || embarkTraitsContainer.childCount != availableTraits.Count;
+
+            if (needsBuild)
             {
-                if (t == null) continue;
-                TraitDefinition trait = t;
-                Button chip = new Button();
-                chip.AddToClassList("embark-trait-chip");
-                chip.text = Localization.TraitName(trait);
-                chip.tooltip = string.Empty;
-                chip.RegisterCallback<PointerEnterEvent>(evt => ShowTraitTooltip(evt, trait));
-                chip.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
-                chip.RegisterCallback<PointerLeaveEvent>(_ => HideTooltip());
+                embarkTraitChipsLanguage = Localization.CurrentLanguage;
+                embarkTraitChipsBuilt = true;
+                embarkTraitsContainer.Clear();
+                embarkTraitButtonDefs.Clear();
+                embarkTraitButtons.Clear();
 
-                if (currentTraits.Contains(trait))
-                    chip.AddToClassList("selected");
+                for (int i = 0; i < availableTraits.Count; i++)
+                {
+                    TraitDefinition trait = availableTraits[i];
+                    if (trait == null) continue;
 
-                chip.clicked += () => ToggleEmbarkTrait(trait);
-                embarkTraitsContainer.Add(chip);
+                    Button chip = new Button();
+                    chip.AddToClassList("embark-trait-chip");
+                    chip.text = Localization.TraitName(trait);
+                    chip.tooltip = string.Empty;
+                    chip.RegisterCallback<PointerEnterEvent>(evt => ShowTraitTooltip(evt, trait));
+                    chip.RegisterCallback<PointerMoveEvent>(evt => MoveTooltip(evt));
+                    chip.RegisterCallback<PointerLeaveEvent>(_ => HideTooltip());
+                    chip.clicked += () => ToggleEmbarkTrait(trait);
+                    chip.EnableInClassList("selected", currentTraits.Contains(trait));
+                    embarkTraitsContainer.Add(chip);
+                    embarkTraitButtonDefs.Add(trait);
+                    embarkTraitButtons.Add(chip);
+                }
+            }
+            else
+            {
+                for (int i = 0; i < embarkTraitButtons.Count && i < embarkTraitButtonDefs.Count; i++)
+                {
+                    Button chip = embarkTraitButtons[i];
+                    TraitDefinition trait = embarkTraitButtonDefs[i];
+                    if (chip == null || trait == null) continue;
+
+                    string label = Localization.TraitName(trait);
+                    if (chip.text != label)
+                        chip.text = label;
+                    chip.EnableInClassList("selected", currentTraits.Contains(trait));
+                }
             }
         }
 
@@ -361,6 +396,15 @@ namespace ShiftingWinds
             CrewAppearance app = embarkAppearances[currentEmbarkIndex];
             if (app == null) return;
 
+            // Los pickers se construyen una sola vez. Antes se destruían y recreaban
+            // cuatro árboles completos de UI Toolkit en cada cambio de pestaña; eso
+            // dejaba memoria nativa retenida en WebGL aunque los elementos se quitaran.
+            if (embarkPalettesBuilt && embarkSkinPicker != null)
+            {
+                SyncEmbarkPickerColors();
+                return;
+            }
+
             CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
             Color[] skinTones = lib != null && lib.skinTones != null && lib.skinTones.Length > 0 ? lib.skinTones : CrewAppearance.DefaultSkinTones;
             Color[] hairColors = lib != null && lib.hairColors != null && lib.hairColors.Length > 0 ? lib.hairColors : CrewAppearance.DefaultHairColors;
@@ -370,27 +414,34 @@ namespace ShiftingWinds
 
             embarkSkinPicker = new CrewColorPickerUI(embarkSkinTones, skinTones, app.skinColor, col =>
             {
-                app.skinColor = col;
+                CrewAppearance current = embarkAppearances[currentEmbarkIndex];
+                if (current != null) current.skinColor = col;
                 UpdateEmbarkPreview();
             }, embarkColorPickers);
 
             embarkHairPicker = new CrewColorPickerUI(embarkHairColors, hairColors, app.hairColor, col =>
             {
-                app.hairColor = col;
+                CrewAppearance current = embarkAppearances[currentEmbarkIndex];
+                if (current != null) current.hairColor = col;
                 UpdateEmbarkPreview();
             }, embarkColorPickers);
 
             embarkTopColorPicker = new CrewColorPickerUI(embarkCloth1, clothColors, app.outfitPrimaryColor, col =>
             {
-                app.outfitPrimaryColor = col;
+                CrewAppearance current = embarkAppearances[currentEmbarkIndex];
+                if (current != null) current.outfitPrimaryColor = col;
                 UpdateEmbarkPreview();
             }, embarkColorPickers);
 
             embarkBottomColorPicker = new CrewColorPickerUI(embarkCloth2, clothColors, app.outfitSecondaryColor, col =>
             {
-                app.outfitSecondaryColor = col;
+                CrewAppearance current = embarkAppearances[currentEmbarkIndex];
+                if (current != null) current.outfitSecondaryColor = col;
                 UpdateEmbarkPreview();
             }, embarkColorPickers);
+
+            embarkPalettesBuilt = true;
+            SyncEmbarkPickerColors();
         }
 
         private void SyncEmbarkPickerColors()
@@ -404,6 +455,34 @@ namespace ShiftingWinds
         }
 
         private void UpdateEmbarkPreview()
+        {
+            if (embarkPreviewPortrait == null)
+            {
+                UpdateEmbarkPreviewNow();
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            if (now - lastEmbarkPreviewRequestTime >= EmbarkPreviewMinInterval)
+            {
+                lastEmbarkPreviewRequestTime = now;
+                UpdateEmbarkPreviewNow();
+                return;
+            }
+
+            if (embarkPreviewScheduled)
+                return;
+
+            embarkPreviewScheduled = true;
+            embarkPreviewPortrait.schedule.Execute(() =>
+            {
+                embarkPreviewScheduled = false;
+                lastEmbarkPreviewRequestTime = Time.unscaledTime;
+                UpdateEmbarkPreviewNow();
+            }).StartingIn(50);
+        }
+
+        private void UpdateEmbarkPreviewNow()
         {
             CrewAppearance app = embarkAppearances[currentEmbarkIndex];
             if (app == null) return;

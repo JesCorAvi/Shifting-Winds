@@ -36,6 +36,19 @@ namespace ShiftingWinds
         private Label settingsLblLanguage;
         private Button settingsLangEs;
         private Button settingsLangEn;
+        private Label settingsLblUiScale;
+        private Slider settingsSliderUiScale;
+        private Label settingsValUiScale;
+        private Label firstLangUiScaleLabel;
+        private Slider firstLangSliderUiScale;
+        private Label firstLangValUiScale;
+        private Label firstLangUiScaleHint;
+        private PanelSettings runtimePanelSettings;
+        private Vector2Int baseUiReferenceResolution = new Vector2Int(1920, 1080);
+        private float currentUiScale = 1f;
+        private const float MinUiScale = 0.8f;
+        private const float MaxUiScale = 1.25f;
+        private const string UiScalePrefKey = "ShiftingWinds.UiScale";
         private Label settingsLblMaster;
         private Slider settingsSliderMaster;
         private Label settingsValMaster;
@@ -52,12 +65,10 @@ namespace ShiftingWinds
 
         // Modal de Selección de Idioma (Primer Arranque)
         private const string LanguagePrefKey = "ShiftingWinds.Language";
-        private const string LanguageSelectedPrefKey = "ShiftingWinds.LanguageSelected";
+        private const string LanguageSelectedPrefKey = "ShiftingWinds.LanguageSelected.v2";
         private VisualElement firstLangModal;
         private Button firstLangEnBtn;
         private Button firstLangEsBtn;
-        private Image firstLangEnFlag;
-        private Image firstLangEsFlag;
         private Label firstLangSelectionNote;
         private Button firstLangConfirmBtn;
         private GameLanguage pendingFirstLaunchLanguage = GameLanguage.English;
@@ -113,6 +124,86 @@ namespace ShiftingWinds
             PlayerPrefs.Save();
         }
 
+        /// <summary>
+        /// Crea una copia en memoria de PanelSettings para no modificar el asset del proyecto
+        /// al ajustar el tamaño de la interfaz en tiempo de ejecución.
+        /// </summary>
+        private void PrepareRuntimePanelSettings()
+        {
+            if (document == null || runtimePanelSettings != null)
+                return;
+
+            PanelSettings source = document.panelSettings;
+            if (source == null)
+                return;
+
+            baseUiReferenceResolution = source.referenceResolution;
+            if (baseUiReferenceResolution.x <= 0 || baseUiReferenceResolution.y <= 0)
+                baseUiReferenceResolution = new Vector2Int(1920, 1080);
+
+            runtimePanelSettings = Instantiate(source);
+            runtimePanelSettings.name = source.name + " (Runtime)";
+            runtimePanelSettings.hideFlags = HideFlags.DontSave;
+            document.panelSettings = runtimePanelSettings;
+
+            ApplyUiScale(LoadUiScalePreference(), false);
+        }
+
+        private static float LoadUiScalePreference()
+        {
+            return Mathf.Clamp(PlayerPrefs.GetFloat(UiScalePrefKey, 1f), MinUiScale, MaxUiScale);
+        }
+
+        private void ApplyUiScale(float scale, bool savePreference)
+        {
+            float clamped = Mathf.Clamp(scale, MinUiScale, MaxUiScale);
+            currentUiScale = clamped;
+
+            if (runtimePanelSettings != null)
+            {
+                runtimePanelSettings.referenceResolution = new Vector2Int(
+                    Mathf.Max(1, Mathf.RoundToInt(baseUiReferenceResolution.x / clamped)),
+                    Mathf.Max(1, Mathf.RoundToInt(baseUiReferenceResolution.y / clamped)));
+            }
+
+            if (settingsSliderUiScale != null)
+                settingsSliderUiScale.SetValueWithoutNotify(clamped);
+            if (firstLangSliderUiScale != null)
+                firstLangSliderUiScale.SetValueWithoutNotify(clamped);
+            if (settingsValUiScale != null)
+                settingsValUiScale.text = $"{Mathf.RoundToInt(clamped * 100f)}%";
+            if (firstLangValUiScale != null)
+                firstLangValUiScale.text = $"{Mathf.RoundToInt(clamped * 100f)}%";
+
+            if (savePreference)
+            {
+                PlayerPrefs.SetFloat(UiScalePrefKey, clamped);
+                PlayerPrefs.Save();
+            }
+
+            if (initialized && isMainMenuActive)
+                ApplyMainMenuFraming();
+        }
+
+        /// <summary>
+        /// Mantiene el barco centrado en la zona derecha del menú y lo aleja
+        /// ligeramente cuando la interfaz crece para no invadir el panel.
+        /// </summary>
+        private void ApplyMainMenuFraming(bool snap = false)
+        {
+            if (!isMainMenuActive)
+                return;
+
+            float t = Mathf.Clamp01(Mathf.InverseLerp(1f, MaxUiScale, currentUiScale));
+            SetTargetZoom(Mathf.Lerp(0.85f, 0.70f, t));
+            targetPanOffset = new Vector2(
+                Mathf.Lerp(170f, 300f, t),
+                Mathf.Lerp(15f, -55f, t));
+
+            if (snap)
+                currentZoom = targetZoom;
+        }
+
         private void ApplySavedLanguagePreference()
         {
             if (PlayerPrefs.HasKey(LanguagePrefKey))
@@ -131,12 +222,7 @@ namespace ShiftingWinds
             if (PlayerPrefs.GetInt(LanguageSelectedPrefKey, 0) == 1)
                 return;
 
-            if (firstLangEnFlag != null)
-                firstLangEnFlag.sprite = GameIconGenerator.GetFlagSprite(GameLanguage.English);
-            if (firstLangEsFlag != null)
-                firstLangEsFlag.sprite = GameIconGenerator.GetFlagSprite(GameLanguage.Spanish);
-
-            mainMenuOverlay?.AddToClassList("hidden");
+            HideMainMenuOverlay();
             firstLangModal.RemoveFromClassList("fade-out");
             firstLangModal.pickingMode = PickingMode.Position;
 
@@ -161,6 +247,20 @@ namespace ShiftingWinds
                     : "Selected language: English";
             }
 
+            if (firstLangUiScaleLabel != null)
+            {
+                firstLangUiScaleLabel.text = lang == GameLanguage.Spanish
+                    ? "TAMAÑO DE INTERFAZ Y TEXTO"
+                    : "UI & TEXT SIZE";
+            }
+
+            if (firstLangUiScaleHint != null)
+            {
+                firstLangUiScaleHint.text = lang == GameLanguage.Spanish
+                    ? "Puedes cambiarlo luego en Ajustes."
+                    : "You can change it later in Settings.";
+            }
+
             if (firstLangConfirmBtn != null)
             {
                 firstLangConfirmBtn.text = lang == GameLanguage.Spanish
@@ -172,7 +272,7 @@ namespace ShiftingWinds
         private void ConfirmFirstLaunchLanguage()
         {
             SaveLanguagePreference(pendingFirstLaunchLanguage);
-            mainMenuOverlay?.RemoveFromClassList("hidden");
+            ShowMainMenuOverlay();
             if (firstLangModal != null)
             {
                 firstLangModal.pickingMode = PickingMode.Ignore;
@@ -233,6 +333,24 @@ namespace ShiftingWinds
         private void OnContinueClicked()
         {
             OpenSlotsModal(SlotModalMode.Load);
+        }
+
+        private void ShowMainMenuOverlay()
+        {
+            if (mainMenuOverlay == null)
+                return;
+
+            mainMenuOverlay.RemoveFromClassList("hidden");
+            mainMenuOverlay.style.display = DisplayStyle.Flex;
+        }
+
+        private void HideMainMenuOverlay()
+        {
+            if (mainMenuOverlay == null)
+                return;
+
+            mainMenuOverlay.AddToClassList("hidden");
+            mainMenuOverlay.style.display = DisplayStyle.None;
         }
 
         private void OpenSettingsModal()
@@ -477,8 +595,7 @@ namespace ShiftingWinds
                             HidePauseMenu();
                             isMainMenuActive = false;
                             root.RemoveFromClassList("in-main-menu");
-                            if (mainMenuOverlay != null)
-                                mainMenuOverlay.AddToClassList("hidden");
+                            HideMainMenuOverlay();
 
                             Hide(embarkModal);
                             SetTargetZoom(1.0f);
@@ -493,8 +610,7 @@ namespace ShiftingWinds
                     HideSlotsModal();
                     isMainMenuActive = false;
                     root.RemoveFromClassList("in-main-menu");
-                    if (mainMenuOverlay != null)
-                        mainMenuOverlay.AddToClassList("hidden");
+                    HideMainMenuOverlay();
 
                     SetTargetZoom(1.0f);
                     targetPanOffset = Vector2.zero;
@@ -580,17 +696,12 @@ namespace ShiftingWinds
 
             isMainMenuActive = true;
             root.AddToClassList("in-main-menu");
-            if (mainMenuOverlay != null)
-            {
-                mainMenuOverlay.RemoveFromClassList("hidden");
-                mainMenuOverlay.style.display = DisplayStyle.Flex;
-            }
+            ShowMainMenuOverlay();
 
-            SetTargetZoom(0.85f);
             targetElevation = 0f;
             cameraElevation = 0f;
-            targetPanOffset = new Vector2(170f, 15f);
             exteriorHullOpacity = 0f;
+            ApplyMainMenuFraming();
 
             RefreshMainMenu();
         }

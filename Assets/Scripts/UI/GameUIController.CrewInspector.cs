@@ -77,6 +77,8 @@ namespace ShiftingWinds
         private Label inspectorMoraleVal;
         private Label inspectorHealthVal;
 
+        private float lastCrewInspectorFrameUpdate;
+
         private void UpdateCrewInspector(CrewMember crew, bool hasSelection)
         {
             if (crewInspectorDrawer == null)
@@ -97,7 +99,7 @@ namespace ShiftingWinds
             bool hasPortrait = portraitSpr != null;
             if (inspectorPortraitBox != null)
                 inspectorPortraitBox.style.backgroundColor = hasPortrait ? Color.clear : (crew.Definition != null ? crew.Definition.placeholderColor : Color.clear);
-            if (inspectorPortrait != null)
+            if (inspectorPortrait != null && inspectorPortrait.sprite != portraitSpr)
                 inspectorPortrait.sprite = portraitSpr;
             if (inspectorInitials != null)
             {
@@ -126,6 +128,14 @@ namespace ShiftingWinds
             if (container == null)
                 return;
 
+            // Esta función se llamaba cada frame desde UpdateCrewInspector. Borrar y
+            // recrear Labels (con sus callbacks) cada frame genera churn nativo en UI
+            // Toolkit que en WebGL no se libera de inmediato y acababa agotando el heap.
+            string signature = BuildTraitChipsSignature(crew);
+            if (container.userData is string cachedSignature && cachedSignature == signature)
+                return;
+            container.userData = signature;
+
             container.Clear();
             if (crew == null || crew.Traits == null || crew.Traits.Count == 0)
             {
@@ -147,6 +157,25 @@ namespace ShiftingWinds
                 chip.RegisterCallback<PointerLeaveEvent>(_ => HideTooltip());
                 container.Add(chip);
             }
+        }
+
+        private static string BuildTraitChipsSignature(CrewMember crew)
+        {
+            if (crew == null)
+                return "none";
+
+            var sb = new System.Text.StringBuilder(64);
+            sb.Append((int)Localization.CurrentLanguage).Append(':');
+            sb.Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(crew));
+            if (crew.Traits != null)
+            {
+                for (int i = 0; i < crew.Traits.Count; i++)
+                {
+                    TraitDefinition trait = crew.Traits[i];
+                    sb.Append('|').Append(trait != null ? trait.GetInstanceID() : 0);
+                }
+            }
+            return sb.ToString();
         }
 
         public void OpenCarnet(CrewMember crew)

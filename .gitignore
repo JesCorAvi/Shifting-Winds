@@ -55,6 +55,10 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
+# Logs de pruebas locales
+/errorLog.txt
+/errorlog2.txt
+
 # Artefactos de pruebas locales / scratch (no forman parte del juego)
 /scratch/webtest/
 /scratch/genref/

@@ -408,6 +408,11 @@ namespace ShiftingWinds
         {
             editorColorPickers.Clear();
             embarkColorPickers.Clear();
+            embarkPalettesBuilt = false;
+            embarkSkinPicker = null;
+            embarkHairPicker = null;
+            embarkTopColorPicker = null;
+            embarkBottomColorPicker = null;
 
             if (liveEditorPortraitSprite != null) Object.DestroyImmediate(liveEditorPortraitSprite);
             if (liveEditorPortraitTex != null) Object.DestroyImmediate(liveEditorPortraitTex);

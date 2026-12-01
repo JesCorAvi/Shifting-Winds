@@ -12,8 +12,14 @@ namespace ShiftingWinds
     /// </summary>
     public static partial class CharacterSpriteGenerator
     {
+        private const int MaxPortraitCacheEntries = 96;
+        private const int MaxCharacterCacheEntries = 96;
+        private const int MaxLayerCacheEntries = 128;
+
         private static readonly Dictionary<string, Sprite> portraitCache = new Dictionary<string, Sprite>();
         private static readonly Dictionary<string, Sprite> characterCache = new Dictionary<string, Sprite>();
+        private static readonly Queue<string> portraitCacheOrder = new Queue<string>();
+        private static readonly Queue<string> characterCacheOrder = new Queue<string>();
 
         /// <summary>
         /// Limpia las texturas y sprites cacheados para evitar fugas de memoria.
@@ -21,28 +27,71 @@ namespace ShiftingWinds
         public static void ClearCache()
         {
             foreach (var kvp in portraitCache)
-            {
-                if (kvp.Value != null)
-                {
-                    if (kvp.Value.texture != null)
-                        Object.DestroyImmediate(kvp.Value.texture);
-                    Object.DestroyImmediate(kvp.Value);
-                }
-            }
+                DestroyCachedSprite(kvp.Value);
             portraitCache.Clear();
+            portraitCacheOrder.Clear();
 
             foreach (var kvp in characterCache)
-            {
-                if (kvp.Value != null)
-                {
-                    if (kvp.Value.texture != null)
-                        Object.DestroyImmediate(kvp.Value.texture);
-                    Object.DestroyImmediate(kvp.Value);
-                }
-            }
+                DestroyCachedSprite(kvp.Value);
             characterCache.Clear();
+            characterCacheOrder.Clear();
 
             layerBufferCache.Clear();
+            layerCacheOrder.Clear();
+        }
+
+        private static void DestroyCachedSprite(Sprite sprite)
+        {
+            if (sprite == null)
+                return;
+
+            Texture2D texture = sprite.texture;
+            if (texture != null)
+                DestroyRuntimeObject(texture);
+            DestroyRuntimeObject(sprite);
+        }
+
+        private static void DestroyRuntimeObject(Object obj)
+        {
+            if (obj == null)
+                return;
+
+            if (Application.isPlaying)
+                Object.Destroy(obj);
+            else
+                Object.DestroyImmediate(obj);
+        }
+
+        private static void TrimPortraitCache()
+        {
+            while (portraitCache.Count > MaxPortraitCacheEntries && portraitCacheOrder.Count > 0)
+            {
+                string oldestKey = portraitCacheOrder.Dequeue();
+                if (portraitCache.TryGetValue(oldestKey, out Sprite sprite))
+                {
+                    portraitCache.Remove(oldestKey);
+                    DestroyCachedSprite(sprite);
+                }
+            }
+        }
+
+        private static void TrimCharacterCache()
+        {
+            while (characterCache.Count > MaxCharacterCacheEntries && characterCacheOrder.Count > 0)
+            {
+                string oldestKey = characterCacheOrder.Dequeue();
+                if (characterCache.TryGetValue(oldestKey, out Sprite sprite))
+                {
+                    characterCache.Remove(oldestKey);
+                    DestroyCachedSprite(sprite);
+                }
+            }
+        }
+
+        private static void TrimLayerCache()
+        {
+            while (layerBufferCache.Count > MaxLayerCacheEntries && layerCacheOrder.Count > 0)
+                layerBufferCache.Remove(layerCacheOrder.Dequeue());
         }
 
         public static CharacterCustomizationLibrary DefaultLibrary;
@@ -174,10 +223,12 @@ namespace ShiftingWinds
                 Color32[] layeredPx = new Color32[layeredSize * layeredSize];
                 RenderLayeredCharacterPixels(layeredPx, layeredSize, layeredSize, appearance, library, isPortrait: true);
                 layeredTex.SetPixels32(layeredPx);
-                layeredTex.Apply();
+                layeredTex.Apply(false, true);
 
                 Sprite layeredSprite = Sprite.Create(layeredTex, new Rect(0, 0, layeredSize, layeredSize), new Vector2(0.5f, 0.5f), 100f);
                 portraitCache[key] = layeredSprite;
+                portraitCacheOrder.Enqueue(key);
+                TrimPortraitCache();
                 return layeredSprite;
             }
 
@@ -240,10 +291,12 @@ namespace ShiftingWinds
             }
 
             tex.SetPixels32(pixels);
-            tex.Apply();
+            tex.Apply(false, true);
 
             Sprite sprite = Sprite.Create(tex, new Rect(0, 0, actualSize, actualSize), new Vector2(0.5f, 0.5f), 100f);
             portraitCache[key] = sprite;
+            portraitCacheOrder.Enqueue(key);
+            TrimPortraitCache();
             return sprite;
         }
 
@@ -273,10 +326,12 @@ namespace ShiftingWinds
                 Color32[] layeredPx = new Color32[layeredW * layeredH];
                 RenderLayeredCharacterPixels(layeredPx, layeredW, layeredH, appearance, library, isPortrait: false);
                 layeredTex.SetPixels32(layeredPx);
-                layeredTex.Apply();
+                layeredTex.Apply(false, true);
 
                 Sprite layeredSprite = Sprite.Create(layeredTex, new Rect(0, 0, layeredW, layeredH), new Vector2(0.5f, 0.0f), 100f);
                 characterCache[key] = layeredSprite;
+                characterCacheOrder.Enqueue(key);
+                TrimCharacterCache();
                 return layeredSprite;
             }
 
@@ -304,10 +359,12 @@ namespace ShiftingWinds
             DrawFullBodyToken(pixels, actualW, actualH, appearance, library);
 
             tex.SetPixels32(pixels);
-            tex.Apply();
+            tex.Apply(false, true);
 
             Sprite sprite = Sprite.Create(tex, new Rect(0, 0, actualW, actualH), new Vector2(0.5f, 0.05f), 100f);
             characterCache[key] = sprite;
+            characterCacheOrder.Enqueue(key);
+            TrimCharacterCache();
             return sprite;
         }
     }

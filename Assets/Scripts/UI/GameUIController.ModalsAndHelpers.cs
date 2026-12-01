@@ -85,8 +85,11 @@ namespace ShiftingWinds
                 builder.Append(lines[i]);
             }
 
-            if (logText != null)
-                logText.text = builder.Length > 0 ? builder.ToString() : Localization.T("ui.log.empty");
+            // El log se reconstruye en cada Refresh. Asignar el mismo texto a un Label
+            // grande fuerza a UI Toolkit a regenerar su malla de texto; en WebGL eso
+            // acumula memoria nativa aunque el contenido no cambie.
+            string logValue = builder.Length > 0 ? builder.ToString() : Localization.T("ui.log.empty");
+            SetLabelTextIfChanged(logText, logValue);
         }
 
         private void UpdateGameOver(GameState state)

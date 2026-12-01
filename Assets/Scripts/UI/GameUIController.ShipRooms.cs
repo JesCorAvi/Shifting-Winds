@@ -6,6 +6,8 @@ namespace ShiftingWinds
 {
     public partial class GameUIController
     {
+        private float lastRepairVisualsFrameUpdate;
+
         // Tooltip Universal
         private VisualElement gameTooltip;
         private Label tooltipIcon;

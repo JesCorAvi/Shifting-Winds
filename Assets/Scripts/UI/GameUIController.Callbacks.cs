@@ -319,6 +319,24 @@ namespace ShiftingWinds
                     AudioManager.PlayUiClick();
             }, TrickleDown.TrickleDown);
 
+            if (firstLangSliderUiScale != null)
+            {
+                float uiScale = LoadUiScalePreference();
+                firstLangSliderUiScale.value = uiScale;
+                if (firstLangValUiScale != null)
+                    firstLangValUiScale.text = $"{Mathf.RoundToInt(uiScale * 100f)}%";
+                firstLangSliderUiScale.RegisterValueChangedCallback(evt => ApplyUiScale(evt.newValue, true));
+            }
+
+            if (settingsSliderUiScale != null)
+            {
+                float uiScale = LoadUiScalePreference();
+                settingsSliderUiScale.value = uiScale;
+                if (settingsValUiScale != null)
+                    settingsValUiScale.text = $"{Mathf.RoundToInt(uiScale * 100f)}%";
+                settingsSliderUiScale.RegisterValueChangedCallback(evt => ApplyUiScale(evt.newValue, true));
+            }
+
             if (settingsSliderMaster != null)
             {
                 float masterVal = PlayerPrefs.GetFloat(AudioManager.MasterPrefKey, 0.8f);

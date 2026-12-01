@@ -6,6 +6,7 @@ namespace ShiftingWinds
     {
         private void ApplyLocalization()
         {
+            lastEventModalEvent = null;
             if (foodLabel != null) foodLabel.text = string.Empty;
             if (materialLabel != null) materialLabel.text = string.Empty;
             if (peopleLabel != null) peopleLabel.text = string.Empty;
@@ -208,6 +209,7 @@ namespace ShiftingWinds
             // Localización de Modal de Ajustes
             if (settingsTitle != null) settingsTitle.text = Localization.T("settings.title");
             if (settingsLblLanguage != null) settingsLblLanguage.text = Localization.T("settings.language");
+            if (settingsLblUiScale != null) settingsLblUiScale.text = Localization.T("settings.ui_scale");
             if (settingsLblMaster != null) settingsLblMaster.text = Localization.T("settings.master_volume");
             if (settingsLblMusic != null) settingsLblMusic.text = Localization.T("settings.music_volume");
             if (settingsLblSfx != null) settingsLblSfx.text = Localization.T("settings.sfx_volume");

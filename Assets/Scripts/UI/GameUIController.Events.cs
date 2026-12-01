@@ -19,33 +19,38 @@ namespace ShiftingWinds
         private Label eventOutcomeEffects;
         private Button eventContinue;
 
+        private EventDefinition lastEventModalEvent;
+
         private void UpdateEventModal(GameState state)
         {
             if (controller.PendingEvent == null || IsRopeAscentActive() || IsExpeditionCinematicActive)
             {
                 if (IsOpen(eventModal))
                     Hide(eventModal);
+                lastEventModalEvent = null;
                 return;
             }
 
-            HideBuild();
-            HideCarnet();
-            HideDebug();
-            HideRelations();
-            HideMap();
-            HideLoot();
-            HideHelp();
             bool wasOpen = IsOpen(eventModal);
-            Show(eventModal);
             if (!wasOpen)
+            {
+                HideBuild();
+                HideCarnet();
+                HideDebug();
+                HideRelations();
+                HideMap();
+                HideLoot();
+                HideHelp();
+                Show(eventModal);
                 AudioManager.PlayEventOpen();
+            }
 
             EventDefinition evt = controller.PendingEvent;
             string pairA = controller.ActiveEventPairA != null ? controller.ActiveEventPairA.FirstName : "";
             string pairB = controller.ActiveEventPairB != null ? controller.ActiveEventPairB.FirstName : "";
-            eventTitle.text = evt.GetTitle(pairA, pairB);
+            SetLabelTextIfChanged(eventTitle, evt.GetTitle(pairA, pairB));
             SetEventCategory(evt.category);
-            eventDescription.text = evt.GetDescription(pairA, pairB);
+            SetLabelTextIfChanged(eventDescription, evt.GetDescription(pairA, pairB));
 
             EventSystem.EventResolution resolution = controller.LastEventResolution;
             bool resolved = resolution != null;
@@ -57,12 +62,18 @@ namespace ShiftingWinds
 
             if (!resolved)
             {
-                Hide(eventOutcome);
-                BuildEventOptions(evt, state);
+                if (IsOpen(eventOutcome))
+                    Hide(eventOutcome);
+                if (!wasOpen || lastEventModalEvent != evt)
+                {
+                    lastEventModalEvent = evt;
+                    BuildEventOptions(evt, state);
+                }
                 return;
             }
 
-            Show(eventOutcome);
+            if (!IsOpen(eventOutcome))
+                Show(eventOutcome);
             eventOutcomeText.text = resolution.Outcome.GetText(
                 resolution.Involved != null ? resolution.Involved.FirstName : string.Empty);
 

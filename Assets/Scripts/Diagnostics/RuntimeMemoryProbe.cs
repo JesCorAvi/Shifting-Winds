@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Profiling;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace ShiftingWinds
@@ -18,6 +19,11 @@ namespace ShiftingWinds
 
         private float timer;
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal")]
+        private static extern int ShiftingWinds_GetWasmHeapMB();
+#endif
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
         {
@@ -28,7 +34,10 @@ namespace ShiftingWinds
             GameObject go = new GameObject("RuntimeMemoryProbe");
             DontDestroyOnLoad(go);
             go.AddComponent<RuntimeMemoryProbe>();
-            Debug.Log("[MEM] probe enabled interval=" + IntervalSeconds + "s");
+            Debug.Log("[MEM] build=" + Application.buildGUID +
+                      " version=" + Application.version +
+                      " screen=" + Screen.width + "x" + Screen.height +
+                      " interval=" + IntervalSeconds + "s");
         }
 
         private void Update()
@@ -46,7 +55,12 @@ namespace ShiftingWinds
             long allocMb = Profiler.GetTotalAllocatedMemoryLong() / 1048576;
             long reservedMb = Profiler.GetTotalReservedMemoryLong() / 1048576;
             long monoMb = Profiler.GetMonoUsedSizeLong() / 1048576;
+            long monoHeapMb = Profiler.GetMonoHeapSizeLong() / 1048576;
             long gcMb = System.GC.GetTotalMemory(false) / 1048576;
+            int wasmHeapMb = -1;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            wasmHeapMb = ShiftingWinds_GetWasmHeapMB();
+#endif
 
             int uiCount = 0;
             GameUIController ui = Object.FindFirstObjectByType<GameUIController>();
@@ -72,16 +86,41 @@ namespace ShiftingWinds
             }
 
             int clipCount = 0;
+            int clipTotal = 0;
             long clipBytes = 0;
+            long clipPcmBytes = 0;
+            string topClip = "none";
+            long topClipPcmBytes = 0;
             foreach (AudioClip clip in Resources.FindObjectsOfTypeAll<AudioClip>())
             {
                 if (clip == null)
                     continue;
-                long bytes = Profiler.GetRuntimeMemorySizeLong(clip);
-                if (bytes <= 0)
+
+                clipTotal++;
+                if (clip.loadState != AudioDataLoadState.Loaded)
                     continue;
+
                 clipCount++;
-                clipBytes += bytes;
+                clipBytes += Profiler.GetRuntimeMemorySizeLong(clip);
+
+                // WebGL ignora sample rate/forceToMono del importer y decodifica el OGG
+                // nativo a float32. Esta estimación (muestras * canales * 4) refleja el
+                // coste real aunque GetRuntimeMemorySizeLong devuelva 0 en WebGL.
+                long pcmBytes = 0;
+                try
+                {
+                    pcmBytes = (long)clip.samples * Mathf.Max(1, clip.channels) * 4L;
+                }
+                catch (System.Exception)
+                {
+                    pcmBytes = 0;
+                }
+                clipPcmBytes += pcmBytes;
+                if (pcmBytes > topClipPcmBytes)
+                {
+                    topClipPcmBytes = pcmBytes;
+                    topClip = clip.name;
+                }
             }
 
             int rtCount = 0;
@@ -98,10 +137,16 @@ namespace ShiftingWinds
             sb.Append("[MEM] alloc=").Append(allocMb).Append("MB")
               .Append(" reserved=").Append(reservedMb).Append("MB")
               .Append(" mono=").Append(monoMb).Append("MB")
+              .Append(" monoHeap=").Append(monoHeapMb).Append("MB")
+              .Append(" wasm=").Append(wasmHeapMb).Append("MB")
               .Append(" gc=").Append(gcMb).Append("MB")
+              .Append(" screen=").Append(Screen.width).Append('x').Append(Screen.height)
               .Append(" ui=").Append(uiCount)
               .Append(" tex=").Append(texCount).Append('/').Append(texBytes / 1048576).Append("MB")
-              .Append(" clips=").Append(clipCount).Append('/').Append(clipBytes / 1048576).Append("MB")
+              .Append(" clips=").Append(clipCount).Append('/').Append(clipTotal)
+              .Append(" clipMem=").Append(clipBytes / 1048576).Append("MB")
+              .Append(" pcm=").Append(clipPcmBytes / 1048576).Append("MB")
+              .Append(" topAudio=").Append(topClip).Append('/').Append(topClipPcmBytes / 1048576).Append("MB")
               .Append(" rts=").Append(rtCount).Append('/').Append(rtBytes / 1048576).Append("MB")
               .Append(" music=").Append(AudioManager.Instance != null ? AudioManager.Instance.DebugMusicInfo : "none");
 

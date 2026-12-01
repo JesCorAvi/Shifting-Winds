@@ -29,6 +29,7 @@ namespace ShiftingWinds
             // Ajustes (Settings Modal)
             list.Add(E("settings.title", "SETTINGS", "AJUSTES"));
             list.Add(E("settings.language", "Language", "Idioma"));
+            list.Add(E("settings.ui_scale", "UI & Text Size", "Tamaño de interfaz y texto"));
             list.Add(E("settings.master_volume", "Master Volume", "Volumen Maestro"));
             list.Add(E("settings.music_volume", "Music Volume", "Volumen de Música"));
             list.Add(E("settings.sfx_volume", "Effects Volume", "Volumen de Efectos"));
@@ -48,7 +49,7 @@ namespace ShiftingWinds
             list.Add(E("pause.saved_toast", "Expedition saved successfully!", "¡Partida guardada con éxito!"));
             list.Add(E("pause.loaded_toast", "Expedition loaded successfully!", "¡Partida cargada con éxito!"));
             list.Add(E("pause.return_confirm", "Any unsaved changes will be lost. Return to Main Menu?", "¿Volver al menú principal? Se perderá el progreso no guardado."));
-            list.Add(E("ui.menu_button", "MENU (ESC)", "MENÚ (ESC)"));
+            list.Add(E("ui.menu_button", "MENU (P)", "MENÚ (P)"));
 
             // Ranuras de Guardado (4 Slots System)
             list.Add(E("slots.title_manage", "SAVE SLOTS", "RANURAS DE GUARDADO"));
@@ -436,6 +437,8 @@ namespace ShiftingWinds
             list.Add(E("ui.relations.rivals", "RIVALS", "RIVALES"));
             list.Add(E("ui.relations.neutral", "NEUTRAL", "NEUTRAL"));
             list.Add(E("ui.relations.friends", "FRIENDS", "AMIGOS"));
+            list.Add(E("ui.relations.rivalry", "RIVALRY", "RIVALIDAD"));
+            list.Add(E("ui.relations.friendship", "FRIENDSHIP", "AMISTAD"));
             list.Add(E("ui.relations.love", "LOVE", "AMOR"));
             list.Add(E("ui.relations.sharing", " · sharing a room", " · comparten sala"));
             list.Add(E("ui.relations.close", "CLOSE", "CERRAR"));

@@ -294,9 +294,15 @@ TextField {
     white-space: normal;
 }
 
-.main-menu-actions {
+.main-menu-actions-scroll {
+    width: 100%;
     margin-top: 16px;
     margin-bottom: 12px;
+}
+
+.main-menu-actions {
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 .menu-action-btn {
@@ -483,10 +489,12 @@ TextField {
 
 .first-lang-card {
     width: 240px;
-    padding: 18px 16px;
+    min-height: 120px;
+    padding: 24px 16px;
     margin-left: 10px;
     margin-right: 10px;
     align-items: center;
+    justify-content: center;
     background-color: #e6d3ad;
     border-width: 2px;
     border-color: #4a3524;
@@ -504,16 +512,6 @@ TextField {
     border-color: #8c5215;
 }
 
-.first-lang-flag {
-    width: 120px;
-    height: 80px;
-    margin-bottom: 12px;
-    border-width: 2px;
-    border-color: #2f2014;
-    border-radius: 3px;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
 .first-lang-name {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
     font-size: 20px;
@@ -525,6 +523,24 @@ TextField {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
     font-size: 13px;
     color: var(--ink-muted);
+}
+
+.first-lang-ui-scale {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.first-lang-ui-scale-label {
+    -unity-text-align: middle-center;
+    margin-bottom: 4px;
+}
+
+.first-lang-ui-scale-hint {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
+    font-size: 12px;
+    color: var(--ink-muted);
+    -unity-text-align: middle-center;
+    margin-top: 2px;
 }
 
 .first-lang-selection-note {
