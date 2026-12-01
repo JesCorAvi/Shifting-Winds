@@ -42,7 +42,7 @@ namespace ShiftingWinds.Editor
                         !importer.isReadable &&
                         importer.textureCompression == TextureImporterCompression.Compressed &&
                         importer.filterMode == FilterMode.Bilinear &&
-                        importer.maxTextureSize == 1024 &&
+                        importer.maxTextureSize == 768 &&
                         !importer.mipmapEnabled)
                         continue;
                 }
@@ -83,7 +83,9 @@ namespace ShiftingWinds.Editor
                 // pero comprimir en DXT5 reduce a ~1/4 la memoria residente en WebGL.
                 importer.isReadable = false;
                 importer.textureCompression = TextureImporterCompression.Compressed;
-                importer.maxTextureSize = 1024;
+                // 768 conserva el detalle del busto (recorte ~248 px) para retratos de 256 px
+                // sin llegar a los 512, que emborronarían el resultado generado.
+                importer.maxTextureSize = 768;
             }
             else
             {

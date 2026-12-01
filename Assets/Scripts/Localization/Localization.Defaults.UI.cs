@@ -255,6 +255,58 @@ namespace ShiftingWinds
             list.Add(E("ui.tooltip.morale_pes_line", "• {0} Pessimist(s): -{1}/d avg", "• {0} Pesimista(s): -{1}/d media"));
             list.Add(E("ui.tooltip.tag.trait", "TRAIT", "RASGO"));
             list.Add(E("ui.tooltip.trait_hint", "Personality traits affect room output, morale, and narrative events.", "Los rasgos afectan al rendimiento en salas, la moral y los eventos narrativos."));
+
+            // Tooltips de los atributos S-H-I-F-T
+            list.Add(E("ui.tooltip.tag.attribute", "SHIFT ATTRIBUTE", "ATRIBUTO SHIFT"));
+            list.Add(E("ui.tooltip.lbl_affects", "Affects:", "Afecta a:"));
+            list.Add(E("ui.tooltip.lbl_improve", "Improve:", "Mejora:"));
+            list.Add(E("ui.tooltip.lbl_raise", "Raises:", "Lo sube:"));
+            list.Add(E("ui.tooltip.lbl_lower", "Lowers:", "Lo baja:"));
+            list.Add(E("ui.tooltip.shift_hint", "Attributes change through training, rest, counseling and expedition events.", "Los atributos cambian con entrenamiento, descanso, orientación y eventos de expedición."));
+            list.Add(E("ui.shift.s.title", "Strength", "Fuerza"));
+            list.Add(E("ui.shift.s.desc", "Physical power and endurance.", "Potencia física y resistencia."));
+            list.Add(E("ui.shift.s.affects", "Increases food production, hull and breakdown repair speed, harpoon speed and accuracy, and lets a lone sailor provide the Mast sailing bonus (Strength 4+). Also checked in events and expeditions.", "Aumenta la producción de comida, la velocidad de reparación del casco y las averías, y la velocidad y precisión del arpón; además permite que un solo tripulante aporte el bono de navegación del Mástil (Fuerza 4+). También se comprueba en eventos y expediciones."));
+            list.Add(E("ui.shift.s.improve", "Train in the Gym to raise it permanently; some expedition events can also increase it.", "Entrena en el Gimnasio para subirla permanentemente; algunos eventos de expedición también pueden aumentarla."));
+            list.Add(E("ui.shift.h.title", "Health", "Salud"));
+            list.Add(E("ui.shift.h.desc", "Current physical integrity. At 0, the crew member dies.", "Integridad física actual. Al llegar a 0, el tripulante muere."));
+            list.Add(E("ui.shift.h.affects", "Survival in brawls, accidents, starvation, expeditions and event checks.", "Supervivencia en peleas, accidentes, inanición, expediciones y pruebas de eventos."));
+            list.Add(E("ui.shift.h.improve", "Recovers over time while Hunger and Energy remain high; eating and sleeping in the Bunks help.", "Se recupera con el tiempo si Hambre y Energía se mantienen altas; comer y dormir en las Camas ayuda."));
+            list.Add(E("ui.shift.i.title", "Intelligence", "Inteligencia"));
+            list.Add(E("ui.shift.i.desc", "Mental acuity, learning and navigation.", "Agudeza mental, aprendizaje y navegación."));
+            list.Add(E("ui.shift.i.affects", "Speeds up Cartographer travel and enables wind prediction (3+), improves the Helm bonus (3+), and is checked in events and expeditions.", "Acelera los viajes con el Cartógrafo y permite predecir el viento (3+), mejora el bono del Timón (3+) y se comprueba en eventos y expediciones."));
+            list.Add(E("ui.shift.i.improve", "Study in the Library to raise it permanently; some expedition events can also increase it.", "Estudia en la Biblioteca para subirla permanentemente; algunos eventos de expedición también pueden aumentarla."));
+            list.Add(E("ui.shift.f.title", "Faith", "Fe"));
+            list.Add(E("ui.shift.f.desc", "Spiritual resolve and loyalty. Ranges from 0 to 100.", "Entereza espiritual y lealtad. Va de 0 a 100."));
+            list.Add(E("ui.shift.f.affects", "Low Faith may make the crew member disobey Priority Queue orders; critical Faith ignores them entirely. Also tested by events and expeditions.", "Con Fe baja el tripulante puede desobedecer las órdenes de su Cola de Prioridades; con Fe crítica las ignora por completo. También se pone a prueba en eventos y expediciones."));
+            list.Add(E("ui.shift.f.improve", "Recovers when food is plentiful and the ship is in good condition; the Counselor restores critical Faith faster.", "Se recupera cuando hay comida suficiente y la nave está en buen estado; el Orientador rehabilita la Fe crítica más rápido."));
+            list.Add(E("ui.shift.t.title", "Trauma", "Trauma"));
+            list.Add(E("ui.shift.t.desc", "Psychological strain. Ranges from 0 to 100.", "Carga psicológica. Va de 0 a 100."));
+            list.Add(E("ui.shift.t.affects", "Lowers work efficiency. Moderate Trauma drains energy faster; severe Trauma confines the crew member to the Bunks.", "Reduce la eficiencia en el trabajo. El Trauma moderado consume energía más rápido; el Trauma severo postra al tripulante en las Camas."));
+            list.Add(E("ui.shift.t.improve", "Resting in the Bunks, Recreation and the Counselor reduce it; losing a loved one raises it sharply.", "Descansar en las Camas, la Recreación y el Orientador lo reducen; perder a un ser querido lo dispara."));
+
+            // Tooltips de las necesidades y el estado físico (barras inferiores)
+            list.Add(E("ui.tooltip.tag.crew_status", "CREW STATUS", "ESTADO DEL TRIPULANTE"));
+            list.Add(E("ui.tooltip.need_hint", "These values change in real time and drive the crew's autonomous behavior.", "Estos valores cambian en tiempo real y guían el comportamiento autónomo de la tripulación."));
+            list.Add(E("ui.need.hunger.title", "Hunger", "Hambre"));
+            list.Add(E("ui.need.hunger.desc", "How well fed the crew member is. Ranges from 0 to 100.", "Nivel de alimentación del tripulante. Va de 0 a 100."));
+            list.Add(E("ui.need.hunger.affects", "Below 25%, they stop working to eat in the Kitchen when Food is available. At 0, starvation drains Health; low Hunger also accelerates Morale loss.", "Por debajo del 25%, dejan de trabajar para comer en la Cocina si hay Comida. A 0, la inanición drena Salud; el Hambre baja también acelera la pérdida de Moral."));
+            list.Add(E("ui.need.hunger.raise", "Eating meals in the Kitchen.", "Comer raciones en la Cocina."));
+            list.Add(E("ui.need.hunger.lower", "Time passing and missed meals.", "El paso del tiempo y las comidas perdidas."));
+            list.Add(E("ui.need.energy.title", "Energy", "Energía"));
+            list.Add(E("ui.need.energy.desc", "Stamina available for work. Ranges from 0 to 100.", "Resistencia disponible para trabajar. Va de 0 a 100."));
+            list.Add(E("ui.need.energy.affects", "Working, studying, training and counseling drain it. Below 20% (45% at night) they stop to sleep in the Bunks. At 0, exhaustion drains Health; low Energy also accelerates Morale loss and lowers efficiency.", "Trabajar, estudiar, entrenar y recibir orientación la consumen. Por debajo del 20% (45% de noche) se retiran a dormir a las Camas. A 0, el agotamiento drena Salud; la Energía baja también acelera la pérdida de Moral y reduce la eficiencia."));
+            list.Add(E("ui.need.energy.raise", "Sleeping in the Bunks and resting on deck.", "Dormir en las Camas y descansar en la cubierta."));
+            list.Add(E("ui.need.energy.lower", "Working, studying, training and counseling; moderate Trauma increases the drain.", "Trabajar, estudiar, entrenar y recibir orientación; el Trauma moderado acelera el gasto."));
+            list.Add(E("ui.need.morale.title", "Morale", "Ánimo"));
+            list.Add(E("ui.need.morale.desc", "Spirits and motivation. Ranges from 0 to 100.", "Estado de ánimo y motivación. Va de 0 a 100."));
+            list.Add(E("ui.need.morale.affects", "Raises work efficiency; below 20% output drops sharply. Low Hunger or Energy accelerates its decay.", "Aumenta la eficiencia en el trabajo; por debajo del 20% el rendimiento cae en picado. El Hambre o la Energía bajas aceleran su descenso."));
+            list.Add(E("ui.need.morale.raise", "Recreation rooms, friendships, resting in the Bunks and the Optimist trait.", "La Recreación, las amistades, descansar en las Camas y el rasgo Optimista."));
+            list.Add(E("ui.need.morale.lower", "Time passing, low Hunger or Energy, the Pessimist trait, rivals and hardships.", "El paso del tiempo, Hambre o Energía bajas, el rasgo Pesimista, los rivales y las penalidades."));
+            list.Add(E("ui.need.health.title", "Health", "Salud"));
+            list.Add(E("ui.need.health.desc", "Current physical integrity. At 0, the crew member dies.", "Integridad física actual. Al llegar a 0, el tripulante muere."));
+            list.Add(E("ui.need.health.affects", "Survival in brawls, accidents, starvation, exhaustion and expeditions.", "Supervivencia en peleas, accidentes, inanición, agotamiento y expediciones."));
+            list.Add(E("ui.need.health.raise", "Recovery while Hunger and Energy stay high; meals and sleeping in the Bunks.", "Recuperación con Hambre y Energía altas; comidas y dormir en las Camas."));
+            list.Add(E("ui.need.health.lower", "Brawls, accidents, starvation, exhaustion and expedition dangers.", "Peleas, accidentes, inanición, agotamiento y peligros de expedición."));
             list.Add(E("ui.tooltip.integrity_breakdown", "Wear -{0}/d ({1}) · Breakdowns -{2}/d · Workshop +{3}/d.", "Desgaste -{0}/d ({1}) · Averías -{2}/d · Taller +{3}/d."));
             list.Add(E("ui.tooltip.pilot_on", "pilot active", "timonel activo"));
             list.Add(E("ui.tooltip.pilot_off", "no pilot", "sin timonel"));

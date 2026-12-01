@@ -195,32 +195,32 @@
 
                     <!-- Atributos S H I F T -->
                     <ui:VisualElement class="inspector-shift-row" picking-mode="Ignore">
-                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="S" class="shift-tag" /><ui:Label name="inspector-stat-s" text="0" class="shift-val" /></ui:VisualElement>
-                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="H" class="shift-tag" /><ui:Label name="inspector-stat-h" text="0" class="shift-val" /></ui:VisualElement>
-                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="I" class="shift-tag" /><ui:Label name="inspector-stat-i" text="0" class="shift-val" /></ui:VisualElement>
-                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="F" class="shift-tag" /><ui:Label name="inspector-stat-f" text="0" class="shift-val" /></ui:VisualElement>
-                        <ui:VisualElement class="inspector-shift-col" picking-mode="Ignore"><ui:Label text="T" class="shift-tag" /><ui:Label name="inspector-stat-t" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement name="inspector-shift-s" class="inspector-shift-col" picking-mode="Position"><ui:Label text="S" class="shift-tag" /><ui:Label name="inspector-stat-s" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement name="inspector-shift-h" class="inspector-shift-col" picking-mode="Position"><ui:Label text="H" class="shift-tag" /><ui:Label name="inspector-stat-h" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement name="inspector-shift-i" class="inspector-shift-col" picking-mode="Position"><ui:Label text="I" class="shift-tag" /><ui:Label name="inspector-stat-i" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement name="inspector-shift-f" class="inspector-shift-col" picking-mode="Position"><ui:Label text="F" class="shift-tag" /><ui:Label name="inspector-stat-f" text="0" class="shift-val" /></ui:VisualElement>
+                        <ui:VisualElement name="inspector-shift-t" class="inspector-shift-col" picking-mode="Position"><ui:Label text="T" class="shift-tag" /><ui:Label name="inspector-stat-t" text="0" class="shift-val" /></ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement name="inspector-traits-row" class="crew-traits-row" picking-mode="Ignore" />
 
                     <!-- Barras detalladas -->
                     <ui:VisualElement class="inspector-bars" picking-mode="Ignore">
-                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                        <ui:VisualElement name="inspector-need-hunger" class="mini-bar-row" picking-mode="Position">
                             <ui:Label text="HAMBRE" name="inspector-hunger-label" class="mini-bar-label" />
                             <ui:VisualElement class="bar"><ui:VisualElement name="inspector-hunger-fill" class="bar-fill hunger" /></ui:VisualElement>
                             <ui:Label name="inspector-hunger-val" text="0" class="mini-bar-value" />
                         </ui:VisualElement>
-                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                        <ui:VisualElement name="inspector-need-energy" class="mini-bar-row" picking-mode="Position">
                             <ui:Label text="ENERGÍA" name="inspector-energy-label" class="mini-bar-label" />
                             <ui:VisualElement class="bar"><ui:VisualElement name="inspector-energy-fill" class="bar-fill energy" /></ui:VisualElement>
                             <ui:Label name="inspector-energy-val" text="0" class="mini-bar-value" />
                         </ui:VisualElement>
-                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                        <ui:VisualElement name="inspector-need-morale" class="mini-bar-row" picking-mode="Position">
                             <ui:Label text="MORAL" name="inspector-morale-label" class="mini-bar-label" />
                             <ui:VisualElement class="bar"><ui:VisualElement name="inspector-morale-fill" class="bar-fill morale" /></ui:VisualElement>
                             <ui:Label name="inspector-morale-val" text="0" class="mini-bar-value" />
                         </ui:VisualElement>
-                        <ui:VisualElement class="mini-bar-row" picking-mode="Ignore">
+                        <ui:VisualElement name="inspector-need-health" class="mini-bar-row" picking-mode="Position">
                             <ui:Label text="SALUD" name="inspector-health-label" class="mini-bar-label" />
                             <ui:VisualElement class="bar"><ui:VisualElement name="inspector-health-fill" class="bar-fill health" /></ui:VisualElement>
                             <ui:Label name="inspector-health-val" text="0" class="mini-bar-value" />
@@ -384,27 +384,27 @@
                         <ui:Label name="carnet-assignment" text="Assignment" class="carnet-assignment" />
                         <ui:Label name="carnet-activity-badge" text="Inactivo" class="inspector-activity-badge" />
                         <ui:VisualElement name="carnet-shift" class="carnet-shift">
-                            <ui:VisualElement class="carnet-shift-row">
+                            <ui:VisualElement name="carnet-shift-s" class="carnet-shift-row" picking-mode="Position">
                                 <ui:Label text="S" class="carnet-shift-letter" />
                                 <ui:Label text="STRENGTH" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-s" text="0" class="carnet-shift-value" />
                             </ui:VisualElement>
-                            <ui:VisualElement class="carnet-shift-row">
+                            <ui:VisualElement name="carnet-shift-h" class="carnet-shift-row" picking-mode="Position">
                                 <ui:Label text="H" class="carnet-shift-letter" />
                                 <ui:Label text="HEALTH" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-h" text="0" class="carnet-shift-value" />
                             </ui:VisualElement>
-                            <ui:VisualElement class="carnet-shift-row">
+                            <ui:VisualElement name="carnet-shift-i" class="carnet-shift-row" picking-mode="Position">
                                 <ui:Label text="I" class="carnet-shift-letter" />
                                 <ui:Label text="INTELLIGENCE" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-i" text="0" class="carnet-shift-value" />
                             </ui:VisualElement>
-                            <ui:VisualElement class="carnet-shift-row">
+                            <ui:VisualElement name="carnet-shift-f" class="carnet-shift-row" picking-mode="Position">
                                 <ui:Label text="F" class="carnet-shift-letter" />
                                 <ui:Label text="FAITH" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-f" text="0" class="carnet-shift-value" />
                             </ui:VisualElement>
-                            <ui:VisualElement class="carnet-shift-row">
+                            <ui:VisualElement name="carnet-shift-t" class="carnet-shift-row" picking-mode="Position">
                                 <ui:Label text="T" class="carnet-shift-letter" />
                                 <ui:Label text="TRAUMA" class="carnet-shift-name" />
                                 <ui:Label name="carnet-stat-t" text="0" class="carnet-shift-value" />
@@ -416,22 +416,22 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement class="carnet-bars">
-                    <ui:VisualElement class="bar-row">
+                    <ui:VisualElement name="carnet-need-hunger" class="bar-row" picking-mode="Position">
                         <ui:Label name="carnet-hunger-label" text="HUNGER" class="bar-label" />
                         <ui:VisualElement class="bar"><ui:VisualElement name="carnet-hunger-fill" class="bar-fill hunger" /></ui:VisualElement>
                         <ui:Label name="carnet-hunger-value" text="0" class="bar-value" />
                     </ui:VisualElement>
-                    <ui:VisualElement class="bar-row">
+                    <ui:VisualElement name="carnet-need-energy" class="bar-row" picking-mode="Position">
                         <ui:Label name="carnet-energy-label" text="ENERGY" class="bar-label" />
                         <ui:VisualElement class="bar"><ui:VisualElement name="carnet-energy-fill" class="bar-fill energy" /></ui:VisualElement>
                         <ui:Label name="carnet-energy-value" text="0" class="bar-value" />
                     </ui:VisualElement>
-                    <ui:VisualElement class="bar-row">
+                    <ui:VisualElement name="carnet-need-morale" class="bar-row" picking-mode="Position">
                         <ui:Label name="carnet-morale-label" text="MORALE" class="bar-label" />
                         <ui:VisualElement class="bar"><ui:VisualElement name="carnet-morale-fill" class="bar-fill morale" /></ui:VisualElement>
                         <ui:Label name="carnet-morale-value" text="0" class="bar-value" />
                     </ui:VisualElement>
-                    <ui:VisualElement class="bar-row">
+                    <ui:VisualElement name="carnet-need-health" class="bar-row" picking-mode="Position">
                         <ui:Label name="carnet-health-label" text="HEALTH" class="bar-label" />
                         <ui:VisualElement class="bar"><ui:VisualElement name="carnet-health-fill" class="bar-fill health" /></ui:VisualElement>
                         <ui:Label name="carnet-health-value" text="0" class="bar-value" />
@@ -1338,6 +1338,10 @@
             <ui:VisualElement class="tooltip-row">
                 <ui:Label name="tooltip-lbl-crew" class="tooltip-row-label" text="Dotación:" />
                 <ui:Label name="tooltip-crew" class="tooltip-row-value" text="1/2 (Tripulante)" />
+            </ui:VisualElement>
+            <ui:VisualElement name="tooltip-row-lower" class="tooltip-row" style="display: none;">
+                <ui:Label name="tooltip-lbl-lower" class="tooltip-row-label" text="Lo baja:" />
+                <ui:Label name="tooltip-lower" class="tooltip-row-value" text="" />
             </ui:VisualElement>
             <ui:Label name="tooltip-hint" class="tooltip-hint" text="Arrastra un tripulante o pulsa para asignar" />
         </ui:VisualElement>

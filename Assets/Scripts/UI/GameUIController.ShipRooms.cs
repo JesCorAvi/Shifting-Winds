@@ -17,6 +17,9 @@ namespace ShiftingWinds
         private Label tooltipHint;
         private Label tooltipLblEffect;
         private Label tooltipLblCrew;
+        private VisualElement tooltipLowerRow;
+        private Label tooltipLblLower;
+        private Label tooltipLower;
 
         private void LayoutRoom(RoomSlotUI room)
         {
@@ -421,6 +424,13 @@ namespace ShiftingWinds
             DisplayStyle ds = visible ? DisplayStyle.Flex : DisplayStyle.None;
             if (tooltipEffect?.parent != null) tooltipEffect.parent.style.display = ds;
             if (tooltipCrew?.parent != null) tooltipCrew.parent.style.display = ds;
+            SetTooltipLowerRowVisible(false);
+        }
+
+        private void SetTooltipLowerRowVisible(bool visible)
+        {
+            if (tooltipLowerRow != null)
+                tooltipLowerRow.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void MoveTooltip(PointerMoveEvent evt)
@@ -443,6 +453,7 @@ namespace ShiftingWinds
                 gameTooltip.AddToClassList("hidden");
             if (tooltipHint != null)
                 tooltipHint.EnableInClassList("repair-warning", false);
+            SetTooltipLowerRowVisible(false);
         }
 
         private void PositionTooltip(Vector2 mousePosition)

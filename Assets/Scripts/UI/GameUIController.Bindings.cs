@@ -85,6 +85,7 @@ namespace ShiftingWinds
             inspectorStatI = root.Q<Label>("inspector-stat-i");
             inspectorStatF = root.Q<Label>("inspector-stat-f");
             inspectorStatT = root.Q<Label>("inspector-stat-t");
+            BindCrewStatTooltips(root);
             inspectorHungerLabel = root.Q<Label>("inspector-hunger-label");
             inspectorEnergyLabel = root.Q<Label>("inspector-energy-label");
             inspectorMoraleLabel = root.Q<Label>("inspector-morale-label");
@@ -253,6 +254,9 @@ namespace ShiftingWinds
                 tooltipHint = gameTooltip.Q<Label>("tooltip-hint");
                 tooltipLblEffect = gameTooltip.Q<Label>("tooltip-lbl-effect");
                 tooltipLblCrew = gameTooltip.Q<Label>("tooltip-lbl-crew");
+                tooltipLowerRow = gameTooltip.Q<VisualElement>("tooltip-row-lower");
+                tooltipLblLower = gameTooltip.Q<Label>("tooltip-lbl-lower");
+                tooltipLower = gameTooltip.Q<Label>("tooltip-lower");
             }
             exteriorStationsLayer = root.Q<VisualElement>("exterior-stations-layer");
             if (exteriorStationsLayer != null)

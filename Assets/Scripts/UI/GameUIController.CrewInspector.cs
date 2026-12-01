@@ -170,6 +170,7 @@ namespace ShiftingWinds
         public void HideCarnet()
         {
             Hide(carnetModal);
+            HideTooltip();
             inspectedCrew = null;
             lastJobsCarnetCrew = null;
         }
