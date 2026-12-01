@@ -28,6 +28,10 @@ namespace ShiftingWinds
         public CrewMember FightOpponent;
         public bool FaithDroppingFromHunger = false;
         public bool FaithDroppingFromShipDamage = false;
+        /// <summary>La Fe cae porque la integridad del casco está por debajo del umbral.</summary>
+        public bool FaithDroppingFromHullDamage = false;
+        /// <summary>La Fe cae por una o varias salas con avería localizada activa.</summary>
+        public bool FaithDroppingFromBrokenRooms = false;
 
         // Máquina de estados autónomos y cola de prioridades
         public List<CrewJobType> JobPriorities = new List<CrewJobType>();

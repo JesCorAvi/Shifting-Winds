@@ -636,6 +636,8 @@ namespace ShiftingWinds
             list.Add(E("status.faith_drop_hunger_desc", "Faith is eroding due to prolonged food scarcity.", "La Fe se erosiona por la escasez prolongada de comida."));
             list.Add(E("status.faith_drop_damage", "Hull Critical", "Casco en Peligro"));
             list.Add(E("status.faith_drop_damage_desc", "Faith is eroding due to catastrophic hull conditions.", "La Fe se erosiona por el estado crítico del casco."));
+            list.Add(E("status.faith_drop_breakdown", "Breakdown On Board", "Avería a Bordo"));
+            list.Add(E("status.faith_drop_breakdown_desc", "Faith is eroding due to active room breakdowns. Repair them from the Workshop.", "La Fe se erosiona por las averías activas en las salas. Repáralas desde el Taller."));
             list.Add(E("status.fighting", "Brawling", "Peleando"));
             list.Add(E("status.fighting_desc", "Engaged in a violent room brawl with a rival.", "Enzarzado en una violenta pelea de sala con un rival."));
             list.Add(E("status.friend_synergy", "Synergy", "Sinergia"));

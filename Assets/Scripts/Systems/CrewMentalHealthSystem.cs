@@ -136,6 +136,9 @@ namespace ShiftingWinds
             int brokenCount = state.AllStations.Count(r => r != null && r.IsBuilt && r.IsBroken);
             bool hullDamaged = state.Integrity < config.integrityDamageThreshold;
 
+            crew.FaithDroppingFromHullDamage = hullDamaged;
+            crew.FaithDroppingFromBrokenRooms = brokenCount > 0;
+
             if (hullDamaged || brokenCount > 0)
             {
                 float baseDamageDecay = hullDamaged ? config.faithDecayRateShipDamage : 0f;

@@ -585,6 +585,8 @@ namespace ShiftingWinds
             bool mourning = crew.Trauma > 20f && state.ProcessedBereavementDeaths.Count > 0;
             bool faithHunger = crew.FaithDroppingFromHunger;
             bool faithDamage = crew.FaithDroppingFromShipDamage;
+            bool hullFaithDamage = crew.FaithDroppingFromHullDamage;
+            bool breakdownFaithDamage = !hullFaithDamage && crew.FaithDroppingFromBrokenRooms;
             bool fighting = crew.IsFighting;
             bool friendSynergy = RoomSynergyAndFightsSystem.HasFriendSynergy(state, crew);
 
@@ -598,7 +600,9 @@ namespace ShiftingWinds
                 | (faithHunger ? 128 : 0)
                 | (faithDamage ? 256 : 0)
                 | (fighting ? 512 : 0)
-                | (friendSynergy ? 1024 : 0);
+                | (friendSynergy ? 1024 : 0)
+                | (hullFaithDamage ? 2048 : 0)
+                | (breakdownFaithDamage ? 4096 : 0);
 
             string badgesCacheKey = $"{crew.GetHashCode()}_{badgeMask}_{Localization.CurrentLanguage}";
             if (badges.userData is string prevBadgesKey && prevBadgesKey == badgesCacheKey)
@@ -629,8 +633,10 @@ namespace ShiftingWinds
             if (faithHunger)
                 AddStatusBadge(badges, GameIconGenerator.FaithDropHunger, Localization.T("status.faith_drop_hunger"), Localization.T("status.faith_drop_hunger_desc"), new Color(0.85f, 0.45f, 0.15f));
 
-            if (faithDamage)
+            if (hullFaithDamage || (faithDamage && !breakdownFaithDamage))
                 AddStatusBadge(badges, GameIconGenerator.FaithDropShipDamage, Localization.T("status.faith_drop_damage"), Localization.T("status.faith_drop_damage_desc"), new Color(0.85f, 0.25f, 0.2f));
+            else if (breakdownFaithDamage)
+                AddStatusBadge(badges, GameIconGenerator.FaithDropShipDamage, Localization.T("status.faith_drop_breakdown"), Localization.T("status.faith_drop_breakdown_desc"), new Color(0.9f, 0.55f, 0.2f));
 
             if (fighting)
                 AddStatusBadge(badges, GameIconGenerator.RivalFight, Localization.T("status.fighting"), Localization.T("status.fighting_desc"), new Color(0.95f, 0.2f, 0.2f));
