@@ -181,9 +181,46 @@ namespace ShiftingWinds
                     broken.RepairWorker = candidate;
                     candidate.ActivityState = CrewActivityState.WalkingToBreakdown;
                     candidate.TargetRoom = broken;
-                    candidate.ActivityTimer = 1.0f;
+                    // El operario debe desplazarse físicamente hasta la sala averiada antes
+                    // de empezar a reparar. El tiempo se estima con la distancia entre la
+                    // posición de su Taller y la de la sala en el layout del barco.
+                    candidate.ActivityTimer = EstimateRepairTravelTime(controller, candidate.AssignedRoom, broken);
                 }
             }
+        }
+
+        /// <summary>
+        /// Estima el tiempo de caminata desde el Taller hasta la sala averiada usando las
+        /// posiciones del layout y la velocidad aproximada de las fichas de tripulante.
+        /// </summary>
+        private static float EstimateRepairTravelTime(GameController controller, RoomState from, RoomState to)
+        {
+            // En los smoke tests no hay GameController/UI: se usa un tiempo corto para
+            // mantener la simulación determinista.
+            if (controller == null)
+                return 1.0f;
+
+            ShipLayout layout = controller.Database != null ? controller.Database.shipLayout : null;
+            if (layout == null || from == null || to == null ||
+                from.SlotIndex < 0 || to.SlotIndex < 0 ||
+                layout.slotPositions == null ||
+                from.SlotIndex >= layout.slotPositions.Count ||
+                to.SlotIndex >= layout.slotPositions.Count)
+            {
+                return 2.5f;
+            }
+
+            float scaleX = layout.canvasSize.x > 0.01f ? layout.shipUiSize.x / layout.canvasSize.x : 1f;
+            float scaleY = layout.canvasSize.y > 0.01f ? layout.shipUiSize.y / layout.canvasSize.y : 1f;
+
+            Vector2 a = layout.slotPositions[from.SlotIndex];
+            Vector2 b = layout.slotPositions[to.SlotIndex];
+            float dx = Mathf.Abs(a.x - b.x) * scaleX;
+            float dy = Mathf.Abs(a.y - b.y) * scaleY;
+
+            // Velocidad horizontal/vertical aproximada de las fichas + margen por escaleras.
+            float walkSeconds = (dx / 110f + dy / 95f) * 1.25f;
+            return Mathf.Clamp(0.7f + walkSeconds, 1.2f, 12f);
         }
 
         /// <summary>

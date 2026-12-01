@@ -518,7 +518,7 @@ namespace ShiftingWinds
             if (tooltipEffect != null) tooltipEffect.text = Localization.T("ui.tooltip.threat_current", DifficultySystem.GetTierName(tier), state.Turn);
             if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_next");
             if (tooltipCrew != null) tooltipCrew.text = nextText;
-            if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.threat_hint");
+            SetTooltipHint(Localization.T("ui.tooltip.threat_hint"), false);
 
             gameTooltip.RemoveFromClassList("hidden");
             PositionTooltip(evt.position);
@@ -644,7 +644,7 @@ namespace ShiftingWinds
             if (tooltipDesc != null) tooltipDesc.text = desc;
             if (tooltipEffect != null) tooltipEffect.text = currentText;
             if (tooltipCrew != null) tooltipCrew.text = statusText;
-            if (tooltipHint != null) tooltipHint.text = hint;
+            SetTooltipHint(hint, false);
 
             gameTooltip.RemoveFromClassList("hidden");
             PositionTooltip(evt.position);

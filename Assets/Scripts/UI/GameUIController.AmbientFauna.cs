@@ -71,10 +71,30 @@ namespace ShiftingWinds
             ambientFaunaContainer.Clear();
             ambientAntPool.Clear();
 
-            // Cargar los 4 sprites de hormiga cortahojas
+            // Cargar los 4 sprites de hormiga cortahojas. Si falta alguna variante
+            // (el arte actual solo incluye 3 cuerpos completos), reutilizamos la
+            // primera disponible para que ninguna hormiga aparezca invisible.
             for (int i = 0; i < 4; i++)
             {
                 ambientAntSprites[i] = LoadAntSprite(i + 1);
+            }
+
+            Sprite fallbackAnt = null;
+            for (int i = 0; i < 4; i++)
+            {
+                if (ambientAntSprites[i] != null)
+                {
+                    fallbackAnt = ambientAntSprites[i];
+                    break;
+                }
+            }
+            if (fallbackAnt != null)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    if (ambientAntSprites[i] == null)
+                        ambientAntSprites[i] = fallbackAnt;
+                }
             }
 
             // Instanciar el pool de elementos visuales
@@ -393,33 +413,29 @@ namespace ShiftingWinds
         private static Sprite LoadAntSprite(int variant1To4)
         {
             string numStr = variant1To4.ToString("00");
-            string path = $"Assets/Sprites/Criaturas voladoras/Hormiga corta hoja/hormiga_cortahoja_v{numStr}.png";
+            string resourcePath = $"Criaturas voladoras/Hormiga corta hoja/hormiga_cortahoja_v{numStr}";
 
-#if UNITY_EDITOR
-            Sprite editorSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(path);
-            if (editorSprite != null)
-                return editorSprite;
-#endif
+            // El PNG está importado como sprite múltiple con un sprite recortado.
+            // Resources.LoadAll devuelve ese sub-sprite, igual que AssetDatabase en el editor.
+            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            if (sprites != null && sprites.Length > 0)
+                return sprites[0];
 
-            if (System.IO.File.Exists(path))
+            Sprite single = Resources.Load<Sprite>(resourcePath);
+            if (single != null)
+                return single;
+
+            Texture2D tex = Resources.Load<Texture2D>(resourcePath);
+            if (tex != null)
             {
-                try
-                {
-                    byte[] bytes = System.IO.File.ReadAllBytes(path);
-                    Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-                    if (tex.LoadImage(bytes))
-                    {
-                        tex.filterMode = FilterMode.Bilinear;
-                        tex.wrapMode = TextureWrapMode.Clamp;
-                        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Debug.LogWarning($"[AmbientFauna] Error cargando sprite desde disco {path}: {ex.Message}");
-                }
+                return Sprite.Create(
+                    tex,
+                    new Rect(0, 0, tex.width, tex.height),
+                    new Vector2(0.5f, 0.5f),
+                    100f);
             }
 
+            Debug.LogWarning($"[AmbientFauna] No se encontró el sprite de hormiga en Resources: {resourcePath}");
             return null;
         }
 

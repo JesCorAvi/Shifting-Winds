@@ -279,7 +279,7 @@ namespace ShiftingWinds
                 if (tooltipDesc != null) tooltipDesc.text = Localization.T("ui.tooltip.bay_desc");
                 if (tooltipEffect != null) tooltipEffect.text = Localization.T("ui.tooltip.bay_effect", state.Materials);
                 if (tooltipCrew != null) tooltipCrew.text = Localization.T("ui.tooltip.bay_crew");
-                if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.bay_hint");
+                SetTooltipHint(Localization.T("ui.tooltip.bay_hint"), false);
             }
             else
             {
@@ -300,7 +300,16 @@ namespace ShiftingWinds
                     if (tooltipCrew != null) tooltipCrew.text = Localization.T("ui.tooltip.crew_count", room.Workers.Count, room.Capacity, names);
                 }
 
-                if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.hint_room");
+                if (room.IsBroken)
+                {
+                    if (tooltipTag != null)
+                        tooltipTag.text = Localization.T("ui.tooltip.tag.broken");
+                    SetTooltipHint(Localization.T("ui.tooltip.broken_room"), true);
+                }
+                else
+                {
+                    SetTooltipHint(Localization.T("ui.tooltip.hint_room"), false);
+                }
             }
 
             gameTooltip.RemoveFromClassList("hidden");
@@ -375,7 +384,16 @@ namespace ShiftingWinds
                 if (tooltipCrew != null) tooltipCrew.text = Localization.T("ui.tooltip.crew_count", station.Workers.Count, station.Capacity, names);
             }
 
-            if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.hint_station");
+            if (station.IsBroken)
+            {
+                if (tooltipTag != null)
+                    tooltipTag.text = Localization.T("ui.tooltip.tag.broken");
+                SetTooltipHint(Localization.T("ui.tooltip.broken_room"), true);
+            }
+            else
+            {
+                SetTooltipHint(Localization.T("ui.tooltip.hint_station"), false);
+            }
             gameTooltip.RemoveFromClassList("hidden");
             PositionTooltip(evt.position);
         }
@@ -392,7 +410,7 @@ namespace ShiftingWinds
             if (tooltipTitle != null) tooltipTitle.text = Localization.TraitName(trait).ToUpperInvariant();
             if (tooltipTag != null) tooltipTag.text = Localization.T("ui.tooltip.tag.trait");
             if (tooltipDesc != null) tooltipDesc.text = Localization.TraitDescription(trait);
-            if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.trait_hint");
+            SetTooltipHint(Localization.T("ui.tooltip.trait_hint"), false);
 
             gameTooltip.RemoveFromClassList("hidden");
             PositionTooltip(evt.position);
@@ -410,11 +428,21 @@ namespace ShiftingWinds
             PositionTooltip(evt.position);
         }
 
+        private void SetTooltipHint(string text, bool repairWarning)
+        {
+            if (tooltipHint == null)
+                return;
+            tooltipHint.text = text;
+            tooltipHint.EnableInClassList("repair-warning", repairWarning);
+        }
+
         private void HideTooltip()
         {
             isInteriorTooltipActive = false;
             if (gameTooltip != null)
                 gameTooltip.AddToClassList("hidden");
+            if (tooltipHint != null)
+                tooltipHint.EnableInClassList("repair-warning", false);
         }
 
         private void PositionTooltip(Vector2 mousePosition)
@@ -422,8 +450,8 @@ namespace ShiftingWinds
             if (gameTooltip == null || root == null)
                 return;
 
-            float tooltipWidth = gameTooltip.resolvedStyle.width > 0 ? gameTooltip.resolvedStyle.width : 340f;
-            float tooltipHeight = gameTooltip.resolvedStyle.height > 0 ? gameTooltip.resolvedStyle.height : 175f;
+            float tooltipWidth = gameTooltip.resolvedStyle.width > 0 ? gameTooltip.resolvedStyle.width : 400f;
+            float tooltipHeight = gameTooltip.resolvedStyle.height > 0 ? gameTooltip.resolvedStyle.height : 220f;
             float screenWidth = root.resolvedStyle.width > 0 ? root.resolvedStyle.width : 1920f;
             float screenHeight = root.resolvedStyle.height > 0 ? root.resolvedStyle.height : 1080f;
 

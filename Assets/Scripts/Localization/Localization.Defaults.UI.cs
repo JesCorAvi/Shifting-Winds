@@ -185,6 +185,8 @@ namespace ShiftingWinds
             list.Add(E("ui.tooltip.crew_empty", "0/{0} (No crew assigned)", "0/{0} (Sin tripulación)"));
             list.Add(E("ui.tooltip.crew_count", "{0}/{1} ({2})", "{0}/{1} ({2})"));
             list.Add(E("ui.tooltip.hint_room", "Drag a crew member to assign or click to manage.", "Arrastra un tripulante para asignar o pulsa para gestionar."));
+            list.Add(E("ui.tooltip.tag.broken", "BROKEN", "AVERIADA"));
+            list.Add(E("ui.tooltip.broken_room", "A Workshop crew member must come here to repair it.", "Un tripulante del Taller debe venir a repararla."));
             list.Add(E("ui.tooltip.hint_station", "Drag a crew member here to assign to this deck station.", "Arrastra un tripulante aquí para asignar a esta estación exterior."));
             list.Add(E("ui.tooltip.helm_effect_on", "Hull wear -{0}% · Helmsman bonus active", "Desgaste del casco -{0}% · Bono Timonel activo"));
             list.Add(E("ui.tooltip.helm_effect_off", "No helmsman · Hull suffers double wear", "Sin timonel · El casco sufre el doble de desgaste"));
@@ -611,6 +613,7 @@ namespace ShiftingWinds
 
             // Averías
             list.Add(E("breakdown.broken_label", "BROKEN", "AVERIADA"));
+            list.Add(E("breakdown.repairer_en_route", "REPAIR CREW EN ROUTE", "OPERARIO EN CAMINO"));
             list.Add(E("breakdown.repairing_progress", "REPAIRING ({0}%)", "REPARANDO ({0}%)"));
             list.Add(E("breakdown.cannot_assign_broken", "{0} is broken and cannot accept workers.", "{0} está averiada y no admite trabajadores."));
 

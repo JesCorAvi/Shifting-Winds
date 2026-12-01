@@ -508,21 +508,25 @@ namespace ShiftingWinds.Editor
 
         public static void RunAmbientFaunaSmokeTests(GameConfig config)
         {
-            // 1. Verificación de presencia de variaciones de color y partes modulares en assets
-            string basePath = "Assets/Sprites/Criaturas voladoras/Hormiga corta hoja";
+            // 1. Verificación de presencia de variaciones de color y partes modulares en Resources
+            // (WebGL no puede leer Assets/... con File.Exists; las texturas deben estar en Resources).
+            string basePath = "Criaturas voladoras/Hormiga corta hoja";
+            // El arte actual incluye 3 cuerpos completos; la variante 4 se cubre con
+            // el fallback de runtime en InitializeAmbientFauna.
             for (int i = 1; i <= 3; i++)
             {
-                string filePath = $"{basePath}/hormiga_cortahoja_v{i:00}.png";
-                Check(System.IO.File.Exists(filePath), $"ant color variation sprite {i} exists on disk ({filePath})");
+                string resourcePath = $"{basePath}/hormiga_cortahoja_v{i:00}";
+                Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+                Check(sprites != null && sprites.Length > 0, $"ant color variation sprite {i} is available in Resources ({resourcePath})");
             }
 
-            // Verificación de los 8 archivos PNG de partes modulares del rig
-            Check(System.IO.File.Exists($"{basePath}/Cuerpo hormiga/cuerpo_hormiga_cortahoja_v01.png"), "cuerpo_hormiga_cortahoja_v01 exists on disk");
-            Check(System.IO.File.Exists($"{basePath}/Alas hormigas/ala_hormiga_cortahoja_v01.png"), "ala_hormiga_cortahoja_v01 exists on disk");
-            Check(System.IO.File.Exists($"{basePath}/Alas hormigas/ala_hormiga_cortahoja_v02.png"), "ala_hormiga_cortahoja_v02 exists on disk");
+            // Verificación de las texturas de partes modulares del rig en Resources
+            Check(Resources.Load<Texture2D>($"{basePath}/Cuerpo hormiga/cuerpo_hormiga_cortahoja_v01") != null, "cuerpo_hormiga_cortahoja_v01 is available in Resources");
+            Check(Resources.Load<Texture2D>($"{basePath}/Alas hormigas/ala_hormiga_cortahoja_v01") != null, "ala_hormiga_cortahoja_v01 is available in Resources");
+            Check(Resources.Load<Texture2D>($"{basePath}/Alas hormigas/ala_hormiga_cortahoja_v02") != null, "ala_hormiga_cortahoja_v02 is available in Resources");
             for (int p = 1; p <= 5; p++)
             {
-                Check(System.IO.File.Exists($"{basePath}/Patas hormigas/pata_hormiga_cortahoja_v{p:00}.png"), $"pata_hormiga_cortahoja_v{p:00} exists on disk");
+                Check(Resources.Load<Texture2D>($"{basePath}/Patas hormigas/pata_hormiga_cortahoja_v{p:00}") != null, $"pata_hormiga_cortahoja_v{p:00} is available in Resources");
             }
 
             // 2. Verificación de escala proporcional 3x (~6m de envergadura colosal vs 1.75m humano de 48x64px)

@@ -1,5 +1,3 @@
-using System;
-using System.IO;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -480,7 +478,9 @@ namespace ShiftingWinds
     /// </summary>
     public static class LeafcutterAntTextureCache
     {
-        private const string BaseDir = "Assets/Sprites/Criaturas voladoras/Hormiga corta hoja";
+        // Ruta relativa dentro de Resources: las texturas están en
+        // Assets/Resources/Criaturas voladoras/Hormiga corta hoja.
+        private const string BaseDir = "Criaturas voladoras/Hormiga corta hoja";
 
         public static Texture2D TexBody { get; private set; }
         public static Texture2D TexWingFront { get; private set; }
@@ -497,43 +497,23 @@ namespace ShiftingWinds
         {
             if (IsLoaded) return;
 
-            TexBody = LoadTexture($"{BaseDir}/Cuerpo hormiga/cuerpo_hormiga_cortahoja_v01.png");
-            TexWingFront = LoadTexture($"{BaseDir}/Alas hormigas/ala_hormiga_cortahoja_v01.png");
-            TexWingBack = LoadTexture($"{BaseDir}/Alas hormigas/ala_hormiga_cortahoja_v02.png");
-            TexLegMidNear = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v01.png");
-            TexLegFrontNear = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v02.png");
-            TexLegBackNear = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v03.png");
-            TexLegMidFar = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v04.png");
-            TexLegFrontFar = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v05.png");
+            TexBody = LoadTexture($"{BaseDir}/Cuerpo hormiga/cuerpo_hormiga_cortahoja_v01");
+            TexWingFront = LoadTexture($"{BaseDir}/Alas hormigas/ala_hormiga_cortahoja_v01");
+            TexWingBack = LoadTexture($"{BaseDir}/Alas hormigas/ala_hormiga_cortahoja_v02");
+            TexLegMidNear = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v01");
+            TexLegFrontNear = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v02");
+            TexLegBackNear = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v03");
+            TexLegMidFar = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v04");
+            TexLegFrontFar = LoadTexture($"{BaseDir}/Patas hormigas/pata_hormiga_cortahoja_v05");
         }
 
-        private static Texture2D LoadTexture(string path)
+        private static Texture2D LoadTexture(string resourcePath)
         {
-#if UNITY_EDITOR
-            Texture2D editorTex = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-            if (editorTex != null)
-                return editorTex;
-#endif
+            Texture2D tex = Resources.Load<Texture2D>(resourcePath);
+            if (tex != null)
+                return tex;
 
-            if (File.Exists(path))
-            {
-                try
-                {
-                    byte[] bytes = File.ReadAllBytes(path);
-                    Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-                    if (tex.LoadImage(bytes))
-                    {
-                        tex.filterMode = FilterMode.Bilinear;
-                        tex.wrapMode = TextureWrapMode.Clamp;
-                        return tex;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Debug.LogWarning($"[LeafcutterAntRig] Error cargando textura {path}: {ex.Message}");
-                }
-            }
-
+            Debug.LogWarning($"[LeafcutterAntRig] No se encontró la textura en Resources: {resourcePath}");
             return null;
         }
     }

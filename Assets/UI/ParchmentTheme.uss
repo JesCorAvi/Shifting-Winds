@@ -1027,68 +1027,110 @@ TextField {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
 }
 
-/* --- Tooltip Universal del Barco --- */
+/* --- Tooltip Universal del Barco (legibilidad reforzada) --- */
 .game-tooltip {
-    width: 340px;
-    max-width: 360px;
+    width: 400px;
+    max-width: 470px;
+    min-width: 300px;
     background-color: transparent;
     background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
-    border-width: 0;
-    border-radius: 0;
-    padding: 16px 18px;
+    border-width: 1.5px;
+    border-color: rgba(58, 40, 24, 0.55);
+    border-radius: 6px;
+    padding: 18px 22px;
 }
 
 .tooltip-title {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
-    font-size: 16px;
-    color: var(--ink);
+    font-size: 19px;
+    color: #2a1a0e;
     white-space: normal;
     flex-shrink: 1;
 }
 
 .tooltip-tag {
     background-color: #362216;
-    color: #f7ebd2;
-    border-radius: 2px;
+    color: #f9efd9;
+    font-size: 11px;
+    -unity-font-style: bold;
+    border-radius: 4px;
+    padding: 2px 7px;
     flex-shrink: 0;
-    margin-left: 6px;
+    margin-left: 8px;
 }
 
 .tooltip-desc {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
-    font-size: 13px;
-    color: var(--ink-soft);
+    font-size: 15px;
+    color: #3a2817;
     white-space: normal;
+    margin-bottom: 8px;
 }
 
 .tooltip-divider {
     background-color: rgba(58, 40, 24, 0.30);
+    margin-top: 2px;
+    margin-bottom: 8px;
 }
 
 .tooltip-row {
     align-items: flex-start;
+    margin-bottom: 4px;
 }
 
 .tooltip-row-label {
-    color: var(--ink-muted);
-    font-size: 11px;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Medium FontAsset.asset');
+    color: #5a4127;
+    font-size: 13px;
     flex-shrink: 0;
-    margin-right: 10px;
+    margin-right: 12px;
 }
 
 .tooltip-row-value {
-    color: var(--forest-green);
-    font-size: 11px;
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    color: #1d5a34;
+    font-size: 13px;
     white-space: normal;
     flex-shrink: 1;
     -unity-text-align: upper-right;
 }
 
 .tooltip-hint {
-    color: #7d4716;
+    color: #6b3a12;
     -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Italic FontAsset.asset');
-    font-size: 11px;
+    font-size: 13px;
     white-space: normal;
+    margin-top: 6px;
+}
+
+/* Aviso destacado al pie de las salas averiadas */
+.tooltip-hint.repair-warning {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Bold FontAsset.asset');
+    -unity-font-style: bold;
+    color: #7a1f0e;
+    background-color: rgba(160, 45, 20, 0.16);
+    border-left-width: 3px;
+    border-left-color: #a33a1c;
+    border-radius: 4px;
+    padding: 7px 9px;
+    margin-top: 8px;
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+/* Tooltips nativos de UI Toolkit (propiedad tooltip de botones, badges, etc.) */
+.unity-tooltip {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Medium FontAsset.asset');
+    background-color: rgba(24, 18, 12, 0.97);
+    color: #f7ecd7;
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border-width: 1.5px;
+    border-color: #d4a236;
+    max-width: 440px;
+    white-space: normal;
+    -unity-text-align: upper-left;
 }
 
 /* --- Dock Inferior: Tripulación, Inspector, Zoom y Reloj --- */
@@ -1860,11 +1902,14 @@ TextField {
 }
 
 .map-tooltip {
+    width: 340px;
+    max-width: 390px;
     background-color: transparent;
     background-image: url('project://database/Assets/Sprites/UI/ParchmentPanel.png');
-    border-width: 0;
-    border-radius: 0;
-    padding: 14px 16px;
+    border-width: 1.5px;
+    border-color: rgba(58, 40, 24, 0.55);
+    border-radius: 6px;
+    padding: 18px 20px;
 }
 
 .map-tooltip-sprite {
@@ -1874,27 +1919,38 @@ TextField {
 
 .map-tooltip-name {
     -unity-font-definition: url('project://database/Assets/UI/Fonts/Almendra-Bold FontAsset.asset');
-    font-size: 17px;
-    color: var(--ink);
+    font-size: 20px;
+    color: #2a1a0e;
+    white-space: normal;
 }
 
 .map-tooltip-biome {
     color: #7c4412;
+    font-size: 13px;
+    -unity-font-style: bold;
 }
 
 .map-tooltip-desc,
 .map-tooltip-meta {
-    color: var(--ink-soft);
+    color: #3a2817;
     -unity-font-definition: url('project://database/Assets/UI/Fonts/CrimsonText-Regular FontAsset.asset');
-    font-size: 13px;
+    font-size: 15px;
+    white-space: normal;
+}
+
+.map-tooltip-meta {
+    font-size: 14px;
 }
 
 .map-tooltip-sep {
     background-color: rgba(58, 40, 24, 0.30);
+    margin-top: 2px;
+    margin-bottom: 8px;
 }
 
 .map-tooltip-travel {
-    color: #7a4515;
+    color: #6b3a12;
+    font-size: 14px;
 }
 
 /* --- Modal de Saqueo / Expedición --- */

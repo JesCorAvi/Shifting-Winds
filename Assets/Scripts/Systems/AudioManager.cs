@@ -36,6 +36,10 @@ namespace ShiftingWinds
         private float musicVolume = 0.7f;
         private float sfxVolume = 0.9f;
 
+        // Diagnóstico WebGL: ?nomusic=1 desactiva la carga de pistas de música
+        // para medir cuánta memoria aportan al heap.
+        private bool musicDisabled;
+
         private int lastSelectIdx = -1;
         private int lastAssignIdx = -1;
         private int lastDeathIdx = -1;
@@ -66,6 +70,7 @@ namespace ShiftingWinds
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
+            musicDisabled = (Application.absoluteURL ?? string.Empty).Contains("nomusic=1");
             bank = Resources.Load<SoundBank>("SoundBank");
 
             musicSource = gameObject.AddComponent<AudioSource>();
@@ -210,8 +215,23 @@ namespace ShiftingWinds
             }
         }
 
+        /// <summary>
+        /// Estado de audio para la sonda de diagnóstico de WebGL.
+        /// </summary>
+        public string DebugMusicInfo
+        {
+            get
+            {
+                string clipName = musicSource != null && musicSource.clip != null ? musicSource.clip.name : "none";
+                string state = musicSource != null && musicSource.clip != null ? musicSource.clip.loadState.ToString() : "none";
+                bool playing = musicSource != null && musicSource.isPlaying;
+                return $"{currentMusicTrack}->{targetMusicTrack} clip={clipName} state={state} playing={playing} disabled={musicDisabled}";
+            }
+        }
+
         private AudioClip GetClipForTrack(MusicTrack track)
         {
+            if (musicDisabled) return null;
             if (bank == null) return null;
             switch (track)
             {

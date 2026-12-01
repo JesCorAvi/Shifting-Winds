@@ -1,2 +1,18 @@
 @import url("unity-theme://default");
 VisualElement {}
+
+/* Tooltips nativos de UI Toolkit (propiedad tooltip de botones, badges, etc.).
+   Se define en el tema para que aplique también fuera del árbol del UIDocument. */
+.unity-tooltip {
+    -unity-font-definition: url('project://database/Assets/UI/Fonts/AlegreyaSans-Medium FontAsset.asset');
+    background-color: rgba(24, 18, 12, 0.97);
+    color: #f7ecd7;
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border-width: 1.5px;
+    border-color: #d4a236;
+    max-width: 440px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}

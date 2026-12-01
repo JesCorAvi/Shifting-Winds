@@ -501,8 +501,11 @@ namespace ShiftingWinds
 
                     if (controller != null)
                     {
+                        MemoryTrace.Mark("SlotChoose before Initialize");
                         controller.Initialize(database);
+                        MemoryTrace.Mark("SlotChoose after Initialize");
                         OpenEmbarkationModal();
+                        MemoryTrace.Mark("SlotChoose after OpenEmbark");
                         Refresh();
                     }
                     break;

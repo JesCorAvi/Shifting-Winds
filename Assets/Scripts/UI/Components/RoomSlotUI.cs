@@ -21,6 +21,7 @@ namespace ShiftingWinds
         private VisualElement repairProgressFill;
         private Sprite lastAppliedRoomSprite;
         private bool hasAppliedRoomSprite;
+        private bool repairOverlayVisible;
 
         public RoomSlotUI(VisualElement root, int slotIndex)
         {
@@ -108,6 +109,7 @@ namespace ShiftingWinds
 
                 if (breakdownOverlay != null)
                     breakdownOverlay.style.display = DisplayStyle.None;
+                repairOverlayVisible = false;
 
                 Action.style.display = DisplayStyle.Flex;
                 Action.SetEnabled(true);
@@ -138,29 +140,67 @@ namespace ShiftingWinds
                 Badge.EnableInClassList("full", workerOrOccupantCount >= room.Capacity);
             }
 
-            if (breakdownOverlay != null)
+            RefreshRepairVisuals(state);
+        }
+
+        /// <summary>
+        /// Actualiza solo la capa de avería/reparación. Se puede invocar cada frame para que
+        /// la barra de progreso avance en tiempo real mientras el operario repara en la sala.
+        /// </summary>
+        public void RefreshRepairVisuals(GameState state)
+        {
+            if (breakdownOverlay == null)
+                return;
+
+            RoomState room = CurrentRoom;
+            if (room == null || !room.IsBuilt || !room.IsBroken)
             {
-                if (room.IsBroken)
-                {
-                    breakdownOverlay.style.display = DisplayStyle.Flex;
-                    if (room.IsBeingRepaired)
-                    {
-                        if (repairProgressBar != null) repairProgressBar.style.display = DisplayStyle.Flex;
-                        float dur = (state != null && state.Config != null) ? state.Config.roomBreakdownRepairDuration : 8f;
-                        float pct = Mathf.Clamp01(room.RepairProgress / dur);
-                        if (repairProgressFill != null) repairProgressFill.style.width = Length.Percent(pct * 100f);
-                        if (breakdownLabel != null) breakdownLabel.text = Localization.T("breakdown.repairing_progress", (pct * 100f).ToString("0"));
-                    }
-                    else
-                    {
-                        if (repairProgressBar != null) repairProgressBar.style.display = DisplayStyle.None;
-                        if (breakdownLabel != null) breakdownLabel.text = Localization.T("breakdown.broken_label");
-                    }
-                }
-                else
+                if (repairOverlayVisible)
                 {
                     breakdownOverlay.style.display = DisplayStyle.None;
+                    repairOverlayVisible = false;
                 }
+                return;
+            }
+
+            if (!repairOverlayVisible)
+            {
+                breakdownOverlay.style.display = DisplayStyle.Flex;
+                repairOverlayVisible = true;
+            }
+
+            if (room.IsBeingRepaired)
+            {
+                bool repairerEnRoute = room.RepairWorker != null &&
+                                       room.RepairWorker.ActivityState == CrewActivityState.WalkingToBreakdown;
+
+                if (repairerEnRoute)
+                {
+                    if (repairProgressBar != null)
+                        repairProgressBar.style.display = DisplayStyle.None;
+                    if (breakdownLabel != null)
+                        breakdownLabel.text = Localization.T("breakdown.repairer_en_route");
+                    return;
+                }
+
+                if (repairProgressBar != null)
+                    repairProgressBar.style.display = DisplayStyle.Flex;
+
+                float duration = (state != null && state.Config != null)
+                    ? Mathf.Max(0.01f, state.Config.roomBreakdownRepairDuration)
+                    : 8f;
+                float pct = Mathf.Clamp01(room.RepairProgress / duration);
+                if (repairProgressFill != null)
+                    repairProgressFill.style.width = Length.Percent(pct * 100f);
+                if (breakdownLabel != null)
+                    breakdownLabel.text = Localization.T("breakdown.repairing_progress", (pct * 100f).ToString("0"));
+            }
+            else
+            {
+                if (repairProgressBar != null)
+                    repairProgressBar.style.display = DisplayStyle.None;
+                if (breakdownLabel != null)
+                    breakdownLabel.text = Localization.T("breakdown.broken_label");
             }
         }
 

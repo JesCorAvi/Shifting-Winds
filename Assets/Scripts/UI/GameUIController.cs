@@ -226,6 +226,14 @@ namespace ShiftingWinds
             if (!isMainMenuActive && controller != null && controller.State != null)
             {
                 UpdateTopBarHUD(controller.State);
+
+                // Progreso de reparación en tiempo real: el operario camina hasta la sala,
+                // se queda allí y la barra de avería avanza mientras trabaja.
+                if (roomSlots != null)
+                {
+                    for (int i = 0; i < roomSlots.Count; i++)
+                        roomSlots[i]?.RefreshRepairVisuals(controller.State);
+                }
                 if (controller.HasPendingEvent && !IsOpen(eventModal) && !IsRopeAscentActive() && !IsExpeditionCinematicActive)
                 {
                     UpdateEventModal(controller.State);
@@ -234,15 +242,27 @@ namespace ShiftingWinds
                 {
                     if (controller.State.Map.Travel != null)
                     {
-                        RefreshMap();
-                    }
-                    else if (controller.State.Map.Expedition != null)
-                    {
-                        int expSec = Mathf.CeilToInt(controller.State.Map.Expedition.RemainingSeconds);
-                        if (expSec != lastMapExpeditionCountdownSec)
+                        // Reconstruir el mapa entero cada frame durante el viaje genera
+                        // cientos de elementos UI y churn de memoria en WebGL. Solo hace
+                        // falta refrescar cuando cambia el segundo mostrado en la cuenta atrás.
+                        int travelSec = Mathf.CeilToInt(Mathf.Max(0f, controller.State.Map.Travel.RemainingSeconds));
+                        if (travelSec != lastMapTravelCountdownSec)
                         {
-                            lastMapExpeditionCountdownSec = expSec;
+                            lastMapTravelCountdownSec = travelSec;
                             RefreshMap();
+                        }
+                    }
+                    else
+                    {
+                        lastMapTravelCountdownSec = -1;
+                        if (controller.State.Map.Expedition != null)
+                        {
+                            int expSec = Mathf.CeilToInt(controller.State.Map.Expedition.RemainingSeconds);
+                            if (expSec != lastMapExpeditionCountdownSec)
+                            {
+                                lastMapExpeditionCountdownSec = expSec;
+                                RefreshMap();
+                            }
                         }
                     }
                 }

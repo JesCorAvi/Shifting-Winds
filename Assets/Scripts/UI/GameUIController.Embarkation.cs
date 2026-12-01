@@ -140,8 +140,10 @@ namespace ShiftingWinds
             if (controller == null || controller.State == null)
                 return;
 
+            MemoryTrace.Mark("OpenEmbark start");
             GameState state = controller.State;
             CharacterCustomizationLibrary lib = ResolveCustomizationLibrary();
+            MemoryTrace.Mark("OpenEmbark after library");
 
             while (state.Crew.Count < 3)
             {
@@ -181,8 +183,11 @@ namespace ShiftingWinds
             }
 
             currentEmbarkIndex = -1;
+            MemoryTrace.Mark("OpenEmbark before SwitchTab");
             SwitchEmbarkTab(0);
+            MemoryTrace.Mark("OpenEmbark after SwitchTab");
             Show(embarkModal);
+            MemoryTrace.Mark("OpenEmbark after Show");
         }
 
         private void SwitchEmbarkTab(int newIndex)
@@ -403,6 +408,8 @@ namespace ShiftingWinds
             CrewAppearance app = embarkAppearances[currentEmbarkIndex];
             if (app == null) return;
 
+            MemoryTrace.Mark("EmbarkPreview start");
+
             string fn = embarkFirstName != null ? embarkFirstName.value : "";
             string sn = embarkSurname != null ? embarkSurname.value : "";
             if (embarkPreviewName != null)
@@ -446,6 +453,7 @@ namespace ShiftingWinds
                 embarkTabImgs[currentEmbarkIndex].sprite = embarkPreviewPortrait.sprite;
                 embarkTabImgs[currentEmbarkIndex].MarkDirtyRepaint();
             }
+            MemoryTrace.Mark("EmbarkPreview end");
         }
 
         private void UpdateEmbarkTabHeaders()

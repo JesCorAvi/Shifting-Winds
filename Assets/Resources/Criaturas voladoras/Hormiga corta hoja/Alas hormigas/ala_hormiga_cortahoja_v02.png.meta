@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8a87991ee08344979ef1a6c41651bd0c
+guid: 4a6548218bbb87b49b3b91427b968e6a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 611120844614849779
-    second: hormiga_cortahoja_v03_0
+      213: -4265675090684583474
+    second: ala_hormiga_cortahoja_v02_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: hormiga_cortahoja_v03_0
+      name: ala_hormiga_cortahoja_v02_0
       rect:
         serializedVersion: 2
-        x: 124
-        y: 140
-        width: 1820
-        height: 567
+        x: 350
+        y: 489
+        width: 1088
+        height: 210
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3f4da1a9b232b7800800000000000000
-      internalID: 611120844614849779
+      spriteID: ec163840b174dc4c0800000000000000
+      internalID: -4265675090684583474
       vertices: []
       indices: 
       edges: []
@@ -135,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      hormiga_cortahoja_v03_0: 611120844614849779
+      ala_hormiga_cortahoja_v02_0: -4265675090684583474
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

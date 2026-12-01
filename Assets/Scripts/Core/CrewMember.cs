@@ -192,9 +192,15 @@ namespace ShiftingWinds
                     case CrewActivityState.Imprisoned:
                         return Localization.T("activity.imprisoned");
                     case CrewActivityState.WalkingToBreakdown:
-                        return Localization.T("activity.walking_breakdown");
+                    {
+                        string targetBreakdown = TargetRoom != null ? TargetRoom.DisplayName : Localization.T("breakdown.broken_label");
+                        return Localization.T("activity.walking_breakdown", targetBreakdown);
+                    }
                     case CrewActivityState.RepairingBreakdown:
-                        return Localization.T("activity.repairing_breakdown");
+                    {
+                        string repairingRoom = TargetRoom != null ? TargetRoom.DisplayName : Localization.T("breakdown.broken_label");
+                        return Localization.T("activity.repairing_breakdown", repairingRoom);
+                    }
                     case CrewActivityState.Fighting:
                         return Localization.T("activity.fighting");
                     case CrewActivityState.Counseling:

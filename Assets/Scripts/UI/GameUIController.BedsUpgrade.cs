@@ -132,7 +132,7 @@ namespace ShiftingWinds
             if (tooltipEffect != null) tooltipEffect.text = Localization.T("ui.tooltip.beds_upgrade_effect", beds.Capacity, beds.Capacity + 1);
             if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_cost");
             if (tooltipCrew != null) tooltipCrew.text = Localization.T("ui.tooltip.beds_upgrade_cost", cost, state.Materials);
-            if (tooltipHint != null) tooltipHint.text = Localization.T("ui.tooltip.beds_upgrade_hint");
+            SetTooltipHint(Localization.T("ui.tooltip.beds_upgrade_hint"), false);
 
             gameTooltip.RemoveFromClassList("hidden");
             PositionTooltip(evt.position);

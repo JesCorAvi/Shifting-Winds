@@ -8,6 +8,7 @@ namespace ShiftingWinds
     {
         private int selectedMapNode = -1;
         private int lastMapExpeditionCountdownSec = -1;
+        private int lastMapTravelCountdownSec = -1;
 
         private VisualElement mapModal;
         private Label mapTitle;
@@ -50,6 +51,7 @@ namespace ShiftingWinds
             if (controller.State == null || controller.State.IsGameOver || controller.HasPendingEvent)
                 return;
 
+            MemoryTrace.Mark("OpenMap start");
             HideBuild();
             HideCarnet();
             HideDebug();
@@ -57,6 +59,7 @@ namespace ShiftingWinds
             HideLoot();
             HideHelp();
             Show(mapModal);
+            MemoryTrace.Mark("OpenMap after Show");
             NotifyTutorialMapOpened();
 
             selectedMapNode = controller.State.Map != null && controller.State.Map.Travel != null
@@ -69,6 +72,7 @@ namespace ShiftingWinds
             }
 
             RefreshMap();
+            MemoryTrace.Mark("OpenMap after RefreshMap");
         }
 
         private void HideMap()
@@ -84,10 +88,12 @@ namespace ShiftingWinds
             if (state == null || state.Map == null || mapCanvas == null)
                 return;
 
+            MemoryTrace.Mark("RefreshMap start");
             if (mapCanvas.style.backgroundImage.value == null || mapCanvas.style.backgroundImage.value.sprite == null)
             {
                 mapCanvas.style.backgroundImage = new StyleBackground(ParchmentTextureUtility.GetOrCreateParchmentSprite());
             }
+            MemoryTrace.Mark("RefreshMap after parchment");
 
             mapCanvas.Clear();
             if (mapTooltip != null)
@@ -180,7 +186,9 @@ namespace ShiftingWinds
             if (mapTooltip != null)
                 mapTooltip.BringToFront();
 
+            MemoryTrace.Mark("RefreshMap after nodes");
             RefreshMapSide(state);
+            MemoryTrace.Mark("RefreshMap after side");
         }
 
         private void AddMapRouteLine(GameState state, WindRoute route)
