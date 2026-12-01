@@ -171,6 +171,60 @@ namespace ShiftingWinds
             return new Color(r / a, g / a, b / a, a / totalWeight);
         }
 
+        /// <summary>
+        /// Variante de <see cref="SampleArea(Color[],int,int,float,float,float,float)"/> para búferes
+        /// Color32 (4 bytes por píxel). Evita el Color[] de 16 bytes por píxel que en WebGL puede
+        /// consumir cientos de MB en un solo frame antes de que el GC llegue a ejecutarse.
+        /// </summary>
+        private static Color SampleArea(Color32[] src, int sw, int sh, float u0, float v0, float u1, float v1)
+        {
+            int x0 = Mathf.Clamp((int)u0, 0, sw - 1);
+            int x1 = Mathf.Clamp((int)Mathf.Ceil(u1), x0 + 1, sw);
+            int y0 = Mathf.Clamp((int)v0, 0, sh - 1);
+            int y1 = Mathf.Clamp((int)Mathf.Ceil(v1), y0 + 1, sh);
+
+            if (x1 - x0 == 1 && y1 - y0 == 1)
+            {
+                Color32 single = src[y0 * sw + x0];
+                return single;
+            }
+
+            float totalWeight = 0f;
+            float r = 0f, g = 0f, b = 0f, a = 0f;
+
+            for (int y = y0; y < y1; y++)
+            {
+                float wy = 1f;
+                if (y < v0) wy -= (v0 - y);
+                if (y + 1 > v1) wy -= (y + 1 - v1);
+                wy = Mathf.Clamp01(wy);
+
+                for (int x = x0; x < x1; x++)
+                {
+                    float wx = 1f;
+                    if (x < u0) wx -= (u0 - x);
+                    if (x + 1 > u1) wx -= (x + 1 - u1);
+                    wx = Mathf.Clamp01(wx);
+
+                    float w = wx * wy;
+                    if (w <= 0.001f) continue;
+
+                    Color32 raw = src[y * sw + x];
+                    float alpha = raw.a / 255f;
+                    r += (raw.r / 255f) * alpha * w;
+                    g += (raw.g / 255f) * alpha * w;
+                    b += (raw.b / 255f) * alpha * w;
+                    a += alpha * w;
+                    totalWeight += w;
+                }
+            }
+
+            if (totalWeight <= 0.0001f || a <= 0.0001f)
+                return Color.clear;
+
+            return new Color(r / a, g / a, b / a, a / totalWeight);
+        }
+
         private static bool BlitSprite(Color32[] dest, int destW, int destH, Sprite srcSprite, Color tint, bool preserveAspect = true, bool alignBottom = true)
         {
             if (srcSprite == null)

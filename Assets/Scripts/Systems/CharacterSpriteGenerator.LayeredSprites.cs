@@ -32,6 +32,11 @@ namespace ShiftingWinds
         public const int LayeredTokenWidth = 148;
         public const int LayeredTokenHeight = 256;
 
+        // Tope de lectura por capa. El retrato final es 256x256 y el token 148x256, por lo que
+        // leer el recorte a 512 px conserva detalle de sobra (2x de supersampling) mientras evita
+        // búferes de varios MB por capa en el heap de WebGL.
+        private const int MaxLayerReadSize = 512;
+
         public static CustomizationPartOption GetEyesOption(CharacterCustomizationLibrary lib, CrewAppearance app)
         {
             if (lib == null || lib.eyes == null || lib.eyes.Count == 0 || app == null)
@@ -182,13 +187,13 @@ namespace ShiftingWinds
             if (layerBufferCache.TryGetValue(cacheKey, out CachedLayerBuffer cached) && cached.Pixels != null)
                 return cached;
 
-            Color[] srcPixels = GetFullTexturePixelsSafe(sprite, out int sw, out int sh);
-            if (srcPixels == null || sw <= 0 || sh <= 0)
+            Texture2D srcTex = sprite.texture;
+            if (srcTex == null)
                 return default;
 
             // Determinar si el sprite usa el lienzo unificado 4960x3507 (~1.414)
-            float texAspect = (float)sw / sh;
-            bool isAlignedA4Canvas = Mathf.Abs(texAspect - (4960f / 3507f)) < 0.06f && sw >= 512;
+            float texAspect = (float)srcTex.width / srcTex.height;
+            bool isAlignedA4Canvas = Mathf.Abs(texAspect - (4960f / 3507f)) < 0.06f && srcTex.width >= 512;
 
             float uMin, uMax, vMin, vMax;
             if (isAlignedA4Canvas)
@@ -201,17 +206,26 @@ namespace ShiftingWinds
             else
             {
                 Rect r = sprite.rect;
-                Texture2D tex = sprite.texture;
-                uMin = r.xMin / tex.width;
-                uMax = r.xMax / tex.width;
-                vMin = r.yMin / tex.height;
-                vMax = r.yMax / tex.height;
+                uMin = r.xMin / srcTex.width;
+                uMax = r.xMax / srcTex.width;
+                vMin = r.yMin / srcTex.height;
+                vMax = r.yMax / srcTex.height;
             }
 
-            float srcX0 = uMin * sw;
-            float srcX1 = uMax * sw;
-            float srcY0 = vMin * sh;
-            float srcY1 = vMax * sh;
+            // Leer SOLO el recorte necesario y con un tope de resolución. Antes se leía la
+            // textura completa (Color[] de 16 bytes/píxel) por capa y por tamaño de destino;
+            // en WebGL el GC solo corre al final del frame, así que esos búferes se acumulaban
+            // y podían agotar el heap de 2 GB durante el zarpe.
+            Color32[] srcPixels = GetSpriteRegionPixelsSafe(
+                sprite, uMin, vMin, uMax, vMax, MaxLayerReadSize, out int sw, out int sh);
+            if (srcPixels == null || sw <= 0 || sh <= 0)
+                return default;
+
+            // El búfer ya contiene únicamente la región recortada: se muestrea de 0 a sw/sh.
+            float srcX0 = 0f;
+            float srcX1 = sw;
+            float srcY0 = 0f;
+            float srcY1 = sh;
             float cropW = srcX1 - srcX0;
             float cropH = srcY1 - srcY0;
 
@@ -282,7 +296,15 @@ namespace ShiftingWinds
             return built;
         }
 
-        private static Color[] GetFullTexturePixelsSafe(Sprite sprite, out int sw, out int sh)
+        /// <summary>
+        /// Lee únicamente la región UV indicada de la textura del sprite, muestreándola por GPU
+        /// (Graphics.Blit con escala/offset) a un búfer Color32 acotado a <paramref name="maxReadSize"/>.
+        /// Funciona tanto con texturas legibles como comprimidas o no legibles, y evita el enorme
+        /// Color[] de la textura completa que causaba picos de memoria en WebGL.
+        /// </summary>
+        private static Color32[] GetSpriteRegionPixelsSafe(
+            Sprite sprite, float uMin, float vMin, float uMax, float vMax, int maxReadSize,
+            out int sw, out int sh)
         {
             sw = 0;
             sh = 0;
@@ -290,32 +312,30 @@ namespace ShiftingWinds
                 return null;
 
             Texture2D tex = sprite.texture;
-            sw = tex.width;
-            sh = tex.height;
+            float regionW = Mathf.Max(1f, (uMax - uMin) * tex.width);
+            float regionH = Mathf.Max(1f, (vMax - vMin) * tex.height);
 
-            if (tex.isReadable)
-            {
-                try
-                {
-                    return tex.GetPixels();
-                }
-                catch
-                {
-                    // Fallback vía RenderTexture si falla
-                }
-            }
+            float scale = Mathf.Min(1f, (float)Mathf.Max(1, maxReadSize) / Mathf.Max(regionW, regionH));
+            int rw = Mathf.Max(1, Mathf.RoundToInt(regionW * scale));
+            int rh = Mathf.Max(1, Mathf.RoundToInt(regionH * scale));
 
-            RenderTexture rt = RenderTexture.GetTemporary(sw, sh, 0, RenderTextureFormat.ARGB32);
+            RenderTexture rt = RenderTexture.GetTemporary(rw, rh, 0, RenderTextureFormat.ARGB32);
             RenderTexture prev = RenderTexture.active;
+            Texture2D copy = null;
             try
             {
-                Graphics.Blit(tex, rt);
+                // Recorta exactamente la región UV del sprite y la escala al tamaño del RT.
+                Graphics.Blit(tex, rt,
+                    new Vector2(uMax - uMin, vMax - vMin),
+                    new Vector2(uMin, vMin));
+
                 RenderTexture.active = rt;
-                Texture2D copy = new Texture2D(sw, sh, TextureFormat.RGBA32, false);
-                copy.ReadPixels(new Rect(0, 0, sw, sh), 0, 0);
-                copy.Apply();
-                Color[] pixels = copy.GetPixels();
-                Object.DestroyImmediate(copy);
+                copy = new Texture2D(rw, rh, TextureFormat.RGBA32, false);
+                copy.ReadPixels(new Rect(0, 0, rw, rh), 0, 0);
+                copy.Apply(false, false);
+                Color32[] pixels = copy.GetPixels32();
+                sw = rw;
+                sh = rh;
                 return pixels;
             }
             catch (System.Exception ex)
@@ -327,6 +347,8 @@ namespace ShiftingWinds
             {
                 RenderTexture.active = prev;
                 RenderTexture.ReleaseTemporary(rt);
+                if (copy != null)
+                    Object.DestroyImmediate(copy);
             }
         }
 

@@ -39,7 +39,8 @@ namespace ShiftingWinds.Editor
                 {
                     if (importer.textureType == TextureImporterType.Sprite &&
                         importer.spriteImportMode == SpriteImportMode.Single &&
-                        importer.isReadable &&
+                        !importer.isReadable &&
+                        importer.textureCompression == TextureImporterCompression.Compressed &&
                         importer.filterMode == FilterMode.Bilinear &&
                         importer.maxTextureSize == 1024 &&
                         !importer.mipmapEnabled)
@@ -74,11 +75,21 @@ namespace ShiftingWinds.Editor
             importer.spritePixelsPerUnit = 100f;
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = false;
-            importer.isReadable = true;
             importer.filterMode = isPersonajes ? FilterMode.Bilinear : FilterMode.Point;
-            importer.textureCompression = TextureImporterCompression.Uncompressed;
             if (isPersonajes)
+            {
+                // Las capas de personaje ya no se leen con GetPixels en CPU: el generador las
+                // muestrea por GPU desde un RenderTexture. Mantener la resolución de 1024 px
+                // pero comprimir en DXT5 reduce a ~1/4 la memoria residente en WebGL.
+                importer.isReadable = false;
+                importer.textureCompression = TextureImporterCompression.Compressed;
                 importer.maxTextureSize = 1024;
+            }
+            else
+            {
+                importer.isReadable = true;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+            }
         }
     }
 }

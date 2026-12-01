@@ -143,6 +143,7 @@ namespace ShiftingWinds
                     if (currentMusicTrack == MusicTrack.Gameplay && musicSource.clip != null && musicSource.isPlaying)
                         savedGameplayPlaybackTime = musicSource.time;
 
+                    AudioClip previousClip = musicSource.clip;
                     currentMusicTrack = targetMusicTrack;
                     AudioClip nextClip = GetClipForTrack(currentMusicTrack);
                     if (nextClip != null)
@@ -156,6 +157,12 @@ namespace ShiftingWinds
                     {
                         musicSource.Stop();
                     }
+
+                    // En WebGL cada pista descomprimida ocupa decenas de MB del heap. Al salir
+                    // del menú liberamos la pista anterior, que ya no se va a reproducir, para
+                    // dejar margen antes de que suene la música de gameplay. El bucle de gameplay
+                    // se conserva cacheado porque se reanuda al volver de una expedición.
+                    ReleasePreviousMusicClip(previousClip, nextClip);
                 }
                 musicSource.volume = musicVolume * musicFade;
             }
@@ -164,6 +171,22 @@ namespace ShiftingWinds
                 musicFade = Mathf.MoveTowards(musicFade, 1f, Time.unscaledDeltaTime * 1.8f);
                 musicSource.volume = musicVolume * musicFade;
             }
+        }
+
+        /// <summary>
+        /// Libera el PCM descomprimido de la pista de música anterior cuando ya no se usa.
+        /// La pista de gameplay se mantiene en caché para no volver a descomprimirla al
+        /// regresar de una expedición (evita picos de memoria en WebGL).
+        /// </summary>
+        private void ReleasePreviousMusicClip(AudioClip previousClip, AudioClip nextClip)
+        {
+            if (previousClip == null || previousClip == nextClip)
+                return;
+
+            if (bank != null && previousClip == bank.bgmGameplayLoop)
+                return;
+
+            previousClip.UnloadAudioData();
         }
 
         public static void SetMusicTrack(MusicTrack track)

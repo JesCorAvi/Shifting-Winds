@@ -55,6 +55,12 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
+# Artefactos de pruebas locales / scratch (no forman parte del juego)
+/scratch/webtest/
+/scratch/genref/
+/scratch/itch_webgl_build_*/
+/ProfilerCaptures/
+
 # AI, Skills & Prompts (Ignorar en el repositorio)
 [Gg]emini.md
 [Gg]emini.md.meta
