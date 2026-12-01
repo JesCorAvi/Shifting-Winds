@@ -32,6 +32,7 @@ namespace ShiftingWinds
 
         public IEnumerable<RoomState> AllStations => Rooms.Concat(ExteriorStations);
         public readonly List<CrewRelationship> Relationships = new List<CrewRelationship>();
+        public float RelationshipInteractionTimer = 0f;
         public readonly List<MapNodeDefinition> MapNodes = new List<MapNodeDefinition>();
         public MapState Map;
         public RunStats Stats = new RunStats();

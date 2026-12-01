@@ -457,7 +457,8 @@ namespace ShiftingWinds.Editor
                 }
                 else if (type == RoomType.Workshop)
                 {
-                    Check(model.Stats.Exists(s => s.ValueText.Contains(config.repairBasePerWorker.ToString("0.#"))), "Workshop stat reflects config repairBasePerWorker");
+                    float cyclesPerDay = config.secondsPerDay / Mathf.Max(1f, config.secondsPerCycle);
+                    Check(model.Stats.Exists(s => s.ValueText.Contains((config.repairBasePerWorker * cyclesPerDay).ToString("0.#"))), "Workshop stat reflects config repairBasePerWorker");
                 }
                 else if (type == RoomType.Storage)
                 {

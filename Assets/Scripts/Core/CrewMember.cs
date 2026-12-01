@@ -34,6 +34,7 @@ namespace ShiftingWinds
         public readonly Dictionary<CrewJobType, float> JobMastery = new Dictionary<CrewJobType, float>();
         public const float MaxJobMasteryBonus = 0.25f;
         public const float JobMasteryGainPerSecond = 0.0018f;
+        public const int MaxBaseStat = 10;
         public CrewActivityState ActivityState = CrewActivityState.Idle;
         public CrewJobType? CurrentJob;
         public RoomState TargetRoom;
@@ -130,13 +131,13 @@ namespace ShiftingWinds
         public int Strength
         {
             get => BaseStrength;
-            set => BaseStrength = value;
+            set => BaseStrength = Mathf.Clamp(value, 1, MaxBaseStat);
         }
 
         public int Intelligence
         {
             get => BaseIntelligence;
-            set => BaseIntelligence = value;
+            set => BaseIntelligence = Mathf.Clamp(value, 1, MaxBaseStat);
         }
 
         public float MaxHealth => Definition != null ? Definition.maxHealth : BaseMaxHealth;

@@ -471,6 +471,16 @@ namespace ShiftingWinds
                                     room.InstanceNumber = srd.instanceNumber;
                                     room.IsBroken = srd.isBroken;
                                     room.RepairProgress = srd.repairProgress;
+
+                                    // Migración: el Taller ya no puede averiarse (es la única
+                                    // estación capaz de reparar las demás salas).
+                                    if (def.type == RoomType.Workshop && room.IsBroken)
+                                    {
+                                        room.IsBroken = false;
+                                        room.RepairProgress = 0f;
+                                        room.IsBeingRepaired = false;
+                                        room.RepairWorker = null;
+                                    }
                                 }
                             }
                         }
@@ -508,8 +518,8 @@ namespace ShiftingWinds
                         Morale = sc.morale,
                         Trauma = sc.trauma,
                         Faith = sc.faith > 0.01f ? sc.faith : (database.config != null ? database.config.startingFaith : 80f),
-                        BaseStrength = sc.baseStrength,
-                        BaseIntelligence = sc.baseIntelligence,
+                        BaseStrength = Mathf.Clamp(sc.baseStrength, 1, CrewMember.MaxBaseStat),
+                        BaseIntelligence = Mathf.Clamp(sc.baseIntelligence, 1, CrewMember.MaxBaseStat),
                         BaseFaith = sc.baseFaith,
                         BaseMaxHealth = sc.baseMaxHealth,
                         IsOnExpedition = sc.isOnExpedition,

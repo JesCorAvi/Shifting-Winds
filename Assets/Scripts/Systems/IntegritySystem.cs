@@ -41,7 +41,7 @@ namespace ShiftingWinds
         }
 
         /// <summary>
-        /// Estimación usada por la UI para mostrar la reparación del turno actual.
+        /// Estimación diaria usada por la UI para mostrar la reparación del taller.
         /// </summary>
         public static float EstimateWorkshopRepair(RoomState workshop, GameState state)
         {
@@ -49,6 +49,9 @@ namespace ShiftingWinds
                 return 0f;
 
             GameConfig config = state.Config;
+            float daySecs = Mathf.Max(1f, config.secondsPerDay);
+            float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
+            float cyclesPerDay = daySecs / cycleSecs;
             float total = 0f;
             foreach (CrewMember worker in workshop.Workers)
             {
@@ -60,11 +63,12 @@ namespace ShiftingWinds
 
                 float amount = baseAmount * worker.Efficiency(config);
                 amount *= RelationshipSystem.TeamworkMultiplier(state, worker);
+                amount *= worker.GetJobEffectivenessMultiplier(CrewJobType.Repair);
 
                 if (worker.HasTrait(TraitId.Manitas))
                     amount *= config.manitasRepairMultiplier;
 
-                total += amount;
+                total += amount * cyclesPerDay;
             }
 
             return total;

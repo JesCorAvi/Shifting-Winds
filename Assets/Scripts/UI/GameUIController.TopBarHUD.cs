@@ -369,20 +369,6 @@ namespace ShiftingWinds
         {
             DailyResourceRates rates = ResourceRateCalculator.Calculate(state);
             UpdateFoodRateBadge(rates);
-            if (materialRateLabel != null)
-            {
-                if (rates.PendingRepairMaterialCost > 0)
-                {
-                    materialRateLabel.text = $"-{rates.PendingRepairMaterialCost}";
-                    materialRateLabel.RemoveFromClassList("rate-pos");
-                    materialRateLabel.RemoveFromClassList("rate-neg");
-                    materialRateLabel.AddToClassList("rate-warn");
-                }
-                else
-                {
-                    SetRateBadge(materialRateLabel, 0f, "0");
-                }
-            }
             SetRateBadge(moraleRateLabel, rates.MoraleNetPerDay, "0.0");
             SetRateBadge(integrityRateLabel, rates.HullNetPerDay, "0.0", "%");
         }
@@ -503,13 +489,16 @@ namespace ShiftingWinds
                     break;
 
                 case TopBarResourceKind.Materials:
+                    if (tooltipLblCrew != null) tooltipLblCrew.text = Localization.T("ui.tooltip.lbl_status");
                     title = Localization.T("ui.material").ToUpperInvariant();
                     string matBreakdown = rates.BrokenRoomsCount > 0
                         ? Localization.T("ui.tooltip.materials_breakdown_broken", rates.BrokenRoomsCount, rates.PendingRepairMaterialCost)
                         : Localization.T("ui.tooltip.materials_breakdown_ok");
                     desc = $"{Localization.T("ui.tooltip.materials_desc")}\n{matBreakdown}";
                     currentText = $"{state.Materials} / {state.MaxMaterials} ({GetResourceStatusText(state.Materials, state.MaxMaterials, 10)})";
-                    statusText = rates.PendingRepairMaterialCost > 0 ? $"-{rates.PendingRepairMaterialCost} (rep.)" : "0/d";
+                    statusText = rates.PendingRepairMaterialCost > 0
+                        ? Localization.T("ui.tooltip.materials_pending_repair", rates.PendingRepairMaterialCost)
+                        : Localization.T("ui.tooltip.materials_no_pending");
                     hint = Localization.T("ui.tooltip.materials_hint");
                     break;
 
@@ -536,6 +525,8 @@ namespace ShiftingWinds
                     moraleLines.AppendLine(rates.HasActiveRecreation || rates.RecreationWorkersCount > 0
                         ? Localization.T("ui.tooltip.morale_rec_line", rates.RecreationWorkersCount, rates.MoraleRecreationGainPerDay.ToString("0.0"))
                         : Localization.T("ui.tooltip.morale_rec_off_line"));
+                    if (rates.MoraleFriendsBonusPerDay > 0.01f)
+                        moraleLines.AppendLine(Localization.T("ui.tooltip.morale_friends_line", rates.MoraleFriendsBonusPerDay.ToString("0.0")));
                     if (rates.OptimistCount > 0)
                         moraleLines.AppendLine(Localization.T("ui.tooltip.morale_opt_line", rates.OptimistCount, (rates.OptimistCount * state.Config.optimistMoraleBonus / Mathf.Max(1, rates.LivingCrewCount)).ToString("0.0")));
                     if (rates.PessimistCount > 0)

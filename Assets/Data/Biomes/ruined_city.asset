@@ -24,8 +24,8 @@ MonoBehaviour:
   - {fileID: -4324009827127102304, guid: ec0180306ef12eb4e8370523a38a1326, type: 3}
   ambientColor: {r: 0.4, g: 0.38, b: 0.42, a: 1}
   groundColor: {r: 0.22, g: 0.2, b: 0.24, a: 1}
-  defaultFood: 2
-  defaultMaterials: 14
+  defaultFood: 3
+  defaultMaterials: 15
   defaultLootCharges: 1
   replenishTurns: 0
   defaultExpeditionTurns: 2

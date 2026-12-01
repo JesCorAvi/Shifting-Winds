@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ce28bfe037a59c4fa92e8a0f7f49b78, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShiftingWinds.GameConfig
-  startingFood: 10
+  startingFood: 15
   startingMaterials: 20
   startingCrew: 3
   maxCrew: 5
@@ -50,7 +50,8 @@ MonoBehaviour:
   eatingHungerRestore: 80
   hungerRecoveryPerSecond: 10
   sleepEnergyRecoveryPerSecond: 3.2
-  affinityRatePerSecond: 0.08
+  affinityRatePerSecond: 0.03
+  relationshipInteractionIntervalSeconds: 20
   workEnergyCostPerSecond: 0.7
   idleEnergyRecoveryPerSecond: 0.1
   hungerDecayPerSecond: 0.85
@@ -60,8 +61,8 @@ MonoBehaviour:
   minWindShiftHours: 8
   maxWindShiftHours: 16
   windShiftWarningHours: 2
-  foodBasePerWorker: 2.2
-  foodPerStrength: 0.25
+  foodBasePerWorker: 2.4
+  foodPerStrength: 0.36
   repairBasePerWorker: 1.35
   repairPerStrength: 0.15
   manitasRepairMultiplier: 1.5
@@ -78,7 +79,7 @@ MonoBehaviour:
   harpoonAimDuration: 1.3
   harpoonWindUpDuration: 0.32
   harpoonHitStopDuration: 0.08
-  harpoonFoodReward: 3
+  harpoonFoodReward: 2
   integrityWearPerTurn: 2.8
   pilotWearMultiplier: 0.55
   repairMaterialCost: 5
@@ -125,6 +126,7 @@ MonoBehaviour:
   lootPartyFactorPerCrew: 0.25
   randomizeNodesOnNewRun: 1
   randomizeStartingWind: 1
+  nodeLootReplenishTurns: 4
   difficultyTierTurns: 4
   difficultyMaxTier: 4
   difficultyHullWearPerTier: 0.75
@@ -134,8 +136,8 @@ MonoBehaviour:
   baseMaxMaterials: 60
   storageFoodBonus: 30
   storageMaterialsBonus: 30
-  libraryStudySecondsPerPoint: 40
-  gymTrainSecondsPerPoint: 40
+  libraryStudySecondsPerPoint: 120
+  gymTrainSecondsPerPoint: 120
   cartographerTravelSpeedBonusPerInt: 0.04
   cartographerWindPredictionThreshold: 3
   faithModerateThreshold: 40
@@ -166,13 +168,14 @@ MonoBehaviour:
   faithDecayMaxPerTick: 0.9
   friendSynergyBonus: 0.2
   rivalEfficiencyPenalty: 0.2
-  friendSynergyMoraleRecovery: 0.15
+  friendSynergyMoraleRecovery: 0.05
+  recreationTeamMoraleGain: 2.5
   rivalFightInterval: 20
   rivalFightChance: 0.42
   rivalFightDuration: 8
   rivalFightDamagePerSecond: 3.5
   roomBreakdownChancePerCycle: 0.22
-  roomBreakdownIntegrityDrainPerSecond: 0.42
+  roomBreakdownIntegrityDrainPerSecond: 0.25
   roomBreakdownRepairDuration: 10
   roomBreakdownMaterialCost: 4
   skyTintDawn: {r: 1, g: 0.68, b: 0.55, a: 1}

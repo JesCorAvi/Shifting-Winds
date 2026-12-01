@@ -142,9 +142,9 @@ namespace ShiftingWinds
             else
             {
                 mapStatus.text = Localization.T(
-                    "ui.map.status.anchored",
+                    "ui.map.status.anchored_hours",
                     MapSystem.GetCurrentNodeName(state),
-                    WindSystem.GetTurnsUntilShift(state));
+                    WindSystem.GetHoursUntilShift(state));
             }
 
             // Actualizar la niebla de guerra: descubrir nodo actual y nodos alcanzables directamente

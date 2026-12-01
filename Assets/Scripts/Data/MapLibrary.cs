@@ -33,13 +33,13 @@ namespace ShiftingWinds
             list.Add(CreateBiome("dense_forest", "Bosque Denso", BiomeCategory.DenseForest,
                 "Vegetación salvaje y densa niebla. Abundante alimento silvestre pero riesgo elevado.",
                 new Color(0.14f, 0.35f, 0.20f, 1f), new Color(0.08f, 0.20f, 0.12f, 1f),
-                food: 11, materials: 4, charges: 1, replenish: 0, expeditionTurns: 2, danger: 0.55f,
+                food: 12, materials: 5, charges: 1, replenish: 0, expeditionTurns: 2, danger: 0.50f,
                 trait: TraitId.Naturalista));
 
             list.Add(CreateBiome("ruined_city", "Ciudad Abandonada", BiomeCategory.RuinedCity,
                 "Rascacielos derruidos y autopistas colapsadas. El mayor yacimiento de materiales y chatarra.",
                 new Color(0.40f, 0.38f, 0.42f, 1f), new Color(0.22f, 0.20f, 0.24f, 1f),
-                food: 2, materials: 14, charges: 1, replenish: 0, expeditionTurns: 2, danger: 0.70f,
+                food: 3, materials: 15, charges: 1, replenish: 0, expeditionTurns: 2, danger: 0.70f,
                 trait: TraitId.Manitas));
 
             list.Add(CreateBiome("small_town", "Pueblo Pequeño", BiomeCategory.SmallTown,
@@ -57,13 +57,13 @@ namespace ShiftingWinds
             list.Add(CreateBiome("desert", "Desierto", BiomeCategory.Desert,
                 "Dunas eternas azotadas por tormentas de arena. Sin comida, pero con restos de naves caídas.",
                 new Color(0.58f, 0.46f, 0.25f, 1f), new Color(0.36f, 0.28f, 0.12f, 1f),
-                food: 0, materials: 9, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.65f,
+                food: 0, materials: 10, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.60f,
                 trait: TraitId.Gymrat));
 
             list.Add(CreateBiome("ocean", "Océano", BiomeCategory.Ocean,
                 "Aguas profundas e inhóspitas. Corrientes de viento muy rápidas pero sin botín terrestre.",
                 new Color(0.20f, 0.36f, 0.55f, 1f), new Color(0.10f, 0.20f, 0.35f, 1f),
-                food: 1, materials: 1, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.45f,
+                food: 2, materials: 3, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.20f,
                 trait: TraitId.Manitas));
 
             list.Add(CreateBiome("farm", "Granja", BiomeCategory.Farm,
@@ -75,13 +75,13 @@ namespace ShiftingWinds
             list.Add(CreateBiome("theme_park", "Parque de Atracciones", BiomeCategory.ThemePark,
                 "Atracciones oxidadas y norias colapsadas. Un lugar surrealista que eleva la moral o despierta nostalgia.",
                 new Color(0.48f, 0.25f, 0.42f, 1f), new Color(0.28f, 0.12f, 0.24f, 1f),
-                food: 4, materials: 8, charges: 1, replenish: 0, expeditionTurns: 2, danger: 0.50f,
+                food: 6, materials: 11, charges: 1, replenish: 0, expeditionTurns: 2, danger: 0.45f,
                 trait: TraitId.Optimista));
 
             list.Add(CreateBiome("church", "Iglesia Abandonada", BiomeCategory.AbandonedChurch,
                 "Templo en ruinas con vidrieras rotas. Atmósfera solemne que disipa el trauma.",
                 new Color(0.38f, 0.34f, 0.46f, 1f), new Color(0.20f, 0.18f, 0.28f, 1f),
-                food: 1, materials: 5, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.30f,
+                food: 1, materials: 6, charges: 1, replenish: 0, expeditionTurns: 1, danger: 0.30f,
                 trait: TraitId.Optimista));
 
             return list;

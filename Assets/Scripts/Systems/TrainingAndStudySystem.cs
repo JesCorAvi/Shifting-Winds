@@ -39,6 +39,12 @@ namespace ShiftingWinds
                     if (student.ActivityState != CrewActivityState.Working && student.ActivityState != CrewActivityState.Studying)
                         continue;
 
+                    if (student.Intelligence >= CrewMember.MaxBaseStat)
+                    {
+                        student.StudyProgress = 0f;
+                        continue;
+                    }
+
                     float synergy = RoomSynergyAndFightsSystem.GetRoomSynergyMultiplier(state, student);
                     student.StudyProgress += dt * synergy;
 
@@ -71,6 +77,12 @@ namespace ShiftingWinds
 
                     if (athlete.ActivityState != CrewActivityState.Working && athlete.ActivityState != CrewActivityState.Training)
                         continue;
+
+                    if (athlete.Strength >= CrewMember.MaxBaseStat)
+                    {
+                        athlete.TrainProgress = 0f;
+                        continue;
+                    }
 
                     float synergy = RoomSynergyAndFightsSystem.GetRoomSynergyMultiplier(state, athlete);
                     athlete.TrainProgress += dt * synergy;

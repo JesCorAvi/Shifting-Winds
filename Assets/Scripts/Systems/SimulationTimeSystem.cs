@@ -165,7 +165,13 @@ namespace ShiftingWinds
             DifficultySystem.UpdateMaxTier(state);
 
             // Reponer cargas de saqueo en nodos del mapa
-            MapSystem.ReplenishNodes(state, null);
+            List<string> replenishLog = new List<string>();
+            MapSystem.ReplenishNodes(state, replenishLog);
+            if (controller != null)
+            {
+                for (int i = 0; i < replenishLog.Count; i++)
+                    controller.AddLog(replenishLog[i]);
+            }
 
             controller?.AddLog(Localization.T("log.new_day", state.Turn));
 

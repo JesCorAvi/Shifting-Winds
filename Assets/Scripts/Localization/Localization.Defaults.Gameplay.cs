@@ -46,6 +46,7 @@ namespace ShiftingWinds
             list.Add(E("room.stat.hull_repair", "Base Hull Repair", "Reparación base de casco"));
             list.Add(E("room.stat.breakdown_fix", "Repair Breakdowns", "Repara averías de sala"));
             list.Add(E("room.stat.morale_boost", "Morale Recovery", "Recuperación de moral"));
+            list.Add(E("room.stat.morale_aura", "Team Morale Aura", "Aura de moral de equipo"));
             list.Add(E("room.stat.trauma_relief", "Trauma Recovery", "Alivio de trauma"));
             list.Add(E("room.stat.storage_food", "Food Capacity Bonus", "Bono almacén comida"));
             list.Add(E("room.stat.storage_mats", "Material Capacity Bonus", "Bono almacén materiales"));
@@ -219,6 +220,7 @@ namespace ShiftingWinds
             list.Add(E("log.loot_base", "Recovered {0} food and {1} material.", "Se recuperaron {0} de comida y {1} de material."));
             list.Add(E("log.loot_lost", "The looting party is lost. The salvage from {0} is abandoned.", "La partida de saqueo se ha perdido. El botín de {0} queda abandonado."));
             list.Add(E("log.node_depleted", "{0} is picked clean.", "A {0} no le queda nada."));
+            list.Add(E("log.node_replenished", "{0} has recovered salvage and can be looted again.", "{0} ha recuperado suministros y vuelve a tener botín."));
             list.Add(E("log.node_replenished", "New salvage has appeared at {0}.", "Ha aparecido nuevo botín en {0}."));
             list.Add(E("log.landed_danger", "Danger while the ship is on the ground!", "¡Peligro con la nave en tierra!"));
             list.Add(E("log.event", "Event: {0}.", "Evento: {0}."));

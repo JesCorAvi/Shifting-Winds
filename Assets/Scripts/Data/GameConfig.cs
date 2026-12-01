@@ -10,7 +10,7 @@ namespace ShiftingWinds
     public class GameConfig : ScriptableObject
     {
         [Header("Recursos iniciales")]
-        public int startingFood = 10;
+        public int startingFood = 15;
         public int startingMaterials = 20;
         public int startingCrew = 3;
         public int maxCrew = 5;
@@ -64,7 +64,9 @@ namespace ShiftingWinds
         [Tooltip("Tasa de recuperación progresiva de energía por segundo al dormir en camarotes.")]
         [Min(0.5f)] public float sleepEnergyRecoveryPerSecond = 3.2f;
         [Tooltip("Tasa de cambio de afinidad continua por segundo entre tripulantes que comparten sala.")]
-        [Min(0.005f)] public float affinityRatePerSecond = 0.08f;
+        [Min(0.001f)] public float affinityRatePerSecond = 0.03f;
+        [Tooltip("Intervalo en segundos entre interacciones sociales de convivencia (tiradas positivas o negativas según rasgos).")]
+        [Min(5f)] public float relationshipInteractionIntervalSeconds = 20f;
         [Tooltip("Consumo de energía por segundo mientras se trabaja en un puesto.")]
         [Min(0f)] public float workEnergyCostPerSecond = 0.70f;
         [Tooltip("Recuperación pasiva de energía por segundo cuando el tripulante está inactivo en cubierta.")]
@@ -87,8 +89,8 @@ namespace ShiftingWinds
         [Min(0.5f)] public float windShiftWarningHours = 2f;
 
         [Header("Producción")]
-        public float foodBasePerWorker = 2.2f;
-        public float foodPerStrength = 0.25f;
+        public float foodBasePerWorker = 2.4f;
+        public float foodPerStrength = 0.36f;
         public float repairBasePerWorker = 1.35f;
         public float repairPerStrength = 0.15f;
         public float manitasRepairMultiplier = 1.5f;
@@ -118,7 +120,7 @@ namespace ShiftingWinds
         [Tooltip("Duración del hit-stop en impacto exitoso (s).")]
         public float harpoonHitStopDuration = 0.08f;
         [Tooltip("Comida otorgada por cada acierto exitoso de caza (compensa el esfuerzo y la espera de la caza).")]
-        public int harpoonFoodReward = 3;
+        public int harpoonFoodReward = 2;
 
         [Header("Integridad del casco")]
         public float integrityWearPerTurn = 2.8f;
@@ -208,6 +210,10 @@ namespace ShiftingWinds
         [Tooltip("Si es true, el patrón de viento con el que arranca la partida se elige al azar entre los disponibles.")]
         public bool randomizeStartingWind = true;
 
+        [Header("Reposición del Mapa")]
+        [Tooltip("Días de juego que tarda un nodo ya saqueado en recuperar 1 carga de botín (0 = sin reposición).")]
+        [Min(0)] public int nodeLootReplenishTurns = 4;
+
         [Header("Dificultad infinita (Fase 4)")]
         [Tooltip("Turnos que hay que sobrevivir para subir un nivel de presión.")]
         [Min(1)] public int difficultyTierTurns = 4;
@@ -228,9 +234,9 @@ namespace ShiftingWinds
 
         [Header("Entrenamiento SHIFT (Biblioteca y Gimnasio)")]
         [Tooltip("Segundos de estudio continuo requeridos en la Biblioteca para aumentar permanentemente +1 de Inteligencia.")]
-        [Min(5f)] public float libraryStudySecondsPerPoint = 40f;
+        [Min(5f)] public float libraryStudySecondsPerPoint = 120f;
         [Tooltip("Segundos de entrenamiento continuo requeridos en el Gimnasio para aumentar permanentemente +1 de Fuerza.")]
-        [Min(5f)] public float gymTrainSecondsPerPoint = 40f;
+        [Min(5f)] public float gymTrainSecondsPerPoint = 120f;
 
         [Header("Cartógrafo y Predicción de Viento")]
         [Tooltip("Bonificación porcentual de reducción de tiempo de viaje por cada punto de Inteligencia del cartógrafo asignado.")]
@@ -304,8 +310,10 @@ namespace ShiftingWinds
         public float friendSynergyBonus = 0.20f;
         [Tooltip("Penalización de eficiencia de trabajo al compartir sala con un Rival (-20%).")]
         public float rivalEfficiencyPenalty = 0.20f;
-        [Tooltip("Recuperación suave de Moral por segundo al compartir sala con un Amigo.")]
-        public float friendSynergyMoraleRecovery = 0.15f;
+        [Tooltip("Tasa de recuperación suave de Moral por segundo al compartir sala con un Amigo.")]
+        public float friendSynergyMoraleRecovery = 0.05f;
+        [Tooltip("Recuperación de Moral por ciclo para todos los tripulantes mientras haya un recreador activo.")]
+        public float recreationTeamMoraleGain = 2.5f;
         [Tooltip("Intervalo en segundos entre chequeos de pelea para rivales en la misma sala.")]
         public float rivalFightInterval = 20f;
         [Tooltip("Probabilidad de disparar una pelea en cada chequeo entre rivales.")]
@@ -319,7 +327,7 @@ namespace ShiftingWinds
         [Tooltip("Probabilidad por ciclo de que ocurra una avería localizada en una sala aleatoria.")]
         public float roomBreakdownChancePerCycle = 0.22f;
         [Tooltip("Drenaje continuo extra de Integridad de casco por segundo por cada sala averiada.")]
-        public float roomBreakdownIntegrityDrainPerSecond = 0.42f;
+        public float roomBreakdownIntegrityDrainPerSecond = 0.25f;
         [Tooltip("Tiempo en segundos que un operario del Taller debe trabajar para reparar una avería.")]
         public float roomBreakdownRepairDuration = 10f;
         [Tooltip("Coste en Materiales consumidos al reparar una avería localizada.")]

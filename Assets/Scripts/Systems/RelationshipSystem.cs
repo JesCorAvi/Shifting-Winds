@@ -178,6 +178,66 @@ namespace ShiftingWinds
             return true;
         }
 
+        /// <summary>
+        /// Interacciones sociales continuas: cada cierto intervalo, las parejas que comparten
+        /// sala tiran azar según la matriz de compatibilidad de rasgos. Pueden acercar o
+        /// enfriar la relación, permitiendo que surjan rivalidades de forma natural en
+        /// tiempo real, no solo mediante eventos narrativos.
+        /// </summary>
+        public static void UpdateContinuousInteractions(GameState state, GameConfig config, float dt)
+        {
+            if (state == null || config == null || dt <= 0f)
+                return;
+
+            float interval = Mathf.Max(5f, config.relationshipInteractionIntervalSeconds);
+            state.RelationshipInteractionTimer += dt;
+            if (state.RelationshipInteractionTimer < interval)
+                return;
+
+            state.RelationshipInteractionTimer = 0f;
+
+            List<CrewMember> living = LivingCrew(state);
+            if (living.Count < 2)
+                return;
+
+            TraitCompatibilityMatrix matrix = state.Database != null ? state.Database.traitCompatibility : null;
+
+            for (int i = 0; i < living.Count; i++)
+            {
+                CrewMember a = living[i];
+                if (!IsSociallyAvailable(a))
+                    continue;
+
+                for (int j = i + 1; j < living.Count; j++)
+                {
+                    CrewMember b = living[j];
+                    if (!IsSociallyAvailable(b) || !ShareRoom(a, b))
+                        continue;
+
+                    float synergy = matrix != null
+                        ? matrix.EvaluateSynergy(a, b)
+                        : TraitAffinityDelta(config, a) + TraitAffinityDelta(config, b);
+
+                    float positiveChance = Mathf.Clamp(
+                        config.basePositiveInteractionChance + synergy * config.traitSynergyWeight,
+                        0.05f, 0.95f);
+
+                    float delta;
+                    if (Random.value < positiveChance)
+                        delta = Random.Range(config.minInteractionGain, config.maxInteractionGain);
+                    else
+                        delta = -Random.Range(config.minInteractionLoss, config.maxInteractionLoss);
+
+                    Adjust(state, a, b, delta);
+                }
+            }
+        }
+
+        private static bool IsSociallyAvailable(CrewMember crew)
+        {
+            return crew != null && crew.IsAlive && !crew.IsOnExpedition && !crew.IsImprisoned && !crew.IsFighting;
+        }
+
         public static void ResolveTurn(GameState state, List<string> log)
         {
             Prune(state);

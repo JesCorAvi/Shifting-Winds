@@ -305,7 +305,30 @@ namespace ShiftingWinds
 
         public static void ReplenishNodes(GameState state, List<string> log)
         {
-            // Una zona solo se puede lootear una vez; no se reponen cargas automáticamente.
+            if (state == null || state.Config == null || state.Map == null)
+                return;
+
+            int replenishTurns = state.Config.nodeLootReplenishTurns;
+            if (replenishTurns <= 0)
+                return;
+
+            for (int i = 0; i < state.MapNodes.Count; i++)
+            {
+                MapNodeDefinition node = state.MapNodes[i];
+                MapNodeState nodeState = state.Map.GetNodeState(i);
+                if (node == null || nodeState == null)
+                    continue;
+
+                int maxCharges = node.EffectiveLootCharges;
+                if (maxCharges <= 0 || nodeState.LootCharges >= maxCharges || nodeState.LastLootTurn <= -900)
+                    continue;
+
+                if (state.Turn - nodeState.LastLootTurn < replenishTurns)
+                    continue;
+
+                nodeState.LootCharges = maxCharges;
+                log?.Add(Localization.T("log.node_replenished", GetNodeName(state, i)));
+            }
         }
 
         /// <summary>

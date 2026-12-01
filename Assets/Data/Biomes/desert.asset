@@ -25,9 +25,9 @@ MonoBehaviour:
   ambientColor: {r: 0.58, g: 0.46, b: 0.25, a: 1}
   groundColor: {r: 0.36, g: 0.28, b: 0.12, a: 1}
   defaultFood: 0
-  defaultMaterials: 9
+  defaultMaterials: 10
   defaultLootCharges: 1
   replenishTurns: 0
   defaultExpeditionTurns: 1
-  dangerChance: 0.65
+  dangerChance: 0.6
   favoredTrait: 1

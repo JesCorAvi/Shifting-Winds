@@ -25,8 +25,8 @@ MonoBehaviour:
     polvorientos."
   minTurn: 1
   maxTurn: 0
-  cooldownTurns: 2
-  weight: 1
+  cooldownTurns: 6
+  weight: 0.3
   isOneShot: 0
   minLivingCrew: 1
   maxLivingCrew: 0
@@ -43,6 +43,7 @@ MonoBehaviour:
   requireLowIntegrity: 0
   maxIntegrityThreshold: 40
   navigationState: 2
+  isShipHullEvent: 0
   requireSpecificBiome: 0
   requiredBiome: 10
   minThreatTier: 0
@@ -118,14 +119,14 @@ MonoBehaviour:
       textSpanish: "{0} inspecciona el laboratorio del b\xFAnker, recuperando equipamiento
         \xFAtil y un botiqu\xEDn m\xE9dico intacto."
       food: 0
-      materials: 7
+      materials: 6
       integrity: 0
       groupMorale: 0
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
       partyMorale: 0
-      partyHealth: 15
+      partyHealth: 12
       partyEnergy: 0
       partyTrauma: 0
       involvedMorale: 0
@@ -168,14 +169,14 @@ MonoBehaviour:
       textSpanish: "{0} inspecciona el laboratorio del b\xFAnker, recuperando equipamiento
         \xFAtil y un botiqu\xEDn m\xE9dico intacto."
       food: 0
-      materials: 7
+      materials: 6
       integrity: 0
       groupMorale: 0
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
       partyMorale: 0
-      partyHealth: 15
+      partyHealth: 12
       partyEnergy: 0
       partyTrauma: 0
       involvedMorale: 0
@@ -277,8 +278,8 @@ MonoBehaviour:
         cracking it open into a hidden supply vault!"
       textSpanish: "Atrapado por la desesperaci\xF3n, {0} golpea la pared hasta derribarla
         y descubre una sala secreta con v\xEDveres y materiales."
-      food: 4
-      materials: 6
+      food: 3
+      materials: 5
       integrity: 0
       groupMorale: 0
       groupHealth: 0
@@ -316,7 +317,7 @@ MonoBehaviour:
       pairHealth: 0
       pairEnergy: 0
       groupFaith: 0
-      partyFaith: -8
+      partyFaith: -6
       involvedFaith: 0
       involvedStrength: 0
       partyStrength: 0
@@ -327,8 +328,8 @@ MonoBehaviour:
         cracking it open into a hidden supply vault!"
       textSpanish: "Atrapado por la desesperaci\xF3n, {0} golpea la pared hasta derribarla
         y descubre una sala secreta con v\xEDveres y materiales."
-      food: 4
-      materials: 6
+      food: 3
+      materials: 5
       integrity: 0
       groupMorale: 0
       groupHealth: 0
@@ -366,7 +367,7 @@ MonoBehaviour:
       pairHealth: 0
       pairEnergy: 0
       groupFaith: 0
-      partyFaith: -8
+      partyFaith: -6
       involvedFaith: 0
       involvedStrength: 0
       partyStrength: 0
@@ -381,12 +382,14 @@ MonoBehaviour:
     requiredMaterials: 0
     requiredStat: 0
     minStatValue: 4
-    hasSuccessChance: 0
-    successChancePercent: 75
+    hasSuccessChance: 1
+    successChancePercent: 60
     failureOutcome:
       textKey: 
-      textEnglish: 
-      textSpanish: 
+      textEnglish: A rusted beam gives way in the dark; the collapse takes a crewmate
+        with it.
+      textSpanish: Un haz de vigas oxidadas cede en la oscuridad; el derrumbe se
+        lleva a un tripulante.
       food: 0
       materials: 0
       integrity: 0
@@ -397,7 +400,7 @@ MonoBehaviour:
       partyMorale: 0
       partyHealth: 0
       partyEnergy: 0
-      partyTrauma: 0
+      partyTrauma: 12
       involvedMorale: 0
       involvedHealth: 0
       involvedEnergy: 0
@@ -417,7 +420,7 @@ MonoBehaviour:
       targetRoomDamage: 0
       roomToDamage: 3
       killInvolved: 0
-      killRandomCrew: 0
+      killRandomCrew: 1
       grantTraitToInvolved: 0
       traitToGrant: 8
       removeTraitFromInvolved: 0
@@ -481,18 +484,18 @@ MonoBehaviour:
       replenishCurrentNodeLoot: 0
     defaultOutcome:
       textKey: 
-      textEnglish: Under collapsed concrete beside an old canteen, you pull out a
-        sealed crate of preserved food cans.
-      textSpanish: "Al final del pasillo h\xFAmedo, bajo unos escombros junto al
-        comedor, encuentras una caja de latas con provisiones."
-      food: 5
-      materials: 0
+      textEnglish: In the old canteen you find a sealed cache of canned food and
+        useful salvage.
+      textSpanish: "En el viejo comedor encontr\xE1is una caja sellada de latas y
+        piezas de chatarra \xFAtiles."
+      food: 8
+      materials: 6
       integrity: 0
       groupMorale: 0
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
-      partyMorale: 0
+      partyMorale: 3
       partyHealth: 0
       partyEnergy: 0
       partyTrauma: 0
@@ -591,8 +594,10 @@ MonoBehaviour:
       replenishCurrentNodeLoot: 0
     traitOutcome:
       textKey: 
-      textEnglish: 
-      textSpanish: 
+      textEnglish: If steel walls couldn't save them, how safe is your ship? You
+        retreat chilled to the bone.
+      textSpanish: "El fr\xEDo y el silencio te incomodan: si ni protegidos por acero
+        se salvaron, el barco tampoco parece seguro."
       food: 0
       materials: 0
       integrity: 0
@@ -600,7 +605,7 @@ MonoBehaviour:
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
-      partyMorale: 0
+      partyMorale: -2
       partyHealth: 0
       partyEnergy: 0
       partyTrauma: 0
@@ -632,7 +637,7 @@ MonoBehaviour:
       pairHealth: 0
       pairEnergy: 0
       groupFaith: 0
-      partyFaith: 0
+      partyFaith: -4
       involvedFaith: 0
       involvedStrength: 0
       partyStrength: 0
@@ -650,7 +655,7 @@ MonoBehaviour:
       groupHealth: 0
       groupEnergy: 0
       groupTrauma: 0
-      partyMorale: -4
+      partyMorale: -2
       partyHealth: 0
       partyEnergy: 0
       partyTrauma: 0
@@ -682,7 +687,7 @@ MonoBehaviour:
       pairHealth: 0
       pairEnergy: 0
       groupFaith: 0
-      partyFaith: -8
+      partyFaith: -4
       involvedFaith: 0
       involvedStrength: 0
       partyStrength: 0

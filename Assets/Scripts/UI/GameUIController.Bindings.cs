@@ -28,6 +28,8 @@ namespace ShiftingWinds
             integrityValue = root.Q<Label>("integrity-value");
             foodRateLabel = root.Q<Label>("food-rate");
             materialRateLabel = root.Q<Label>("material-rate");
+            if (materialRateLabel != null)
+                materialRateLabel.style.display = DisplayStyle.None;
             moraleRateLabel = root.Q<Label>("morale-rate");
             integrityRateLabel = root.Q<Label>("integrity-rate");
             locationLabel = root.Q<Label>("location-label");

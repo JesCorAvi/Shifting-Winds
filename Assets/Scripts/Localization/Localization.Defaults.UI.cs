@@ -131,7 +131,7 @@ namespace ShiftingWinds
             list.Add(E("ui.room.beds_free", "Free beds · click or drag", "Camas libres · clic o arrastra"));
             list.Add(E("ui.room.assigned", "Assigned: {0}", "Asignados: {0}"));
             list.Add(E("ui.room.resting", "Resting: {0}", "Descansando: {0}"));
-            list.Add(E("ui.room.beds_status", "Beds {0}/{1} · rest +{2} energy", "Camas {0}/{1} · descanso +{2} energía"));
+            list.Add(E("ui.room.beds_status", "Beds {0}/{1} · rest +{2}/s energy", "Camas {0}/{1} · descanso +{2}/s energía"));
             list.Add(E("ui.room.food_status", "Food +{0} / day", "Comida +{0} / día"));
             list.Add(E("ui.room.no_cook", "No cook. Assign someone to produce.", "Sin cocinero. Asigna a alguien para producir."));
             list.Add(E("ui.room.repair_status", "Hull repair +{0} / day", "Reparación +{0} integridad / día"));
@@ -214,10 +214,13 @@ namespace ShiftingWinds
             list.Add(E("ui.tooltip.food_breakdown", "• Crew hunger ({3}): -{0}/day.\n• Kitchen cooks ({1}): +{2}/day guaranteed min, up to +{4}/day with harpoon hunts (scales with Strength).", "• Consumo ({3} tripulantes): -{0}/día.\n• Cocineros ({1}): +{2}/día mínimo garantizado, hasta +{4}/día con caza de arpón (escala con Fuerza)."));
             list.Add(E("ui.tooltip.materials_breakdown_ok", "No passive daily drain. Gained from expeditions and events.", "Sin gasto pasivo diario. Se obtienen en expediciones y eventos."));
             list.Add(E("ui.tooltip.materials_breakdown_broken", "{0} broken room(s) need {1} Materials for Workshop repair.", "{0} sala(s) averiada(s) requieren {1} Materiales para reparar."));
+            list.Add(E("ui.tooltip.materials_pending_repair", "Pending breakdown repairs: {0} Materials", "Reparaciones pendientes: {0} Materiales"));
+            list.Add(E("ui.tooltip.materials_no_pending", "No pending breakdown repairs", "Sin averías pendientes"));
             list.Add(E("ui.tooltip.morale_base_line", "• Base decay: -{0}/d", "• Decaimiento base: -{0}/d"));
             list.Add(E("ui.tooltip.morale_needs_line", "• {0} hungry/tired crew: -{1}/d", "• {0} con hambre/fatiga: -{1}/d"));
             list.Add(E("ui.tooltip.morale_rec_line", "• Rec Room active ({0}): +{1}/d", "• Recreación activa ({0}): +{1}/d"));
             list.Add(E("ui.tooltip.morale_rec_off_line", "• Rec Room: inactive (0/d)", "• Recreación: inactiva (0/d)"));
+            list.Add(E("ui.tooltip.morale_friends_line", "• Shared-room friendships: +{0}/d avg", "• Amistades en sala compartida: +{0}/d media"));
             list.Add(E("ui.tooltip.morale_opt_line", "• {0} Optimist(s): +{1}/d avg", "• {0} Optimista(s): +{1}/d media"));
             list.Add(E("ui.tooltip.morale_pes_line", "• {0} Pessimist(s): -{1}/d avg", "• {0} Pesimista(s): -{1}/d media"));
             list.Add(E("ui.tooltip.tag.trait", "TRAIT", "RASGO"));
@@ -280,6 +283,7 @@ namespace ShiftingWinds
             list.Add(E("ui.map.title", "WINDS & ROUTES", "VIENTOS Y RUTAS"));
             list.Add(E("ui.map.subtitle", "Currents shift every {0} turns. A route is committed once you set sail.", "Las corrientes cambian cada {0} turnos. La ruta se compromete al zarpar."));
             list.Add(E("ui.map.status.anchored", "Anchored at {0}. Currents shift in {1} turns.", "Anclados en {0}. Las corrientes cambian en {1} turnos."));
+            list.Add(E("ui.map.status.anchored_hours", "Anchored at {0}. Currents shift in {1:0.#}h.", "Anclados en {0}. Las corrientes cambian en {1:0.#}h."));
             list.Add(E("ui.map.status.traveling", "Under way to {0} · {1} turns left.", "En camino a {0} · quedan {1} turnos."));
             list.Add(E("ui.map.status.landed", "Landed at {0}. The ship is exposed.", "Aterrizados en {0}. La nave está expuesta."));
             list.Add(E("ui.map.routes", "ACTIVE CURRENTS", "CORRIENTES ACTIVAS"));
@@ -331,6 +335,7 @@ namespace ShiftingWinds
             list.Add(E("ui.event.requires_trait_blocked", "Requires {0}", "Requiere {0}"));
             list.Add(E("ui.event.blocked", "LOCKED", "BLOQUEADA"));
             list.Add(E("ui.event.plain", "NO TRAIT CHECK", "SIN CONTROL DE RASGO"));
+            list.Add(E("ui.event.risk.death", "DEATH RISK", "RIESGO DE MUERTE"));
             list.Add(E("ui.event.no_bed", "NO FREE BUNK", "SIN LITERA LIBRE"));
             list.Add(E("ui.event.no_survivors", "NO SURVIVORS LEFT", "NO QUEDAN SUPERVIVIENTES"));
             list.Add(E("ui.event.no_food", "NOT ENOUGH FOOD", "COMIDA INSUFICIENTE"));

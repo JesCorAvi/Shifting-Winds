@@ -43,6 +43,7 @@ namespace ShiftingWinds
 
             UpdateContinuousProduction(state, config, dt);
             UpdateRoomAffinity(state, config, dt);
+            RelationshipSystem.UpdateContinuousInteractions(state, config, dt);
         }
 
         /// <summary>
@@ -120,7 +121,7 @@ namespace ShiftingWinds
                     moraleDecay += (config.moraleLowNeedPenalty / cycleSecs) * dt;
 
                 if (hasActiveRecreation)
-                    moraleDecay -= (1.5f / cycleSecs) * dt;
+                    moraleDecay -= (config.recreationTeamMoraleGain / cycleSecs) * dt;
 
                 if (crew.HasTrait(TraitId.Optimista))
                     moraleDecay -= (config.optimistMoraleBonus / cycleSecs) * dt;
@@ -611,10 +612,13 @@ namespace ShiftingWinds
 
                     if (worker.ActivityState == CrewActivityState.Working)
                     {
-                        float minPerDay = (0.8f + worker.Strength * 0.12f) * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker) * worker.GetJobEffectivenessMultiplier(CrewJobType.Cook);
+                        float foodPerDay = (config.foodBasePerWorker + worker.Strength * config.foodPerStrength)
+                                           * worker.Efficiency(config)
+                                           * RelationshipSystem.TeamworkMultiplier(state, worker)
+                                           * worker.GetJobEffectivenessMultiplier(CrewJobType.Cook);
                         if (worker.HasTrait(TraitId.Gymrat))
-                            minPerDay *= 1.2f;
-                        totalFoodPerSecond += minPerDay / cycleSecs;
+                            foodPerDay *= config.gymratWorkMultiplier;
+                        totalFoodPerSecond += foodPerDay / Mathf.Max(1f, config.secondsPerDay);
                     }
                 }
             }

@@ -51,6 +51,8 @@ namespace ShiftingWinds
 
             GameConfig config = state.Config;
             float cycleSecs = Mathf.Max(1f, config.secondsPerCycle);
+            float daySecs = Mathf.Max(cycleSecs, config.secondsPerDay);
+            float cyclesPerDay = daySecs / cycleSecs;
             float restorePerRation = Mathf.Max(1f, config.eatingHungerRestore);
 
             // 1. Comida (consumo diario de raciones + cocineros activos cazando)
@@ -62,7 +64,7 @@ namespace ShiftingWinds
                 if (crew == null || !crew.IsAlive) continue;
                 livingCount++;
 
-                float decay = config.hungerDecayPerSecond * cycleSecs;
+                float decay = config.hungerDecayPerSecond * daySecs;
                 if (crew.HasTrait(TraitId.Gymrat))
                     decay *= 1.15f;
                 totalHungerPerDay += decay;
@@ -82,9 +84,12 @@ namespace ShiftingWinds
                         continue;
 
                     r.ActiveCooksCount++;
-                    float minPerDay = (0.8f + worker.Strength * 0.12f) * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker) * worker.GetJobEffectivenessMultiplier(CrewJobType.Cook);
+                    float minPerDay = (config.foodBasePerWorker + worker.Strength * config.foodPerStrength)
+                                      * worker.Efficiency(config)
+                                      * RelationshipSystem.TeamworkMultiplier(state, worker)
+                                      * worker.GetJobEffectivenessMultiplier(CrewJobType.Cook);
                     if (worker.HasTrait(TraitId.Gymrat))
-                        minPerDay *= 1.2f;
+                        minPerDay *= config.gymratWorkMultiplier;
                     minCookProd += minPerDay;
 
                     float hitChance = Mathf.Clamp(0.35f + worker.Strength * 0.08f, 0.35f, 0.90f);
@@ -140,7 +145,7 @@ namespace ShiftingWinds
                         }
 
                         if (hasActiveRecreation)
-                            sumPassiveRec += 1.5f;
+                            sumPassiveRec += config.recreationTeamMoraleGain;
 
                         if (crew.HasTrait(TraitId.Optimista))
                         {
@@ -155,11 +160,29 @@ namespace ShiftingWinds
                     }
                 }
 
-                r.MoraleBaseDecayPerDay = sumBase / livingCount;
-                r.MoraleLowNeedsPenaltyPerDay = sumLowNeeds / livingCount;
-                r.MoraleRecreationGainPerDay = (sumRec + sumPassiveRec) / livingCount;
-                r.MoraleTraitsNetPerDay = sumTraits / livingCount;
-                r.MoraleFriendsBonusPerDay = 0f;
+                float friendRecoveryPerDay = 0f;
+                for (int i = 0; i < state.Crew.Count; i++)
+                {
+                    CrewMember a = state.Crew[i];
+                    if (a == null || !a.IsAlive || a.AssignedRoom == null || !a.AssignedRoom.IsBuilt)
+                        continue;
+
+                    for (int j = i + 1; j < state.Crew.Count; j++)
+                    {
+                        CrewMember b = state.Crew[j];
+                        if (b == null || !b.IsAlive || b.AssignedRoom != a.AssignedRoom)
+                            continue;
+
+                        if (RelationshipSystem.GetAffinity(state, a, b) >= config.friendThreshold)
+                            friendRecoveryPerDay += config.friendSynergyMoraleRecovery * 2f * daySecs;
+                    }
+                }
+
+                r.MoraleBaseDecayPerDay = sumBase / livingCount * cyclesPerDay;
+                r.MoraleLowNeedsPenaltyPerDay = sumLowNeeds / livingCount * cyclesPerDay;
+                r.MoraleRecreationGainPerDay = (sumRec + sumPassiveRec) / livingCount * cyclesPerDay;
+                r.MoraleTraitsNetPerDay = sumTraits / livingCount * cyclesPerDay;
+                r.MoraleFriendsBonusPerDay = friendRecoveryPerDay / livingCount;
                 r.MoraleNetPerDay = r.MoraleRecreationGainPerDay + r.MoraleFriendsBonusPerDay + r.MoraleTraitsNetPerDay
                                   - r.MoraleBaseDecayPerDay - r.MoraleLowNeedsPenaltyPerDay;
             }
@@ -169,7 +192,7 @@ namespace ShiftingWinds
             r.HasActivePilot = state.ExteriorHelm != null
                 && state.ExteriorHelm.Workers.Any(c => c != null && c.IsAlive && c.ActivityState == CrewActivityState.Working);
 
-            float wearPerDay = config.integrityWearPerTurn + DifficultySystem.GetExtraHullWear(state);
+            float wearPerDay = (config.integrityWearPerTurn + DifficultySystem.GetExtraHullWear(state)) * cyclesPerDay;
             if (r.IsTraveling)
                 wearPerDay *= 1.35f;
             if (r.HasActivePilot)
@@ -177,7 +200,7 @@ namespace ShiftingWinds
             r.HullBaseAndPressureWearPerDay = wearPerDay;
 
             int allBrokenCount = state.AllStations.Count(rm => rm != null && rm.IsBuilt && rm.IsBroken);
-            r.HullBreakdownDrainPerDay = allBrokenCount * config.roomBreakdownIntegrityDrainPerSecond * cycleSecs;
+            r.HullBreakdownDrainPerDay = allBrokenCount * config.roomBreakdownIntegrityDrainPerSecond * daySecs;
 
             float repairPerDay = 0f;
             foreach (RoomState workshop in state.BuiltRooms(RoomType.Workshop))
@@ -193,7 +216,7 @@ namespace ShiftingWinds
                     float workerRate = baseRepair * worker.Efficiency(config) * RelationshipSystem.TeamworkMultiplier(state, worker) * worker.GetJobEffectivenessMultiplier(CrewJobType.Repair);
                     if (worker.HasTrait(TraitId.Manitas))
                         workerRate *= config.manitasRepairMultiplier;
-                    repairPerDay += workerRate;
+                    repairPerDay += workerRate * cyclesPerDay;
                 }
             }
             r.HullWorkshopRepairPerDay = repairPerDay;

@@ -126,7 +126,8 @@ namespace ShiftingWinds
                     break;
 
                 case RoomType.Workshop:
-                    info.Stats.Add(new RoomStatLine("repair", "room.stat.hull_repair", $"+{config.repairBasePerWorker:0.#}"));
+                    float cyclesPerDay = config.secondsPerDay / Mathf.Max(1f, config.secondsPerCycle);
+                    info.Stats.Add(new RoomStatLine("repair", "room.stat.hull_repair", $"+{config.repairBasePerWorker * cyclesPerDay:0.#}"));
                     info.Stats.Add(new RoomStatLine("wrench", "room.stat.breakdown_fix", $"{config.roomBreakdownRepairDuration:0}s ({config.roomBreakdownMaterialCost}M)"));
                     info.BestWithKeys.Add("room.best.strength");
                     info.BestWithKeys.Add("room.best.handy");
@@ -135,6 +136,7 @@ namespace ShiftingWinds
                 case RoomType.Recreation:
                     info.Stats.Add(new RoomStatLine("morale", "room.stat.morale_boost", $"+{config.recreationMoraleGain:0}"));
                     info.Stats.Add(new RoomStatLine("trauma", "room.stat.trauma_relief", $"-{config.traumaRecoveryRecreation:0}"));
+                    info.Stats.Add(new RoomStatLine("morale", "room.stat.morale_aura", $"+{config.recreationTeamMoraleGain:0.#}"));
                     info.BestWithKeys.Add("room.best.optimist");
                     break;
 

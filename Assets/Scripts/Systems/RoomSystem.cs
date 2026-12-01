@@ -27,7 +27,8 @@ namespace ShiftingWinds
         }
 
         /// <summary>
-        /// Estimación usada por la UI para mostrar la producción del turno actual.
+        /// Estimación diaria usada por la UI para mostrar la producción de la cocina.
+        /// Los campos de configuración de comida están expresados por día de simulación.
         /// </summary>
         public static float EstimateFoodProduction(RoomState kitchen, GameState state)
         {
@@ -44,6 +45,7 @@ namespace ShiftingWinds
                 float baseAmount = config.foodBasePerWorker + worker.Strength * config.foodPerStrength;
                 float amount = baseAmount * worker.Efficiency(config);
                 amount *= RelationshipSystem.TeamworkMultiplier(state, worker);
+                amount *= worker.GetJobEffectivenessMultiplier(CrewJobType.Cook);
 
                 if (worker.HasTrait(TraitId.Gymrat))
                     amount *= config.gymratWorkMultiplier;

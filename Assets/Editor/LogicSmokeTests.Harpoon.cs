@@ -205,9 +205,9 @@ namespace ShiftingWinds.Editor
                 Check(hunter1.IsMissed, "Hunter 1 (middeck) misses independently without blocking Hunter 0");
                 Check(hunter0.SuccessfulCatches == 1 && hunter1.SuccessfulCatches == 0, "Catches are tracked independently per hunter");
 
-                // Botín compensatorio: la recompensa configurada es generosa (4 comida)
-                int bounty = config != null ? config.harpoonFoodReward : 4;
-                Check(bounty >= 3, "Harpoon food reward provides compensating bounty (>= 3 food)");
+                // Botín compensatorio: recompensa moderada tras el ajuste de balance (1-3 comida)
+                int bounty = config != null ? config.harpoonFoodReward : 2;
+                Check(bounty >= 1 && bounty <= 3, "Harpoon food reward stays within a balanced 1-3 food range");
             }
 
             // 9. Escalado de puntería por Fuerza con suelo no infalible (suelo de 1.8°)

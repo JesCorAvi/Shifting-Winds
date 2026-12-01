@@ -40,9 +40,11 @@ namespace ShiftingWinds
             if (Random.value > chance)
                 return false;
 
-            // Buscar candidatos: salas construidas que no estén ya averiadas
+            // Buscar candidatos: salas construidas que no estén ya averiadas.
+            // El Taller queda excluido: es la única estación que puede reparar averías
+            // y su caída bloquearía la partida de forma irrecuperable.
             List<RoomState> candidates = state.AllStations
-                .Where(r => r != null && r.IsBuilt && !r.IsBroken)
+                .Where(r => r != null && r.IsBuilt && !r.IsBroken && r.Definition.type != RoomType.Workshop)
                 .ToList();
 
             if (candidates.Count == 0)
@@ -56,6 +58,10 @@ namespace ShiftingWinds
         public static void TriggerBreakdown(RoomState room, GameState state, GameController controller)
         {
             if (room == null || !room.IsBuilt || room.IsBroken)
+                return;
+
+            // El Taller nunca se avería: sin él no hay forma de reparar el resto de salas.
+            if (room.Definition.type == RoomType.Workshop)
                 return;
 
             room.SetBroken(true);
@@ -88,10 +94,6 @@ namespace ShiftingWinds
             if (brokenRooms.Count == 0)
                 return;
 
-            // Buscar un Taller operativo con operarios libres
-            RoomState workshop = state.GetFirstBuiltRoom(RoomType.Workshop);
-            bool workshopOperational = workshop != null && !workshop.IsBroken;
-
             for (int i = 0; i < brokenRooms.Count; i++)
             {
                 RoomState broken = brokenRooms[i];
@@ -104,6 +106,18 @@ namespace ShiftingWinds
                     if (!worker.IsAlive || worker.IsImprisoned || worker.IsFighting)
                     {
                         broken.ResetRepair();
+                        continue;
+                    }
+
+                    // Si el operario tiene una necesidad crítica, abandona temporalmente
+                    // la reparación para comer o dormir. La avería queda libre para
+                    // que otro operario (o él mismo al volver) la retome.
+                    if (worker.Hunger < config.criticalHungerThreshold ||
+                        worker.Energy < config.criticalEnergyThreshold)
+                    {
+                        broken.ResetRepair();
+                        worker.ActivityState = CrewActivityState.Idle;
+                        worker.TargetRoom = null;
                         continue;
                     }
 
@@ -126,6 +140,7 @@ namespace ShiftingWinds
                         if (state.Materials < cost)
                         {
                             // Materiales insuficientes: la reparación se pausa
+                            // (el chequeo de necesidades de arriba evita que el operario se quede atrapado).
                             continue;
                         }
 
@@ -140,34 +155,60 @@ namespace ShiftingWinds
                             controller?.AddLog(Localization.T("breakdown.repaired", roomName));
                             AudioManager.PlayRepairHit();
 
-                            // Devolver al operario al Taller
+                            // Devolver al operario a su taller de origen
+                            RoomState returnRoom = worker.AssignedRoom;
                             worker.ActivityState = CrewActivityState.WalkingToStation;
-                            worker.TargetRoom = workshop;
+                            worker.TargetRoom = returnRoom;
                             worker.ActivityTimer = 1.0f;
-                            if (workshop != null && workshop.CanAcceptWorker)
-                            {
-                                workshop.Assign(worker);
-                            }
+                            if (returnRoom != null && returnRoom.CanAcceptWorker)
+                                returnRoom.Assign(worker);
                         }
+                        continue;
                     }
-                }
-                else if (workshopOperational && workshop.Workers.Count > 0)
-                {
-                    // Buscar un operario disponible en el Taller que no esté reparando averías
-                    CrewMember candidate = workshop.Workers.FirstOrDefault(w =>
-                        w != null && w.IsAlive && !w.IsImprisoned && !w.IsFighting &&
-                        w.ActivityState == CrewActivityState.Working);
 
-                    if (candidate != null)
-                    {
-                        broken.IsBeingRepaired = true;
-                        broken.RepairWorker = candidate;
-                        candidate.ActivityState = CrewActivityState.WalkingToBreakdown;
-                        candidate.TargetRoom = broken;
-                        candidate.ActivityTimer = 1.0f;
-                    }
+                    // Cualquier otro estado (Idle, WalkingToStation, etc.) deja la avería
+                    // bloqueada: se libera para que otro operario pueda retomarla.
+                    broken.ResetRepair();
+                }
+                else
+                {
+                    // Buscar un operario disponible en cualquiera de los talleres operativos
+                    CrewMember candidate = FindAvailableRepairWorker(state);
+                    if (candidate == null)
+                        continue;
+
+                    broken.IsBeingRepaired = true;
+                    broken.RepairWorker = candidate;
+                    candidate.ActivityState = CrewActivityState.WalkingToBreakdown;
+                    candidate.TargetRoom = broken;
+                    candidate.ActivityTimer = 1.0f;
                 }
             }
+        }
+
+        /// <summary>
+        /// Devuelve el primer operario libre de cualquier Taller construido y operativo.
+        /// Se revisan todos los talleres para que un segundo taller sirva de respaldo real.
+        /// </summary>
+        private static CrewMember FindAvailableRepairWorker(GameState state)
+        {
+            foreach (RoomState workshop in state.BuiltRooms(RoomType.Workshop))
+            {
+                if (workshop == null || workshop.IsBroken || workshop.Workers.Count == 0)
+                    continue;
+
+                for (int i = 0; i < workshop.Workers.Count; i++)
+                {
+                    CrewMember worker = workshop.Workers[i];
+                    if (worker == null || !worker.IsAlive || worker.IsImprisoned || worker.IsFighting)
+                        continue;
+
+                    if (worker.ActivityState == CrewActivityState.Working)
+                        return worker;
+                }
+            }
+
+            return null;
         }
     }
 }

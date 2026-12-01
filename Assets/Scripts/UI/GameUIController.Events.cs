@@ -171,6 +171,9 @@ namespace ShiftingWinds
             if (option.hasSuccessChance)
                 tags.Add(Localization.T("event.effect.chance", Mathf.RoundToInt(option.successChancePercent)));
 
+            if (HasLethalOutcome(option))
+                tags.Insert(0, Localization.T("ui.event.risk.death"));
+
             string mainHint = string.Join(" · ", tags);
 
             if (canChoose)
@@ -200,6 +203,23 @@ namespace ShiftingWinds
 
             string blockedText = blockers.Count > 0 ? string.Join(" · ", blockers) : Localization.T("ui.event.blocked");
             return blockedText + " · " + mainHint;
+        }
+
+        private static bool HasLethalOutcome(EventOption option)
+        {
+            if (option == null)
+                return false;
+
+            if (option.hasSuccessChance && option.failureOutcome != null
+                && (option.failureOutcome.killInvolved || option.failureOutcome.killRandomCrew))
+                return true;
+
+            if (option.defaultOutcome != null
+                && (option.defaultOutcome.killInvolved || option.defaultOutcome.killRandomCrew))
+                return true;
+
+            return option.traitOutcome != null
+                   && (option.traitOutcome.killInvolved || option.traitOutcome.killRandomCrew);
         }
 
         private void SetEventCategory(EventCategory category)

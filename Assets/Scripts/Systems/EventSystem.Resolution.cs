@@ -320,7 +320,7 @@ namespace ShiftingWinds
                 involved.Hunger += outcome.involvedHunger;
                 involved.Faith += outcome.involvedFaith;
                 if (outcome.involvedStrength != 0)
-                    involved.Strength = Mathf.Max(1, involved.Strength + outcome.involvedStrength);
+                    involved.Strength = Mathf.Clamp(involved.Strength + outcome.involvedStrength, 1, CrewMember.MaxBaseStat);
                 involved.ClampValues();
 
                 if (outcome.grantTraitToInvolved && outcome.traitToGrant != TraitId.None)
@@ -401,7 +401,7 @@ namespace ShiftingWinds
                         looter.Trauma += outcome.partyTrauma;
                         looter.Faith += outcome.partyFaith;
                         if (outcome.partyStrength != 0)
-                            looter.Strength = Mathf.Max(1, looter.Strength + outcome.partyStrength);
+                            looter.Strength = Mathf.Clamp(looter.Strength + outcome.partyStrength, 1, CrewMember.MaxBaseStat);
                         looter.ClampValues();
                     }
                 }
@@ -447,7 +447,9 @@ namespace ShiftingWinds
             // Daño a salas del barco
             if (outcome.damageRandomRoom)
             {
-                List<RoomState> built = state.Rooms.FindAll(r => r != null && r.IsBuilt && r.Definition.type != RoomType.Beds);
+                List<RoomState> built = state.Rooms.FindAll(r => r != null && r.IsBuilt
+                    && r.Definition.type != RoomType.Beds
+                    && r.Definition.type != RoomType.Workshop);
                 if (built.Count > 0)
                 {
                     RoomState target = built[Random.Range(0, built.Count)];
@@ -456,7 +458,7 @@ namespace ShiftingWinds
                     log?.Add(Localization.T("event.effect.room_damaged", rName));
                 }
             }
-            else if (outcome.targetRoomDamage)
+            else if (outcome.targetRoomDamage && outcome.roomToDamage != RoomType.Workshop)
             {
                 RoomState target = state.Rooms.Find(r => r != null && r.IsBuilt && r.Definition.type == outcome.roomToDamage);
                 if (target != null)

@@ -555,7 +555,8 @@ namespace ShiftingWinds
                 "Ves brillar entre la maleza una puerta de hierro semienterrada; tras abrirla encuentras cadáveres de quienes intentaron escapar por pasillos polvorientos.",
                 BiomeCategory.CentralHub,
                 requireSpecificBiome: false,
-                weight: 1.0f);
+                weight: 0.30f);
+            evt.cooldownTurns = 6;
 
             evt.options.Add(TraitGatedOption(
                 "Investigate the bunker laboratory",
@@ -564,8 +565,8 @@ namespace ShiftingWinds
                 RichOutcome(
                     "{0} opens the lab wing, recovering valuable hardware plus an untouched wall medkit.",
                     "{0} inspecciona el laboratorio del búnker, recuperando equipamiento útil y un botiquín médico intacto.",
-                    materials: 7,
-                    partyHealth: 15f)));
+                    materials: 6,
+                    partyHealth: 12f)));
 
             evt.options.Add(TraitGatedOption(
                 "Strike the crumbling wall in dread",
@@ -574,17 +575,26 @@ namespace ShiftingWinds
                 RichOutcome(
                     "Overcome by bleak thoughts, {0} punches a weak partition — cracking it open into a hidden supply vault!",
                     "Atrapado por la desesperación, {0} golpea la pared hasta derribarla y descubre una sala secreta con víveres y materiales.",
-                    food: 4,
-                    materials: 6,
-                    partyFaith: -8f)));
+                    food: 3,
+                    materials: 5,
+                    partyFaith: -6f)));
 
             evt.options.Add(PlainOption(
                 "Follow the dusty hall to the mess",
                 "Registrar el pasillo hasta el comedor",
                 RichOutcome(
-                    "Under collapsed concrete beside an old canteen, you pull out a sealed crate of preserved food cans.",
-                    "Al final del pasillo húmedo, bajo unos escombros junto al comedor, encuentras una caja de latas con provisiones.",
-                    food: 5)));
+                    "In the old canteen you find a sealed cache of canned food and useful salvage.",
+                    "En el viejo comedor encontráis una caja sellada de latas y piezas de chatarra útiles.",
+                    food: 8,
+                    materials: 6,
+                    partyMorale: 3f),
+                hasSuccessChance: true,
+                successChancePercent: 60,
+                failureOutcome: RichOutcome(
+                    "A rusted beam gives way in the dark; the collapse takes a crewmate with it.",
+                    "Un haz de vigas oxidadas cede en la oscuridad; el derrumbe se lleva a un tripulante.",
+                    partyTrauma: 12f,
+                    killRandomCrew: true)));
 
             evt.options.Add(PlainOption(
                 "Leave the cold silence at once",
@@ -592,8 +602,8 @@ namespace ShiftingWinds
                 RichOutcome(
                     "If steel walls couldn't save them, how safe is your ship? You retreat chilled to the bone.",
                     "El frío y el silencio te incomodan: si ni protegidos por acero se salvaron, el barco tampoco parece seguro.",
-                    partyMorale: -4f,
-                    partyFaith: -8f)));
+                    partyMorale: -2f,
+                    partyFaith: -4f)));
 
             return evt;
         }
